@@ -279,8 +279,8 @@
   "url": "http://grants.nih.gov/grants/guide/pa-files/PAR-25-144.html"
  },
  "bja-cossup-tta-fy26": {
-  "hash": "671c498028aa618d",
-  "len": 3051,
+  "hash": "dd6b6b0df50d4ef5",
+  "len": 3069,
   "dates": [
    "november 2, 2026",
    "november 9, 2026",
@@ -289,8 +289,8 @@
   "url": "https://bja.ojp.gov/funding/opportunities/o-bja-2026-172724"
  },
  "bja-adult-treatment-court-fy26": {
-  "hash": "4dd7713d8291b52c",
-  "len": 2892,
+  "hash": "7b5c91402ace6a38",
+  "len": 2852,
   "dates": [
    "november 6, 2026",
    "october 30, 2026",
@@ -396,8 +396,8 @@
   "url": "https://simpler.grants.gov/opportunity/579974eb-28f3-4ba0-8741-fa1a1183cd3e"
  },
  "samhsa-ed-alt-ti-27-005": {
-  "hash": "4c2758857741e10b",
-  "len": 50286,
+  "hash": "0ed8c2cf5a0060e9",
+  "len": 50287,
   "dates": [
    "10/30/2026"
   ],
@@ -901,8 +901,8 @@
   "url": "https://www.blackhawkcounty.iowa.gov/844/Opioid-Settlement-Funds"
  },
  "nv-dhs-frn-opioid-settlement-nofo-watch": {
-  "hash": "e806aedda0c98c1c",
-  "len": 2686,
+  "hash": "866bbbc75fa05272",
+  "len": 2668,
   "dates": [
    "11/12/2025",
    "november 27, 2026"
@@ -910,12 +910,13 @@
   "url": "https://www.dhs.nv.gov/Programs/frn/nofo/"
  },
  "nv-dpbh-sor-next-cycle-watch": {
-  "hash": "a4cdb90af1068fe8",
-  "len": 2231,
+  "hash": "652c023e2bf76005",
+  "len": 2257,
   "dates": [
    "01/08/2026",
    "january 1, 2025",
    "november 27, 2026",
+   "october 31, 1864",
    "september 29, 2027"
   ],
   "url": "https://www.dpbh.nv.gov/programs/bh-wellness-and-prevention-bbhwp/sor/sor4rfa/"
