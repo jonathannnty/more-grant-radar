@@ -94,8 +94,8 @@
   "url": "https://www.grants.gov/search-results-detail/360366"
  },
  "samhsa-sm-26-015": {
-  "hash": "bccca27bb8883317",
-  "len": 46882,
+  "hash": "0be8fd9a04c92cdf",
+  "len": 47754,
   "dates": [
    "08/18/2026",
    "august 17, 2026",
@@ -279,8 +279,8 @@
   "url": "http://grants.nih.gov/grants/guide/pa-files/PAR-25-144.html"
  },
  "bja-cossup-tta-fy26": {
-  "hash": "dd6b6b0df50d4ef5",
-  "len": 3069,
+  "hash": "980b0ba6b8156549",
+  "len": 3007,
   "dates": [
    "november 2, 2026",
    "november 9, 2026",
@@ -289,8 +289,8 @@
   "url": "https://bja.ojp.gov/funding/opportunities/o-bja-2026-172724"
  },
  "bja-adult-treatment-court-fy26": {
-  "hash": "7b5c91402ace6a38",
-  "len": 2852,
+  "hash": "aca0772d58a76717",
+  "len": 2943,
   "dates": [
    "november 6, 2026",
    "october 30, 2026",
@@ -396,8 +396,8 @@
   "url": "https://simpler.grants.gov/opportunity/579974eb-28f3-4ba0-8741-fa1a1183cd3e"
  },
  "samhsa-ed-alt-ti-27-005": {
-  "hash": "0ed8c2cf5a0060e9",
-  "len": 50287,
+  "hash": "ba5b55d4f15c6f73",
+  "len": 51158,
   "dates": [
    "10/30/2026"
   ],
@@ -527,8 +527,8 @@
   "url": "https://www.cityofmoundsville.com/news/opioid-settlement-grant-application/2119"
  },
  "in-fssa-rcc-ta-rff-2026": {
-  "hash": "8b65f60819d16466",
-  "len": 32926,
+  "hash": "04847d6a9764e4a8",
+  "len": 33036,
   "dates": [],
   "url": "https://www.in.gov/sba/files/opportunities.pdf"
  },
@@ -565,7 +565,7 @@
   "url": "https://stopoverdose.maryland.gov/grants/"
  },
  "wi-dhs-osf-moud-provider-training": {
-  "hash": "cb310ee030f92f9e",
+  "hash": "a66984372c0391b3",
   "len": 66852,
   "dates": [
    "december 14, 2026",
@@ -680,7 +680,7 @@
   "url": "https://www.grants.gov/search-results-detail/363652"
  },
  "wi-dhs-reentry-navigation-tac-fy27": {
-  "hash": "26b826f46836f948",
+  "hash": "813807d08c80a261",
   "len": 7645,
   "dates": [
    "december 11, 2026",
@@ -901,22 +901,21 @@
   "url": "https://www.blackhawkcounty.iowa.gov/844/Opioid-Settlement-Funds"
  },
  "nv-dhs-frn-opioid-settlement-nofo-watch": {
-  "hash": "866bbbc75fa05272",
-  "len": 2668,
+  "hash": "2f9d8773c6801f55",
+  "len": 2642,
   "dates": [
    "11/12/2025",
-   "november 27, 2026"
+   "december 25, 2026"
   ],
   "url": "https://www.dhs.nv.gov/Programs/frn/nofo/"
  },
  "nv-dpbh-sor-next-cycle-watch": {
-  "hash": "652c023e2bf76005",
-  "len": 2257,
+  "hash": "85f2a1407d068512",
+  "len": 2186,
   "dates": [
    "01/08/2026",
+   "december 25, 2026",
    "january 1, 2025",
-   "november 27, 2026",
-   "october 31, 1864",
    "september 29, 2027"
   ],
   "url": "https://www.dpbh.nv.gov/programs/bh-wellness-and-prevention-bbhwp/sor/sor4rfa/"

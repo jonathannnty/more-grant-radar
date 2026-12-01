@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//MORE Grant Radar//EN
+BEGIN:VEVENT
+UID:sd-dss-rfp21518-treatment-recovery-continuum-fy27-due-20270104@more-grant-radar
+DTSTAMP:20261201T120000Z
+DTSTART;VALUE=DATE:20270104
+SUMMARY:[Grant Radar] Opioid Settlement – Treatment & Recovery Continuum of Care Funding Opportunity — due
+DESCRIPTION:South Dakota's statewide opioid settlement share pays for time-limited investments that expand outpatient\, residential and recovery capacity for OUD and co-occurring disorders. Workforce development and staff training are allowable uses. A CMHC\, FQHC or hospital system can add MORE clinician training as a one-time\, evidence-based investment that it can sustain\, with fidelity monitoring built in\, which matches the RFP's emphasis on EBPs delivered to fidelity.\n\nPath: Line-item · Priority 3.0\nhttps://dss.sd.gov/docs/rfp/21518/21518.pdf
+URL:https://dss.sd.gov/docs/rfp/21518/21518.pdf
+BEGIN:VALARM
+TRIGGER:-P14D
+ACTION:DISPLAY
+DESCRIPTION:[Grant Radar] Opioid Settlement – Treatment & Recovery Continuum of Care Funding Opportunity — due
+END:VALARM
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:[Grant Radar] Opioid Settlement – Treatment & Recovery Continuum of Care Funding Opportunity — due
+END:VALARM
+END:VEVENT
+END:VCALENDAR

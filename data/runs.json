@@ -1,103 +1,5 @@
 [
  {
-  "phase": "ai_pass",
-  "ts": "2026-10-26T17:25:31Z",
-  "status": "ok",
-  "note": "claude-sonnet-5-5 + claude-opus-5-5 sweep · $5.17 spent · swept IN,MO,MD,WI,CO",
-  "counts": {
-   "added": 20,
-   "updated": 5,
-   "rejected": 9,
-   "watch": 23,
-   "errors": 0,
-   "swept": 5
-  }
- },
- {
-  "phase": "generate",
-  "ts": "2026-10-26T17:25:31Z",
-  "status": "ok",
-  "note": "",
-  "counts": {
-   "rows": 59,
-   "skipped": 0
-  }
- },
- {
-  "phase": "generate",
-  "ts": "2026-10-27T16:06:06Z",
-  "status": "ok",
-  "note": "",
-  "counts": {
-   "rows": 59,
-   "skipped": 0
-  }
- },
- {
-  "phase": "scan_grants_gov",
-  "ts": "2026-10-27T16:06:16Z",
-  "status": "ok",
-  "note": "",
-  "counts": {
-   "queries": 23,
-   "unknown": 25
-  }
- },
- {
-  "phase": "scan_sam",
-  "ts": "2026-10-27T16:06:17Z",
-  "status": "ok",
-  "note": "",
-  "counts": {
-   "relevant": 0
-  }
- },
- {
-  "phase": "scan_states",
-  "ts": "2026-10-27T16:06:59Z",
-  "status": "ok",
-  "note": "109/147 pages read · tracker list updated 2026-08-02",
-  "counts": {
-   "pages": 147,
-   "read": 109,
-   "unreachable": 38,
-   "new_links": 5,
-   "tracker_open": 18
-  }
- },
- {
-  "phase": "nofo_watch",
-  "ts": "2026-10-27T16:09:11Z",
-  "status": "ok",
-  "note": "",
-  "counts": {
-   "checked": 59,
-   "changed": 1,
-   "unreachable": 9
-  }
- },
- {
-  "phase": "promote_leads",
-  "ts": "2026-10-27T16:09:11Z",
-  "status": "ok",
-  "note": "",
-  "counts": {
-   "added": 5,
-   "active": 17,
-   "expired": 1
-  }
- },
- {
-  "phase": "generate",
-  "ts": "2026-10-27T16:09:11Z",
-  "status": "ok",
-  "note": "",
-  "counts": {
-   "rows": 59,
-   "skipped": 0
-  }
- },
- {
   "phase": "generate",
   "ts": "2026-10-28T16:52:17Z",
   "status": "ok",
@@ -3157,6 +3059,104 @@
   "note": "",
   "counts": {
    "rows": 84,
+   "skipped": 0
+  }
+ },
+ {
+  "phase": "generate",
+  "ts": "2026-11-30T23:48:27Z",
+  "status": "ok",
+  "note": "",
+  "counts": {
+   "rows": 84,
+   "skipped": 0
+  }
+ },
+ {
+  "phase": "scan_grants_gov",
+  "ts": "2026-11-30T23:48:35Z",
+  "status": "ok",
+  "note": "",
+  "counts": {
+   "queries": 23,
+   "unknown": 22
+  }
+ },
+ {
+  "phase": "scan_sam",
+  "ts": "2026-11-30T23:48:36Z",
+  "status": "ok",
+  "note": "",
+  "counts": {
+   "relevant": 1
+  }
+ },
+ {
+  "phase": "scan_states",
+  "ts": "2026-11-30T23:49:17Z",
+  "status": "ok",
+  "note": "134/165 pages read · tracker list updated 2026-08-02",
+  "counts": {
+   "pages": 165,
+   "read": 134,
+   "unreachable": 31,
+   "new_links": 0,
+   "tracker_open": 18
+  }
+ },
+ {
+  "phase": "nofo_watch",
+  "ts": "2026-11-30T23:53:41Z",
+  "status": "ok",
+  "note": "",
+  "counts": {
+   "checked": 91,
+   "changed": 2,
+   "unreachable": 14
+  }
+ },
+ {
+  "phase": "promote_leads",
+  "ts": "2026-11-30T23:53:41Z",
+  "status": "ok",
+  "note": "",
+  "counts": {
+   "added": 0,
+   "active": 10,
+   "expired": 0
+  }
+ },
+ {
+  "phase": "ai_pass",
+  "ts": "2026-12-01T00:06:07Z",
+  "status": "ok",
+  "note": "claude-sonnet-5-5 + claude-opus-5-5 sweep · $3.97 spent · swept ME,RI,MT,DE,SD",
+  "counts": {
+   "added": 11,
+   "updated": 9,
+   "rejected": 2,
+   "watch": 8,
+   "errors": 0,
+   "swept": 5
+  }
+ },
+ {
+  "phase": "notify",
+  "ts": "2026-12-01T00:06:07Z",
+  "status": "ok",
+  "note": "",
+  "counts": {
+   "sent": 1,
+   "recipients": 2
+  }
+ },
+ {
+  "phase": "generate",
+  "ts": "2026-12-01T00:06:07Z",
+  "status": "ok",
+  "note": "",
+  "counts": {
+   "rows": 94,
    "skipped": 0
   }
  }

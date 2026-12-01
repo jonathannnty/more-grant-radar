@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//MORE Grant Radar//EN
+BEGIN:VEVENT
+UID:sd-dss-rfp21517-justice-impacted-fy27-due-20261214@more-grant-radar
+DTSTAMP:20261201T120000Z
+DTSTART;VALUE=DATE:20261214
+SUMMARY:[Grant Radar] Opioid Settlement – Treatment & Recovery for Justice-Impacted Individuals Funding Opportunity — due
+DESCRIPTION:Settlement money for MOUD\, jail-based addiction counseling\, re-entry warm handoffs\, and specialty or drug court clinical services. A county jail\, drug court or behavioral health provider can budget MORE clinician training as workforce development\, giving its counselors an evidence-based model for justice-involved people with OUD.\n\nPath: Line-item · Priority 2.0\nhttps://dss.sd.gov/docs/rfp/21517/21517.pdf
+URL:https://dss.sd.gov/docs/rfp/21517/21517.pdf
+BEGIN:VALARM
+TRIGGER:-P14D
+ACTION:DISPLAY
+DESCRIPTION:[Grant Radar] Opioid Settlement – Treatment & Recovery for Justice-Impacted Individuals Funding Opportunity — due
+END:VALARM
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:[Grant Radar] Opioid Settlement – Treatment & Recovery for Justice-Impacted Individuals Funding Opportunity — due
+END:VALARM
+END:VEVENT
+END:VCALENDAR
