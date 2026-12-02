@@ -16,37 +16,30 @@
   "url": "https://simpler.grants.gov/opportunity/d1ba49e5-3684-4420-849a-ab2330ec493e"
  },
  "tx-oafc-core-2026f": {
-  "hash": "3a1b1af5c37f4cf7",
-  "len": 10379,
+  "hash": "d0970a392708ee3b",
+  "len": 10353,
   "dates": [
    "may 31, 2025"
   ],
   "url": "https://comptroller.texas.gov/programs/opioid-council/grants/grant-opp.php"
  },
  "hrsa-rcorp-fy27": {
-  "hash": "cbaf17d2e618c2bb",
-  "len": 4752,
+  "hash": "957c2769f1fff808",
+  "len": 4615,
   "dates": [
-   "april 9, 2027",
+   "april 30, 2027",
    "august 1, 2027",
    "august 21, 2026",
-   "january 11, 2027",
-   "march 10, 2027",
+   "march 1, 2027",
+   "may 30, 2027",
    "september 1, 2027"
   ],
   "url": "https://simpler.grants.gov/opportunity/6e9b19d6-ad0b-423f-830e-97341e72b6da"
  },
  "oneohio-c3": {
-  "hash": "ee73a7fc707044f3",
-  "len": 10777,
-  "dates": [
-   "1/21/26",
-   "1/26/26",
-   "1/7/26",
-   "december 10, 2025",
-   "february 11, 2026",
-   "january 14, 2026"
-  ],
+  "hash": "0e3278e7e02dca83",
+  "len": 2726,
+  "dates": [],
   "url": "https://www.oneohiofoundation.com/grants"
  },
  "allegheny-osf-2026": {
@@ -279,8 +272,8 @@
   "url": "http://grants.nih.gov/grants/guide/pa-files/PAR-25-144.html"
  },
  "bja-cossup-tta-fy26": {
-  "hash": "980b0ba6b8156549",
-  "len": 3007,
+  "hash": "42ab66af689e73d6",
+  "len": 2981,
   "dates": [
    "november 2, 2026",
    "november 9, 2026",
@@ -289,8 +282,8 @@
   "url": "https://bja.ojp.gov/funding/opportunities/o-bja-2026-172724"
  },
  "bja-adult-treatment-court-fy26": {
-  "hash": "aca0772d58a76717",
-  "len": 2943,
+  "hash": "689058661e6156cf",
+  "len": 2975,
   "dates": [
    "november 6, 2026",
    "october 30, 2026",
@@ -370,14 +363,14 @@
   "url": "https://simpler.grants.gov/opportunity/04e6fd79-8789-47c8-be6f-646c0e686087"
  },
  "hrsa-rcorp-overdose-response-fy27": {
-  "hash": "cbaf17d2e618c2bb",
-  "len": 4752,
+  "hash": "957c2769f1fff808",
+  "len": 4615,
   "dates": [
-   "april 9, 2027",
+   "april 30, 2027",
    "august 1, 2027",
    "august 21, 2026",
-   "january 11, 2027",
-   "march 10, 2027",
+   "march 1, 2027",
+   "may 30, 2027",
    "september 1, 2027"
   ],
   "url": "https://simpler.grants.gov/opportunity/6e9b19d6-ad0b-423f-830e-97341e72b6da"
@@ -527,8 +520,8 @@
   "url": "https://www.cityofmoundsville.com/news/opioid-settlement-grant-application/2119"
  },
  "in-fssa-rcc-ta-rff-2026": {
-  "hash": "04847d6a9764e4a8",
-  "len": 33036,
+  "hash": "ec898b29cdf32cad",
+  "len": 35119,
   "dates": [],
   "url": "https://www.in.gov/sba/files/opportunities.pdf"
  },
@@ -599,8 +592,8 @@
   "url": "https://www.dhs.wisconsin.gov/opioids/settlement-funds.htm"
  },
  "co-coac-infrastructure-share-r5": {
-  "hash": "c3df792cde3f5ce2",
-  "len": 39302,
+  "hash": "21516244e0e68d42",
+  "len": 39328,
   "dates": [
    "april 13, 2023",
    "april 16, 2024",
@@ -709,8 +702,8 @@
  },
  "sc-scorf-opioid-recovery-fund-watch": {},
  "sc-bhdd-osus-subgrant-watch": {
-  "hash": "6658cf6a85d521b1",
-  "len": 17506,
+  "hash": "73a408c7323f6143",
+  "len": 17530,
   "dates": [
    "07/31/2026",
    "08/01/2022",
@@ -901,8 +894,8 @@
   "url": "https://www.blackhawkcounty.iowa.gov/844/Opioid-Settlement-Funds"
  },
  "nv-dhs-frn-opioid-settlement-nofo-watch": {
-  "hash": "2f9d8773c6801f55",
-  "len": 2642,
+  "hash": "c00e75062e58e8d4",
+  "len": 2635,
   "dates": [
    "11/12/2025",
    "december 25, 2026"
@@ -910,8 +903,8 @@
   "url": "https://www.dhs.nv.gov/Programs/frn/nofo/"
  },
  "nv-dpbh-sor-next-cycle-watch": {
-  "hash": "85f2a1407d068512",
-  "len": 2186,
+  "hash": "9aa7068651f23e89",
+  "len": 2216,
   "dates": [
    "01/08/2026",
    "december 25, 2026",
@@ -996,12 +989,152 @@
   "url": "https://osp.hawaii.gov/hosac-members/"
  },
  "nh-oacgp-granite-united-way-responsive-watch": {
-  "hash": "cdfc5af2daf1d6d9",
-  "len": 12333,
+  "hash": "de4c99f6b34c54f1",
+  "len": 13271,
   "dates": [
    "july 1, 2026",
    "june 30, 2027"
   ],
   "url": "https://graniteuw.org/opioid-abatement-community-grants-program/"
+ },
+ "me-mrc-maine-recovery-fund-watch": {
+  "hash": "8232dd99b4f02ec4",
+  "len": 5143,
+  "dates": [],
+  "url": "https://www.maine.gov/ag/about-us/special-projects/maine-recovery-council"
+ },
+ "ri-eohhs-osac-statewide-abatement-watch": {
+  "hash": "61b5e4ed6d8f131b",
+  "len": 15463,
+  "dates": [
+   "06/22/2026",
+   "april 27, 2023",
+   "april 29, 2022",
+   "august 24, 2023",
+   "august 25, 2022",
+   "august 26, 2024",
+   "august 26, 2026",
+   "august 27, 2025",
+   "december 22, 2022",
+   "february 16, 2022",
+   "february 18, 2026",
+   "february 24, 2021",
+   "january 1, 2027",
+   "january 15, 2025",
+   "january 18, 2023",
+   "january 3, 2023",
+   "january 30, 2024",
+   "july 15, 2026",
+   "july 18, 2022",
+   "july 19, 2023",
+   "july 21, 2022",
+   "july 22, 2026",
+   "july 23, 2025",
+   "july 29, 2024",
+   "june 20, 2022",
+   "june 22, 2023",
+   "june 24, 2026",
+   "june 25, 2024",
+   "june 25, 2025",
+   "march 15, 2023",
+   "march 25, 2026",
+   "march 26, 2024",
+   "march 26, 2025",
+   "may 17, 2023",
+   "may 19, 2022",
+   "may 23, 2022",
+   "may 27, 2026",
+   "may 28, 2025",
+   "november 21, 2024",
+   "november 29, 2022"
+  ],
+  "url": "https://eohhs.ri.gov/Opioid-Settlement-Advisory-Committee"
+ },
+ "mt-moat-region2-feb2027": {
+  "hash": "dc42e6b6faad12c2",
+  "len": 1991,
+  "dates": [
+   "february 15, 2027",
+   "march 9, 2027"
+  ],
+  "url": "https://montanaopioid.org/abatement-region-2/"
+ },
+ "mt-moat-region1-watch": {
+  "hash": "a63c214c60cd9cd2",
+  "len": 2094,
+  "dates": [],
+  "url": "https://montanaopioid.org/abatement-region-1/"
+ },
+ "mt-moat-region5-watch": {
+  "hash": "abebb2ef27d82774",
+  "len": 111066,
+  "dates": [],
+  "url": "https://montanaopioid.org/wp-content/uploads/2026/02/Opioid-Region-5-Guidelines-for-Grant-Proposal.pdf"
+ },
+ "de-dosc-local-government-grants-rolling": {
+  "hash": "6ead4875dd5fe204",
+  "len": 3428,
+  "dates": [],
+  "url": "https://deopioidsettlementfunds.org/grants/local-government-grants"
+ },
+ "de-dosc-community-grants-round5-watch": {
+  "hash": "1a8150a9448a4011",
+  "len": 12474,
+  "dates": [
+   "august 12, 2026",
+   "july 01, 2026",
+   "july 1, 2026",
+   "july 16, 2026",
+   "july 24, 2026",
+   "july 8, 2026",
+   "october 19, 2026",
+   "september 28, 2026"
+  ],
+  "url": "https://deopioidsettlementfunds.org/grants/general-grants"
+ },
+ "de-dosc-oiff-grants-2027-watch": {
+  "hash": "45fd1094b4d16952",
+  "len": 44554,
+  "dates": [
+   "august 11, 2026",
+   "august 13, 2026",
+   "august 6, 2026",
+   "july 1, 2026",
+   "june 24, 2026",
+   "november 5, 2026",
+   "october 17, 2026",
+   "october 26, 2026",
+   "october 28, 2026",
+   "october 6, 2026",
+   "september 1, 2026",
+   "september 12, 2026",
+   "september 15, 2026",
+   "september 28, 2026"
+  ],
+  "url": "https://deopioidsettlementfunds.org/grants/opioid-impact-fee-fund-grants"
+ },
+ "de-dsamh-sor-tap-tier-b-c-next-watch": {
+  "hash": "94414eb0b4df23a9",
+  "len": 26435,
+  "dates": [
+   "june 3, 2026",
+   "may 20, 2026",
+   "may 5, 2026",
+   "october 1, 2026",
+   "september 29, 2027"
+  ],
+  "url": "https://atrc.dhss.delaware.gov/sor-4-0-grant-year-3-tier-award-program-tap-tier-4-b-solicitation"
+ },
+ "sd-dss-rfp21518-treatment-recovery-continuum-fy27": {
+  "hash": "c6b8b94499a71177",
+  "len": 298449,
+  "dates": [],
+  "url": "https://dss.sd.gov/docs/rfp/21518/21518.pdf"
+ },
+ "sd-dss-rfp21517-justice-impacted-fy27": {
+  "hash": "35c662a40ae17dc3",
+  "len": 291793,
+  "dates": [],
+  "url": "https://dss.sd.gov/docs/rfp/21517/21517.pdf"
  }
 }

@@ -18,17 +18,6 @@
   ],
   "url": "https://www.azahcccs.gov/Resources/Grants/"
  },
- "bucks-county-pa-osf-rolling": {
-  "date": "2026-11-09",
-  "added_dates": [
-   "april 16, 2027",
-   "july 1, 2027",
-   "june 30, 2028",
-   "march 15, 2027",
-   "november 16, 2026"
-  ],
-  "url": "https://buckscounty.gov/2231/Apply-for-OSF-Funding"
- },
  "or-osptr-opioid-settlement-community-grant": {
   "date": "2026-11-23",
   "added_dates": [
@@ -63,5 +52,23 @@
    "october 23, 2026"
   ],
   "url": "https://www.brla.gov/3185/Office-of-Community-Development"
+ },
+ "hrsa-rcorp-fy27": {
+  "date": "2026-12-02",
+  "added_dates": [
+   "april 30, 2027",
+   "march 1, 2027",
+   "may 30, 2027"
+  ],
+  "url": "https://simpler.grants.gov/opportunity/6e9b19d6-ad0b-423f-830e-97341e72b6da"
+ },
+ "hrsa-rcorp-overdose-response-fy27": {
+  "date": "2026-12-02",
+  "added_dates": [
+   "april 30, 2027",
+   "march 1, 2027",
+   "may 30, 2027"
+  ],
+  "url": "https://simpler.grants.gov/opportunity/6e9b19d6-ad0b-423f-830e-97341e72b6da"
  }
 }
