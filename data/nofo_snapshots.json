@@ -37,9 +37,16 @@
   "url": "https://simpler.grants.gov/opportunity/6e9b19d6-ad0b-423f-830e-97341e72b6da"
  },
  "oneohio-c3": {
-  "hash": "0e3278e7e02dca83",
-  "len": 2726,
-  "dates": [],
+  "hash": "ee73a7fc707044f3",
+  "len": 10777,
+  "dates": [
+   "1/21/26",
+   "1/26/26",
+   "1/7/26",
+   "december 10, 2025",
+   "february 11, 2026",
+   "january 14, 2026"
+  ],
   "url": "https://www.oneohiofoundation.com/grants"
  },
  "allegheny-osf-2026": {
@@ -87,8 +94,8 @@
   "url": "https://www.grants.gov/search-results-detail/360366"
  },
  "samhsa-sm-26-015": {
-  "hash": "0be8fd9a04c92cdf",
-  "len": 47754,
+  "hash": "b990bf780d5182d1",
+  "len": 47827,
   "dates": [
    "08/18/2026",
    "august 17, 2026",
@@ -162,8 +169,8 @@
   "url": "https://cdmrp.health.mil/funding/prmrp"
  },
  "pcori-substance-use": {
-  "hash": "ce8ec7f6c1279a92",
-  "len": 14616,
+  "hash": "2f9e062d859b4d9e",
+  "len": 14560,
   "dates": [],
   "url": "https://www.pcori.org/funding-opportunities/announcement/addressing-substance-use-pcori-funding-announcement-cycle-3-2026"
  },
@@ -272,8 +279,8 @@
   "url": "http://grants.nih.gov/grants/guide/pa-files/PAR-25-144.html"
  },
  "bja-cossup-tta-fy26": {
-  "hash": "42ab66af689e73d6",
-  "len": 2981,
+  "hash": "db5b58464365fe6b",
+  "len": 3019,
   "dates": [
    "november 2, 2026",
    "november 9, 2026",
@@ -282,8 +289,8 @@
   "url": "https://bja.ojp.gov/funding/opportunities/o-bja-2026-172724"
  },
  "bja-adult-treatment-court-fy26": {
-  "hash": "689058661e6156cf",
-  "len": 2975,
+  "hash": "9a5d96280bba3351",
+  "len": 3022,
   "dates": [
    "november 6, 2026",
    "october 30, 2026",
@@ -389,8 +396,8 @@
   "url": "https://simpler.grants.gov/opportunity/579974eb-28f3-4ba0-8741-fa1a1183cd3e"
  },
  "samhsa-ed-alt-ti-27-005": {
-  "hash": "ba5b55d4f15c6f73",
-  "len": 51158,
+  "hash": "ec9877ed737de0b5",
+  "len": 51140,
   "dates": [
    "10/30/2026"
   ],
@@ -415,8 +422,8 @@
   "url": "https://rva.gov/sites/default/files/2026-01/Request_for_Applications_%28Open_Application%29_%20UPDATED.pdf"
  },
  "az-ahcccs-sor-iv-passthrough": {
-  "hash": "664a8607ee54a7c5",
-  "len": 11122,
+  "hash": "cd5be34c2255042a",
+  "len": 11138,
   "dates": [
    "06/30/2027",
    "07/01/2026",
@@ -506,9 +513,13 @@
   "url": "https://dss.sd.gov/docs/behavioralhealth/grantinfo/FY27_Opioid_Settlement_Funding_Opportunities.pdf"
  },
  "wv-fairmont-opioid-settlement": {
-  "hash": "ba46b316a05cdeb4",
-  "len": 5139,
-  "dates": [],
+  "hash": "d03d256d6e223b9f",
+  "len": 5358,
+  "dates": [
+   "12/1/2026",
+   "3/10/2026",
+   "6/16/2026"
+  ],
   "url": "https://www.fairmontwv.gov/511/Opioid-Settlement-Funds"
  },
  "wv-moundsville-opioid-settlement": {
@@ -520,8 +531,8 @@
   "url": "https://www.cityofmoundsville.com/news/opioid-settlement-grant-application/2119"
  },
  "in-fssa-rcc-ta-rff-2026": {
-  "hash": "ec898b29cdf32cad",
-  "len": 35119,
+  "hash": "16ea49371fc53cef",
+  "len": 36224,
   "dates": [],
   "url": "https://www.in.gov/sba/files/opportunities.pdf"
  },
@@ -592,8 +603,8 @@
   "url": "https://www.dhs.wisconsin.gov/opioids/settlement-funds.htm"
  },
  "co-coac-infrastructure-share-r5": {
-  "hash": "21516244e0e68d42",
-  "len": 39328,
+  "hash": "fec7aa1584b4a30c",
+  "len": 39303,
   "dates": [
    "april 13, 2023",
    "april 16, 2024",
@@ -702,8 +713,8 @@
  },
  "sc-scorf-opioid-recovery-fund-watch": {},
  "sc-bhdd-osus-subgrant-watch": {
-  "hash": "73a408c7323f6143",
-  "len": 17530,
+  "hash": "89263200141a8829",
+  "len": 17534,
   "dates": [
    "07/31/2026",
    "08/01/2022",
@@ -903,12 +914,13 @@
   "url": "https://www.dhs.nv.gov/Programs/frn/nofo/"
  },
  "nv-dpbh-sor-next-cycle-watch": {
-  "hash": "9aa7068651f23e89",
-  "len": 2216,
+  "hash": "e354a85aeb287bcc",
+  "len": 2224,
   "dates": [
    "01/08/2026",
    "december 25, 2026",
    "january 1, 2025",
+   "october 31, 1864",
    "september 29, 2027"
   ],
   "url": "https://www.dpbh.nv.gov/programs/bh-wellness-and-prevention-bbhwp/sor/sor4rfa/"
@@ -1114,8 +1126,8 @@
   "url": "https://deopioidsettlementfunds.org/grants/opioid-impact-fee-fund-grants"
  },
  "de-dsamh-sor-tap-tier-b-c-next-watch": {
-  "hash": "94414eb0b4df23a9",
-  "len": 26435,
+  "hash": "599327762d84f273",
+  "len": 26440,
   "dates": [
    "june 3, 2026",
    "may 20, 2026",

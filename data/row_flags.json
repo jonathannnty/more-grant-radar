@@ -1,6 +1,6 @@
 {
  "oneohio-c3": {
-  "date": "2026-11-27",
+  "date": "2026-12-03",
   "added_dates": [
    "1/21/26",
    "1/26/26",
@@ -33,9 +33,9 @@
   "url": "https://www.dhs.nv.gov/Programs/frn/nofo/"
  },
  "nv-dpbh-sor-next-cycle-watch": {
-  "date": "2026-11-30",
+  "date": "2026-12-03",
   "added_dates": [
-   "december 25, 2026"
+   "october 31, 1864"
   ],
   "url": "https://www.dpbh.nv.gov/programs/bh-wellness-and-prevention-bbhwp/sor/sor4rfa/"
  },
@@ -70,5 +70,14 @@
    "may 30, 2027"
   ],
   "url": "https://simpler.grants.gov/opportunity/6e9b19d6-ad0b-423f-830e-97341e72b6da"
+ },
+ "wv-fairmont-opioid-settlement": {
+  "date": "2026-12-03",
+  "added_dates": [
+   "12/1/2026",
+   "3/10/2026",
+   "6/16/2026"
+  ],
+  "url": "https://www.fairmontwv.gov/511/Opioid-Settlement-Funds"
  }
 }
