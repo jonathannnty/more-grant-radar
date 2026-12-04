@@ -94,8 +94,8 @@
   "url": "https://www.grants.gov/search-results-detail/360366"
  },
  "samhsa-sm-26-015": {
-  "hash": "b990bf780d5182d1",
-  "len": 47827,
+  "hash": "1a0df1db05130fbd",
+  "len": 47828,
   "dates": [
    "08/18/2026",
    "august 17, 2026",
@@ -279,8 +279,8 @@
   "url": "http://grants.nih.gov/grants/guide/pa-files/PAR-25-144.html"
  },
  "bja-cossup-tta-fy26": {
-  "hash": "db5b58464365fe6b",
-  "len": 3019,
+  "hash": "19fcddfc293f9547",
+  "len": 2983,
   "dates": [
    "november 2, 2026",
    "november 9, 2026",
@@ -289,8 +289,8 @@
   "url": "https://bja.ojp.gov/funding/opportunities/o-bja-2026-172724"
  },
  "bja-adult-treatment-court-fy26": {
-  "hash": "9a5d96280bba3351",
-  "len": 3022,
+  "hash": "41ea26a4b0b91ec8",
+  "len": 2905,
   "dates": [
    "november 6, 2026",
    "october 30, 2026",
@@ -311,14 +311,14 @@
   "url": "https://www.ojp.gov/funding/docs/bja-2026-172763.pdf"
  },
  "hrsa-rcorp-csd-fy27": {
-  "hash": "83d262d8bf174c43",
-  "len": 4833,
+  "hash": "bffa760337b6e7af",
+  "len": 5113,
   "dates": [
-   "april 6, 2027",
    "august 1, 2027",
    "august 14, 2026",
-   "february 5, 2027",
-   "may 6, 2027",
+   "june 27, 2027",
+   "march 29, 2027",
+   "may 28, 2027",
    "september 1, 2027"
   ],
   "url": "https://simpler.grants.gov/opportunity/02b2d236-f596-4aca-874d-b8e364156ddc"
@@ -383,14 +383,14 @@
   "url": "https://simpler.grants.gov/opportunity/6e9b19d6-ad0b-423f-830e-97341e72b6da"
  },
  "hrsa-rcorp-cabh-fy27": {
-  "hash": "43351dfcd4a1249b",
-  "len": 4715,
+  "hash": "589d3c709ea9937e",
+  "len": 4936,
   "dates": [
-   "april 22, 2027",
    "august 1, 2027",
    "august 21, 2026",
-   "january 22, 2027",
-   "march 23, 2027",
+   "june 13, 2027",
+   "march 15, 2027",
+   "may 14, 2027",
    "september 1, 2027"
   ],
   "url": "https://simpler.grants.gov/opportunity/579974eb-28f3-4ba0-8741-fa1a1183cd3e"
@@ -603,8 +603,8 @@
   "url": "https://www.dhs.wisconsin.gov/opioids/settlement-funds.htm"
  },
  "co-coac-infrastructure-share-r5": {
-  "hash": "fec7aa1584b4a30c",
-  "len": 39303,
+  "hash": "10b933ca563a440b",
+  "len": 39336,
   "dates": [
    "april 13, 2023",
    "april 16, 2024",
@@ -645,7 +645,7 @@
    "february 6, 2025",
    "january 14, 2025",
    "january 22, 2024",
-   "january 26, 2026"
+   "january 25, 2027"
   ],
   "url": "https://coag.gov/opioids/colorado-opioid-abatement-council/"
  },
@@ -905,8 +905,8 @@
   "url": "https://www.blackhawkcounty.iowa.gov/844/Opioid-Settlement-Funds"
  },
  "nv-dhs-frn-opioid-settlement-nofo-watch": {
-  "hash": "c00e75062e58e8d4",
-  "len": 2635,
+  "hash": "10ab36c7680a678a",
+  "len": 2623,
   "dates": [
    "11/12/2025",
    "december 25, 2026"
@@ -914,20 +914,19 @@
   "url": "https://www.dhs.nv.gov/Programs/frn/nofo/"
  },
  "nv-dpbh-sor-next-cycle-watch": {
-  "hash": "e354a85aeb287bcc",
-  "len": 2224,
+  "hash": "9aa7068651f23e89",
+  "len": 2216,
   "dates": [
    "01/08/2026",
    "december 25, 2026",
    "january 1, 2025",
-   "october 31, 1864",
    "september 29, 2027"
   ],
   "url": "https://www.dpbh.nv.gov/programs/bh-wellness-and-prevention-bbhwp/sor/sor4rfa/"
  },
  "ar-arorp-general-application-rolling": {
-  "hash": "181746e87109a40d",
-  "len": 5601,
+  "hash": "52692ee8d62f9cde",
+  "len": 5625,
   "dates": [],
   "url": "https://www.arorp.org/learn-more-general-application/"
  },
@@ -1001,8 +1000,8 @@
   "url": "https://osp.hawaii.gov/hosac-members/"
  },
  "nh-oacgp-granite-united-way-responsive-watch": {
-  "hash": "de4c99f6b34c54f1",
-  "len": 13271,
+  "hash": "0c47e2e05e5a41c2",
+  "len": 13305,
   "dates": [
    "july 1, 2026",
    "june 30, 2027"
@@ -1016,8 +1015,8 @@
   "url": "https://www.maine.gov/ag/about-us/special-projects/maine-recovery-council"
  },
  "ri-eohhs-osac-statewide-abatement-watch": {
-  "hash": "61b5e4ed6d8f131b",
-  "len": 15463,
+  "hash": "eb4f593747084980",
+  "len": 15504,
   "dates": [
    "06/22/2026",
    "april 27, 2023",
@@ -1126,7 +1125,7 @@
   "url": "https://deopioidsettlementfunds.org/grants/opioid-impact-fee-fund-grants"
  },
  "de-dsamh-sor-tap-tier-b-c-next-watch": {
-  "hash": "599327762d84f273",
+  "hash": "78ffbed0d1915994",
   "len": 26440,
   "dates": [
    "june 3, 2026",

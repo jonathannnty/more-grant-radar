@@ -79,5 +79,30 @@
    "6/16/2026"
   ],
   "url": "https://www.fairmontwv.gov/511/Opioid-Settlement-Funds"
+ },
+ "hrsa-rcorp-csd-fy27": {
+  "date": "2026-12-04",
+  "added_dates": [
+   "june 27, 2027",
+   "march 29, 2027",
+   "may 28, 2027"
+  ],
+  "url": "https://simpler.grants.gov/opportunity/02b2d236-f596-4aca-874d-b8e364156ddc"
+ },
+ "hrsa-rcorp-cabh-fy27": {
+  "date": "2026-12-04",
+  "added_dates": [
+   "june 13, 2027",
+   "march 15, 2027",
+   "may 14, 2027"
+  ],
+  "url": "https://simpler.grants.gov/opportunity/579974eb-28f3-4ba0-8741-fa1a1183cd3e"
+ },
+ "co-coac-infrastructure-share-r5": {
+  "date": "2026-12-04",
+  "added_dates": [
+   "january 25, 2027"
+  ],
+  "url": "https://coag.gov/opioids/colorado-opioid-abatement-council/"
  }
 }
