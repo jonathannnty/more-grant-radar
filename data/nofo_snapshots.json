@@ -37,16 +37,9 @@
   "url": "https://simpler.grants.gov/opportunity/6e9b19d6-ad0b-423f-830e-97341e72b6da"
  },
  "oneohio-c3": {
-  "hash": "ee73a7fc707044f3",
-  "len": 10777,
-  "dates": [
-   "1/21/26",
-   "1/26/26",
-   "1/7/26",
-   "december 10, 2025",
-   "february 11, 2026",
-   "january 14, 2026"
-  ],
+  "hash": "334692dedeec2f3e",
+  "len": 3427,
+  "dates": [],
   "url": "https://www.oneohiofoundation.com/grants"
  },
  "allegheny-osf-2026": {
@@ -94,8 +87,8 @@
   "url": "https://www.grants.gov/search-results-detail/360366"
  },
  "samhsa-sm-26-015": {
-  "hash": "1a0df1db05130fbd",
-  "len": 47828,
+  "hash": "b990bf780d5182d1",
+  "len": 47827,
   "dates": [
    "08/18/2026",
    "august 17, 2026",
@@ -279,8 +272,8 @@
   "url": "http://grants.nih.gov/grants/guide/pa-files/PAR-25-144.html"
  },
  "bja-cossup-tta-fy26": {
-  "hash": "19fcddfc293f9547",
-  "len": 2983,
+  "hash": "924bf60af098c7fb",
+  "len": 3052,
   "dates": [
    "november 2, 2026",
    "november 9, 2026",
@@ -289,8 +282,8 @@
   "url": "https://bja.ojp.gov/funding/opportunities/o-bja-2026-172724"
  },
  "bja-adult-treatment-court-fy26": {
-  "hash": "41ea26a4b0b91ec8",
-  "len": 2905,
+  "hash": "a373447eb0e9a9af",
+  "len": 2980,
   "dates": [
    "november 6, 2026",
    "october 30, 2026",
@@ -905,17 +898,18 @@
   "url": "https://www.blackhawkcounty.iowa.gov/844/Opioid-Settlement-Funds"
  },
  "nv-dhs-frn-opioid-settlement-nofo-watch": {
-  "hash": "10ab36c7680a678a",
-  "len": 2623,
+  "hash": "424336712e492d1e",
+  "len": 2661,
   "dates": [
    "11/12/2025",
-   "december 25, 2026"
+   "december 25, 2026",
+   "october 31, 1864"
   ],
   "url": "https://www.dhs.nv.gov/Programs/frn/nofo/"
  },
  "nv-dpbh-sor-next-cycle-watch": {
-  "hash": "9aa7068651f23e89",
-  "len": 2216,
+  "hash": "85f2a1407d068512",
+  "len": 2186,
   "dates": [
    "01/08/2026",
    "december 25, 2026",
@@ -1125,8 +1119,8 @@
   "url": "https://deopioidsettlementfunds.org/grants/opioid-impact-fee-fund-grants"
  },
  "de-dsamh-sor-tap-tier-b-c-next-watch": {
-  "hash": "78ffbed0d1915994",
-  "len": 26440,
+  "hash": "975e3d02015a45e8",
+  "len": 26438,
   "dates": [
    "june 3, 2026",
    "may 20, 2026",
