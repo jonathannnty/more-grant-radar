@@ -10,9 +10,9 @@ GRANT_FIELDS = (
     "source_url", "portal", "accounts_needed", "match_required", "page_limit",
     "attachments", "scoring_map", "kit_type", "kit_url", "last_verified",
     "next_check", "found_date", "subcontract_path", "award_date", "outreach_by",
-    "funded_list_source", "applicant_types", "service_areas", "service_area_label",
-    "requirements", "application_status", "opens_on", "timing_verified",
-    "deadline_at", "elig_label", "elig_note", "reg_alert", "fit_draft", "checklist",
+    "funded_list_source", "applicant_types", "applicant_types_incomplete", "service_areas", "service_area_label",
+    "application_status", "opens_on", "timing_verified",
+    "deadline_at", "deadline_time_label", "elig_label", "elig_note", "reg_alert", "fit_draft", "checklist",
     "team_fit",
 )
 MILESTONE_FIELDS = ("id", "kind", "label", "required", "date", "due_at", "source_url")
@@ -25,6 +25,10 @@ def fields(record, keys):
 
 def public_grant(row):
     grant = fields(row, GRANT_FIELDS)
+    if isinstance(row.get("requirements"), list):
+        grant["requirements"] = [
+            fields(item, ("id", "label", "source_url")) for item in row["requirements"] if isinstance(item, dict)
+        ]
     if isinstance(row.get("milestones"), list):
         grant["milestones"] = [
             fields(item, MILESTONE_FIELDS) for item in row["milestones"] if isinstance(item, dict)

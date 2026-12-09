@@ -989,7 +989,7 @@
    "likelihood": 4,
    "heart": "NCCIH wants trials of mind and body practices, naming mindfulness meditation first, that work through emotional well-being. MORE's positive-affect and savoring mechanism is a direct match, and for-profits can apply.",
    "eligibility": "Higher-ed, nonprofits, for-profit organizations (small businesses and others), governments; foreign organizations not eligible.",
-   "nofo_url": "http://grants.nih.gov/grants/guide/pa-files/PAR-25-449.html",
+   "nofo_url": "https://www.grants.nih.gov/grants/guide/pa-files/PAR-25-449.html",
    "source_url": "https://www.grants.gov/search-results-detail/359155",
    "portal": "Grants.gov / eRA ASSIST",
    "accounts_needed": "SAM/UEI, Grants.gov, eRA Commons",
@@ -1000,8 +1000,8 @@
    "effort_hrs": 160,
    "kit_type": "direct-template",
    "kit_url": null,
-   "last_verified": "2026-10-20",
-   "next_check": "2026-10-27",
+   "last_verified": "2026-12-09",
+   "next_check": "2026-12-16",
    "found_date": "2026-10-20",
    "notes": "Recurring due dates: Feb 8, Jun 8, Oct 7 each year through Jun 7, 2028 (Oct 7, 2026 just passed; next Feb 8, 2027). Budgets up to $475,000/yr direct; R61+R33 up to 5 years. NCCIH stated $2M in FY2026 for three awards.",
    "evidence": {
@@ -1012,7 +1012,28 @@
      "https://www.grants.gov/search-results-detail/359155",
      "http://grants.nih.gov/grants/guide/pa-files/PAR-25-449.html"
     ]
-   }
+   },
+   "applicant_types": [
+    "higher-education",
+    "nonprofit",
+    "for-profit",
+    "government",
+    "tribal"
+   ],
+   "service_areas": [
+    "US"
+   ],
+   "service_area_label": "United States",
+   "application_status": "open",
+   "timing_verified": true,
+   "deadline_time_label": "5:00 p.m. in the applicant organization?s local time",
+   "requirements": [
+    {
+     "id": "clinical-trial",
+     "label": "The proposal must include a qualifying clinical trial with the required phased research design.",
+     "source_url": "https://www.grants.nih.gov/grants/guide/pa-files/PAR-25-449.html"
+    }
+   ]
   },
   {
    "grant_id": "nida-sud-interventions-par-25-446",
@@ -1222,8 +1243,8 @@
    "effort_hrs": 15,
    "kit_type": "line-item-kit",
    "kit_url": null,
-   "last_verified": "2026-10-20",
-   "next_check": "2026-10-27",
+   "last_verified": "2026-12-09",
+   "next_check": "2026-12-16",
    "found_date": "2026-10-20",
    "notes": "Responses due Fri Dec 18, 2026, 3:00 PM EST. Virtual bidders' conference Fri Nov 6, 2026, 10:00 AM: attend to meet likely bidders. Funding source: Opioid Settlement Funds. 3 awards, 3-year term.",
    "evidence": {
@@ -1233,7 +1254,36 @@
     "fetched": [
      "https://portal.ct.gov/-/media/dmhas/publications/dmhas-osu-recovery-centers-2027-rfp.pdf"
     ]
-   }
+   },
+   "applicant_types": [
+    "nonprofit",
+    "for-profit",
+    "government"
+   ],
+   "service_areas": [
+    "CT"
+   ],
+   "service_area_label": "Connecticut",
+   "application_status": "open",
+   "timing_verified": true,
+   "deadline_at": "2026-12-18T15:00:00-05:00",
+   "milestones": [
+    {
+     "id": "ct-loi",
+     "kind": "letter-of-intent",
+     "label": "Submit the mandatory letter of intent",
+     "required": true,
+     "date": "2026-10-23",
+     "source_url": "https://portal.ct.gov/-/media/dmhas/publications/addendum-1-rfp-dmhas-osu-recovery-centers-2027.pdf?hash=9ECE2042EAF604C6C311307BF14F5BC8&rev=2343bce5ddc044538d78608d1c6b3b62"
+    }
+   ],
+   "requirements": [
+    {
+     "id": "ct-provider",
+     "label": "Meet the RFP experience requirements for recovery support and engagement with people at high risk of overdose.",
+     "source_url": "https://portal.ct.gov/dmhas/rfps/index/rfps-and-rfqs"
+    }
+   ]
   },
   {
    "grant_id": "bja-rsat-formula-fy26",
@@ -4435,10 +4485,49 @@
      "https://dss.sd.gov/docs/behavioralhealth/grantinfo/FY27_Opioid_Settlement_Funding_Opportunities.pdf"
     ]
    },
-   "last_verified": "2026-11-30",
-   "next_check": "2026-12-07",
+   "last_verified": "2026-12-09",
+   "next_check": "2026-12-16",
    "found_date": "2026-11-30",
-   "verified_by": "ai_pass"
+   "verified_by": "ai_pass",
+   "applicant_types": [
+    "nonprofit",
+    "government",
+    "tribal"
+   ],
+   "service_areas": [
+    "SD"
+   ],
+   "service_area_label": "South Dakota",
+   "application_status": "open",
+   "timing_verified": true,
+   "deadline_at": "2027-01-04T17:00:00-06:00",
+   "milestones": [
+    {
+     "id": "sd-21518-loi",
+     "kind": "letter-of-intent",
+     "label": "Optional letter of intent",
+     "required": false,
+     "date": "2026-11-23",
+     "source_url": "https://dss.sd.gov/docs/rfp/21518/21518.pdf"
+    },
+    {
+     "id": "sd-21518-sftp",
+     "kind": "portal-access",
+     "label": "Request the DSS SFTP folder",
+     "required": true,
+     "date": "2026-12-30",
+     "source_url": "https://dss.sd.gov/docs/rfp/21518/21518.pdf",
+     "due_at": "2026-12-30T17:00:00-06:00"
+    }
+   ],
+   "requirements": [
+    {
+     "id": "sd-21518-provider",
+     "label": "Meet the RFP offeror prequalification rules and the South Dakota Medicaid requirement when applicable to billable clinical services.",
+     "source_url": "https://dss.sd.gov/docs/rfp/21518/21518.pdf"
+    }
+   ],
+   "applicant_types_incomplete": true
   },
   {
    "grant_id": "sd-dss-rfp21517-justice-impacted-fy27",
@@ -4482,10 +4571,49 @@
      "https://dss.sd.gov/docs/behavioralhealth/grantinfo/FY27_Opioid_Settlement_Funding_Opportunities.pdf"
     ]
    },
-   "last_verified": "2026-11-30",
-   "next_check": "2026-12-07",
+   "last_verified": "2026-12-09",
+   "next_check": "2026-12-16",
    "found_date": "2026-11-30",
-   "verified_by": "ai_pass"
+   "verified_by": "ai_pass",
+   "applicant_types": [
+    "nonprofit",
+    "government",
+    "tribal"
+   ],
+   "service_areas": [
+    "SD"
+   ],
+   "service_area_label": "South Dakota",
+   "application_status": "open",
+   "timing_verified": true,
+   "deadline_at": "2026-12-14T17:00:00-06:00",
+   "milestones": [
+    {
+     "id": "sd-21517-loi",
+     "kind": "letter-of-intent",
+     "label": "Optional letter of intent",
+     "required": false,
+     "date": "2026-11-16",
+     "source_url": "https://dss.sd.gov/docs/rfp/21517/21517.pdf"
+    },
+    {
+     "id": "sd-21517-sftp",
+     "kind": "portal-access",
+     "label": "Request the DSS SFTP folder",
+     "required": true,
+     "date": "2026-12-11",
+     "source_url": "https://dss.sd.gov/docs/rfp/21517/21517.pdf",
+     "due_at": "2026-12-11T17:00:00-06:00"
+    }
+   ],
+   "requirements": [
+    {
+     "id": "sd-21517-provider",
+     "label": "Meet the RFP offeror prequalification rules and the South Dakota Medicaid requirement when applicable to billable clinical services.",
+     "source_url": "https://dss.sd.gov/docs/rfp/21517/21517.pdf"
+    }
+   ],
+   "applicant_types_incomplete": true
   }
  ],
  "coverage": [

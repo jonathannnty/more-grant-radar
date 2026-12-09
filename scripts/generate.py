@@ -356,6 +356,7 @@ def main():
         try:
             elig_label, elig_note = accelerators.eligibility_label(r, profile)
             extras = {"elig_label": elig_label, "elig_note": elig_note,
+                      "team_fit": accelerators.direct_application_fit(r, profile),
                       "reg_alert": "" if r.get("subcontract_path") else accelerators.reg_alert(r, today),
                       "fit_draft": accelerators.fit_draft(r),
                       "checklist": accelerators.checklist(r, today)}
@@ -410,7 +411,7 @@ def main():
             print(f"  + docs/{audience}/index.html")
         asset_dir = docs_dir / "assets"
         asset_dir.mkdir(exist_ok=True)
-        for filename in ("dashboard.css", "dashboard.mjs", "grant-matching.mjs", "more-logo.svg", "more-plex.woff2", "more-plex-bold.woff2"):
+        for filename in ("dashboard.css", "dashboard.mjs", "grant-matching.mjs", "more-logo.avif"):
             asset = ROOT / "site" / filename
             if asset.exists():
                 shutil.copyfile(asset, asset_dir / filename)
