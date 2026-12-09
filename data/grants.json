@@ -1026,7 +1026,7 @@
    "service_area_label": "United States",
    "application_status": "open",
    "timing_verified": true,
-   "deadline_time_label": "5:00 p.m. in the applicant organization?s local time",
+   "deadline_time_label": "5:00 p.m. in the applicant organization's local time",
    "requirements": [
     {
      "id": "clinical-trial",
@@ -2175,7 +2175,7 @@
   {
    "grant_id": "bucks-county-pa-osf-rolling",
    "aliases": [],
-   "name": "Bucks County Opioid Settlement Fund - General Application (rolling) & Community Mini-Grants",
+   "name": "Bucks County Opioid Settlement Fund",
    "funder": "Bucks County, PA",
    "program": "Opioid Settlement Fund",
    "channel": "Settlement-county",
@@ -2183,37 +2183,42 @@
    "path": "Line-item",
    "forprofit_direct": "unclear",
    "category": "SUD",
-   "accessible_usd": 25000,
+   "accessible_usd": null,
    "pool_usd": null,
-   "deadline": null,
+   "deadline": "2027-04-16",
    "cycle_watch": null,
    "likelihood": 3,
-   "heart": "Rolling county opioid-settlement funding for Bucks County organizations on Exhibit E remediation uses; a local treatment/recovery provider could include MORE training as an allowable cost. Mini-grants (up to $25,000) target prevention, education and recovery support.",
-   "eligibility": "General application: agencies and organizations focused on Exhibit E opioid remediation uses, Bucks County organizations. Mini-grants: advocacy, prevention, faith-based, recovery support or community service agencies; first-time applicants may apply any time.",
+   "heart": "Bucks County funds opioid remediation programs that serve county residents. A local treatment or recovery provider can ask the county whether the coming round allows MORE clinician training under Exhibit E workforce development.",
+   "eligibility": "Agencies and organizations serving Bucks County with programs that align with Exhibit E opioid remediation uses. Confirm the next round guidelines and applicant requirements when posted.",
    "nofo_url": null,
    "source_url": "https://buckscounty.gov/2231/Apply-for-OSF-Funding",
-   "portal": "Email to OAC@buckscounty.org",
-   "accounts_needed": "none",
+   "portal": "The county will post the application instructions closer to the opening date.",
+   "accounts_needed": null,
    "match_required": null,
    "page_limit": null,
-   "attachments": "General Application; General Application Guidelines; Mini Grant Application; Mini Grant Guidelines",
+   "attachments": null,
    "scoring_map": null,
    "effort_hrs": null,
    "kit_type": "line-item-kit",
    "kit_url": null,
-   "notes": "Rolling; no deadline. Returning mini-grant awardees window closed 2026-09-04. Recovery house repair applications not accepted. Need a Bucks County partner provider to apply; check guidelines for training allowability and for-profit eligibility (not read).",
+   "notes": "The county replaced rolling applications with spring and fall application windows in November 2026. Guidelines and eligibility requirements are expected closer to the new cycle.",
    "evidence": {
-    "deadline_quote": "General Opioid Settlement Applications are accepted on a rolling basis.",
-    "amount_quote": "providing up to $25,000 in mini-grant funding for programming focused on substance use prevention, education, and recovery support",
-    "eligibility_quote": "Funds are available to Bucks County organizations to address the detrimental effects of the opioid/overdose crisis",
+    "deadline_quote": "Next Application Period: March 15, 2027 – April 16, 2027",
     "fetched": [
      "https://buckscounty.gov/2231/Apply-for-OSF-Funding"
     ]
    },
-   "last_verified": "2026-10-26",
-   "next_check": "2026-11-02",
+   "last_verified": "2026-12-09",
+   "next_check": "2027-03-01",
    "found_date": "2026-10-26",
-   "verified_by": "ai_pass"
+   "verified_by": "ai_pass",
+   "service_areas": [
+    "PA:bucks-county"
+   ],
+   "service_area_label": "Bucks County, Pennsylvania",
+   "opens_on": "2027-03-15",
+   "application_status": "announced",
+   "timing_verified": true
   },
   {
    "grant_id": "sd-dss-opioid-settlement-fy27",

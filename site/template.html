@@ -800,10 +800,6 @@
     }
   }
 
-  // Filters — full canonical owner + status lists (see helpers above)
-  $('fOwner').innerHTML = ownerOptions();
-  $('fStatus').innerHTML = statusOptions();
-
   const rows = [...document.querySelectorAll('article.row')];
   const fPath = $('fPath'), fSearch = $('fSearch');
   function apply() {
