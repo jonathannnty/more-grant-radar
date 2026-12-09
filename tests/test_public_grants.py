@@ -4,6 +4,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from datetime import date
 from pathlib import Path
 
 
@@ -38,7 +39,7 @@ class PublicGrantTests(unittest.TestCase):
             "grant_id": "public-example", "name": "Public example", "funder": "Example agency",
             "channel": "Foundation", "state": "US", "path": "Direct",
             "likelihood": 2, "heart": "Training budget", "source_url": source,
-            "last_verified": "2026-12-09", "owner": "private-owner",
+            "last_verified": "2026-12-09", "deadline": "2027-01-01", "owner": "private-owner",
             "next_action": "private-action", "contact": "private-contact",
             "notes": "private-note",
         }
@@ -47,7 +48,17 @@ class PublicGrantTests(unittest.TestCase):
             shutil.copytree(ROOT / "scripts", root / "scripts", ignore=shutil.ignore_patterns("__pycache__"))
             shutil.copytree(ROOT / "site", root / "site")
             (root / "data").mkdir()
-            (root / "data/grants.json").write_text(json.dumps({"rows": [row]}), encoding="utf-8")
+            (root / "data/grants.json").write_text(json.dumps({
+                "rows": [row], "coverage": [{"channel": "Test", "phase": "notify", "contact": "private-coverage"}],
+            }), encoding="utf-8")
+            (root / "data/runs.json").write_text(json.dumps([{
+                "phase": "notify", "ts": "2026-12-09T12:00:00Z", "status": "skipped",
+                "note": "private-run-note", "counts": {"checked": 1, "contact": "private-run-count"},
+            }]), encoding="utf-8")
+            (root / "data/leads.json").write_text(json.dumps({"leads": [{
+                "title": "A forecast", "source": "sam", "url": source, "status": "new",
+                "nofo_url": source + "/notice", "cycle_watch": "2027-01-01", "forprofit_eligible": True,
+            }]}), encoding="utf-8")
             (root / "data/team.csv").write_text(
                 "grant_id,status,owner,next_action\npublic-example,Reviewing,private-owner,private-action\n",
                 encoding="utf-8",
@@ -68,8 +79,40 @@ class PublicGrantTests(unittest.TestCase):
                 with self.subTest(route=route):
                     self.assertIn("public-example", html)
                     self.assertIn(source, html)
-                    for sentinel in ("private-owner", "private-action", "private-contact", "private-note", "private-feed"):
+                    for sentinel in ("private-owner", "private-action", "private-contact", "private-note", "private-feed",
+                                     "private-coverage", "private-run-note", "private-run-count"):
                         self.assertNotIn(sentinel, html)
+            legacy = (root / "docs/index.html").read_text(encoding="utf-8").split("const RADAR = ", 1)[1]
+            payload, _ = json.JSONDecoder().raw_decode(legacy)
+            self.assertEqual(payload["leads"][0]["source"], "sam")
+            self.assertEqual(payload["leads"][0]["nofo_url"], source + "/notice")
+            self.assertEqual(payload["leads"][0]["cycle_watch"], "2027-01-01")
+            self.assertTrue(payload["leads"][0]["forprofit_eligible"])
+            for name in ("docs/deadlines.ics", "ics/public-example.ics"):
+                calendar = (root / name).read_bytes()
+                self.assertTrue(calendar.startswith(b"BEGIN:VCALENDAR\r\n"))
+                self.assertNotIn(b"\r\r\n", calendar)
+
+    def test_verification_update_clears_metadata_from_previous_cycle(self):
+        from ai_pass import apply_update
+
+        source = "https://example.org/grant"
+        row = {
+            "grant_id": "example", "name": "Example", "funder": "Example agency", "channel": "Foundation",
+            "state": "US", "path": "Direct", "likelihood": 2, "heart": "Training",
+            "source_url": source, "last_verified": "2026-12-09",
+            "deadline": "2026-12-10", "deadline_at": "2026-12-10T15:00:00-05:00",
+            "timing_verified": True, "milestones": [{"id": "loi", "date": "2026-12-04"}],
+        }
+        data = {"rows": [row]}
+        result = apply_update(data, {
+            "grant_id": "example", "deadline": "2026-12-17",
+            "evidence": {"deadline_quote": "December 17, 2026"},
+        }, date(2026, 12, 9), {source}, set(), [])
+        self.assertEqual(result, "example")
+        self.assertEqual(row["deadline"], "2026-12-17")
+        for key in ("deadline_at", "timing_verified", "milestones"):
+            self.assertNotIn(key, row)
 
 
 if __name__ == "__main__":

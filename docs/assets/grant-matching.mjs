@@ -4,6 +4,7 @@ const offsetPattern = /(?:Z|[+-]\d{2}:\d{2})$/;
 function milestoneState(milestone, now, calendarDate) {
   const timestamp = milestone.due_at;
   if (typeof timestamp === "string" && offsetPattern.test(timestamp)) {
+    if (milestone.date && timestamp.slice(0, 10) !== milestone.date) return "confirm";
     const due = Date.parse(timestamp);
     if (Number.isFinite(due)) return due <= now.getTime() ? "passed" : "future";
   }
@@ -54,8 +55,10 @@ export function evaluateOpportunity(grant, {
   reasons.push(...unmet.map(item => item.label));
   if (unmet.length && fit === "strong") fit = "confirm";
 
+  const conflictingDeadline = grant.deadline && grant.deadline_at && grant.deadline_at.slice(0, 10) !== grant.deadline;
   const finalDeadline = grant.deadline || grant.deadline_at
-    ? { id: "final", label: "Application deadline", date: grant.deadline, due_at: grant.deadline_at, time_label: grant.deadline_time_label }
+    ? { id: "final", label: "Application deadline", date: grant.deadline,
+        due_at: conflictingDeadline ? null : grant.deadline_at, time_label: conflictingDeadline ? null : grant.deadline_time_label }
     : null;
   const mandatory = (grant.milestones || [])
     .filter(item => item.required && !completedMilestones.includes(item.id))
@@ -67,7 +70,10 @@ export function evaluateOpportunity(grant, {
   let nextAction = mandatory[0] || finalDeadline;
   let timing = "confirm";
 
-  if (deadlineState === "passed" || grant.application_status === "closed") {
+  if (conflictingDeadline) {
+    nextAction = finalDeadline;
+    reasons.push("The recorded dates disagree. Confirm the deadline with the funder.");
+  } else if (deadlineState === "passed" || grant.application_status === "closed") {
     timing = "closed";
     nextAction = finalDeadline;
   } else if (blockedMilestones.length) {

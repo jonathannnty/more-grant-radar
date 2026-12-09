@@ -43,6 +43,14 @@ test("unknown rules and cutoff are confirmation steps", () => {
   const dateOnly = { ...grant, milestones: [], deadline: "2026-12-09", deadline_at: null };
   assert.equal(evaluate(dateOnly, provider).timing, "confirm");
 });
+test("contradictory dates do not close a newly extended opportunity", () => {
+  const conflict = { ...grant, milestones: [], deadline_at: "2026-12-07T15:00:00-05:00" };
+  const result = evaluate(conflict, provider);
+  assert.equal(result.timing, "confirm");
+  assert.equal(result.fit, "confirm");
+  assert.equal(result.nextAction.date, "2026-12-18");
+  assert.equal(result.nextAction.due_at, null);
+});
 test("provider-only grant is outside the team view", () => {
   assert.equal(evaluate?.(grant, { ...provider, audience: "team" }).fit, "outside");
 });

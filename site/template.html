@@ -749,7 +749,7 @@
   const fmtTs = ts => ts ? fmtDate(ts.slice(0, 10)) + ' ' + ts.slice(0, 4) : 'never';
   $('healthGrid').innerHTML = H.map(h =>
     '<div class="hj' + (h.ok ? '' : ' bad') + '"><b>' + esc(h.label) + '</b><p>' +
-    (h.status === 'skipped' ? '⚠ skipped · ' + esc(h.note) :
+    (h.status === 'skipped' ? '⚠ skipped' :
      h.last ? (h.ok ? '✓ ' : '⚠ overdue · ') + 'last run ' + esc(fmtTs(h.last)) +
        (Object.keys(h.counts || {}).length ? ' · ' + esc(Object.entries(h.counts).slice(0, 4).map(([k, v]) => k.replace(/_/g, ' ') + ' ' + v).join(', ')) : '')
      : 'not run yet') + '</p></div>').join('');
@@ -761,7 +761,7 @@
     sb.classList.add('show');
   } else if (bad.length) {
     sb.innerHTML = '<b>⚠ ' + bad.length + ' radar job' + (bad.length > 1 ? 's need' : ' needs') + ' attention:</b> ' +
-      esc(bad.map(h => h.label + (h.status === 'skipped' ? ' (skipped: ' + h.note + ')' : h.last ? ' (last ran ' + fmtTs(h.last) + ')' : ' (never ran)')).join(' · ')) +
+      esc(bad.map(h => h.label + (h.status === 'skipped' ? ' (skipped)' : h.last ? ' (last ran ' + fmtTs(h.last) + ')' : ' (never ran)')).join(' · ')) +
       '. Details under “Coverage &amp; radar health” at the bottom.';
     sb.classList.add('show', 'warn');
   }

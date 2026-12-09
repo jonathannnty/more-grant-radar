@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//MORE Grant Radar//EN
+BEGIN:VEVENT
+UID:bucks-county-pa-osf-rolling-due-20270416@more-grant-radar
+DTSTAMP:20261209T120000Z
+DTSTART;VALUE=DATE:20270416
+SUMMARY:[Grant Radar] Bucks County Opioid Settlement Fund — due
+DESCRIPTION:Bucks County funds opioid remediation programs that serve county residents. A local treatment or recovery provider can ask the county whether the coming round allows MORE clinician training under Exhibit E workforce development.\n\nPath: Line-item · Priority 3.0\nhttps://buckscounty.gov/2231/Apply-for-OSF-Funding
+URL:https://buckscounty.gov/2231/Apply-for-OSF-Funding
+BEGIN:VALARM
+TRIGGER:-P14D
+ACTION:DISPLAY
+DESCRIPTION:[Grant Radar] Bucks County Opioid Settlement Fund — due
+END:VALARM
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:[Grant Radar] Bucks County Opioid Settlement Fund — due
+END:VALARM
+END:VEVENT
+END:VCALENDAR

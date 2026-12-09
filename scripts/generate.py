@@ -31,7 +31,7 @@ if sys.stdout.encoding and sys.stdout.encoding.lower() not in ("utf-8", "utf8"):
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import accelerators  # noqa: E402  (feature 3c/4a/4b: eligibility, reg alerts, fit drafts, checklist)
 
-from public_grants import LEAD_FIELDS, encode_public_payload, fields, public_grant
+from public_grants import COVERAGE_FIELDS, LEAD_FIELDS, encode_public_payload, fields, public_grant, public_health
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -174,7 +174,7 @@ def write_ics(row, out_dir):
     ics = "\r\n".join(["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//MORE Grant Radar//EN"]
                       + vevent(row, d, title, kind)
                       + ["END:VCALENDAR", ""])
-    (out_dir / f"{row['grant_id']}.ics").write_text(ics, encoding="utf-8")
+    (out_dir / f"{row['grant_id']}.ics").write_text(ics, encoding="utf-8", newline="")
 
 
 def write_combined_ics(rows, out_path):
@@ -199,7 +199,7 @@ def write_combined_ics(rows, out_path):
             body += vevent(r, r["cycle_watch"].replace("-", ""), f"[Grant Radar] {r['name']} — cycle watch", "watch")
             n += 1
     body += ["END:VCALENDAR", ""]
-    out_path.write_text("\r\n".join(body), encoding="utf-8")
+    out_path.write_text("\r\n".join(body), encoding="utf-8", newline="")
     return n
 
 
@@ -374,7 +374,7 @@ def main():
                       skipped=len(skipped))
     except Exception:
         pass
-    health = build_health(today)
+    health = [public_health(record) for record in build_health(today)]
     flags = read_json(ROOT / "data" / "row_flags.json", {})
     for r in site_rows:
         if r["grant_id"] in flags:
@@ -389,7 +389,7 @@ def main():
     payload = "const RADAR = " + encode_public_payload(
         {"today": today.isoformat(),
          "built_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
-         "rows": site_rows, "coverage": coverage, "health": health,
+         "rows": site_rows, "coverage": [fields(channel, COVERAGE_FIELDS) for channel in coverage], "health": health,
          "leads": [fields(lead, LEAD_FIELDS) for lead in site_leads], "leads_closed": closed_recent}) + ";"
     print(f"  ✓ payload: {len(site_leads)} open leads · health for {len(health)} jobs")
     html = (ROOT / "site/template.html").read_text(encoding="utf-8")

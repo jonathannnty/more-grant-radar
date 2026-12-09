@@ -307,6 +307,14 @@ def apply_row(src, row, today, fetched, allowed_urls, log):
             if v is None and k not in ("deadline", "cycle_watch") and cur.get(k) is not None:
                 continue
             merged[k] = v
+        if any(merged.get(k) != cur.get(k) for k in ("deadline", "nofo_url", "source_url")):
+            for key in ("deadline_at", "deadline_time_label", "timing_verified", "milestones",
+                        "opens_on", "application_status"):
+                merged.pop(key, None)
+        if any(merged.get(k) != cur.get(k) for k in ("eligibility", "state", "path", "nofo_url", "source_url")):
+            for key in ("applicant_types", "applicant_types_incomplete", "requirements", "service_areas",
+                        "service_area_label"):
+                merged.pop(key, None)
         row = merged
     row = normalize(row)
     row.setdefault("aliases", [])

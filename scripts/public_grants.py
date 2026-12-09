@@ -16,7 +16,17 @@ GRANT_FIELDS = (
     "team_fit",
 )
 MILESTONE_FIELDS = ("id", "kind", "label", "required", "date", "due_at", "source_url")
-LEAD_FIELDS = ("title", "funder", "url", "state", "found_date", "deadline", "synopsis", "fit_terms", "award_ceiling")
+LEAD_FIELDS = (
+    "title", "funder", "url", "nofo_url", "source", "state", "found_date", "deadline",
+    "cycle_watch", "deadline_quote", "forprofit_eligible", "synopsis", "award_ceiling",
+)
+COVERAGE_FIELDS = ("channel", "cadence", "what", "stamp", "gap")
+HEALTH_FIELDS = ("phase", "label", "last", "status", "ok")
+PUBLIC_METRICS = {
+    "active", "added", "changed", "checked", "errors", "expired", "new_links", "pages",
+    "queries", "read", "rejected", "relevant", "rows", "skipped", "swept", "tracker_open",
+    "unknown", "unreachable", "updated", "watch",
+}
 
 
 def fields(record, keys):
@@ -36,6 +46,13 @@ def public_grant(row):
     if isinstance(row.get("page_flag"), dict):
         grant["page_flag"] = fields(row["page_flag"], ("date", "added_dates", "url"))
     return grant
+
+
+def public_health(record):
+    health = fields(record, HEALTH_FIELDS)
+    health["counts"] = {key: value for key, value in (record.get("counts") or {}).items()
+                        if key in PUBLIC_METRICS and type(value) is int}
+    return health
 
 
 def encode_public_payload(payload):
