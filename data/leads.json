@@ -23,9 +23,10 @@
    "eligibility_text": "",
    "synopsis": "",
    "aln": [],
-   "status": "new",
-   "status_note": "",
-   "fit_terms": []
+   "status": "rejected",
+   "status_note": "The lead's title is \"Genetic Testing for Paternity Determination\", which is a lab-services procurement and has nothing to do with MORE training. It looks like a mislabeled or machine-misattributed lea",
+   "fit_terms": [],
+   "ai_checked": "2026-12-10"
   },
   {
    "key": "settlement_tracker:https://dekalbcounty.org/departments/mental-health-board/grant-application/",

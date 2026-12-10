@@ -1,113 +1,5 @@
 [
  {
-  "phase": "scan_grants_gov",
-  "ts": "2026-11-02T20:34:10Z",
-  "status": "ok",
-  "note": "",
-  "counts": {
-   "queries": 23,
-   "unknown": 25
-  }
- },
- {
-  "phase": "scan_sam",
-  "ts": "2026-11-02T20:34:11Z",
-  "status": "ok",
-  "note": "",
-  "counts": {
-   "relevant": 0
-  }
- },
- {
-  "phase": "scan_states",
-  "ts": "2026-11-02T20:34:24Z",
-  "status": "ok",
-  "note": "126/147 pages read · tracker list updated 2026-08-02",
-  "counts": {
-   "pages": 147,
-   "read": 126,
-   "unreachable": 21,
-   "new_links": 4,
-   "tracker_open": 18
-  }
- },
- {
-  "phase": "nofo_watch",
-  "ts": "2026-11-02T20:34:55Z",
-  "status": "ok",
-  "note": "",
-  "counts": {
-   "checked": 59,
-   "changed": 1,
-   "unreachable": 2
-  }
- },
- {
-  "phase": "promote_leads",
-  "ts": "2026-11-02T20:34:55Z",
-  "status": "ok",
-  "note": "",
-  "counts": {
-   "added": 4,
-   "active": 23,
-   "expired": 1
-  }
- },
- {
-  "phase": "ai_pass",
-  "ts": "2026-11-02T20:54:49Z",
-  "status": "ok",
-  "note": "claude-sonnet-5-5 + claude-opus-5-5 sweep · $5.03 spent · swept MN,SC,AL,LA,KY",
-  "counts": {
-   "added": 9,
-   "updated": 10,
-   "rejected": 10,
-   "watch": 9,
-   "errors": 0,
-   "swept": 5
-  }
- },
- {
-  "phase": "notify",
-  "ts": "2026-11-02T20:54:49Z",
-  "status": "ok",
-  "note": "",
-  "counts": {
-   "sent": 1,
-   "recipients": 2
-  }
- },
- {
-  "phase": "generate",
-  "ts": "2026-11-02T20:54:49Z",
-  "status": "ok",
-  "note": "",
-  "counts": {
-   "rows": 66,
-   "skipped": 0
-  }
- },
- {
-  "phase": "generate",
-  "ts": "2026-11-03T18:09:17Z",
-  "status": "ok",
-  "note": "",
-  "counts": {
-   "rows": 65,
-   "skipped": 0
-  }
- },
- {
-  "phase": "scan_grants_gov",
-  "ts": "2026-11-03T18:09:27Z",
-  "status": "ok",
-  "note": "",
-  "counts": {
-   "queries": 23,
-   "unknown": 25
-  }
- },
- {
   "phase": "scan_sam",
   "ts": "2026-11-03T18:09:29Z",
   "status": "ok",
@@ -3164,6 +3056,111 @@
   "note": "",
   "counts": {
    "rows": 92,
+   "skipped": 0
+  }
+ },
+ {
+  "phase": "generate",
+  "ts": "2026-12-10T01:46:55Z",
+  "status": "ok",
+  "note": "",
+  "counts": {
+   "rows": 92,
+   "skipped": 0
+  }
+ },
+ {
+  "phase": "scan_grants_gov",
+  "ts": "2026-12-10T01:47:02Z",
+  "status": "ok",
+  "note": "",
+  "counts": {
+   "queries": 23,
+   "unknown": 23
+  }
+ },
+ {
+  "phase": "scan_sam",
+  "ts": "2026-12-10T01:47:05Z",
+  "status": "ok",
+  "note": "",
+  "counts": {
+   "relevant": 1
+  }
+ },
+ {
+  "phase": "scan_states",
+  "ts": "2026-12-10T01:47:16Z",
+  "status": "ok",
+  "note": "147/172 pages read · tracker list updated 2026-08-02",
+  "counts": {
+   "pages": 172,
+   "read": 147,
+   "unreachable": 25,
+   "new_links": 0,
+   "tracker_open": 18
+  }
+ },
+ {
+  "phase": "nofo_watch",
+  "ts": "2026-12-10T01:47:58Z",
+  "status": "ok",
+  "note": "",
+  "counts": {
+   "checked": 102,
+   "changed": 0,
+   "unreachable": 8
+  }
+ },
+ {
+  "phase": "winners",
+  "ts": "2026-12-10T01:47:59Z",
+  "status": "ok",
+  "note": "",
+  "counts": {}
+ },
+ {
+  "phase": "promote_leads",
+  "ts": "2026-12-10T01:47:59Z",
+  "status": "ok",
+  "note": "",
+  "counts": {
+   "added": 0,
+   "active": 10,
+   "expired": 0
+  }
+ },
+ {
+  "phase": "ai_pass",
+  "ts": "2026-12-10T01:57:36Z",
+  "status": "ok",
+  "note": "claude-sonnet-5-5 + claude-opus-5-5 sweep · $3.93 spent · swept ND,AK,DC,VT,WY · refused nih-heal-impowr-beacon: deadline without a verbatim quote | refused ak-abha-opioid-settlement-minigrants-fy27: deadline 2027-03-01 not found on any fetched page",
+  "counts": {
+   "added": 8,
+   "updated": 5,
+   "rejected": 2,
+   "watch": 10,
+   "errors": 0,
+   "swept": 5
+  }
+ },
+ {
+  "phase": "notify",
+  "ts": "2026-12-10T01:57:37Z",
+  "status": "ok",
+  "note": "",
+  "counts": {
+   "sent": 1,
+   "recipients": 2
+  }
+ },
+ {
+  "phase": "generate",
+  "ts": "2026-12-10T01:57:37Z",
+  "status": "ok",
+  "note": "",
+  "counts": {
+   "rows": 98,
    "skipped": 0
   }
  }

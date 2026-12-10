@@ -242,9 +242,9 @@ DESCRIPTION:[Grant Radar] NIDA — Interventions to Prevent and Treat SUD and Ov
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:tx-oafc-core-2026f-watch-20261214@more-grant-radar
+UID:tx-oafc-core-2026f-watch-20261217@more-grant-radar
 DTSTAMP:20261210T120000Z
-DTSTART;VALUE=DATE:20261214
+DTSTART;VALUE=DATE:20261217
 SUMMARY:[Grant Radar] Texas OAFC — Fall 2026 CORE grants — cycle watch
 DESCRIPTION:Up to $75M in multi-year (3-5 yr) settlement grants across Texas's 20 RHP regions. 'Workforce Training and Development' is an eligible category\, and MOUD expansion and pregnant/postpartum OUD get preference. MORE fits best as a training line-item or sub under a Texas MOUD provider in each target region. NOFA not yet posted.\n\nPath: Direct/Sub · Priority 18.8\nhttps://comptroller.texas.gov/programs/opioid-council/grants/grant-opp.php
 URL:https://comptroller.texas.gov/programs/opioid-council/grants/grant-opp.php
@@ -278,11 +278,11 @@ DESCRIPTION:[Grant Radar] NIH HEAL IMPOWR BEACON Coordination Center (RFA-DA-28-
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:allegheny-osf-2026-watch-20261203@more-grant-radar
+UID:allegheny-osf-2026-watch-20261217@more-grant-radar
 DTSTAMP:20261210T120000Z
-DTSTART;VALUE=DATE:20261203
+DTSTART;VALUE=DATE:20261217
 SUMMARY:[Grant Radar] Allegheny County OSF — annual RFP — cycle watch
-DESCRIPTION:Annual county settlement RFP — opens around November\, due January. Calendar it\; the county pattern of 3–6-week windows is the volume play nationwide.\n\nPath: Direct/Sub · Priority 17.1\nhttps://solicitations.alleghenycounty.us/wp-content/uploads/2025/09/REFERENCE-ONLY-1.-OSF-RFP_Amended-08-13-26.pdf
+DESCRIPTION:Annual county opioid settlement RFP\; for-profits eligible\, awards avg $25k-$250k. Window expected annually from the third week of November but not yet announced.\n\nPath: Direct/Sub · Priority 17.1\nhttps://solicitations.alleghenycounty.us/wp-content/uploads/2025/09/REFERENCE-ONLY-1.-OSF-RFP_Amended-08-13-26.pdf
 URL:https://solicitations.alleghenycounty.us/wp-content/uploads/2025/09/REFERENCE-ONLY-1.-OSF-RFP_Amended-08-13-26.pdf
 BEGIN:VALARM
 TRIGGER:-P14D
@@ -318,7 +318,7 @@ UID:hrsa-rcorp-fy27-watch-20270111@more-grant-radar
 DTSTAMP:20261210T120000Z
 DTSTART;VALUE=DATE:20270111
 SUMMARY:[Grant Radar] HRSA RCORP — FY27 cycle (Overdose Response\, HRSA-27-040 forecast) — cycle watch
-DESCRIPTION:HRSA has forecast an FY27 RCORP-Overdose Response round (35 × $300K) that lists for-profits as eligible\, which is rare for federal SUD money. MORE fits best as the evidence-based treatment/workforce piece of a rural applicant's plan (or a direct application with rural partners). Whether training is an allowable cost can't be confirmed until the NOFO posts.\n\nPath: Direct · Priority 16.4\nhttps://simpler.grants.gov/opportunity/6e9b19d6-ad0b-423f-830e-97341e72b6da
+DESCRIPTION:HRSA has forecast an FY27 RCORP-Overdose Response round (35 × $300K) that lists for-profits as eligible. MORE fits as the evidence-based treatment/workforce piece. Training allowability is unconfirmed until the NOFO posts.\n\nPath: Direct · Priority 16.4\nhttps://simpler.grants.gov/opportunity/6e9b19d6-ad0b-423f-830e-97341e72b6da
 URL:https://simpler.grants.gov/opportunity/6e9b19d6-ad0b-423f-830e-97341e72b6da
 BEGIN:VALARM
 TRIGGER:-P14D
@@ -368,9 +368,9 @@ DESCRIPTION:[Grant Radar] Sedgwick County / Wichita KS opioid settlement RFPs (4
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:oneohio-c3-watch-20261215@more-grant-radar
+UID:oneohio-c3-watch-20270115@more-grant-radar
 DTSTAMP:20261210T120000Z
-DTSTART;VALUE=DATE:20261215
+DTSTART;VALUE=DATE:20270115
 SUMMARY:[Grant Radar] OneOhio Recovery Foundation — Regional Grant Cycle 3 (not yet announced) — cycle watch
 DESCRIPTION:Ohio's 55% opioid-settlement foundation. Cycle 2 was $45.8M across 19 regions\, and private for-profits whose services meet the Foundation's charitable purpose could apply. Workforce development / BH continuing-education priorities in some regions fit MORE training. Cycle 3 is not announced yet\, and More Therapy's Ohio SoS registration under its EIN (2 consecutive years) is the gating item.\n\nPath: Direct · Priority 15.8\nhttps://www.oneohiofoundation.com/grants
 URL:https://www.oneohiofoundation.com/grants
@@ -725,6 +725,24 @@ BEGIN:VALARM
 TRIGGER:-P3D
 ACTION:DISPLAY
 DESCRIPTION:[Grant Radar] DSAMH State Opioid Response Tier Award Program (TAP) Tier B/C — new evidence-based practices\, next cycle — cycle watch
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:nd-hhs-osf-grant-2027-2029-watch-watch-20270401@more-grant-radar
+DTSTAMP:20261210T120000Z
+DTSTART;VALUE=DATE:20270401
+SUMMARY:[Grant Radar] North Dakota Opioid Settlement Fund (OSF) Grant\, 2027-2029 biennium (next cycle) — cycle watch
+DESCRIPTION:ND's 85% state share of opioid settlement money goes to treatment\, recovery\, prevention and workforce grants. A protected 20% is set aside for prevention and workforce development\, and the last cycle's biggest award ($2.5M) went to addiction-counselor training. MORE clinician training for MOUD providers\, drug courts and jails fits Exhibit E remediation uses and the workforce set-aside.\n\nPath: Direct · Priority 3.0\nhttps://www.hhs.nd.gov/sites/default/files/documents/BH/Opioids/Settlement/2025_ND-OSF-Grant--Notice-of-Funding-exclusion.pdf
+URL:https://www.hhs.nd.gov/sites/default/files/documents/BH/Opioids/Settlement/2025_ND-OSF-Grant--Notice-of-Funding-exclusion.pdf
+BEGIN:VALARM
+TRIGGER:-P14D
+ACTION:DISPLAY
+DESCRIPTION:[Grant Radar] North Dakota Opioid Settlement Fund (OSF) Grant\, 2027-2029 biennium (next cycle) — cycle watch
+END:VALARM
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:[Grant Radar] North Dakota Opioid Settlement Fund (OSF) Grant\, 2027-2029 biennium (next cycle) — cycle watch
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -1391,6 +1409,96 @@ BEGIN:VALARM
 TRIGGER:-P3D
 ACTION:DISPLAY
 DESCRIPTION:[Grant Radar] Delaware Opioid Settlement Commission — Local Government Grants (rolling) — cycle watch
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ak-fnsb-opioid-remediation-grant-watch-watch-20270615@more-grant-radar
+DTSTAMP:20261210T120000Z
+DTSTART;VALUE=DATE:20270615
+SUMMARY:[Grant Radar] Fairbanks North Star Borough Opioid Remediation Grant (next cycle) — cycle watch
+DESCRIPTION:Annual competitive borough grants from opioid settlement funds for treatment\, rehab\, prevention and education projects. A Fairbanks provider could budget a MORE training cohort as an Emerging Project (2026 cap: $35K) or a Continuing Project (2026 cap: $25K).\n\nPath: Line-item · Priority 2.0\nhttps://www.co.fairbanks.ak.us/1202/Opioid-Remediation-Grant
+URL:https://www.co.fairbanks.ak.us/1202/Opioid-Remediation-Grant
+BEGIN:VALARM
+TRIGGER:-P14D
+ACTION:DISPLAY
+DESCRIPTION:[Grant Radar] Fairbanks North Star Borough Opioid Remediation Grant (next cycle) — cycle watch
+END:VALARM
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:[Grant Radar] Fairbanks North Star Borough Opioid Remediation Grant (next cycle) — cycle watch
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:dc-dbh-ooa-opioid-abatement-rfa-watch-watch-20270301@more-grant-radar
+DTSTAMP:20261210T120000Z
+DTSTART;VALUE=DATE:20270301
+SUMMARY:[Grant Radar] DC Office of Opioid Abatement / DBH Request for Applications (next settlement-funded cycle) — cycle watch
+DESCRIPTION:DC's opioid settlement fund pays District providers for treatment expansion\, peer workforce development and physician training programs. MORE clinician training could be a training line item in a DC treatment or recovery provider's application\, or a direct application if a future RFA allows for-profit applicants.\n\nPath: Line-item · Priority 2.0\nhttps://dbh.dc.gov/page/office-opioid-abatement
+URL:https://dbh.dc.gov/page/office-opioid-abatement
+BEGIN:VALARM
+TRIGGER:-P14D
+ACTION:DISPLAY
+DESCRIPTION:[Grant Radar] DC Office of Opioid Abatement / DBH Request for Applications (next settlement-funded cycle) — cycle watch
+END:VALARM
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:[Grant Radar] DC Office of Opioid Abatement / DBH Request for Applications (next settlement-funded cycle) — cycle watch
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:vt-osac-oasf-fy29-watch-watch-20270901@more-grant-radar
+DTSTAMP:20261210T120000Z
+DTSTART;VALUE=DATE:20270901
+SUMMARY:[Grant Radar] Vermont Opioid Abatement Special Fund – OSAC funding proposals (next open cycle\, FY29) — cycle watch
+DESCRIPTION:Vermont's state share of opioid settlement money goes into the OASF and is allocated through OSAC recommendations to the legislature. Earlier rounds took proposals from prevention coalitions\, recovery centers and MAT providers. If a new-proposal round reopens\, a provider could request MORE clinician training as an evidence-based OUD treatment item. FY28 is closed to new proposals.\n\nPath: Line-item · Priority 2.0\nhttps://www.healthvermont.gov/sites/default/files/document/dsu-osac-fy28-funding-process.pdf
+URL:https://www.healthvermont.gov/sites/default/files/document/dsu-osac-fy28-funding-process.pdf
+BEGIN:VALARM
+TRIGGER:-P14D
+ACTION:DISPLAY
+DESCRIPTION:[Grant Radar] Vermont Opioid Abatement Special Fund – OSAC funding proposals (next open cycle\, FY29) — cycle watch
+END:VALARM
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:[Grant Radar] Vermont Opioid Abatement Special Fund – OSAC funding proposals (next open cycle\, FY29) — cycle watch
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:wy-wdh-bhd-bhc-treatment-fy28-due-20270212@more-grant-radar
+DTSTAMP:20261210T120000Z
+DTSTART;VALUE=DATE:20270212
+SUMMARY:[Grant Radar] Wyoming SFY2028 Community Mental Health & Substance Use Disorder Treatment Services (BHC) Application — due
+DESCRIPTION:This is Wyoming's main state funding cycle for the certified Behavioral Health Centers that deliver outpatient and residential SUD/OUD treatment in every county. The state opioid settlement share also supplements BHC OUD treatment. A BHC applicant could budget MORE clinician training as part of evidence-based OUD and co-occurring care\, if the FY28 packet allows training costs.\n\nPath: Line-item · Priority 2.0\nhttps://drive.google.com/drive/folders/1f3SyTWbEGpAedV84LrGXlKfn5Uv_TVw0?usp=sharing
+URL:https://drive.google.com/drive/folders/1f3SyTWbEGpAedV84LrGXlKfn5Uv_TVw0?usp=sharing
+BEGIN:VALARM
+TRIGGER:-P14D
+ACTION:DISPLAY
+DESCRIPTION:[Grant Radar] Wyoming SFY2028 Community Mental Health & Substance Use Disorder Treatment Services (BHC) Application — due
+END:VALARM
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:[Grant Radar] Wyoming SFY2028 Community Mental Health & Substance Use Disorder Treatment Services (BHC) Application — due
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:wy-laramie-county-opioid-settlement-2027-watch-watch-20270301@more-grant-radar
+DTSTAMP:20261210T120000Z
+DTSTART;VALUE=DATE:20270301
+SUMMARY:[Grant Radar] Laramie County Opioid Settlement Funds Grant Application (next cycle) — cycle watch
+DESCRIPTION:Laramie County gives local providers multi-year opioid settlement grants (up to $500\,000 per applicant in 2026) for opioid treatment and prevention. A Cheyenne treatment provider could include MORE clinician training as an itemized budget line in an evidence-based OUD treatment project.\n\nPath: Line-item · Priority 2.0\nhttps://www.laramiecountywy.gov/files/sharedassets/public/v/1/county/public-notice/laramie-county-opioid-settlement-guidance-and-application-2026.pdf
+URL:https://www.laramiecountywy.gov/files/sharedassets/public/v/1/county/public-notice/laramie-county-opioid-settlement-guidance-and-application-2026.pdf
+BEGIN:VALARM
+TRIGGER:-P14D
+ACTION:DISPLAY
+DESCRIPTION:[Grant Radar] Laramie County Opioid Settlement Funds Grant Application (next cycle) — cycle watch
+END:VALARM
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:[Grant Radar] Laramie County Opioid Settlement Funds Grant Application (next cycle) — cycle watch
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT

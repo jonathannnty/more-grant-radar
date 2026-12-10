@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//MORE Grant Radar//EN
+BEGIN:VEVENT
+UID:wy-wdh-bhd-bhc-treatment-fy28-due-20270212@more-grant-radar
+DTSTAMP:20261210T120000Z
+DTSTART;VALUE=DATE:20270212
+SUMMARY:[Grant Radar] Wyoming SFY2028 Community Mental Health & Substance Use Disorder Treatment Services (BHC) Application — due
+DESCRIPTION:This is Wyoming's main state funding cycle for the certified Behavioral Health Centers that deliver outpatient and residential SUD/OUD treatment in every county. The state opioid settlement share also supplements BHC OUD treatment. A BHC applicant could budget MORE clinician training as part of evidence-based OUD and co-occurring care\, if the FY28 packet allows training costs.\n\nPath: Line-item · Priority 2.0\nhttps://drive.google.com/drive/folders/1f3SyTWbEGpAedV84LrGXlKfn5Uv_TVw0?usp=sharing
+URL:https://drive.google.com/drive/folders/1f3SyTWbEGpAedV84LrGXlKfn5Uv_TVw0?usp=sharing
+BEGIN:VALARM
+TRIGGER:-P14D
+ACTION:DISPLAY
+DESCRIPTION:[Grant Radar] Wyoming SFY2028 Community Mental Health & Substance Use Disorder Treatment Services (BHC) Application — due
+END:VALARM
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:[Grant Radar] Wyoming SFY2028 Community Mental Health & Substance Use Disorder Treatment Services (BHC) Application — due
+END:VALARM
+END:VEVENT
+END:VCALENDAR
