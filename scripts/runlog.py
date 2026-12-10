@@ -6,6 +6,11 @@ flag a step that stopped running. This is what keeps the radar from dying
 silently again (see specs/2026-10-20-autonomous-radar-design.md).
 
 CLI: python scripts/runlog.py <phase> <status> [--note TEXT] [--count k=v ...]
+     python scripts/runlog.py due <phase> --hours N   (exit 0 = due, 1 = not yet)
+
+Weekly and monthly jobs are gated on "due since the last completed run", never on
+the calendar day: GitHub starts scheduled workflows many hours late, so a Monday
+run can begin on Tuesday UTC and a day-of-week check silently skips the week.
 """
 import argparse
 import json
@@ -47,7 +52,42 @@ def latest_by_phase(runs=None):
     return out
 
 
+DONE = ("ok", "partial")
+
+
+def last_done(phase, runs=None):
+    """Timestamp of the latest completed (ok/partial) run of a phase, or None."""
+    ts = None
+    for r in runs if runs is not None else load():
+        if r.get("phase") == phase and r.get("status") in DONE:
+            try:
+                t = datetime.strptime(r["ts"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
+            except (KeyError, ValueError):
+                continue
+            ts = t if ts is None or t > ts else ts
+    return ts
+
+
+def is_due(phase, hours, now=None, runs=None):
+    """True when the phase has not completed within the last `hours` hours."""
+    last = last_done(phase, runs)
+    if last is None:
+        return True
+    now = now or datetime.now(timezone.utc)
+    return (now - last).total_seconds() >= hours * 3600
+
+
 if __name__ == "__main__":
+    if len(sys.argv) > 1 and sys.argv[1] == "due":
+        ap = argparse.ArgumentParser(prog="runlog.py due")
+        ap.add_argument("phase")
+        ap.add_argument("--hours", type=float, required=True)
+        a = ap.parse_args(sys.argv[2:])
+        last = last_done(a.phase)
+        due = is_due(a.phase, a.hours)
+        print(f"runlog: {a.phase} {'due' if due else 'not due'} "
+              f"(last completed {last.strftime('%Y-%m-%dT%H:%M:%SZ') if last else 'never'}, every {a.hours:g}h)")
+        sys.exit(0 if due else 1)
     ap = argparse.ArgumentParser()
     ap.add_argument("phase")
     ap.add_argument("status")

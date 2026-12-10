@@ -7,7 +7,7 @@ Three kinds of email, each sent at most once per item:
   * Problem alert (any day): a radar job is overdue or failing (same check as the
     site's banner), so a stall can never go unnoticed again. Repeats every 3 days
     while the problem lasts.
-  * Weekly digest (Mondays, after the AI pass, or --digest): new opportunities this
+  * Weekly digest (after each weekly AI pass, or --digest): new opportunities this
     week, deadlines in the next 21 days, leads awaiting verification, radar health.
     On digest days the deadline alert is folded into the digest.
 
@@ -266,7 +266,11 @@ def main():
                   and r.get("found_date") and date.fromisoformat(r["found_date"]) >= recent
                   and effective_date(r) and 0 <= (effective_date(r) - today).days <= ALERT_WINDOW_DAYS]
         urgent.sort(key=lambda r: effective_date(r))
-        digest_day = args.digest or today.isoweekday() == 1
+        # Digest follows the weekly AI pass, not the calendar: send it once for every
+        # completed pass that has not been digested yet (late CI runs cross midnight UTC).
+        last_pass = runlog.last_done("ai_pass")
+        undigested = bool(last_pass) and state.get("digest_sent", "") < last_pass.date().isoformat()
+        digest_day = args.digest or undigested
         if digest_day and state.get("digest_sent") != today.isoformat():
             outbox.append(("digest",) + build_digest(rows, today, health))
         elif urgent:

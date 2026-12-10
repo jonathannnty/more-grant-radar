@@ -13,7 +13,7 @@ on:
   workflow_dispatch:
     inputs:
       ai_pass:
-        description: "Run the AI verification pass now (normally Mondays)"
+        description: "Run the AI verification pass now (normally weekly)"
         type: boolean
         default: false
 
@@ -75,7 +75,8 @@ jobs:
             || python scripts/runlog.py scan_states error --note "scanner crashed"
           python scripts/nofo_watch.py --update --json finds/nofo.json > /dev/null \
             || python scripts/runlog.py nofo_watch error --note "scanner crashed"
-          if [ "$(date -u +%d)" = "01" ]; then
+          # Monthly, by "due since last success" (27d), not day-of-month: late runs skip the 1st.
+          if python scripts/runlog.py due winners --hours 648; then
             if python scripts/winners_feed.py --json finds/winners.json > /dev/null; then
               python scripts/runlog.py winners ok
             else
@@ -86,7 +87,7 @@ jobs:
       - name: Promote finds to leads
         run: python scripts/promote_leads.py --finds finds --today "$(date -u +%F)"
 
-      # 3. Verify: Mondays, or on demand. Needs the ANTHROPIC_API_KEY secret.
+      # 3. Verify: weekly, or on demand. Needs the ANTHROPIC_API_KEY secret.
       # Without it, ai_pass.py records "skipped" and the site's banner says so.
       - name: AI verification pass
         env:
@@ -95,16 +96,18 @@ jobs:
           FORCE: ${{ github.event.inputs.ai_pass }}
         run: |
           # On demand without the CLI: push a file named agent/RUN_AI_PASS_NOW.
-          if [ "$(date -u +%u)" = "1" ] || [ "$FORCE" = "true" ] || [ -f agent/RUN_AI_PASS_NOW ]; then
+          # Weekly by "due since the last completed pass" (6.5 days), NOT day-of-week:
+          # GitHub starts this cron 8-14h late, so Monday's run can begin on Tuesday UTC
+          # and a Monday check skips the whole week (happened 2026-12-07).
+          if python scripts/runlog.py due ai_pass --hours 156 || [ "$FORCE" = "true" ] || [ -f agent/RUN_AI_PASS_NOW ]; then
             python scripts/ai_pass.py --today "$(date -u +%F)" \
               || python scripts/runlog.py ai_pass error --note "ai_pass crashed"
             git rm -q --ignore-unmatch agent/RUN_AI_PASS_NOW
           else
-            echo "Not Monday: AI pass runs weekly."
+            echo "AI pass not due yet: it runs weekly."
           fi
 
-      # 4. Email (before the rebuild, so the site shows this run's email status): deadline alerts + problem alerts daily, digest on Mondays (after
-      # the AI pass). Off until RESEND_API_KEY and RADAR_EMAIL_TO secrets exist.
+      # 4. Email (before the rebuild, so the site shows this run's email status): deadline alerts + problem alerts daily, digest after each weekly AI pass. Off until RESEND_API_KEY and RADAR_EMAIL_TO secrets exist.
       # Test on demand: push a file named agent/SEND_TEST_EMAIL.
       - name: Email alerts
         continue-on-error: true
