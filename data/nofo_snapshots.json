@@ -279,8 +279,8 @@
   "url": "http://grants.nih.gov/grants/guide/pa-files/PAR-25-144.html"
  },
  "bja-cossup-tta-fy26": {
-  "hash": "48bbf41fdab03483",
-  "len": 3048,
+  "hash": "1056b0ff7104b41b",
+  "len": 3144,
   "dates": [
    "november 2, 2026",
    "november 9, 2026",
@@ -289,8 +289,8 @@
   "url": "https://bja.ojp.gov/funding/opportunities/o-bja-2026-172724"
  },
  "bja-adult-treatment-court-fy26": {
-  "hash": "5c2c76ade9e21613",
-  "len": 2902,
+  "hash": "354cbcb4784c0cfd",
+  "len": 2941,
   "dates": [
    "november 6, 2026",
    "october 30, 2026",
@@ -569,8 +569,8 @@
   "url": "https://stopoverdose.maryland.gov/grants/"
  },
  "wi-dhs-osf-moud-provider-training": {
-  "hash": "a66984372c0391b3",
-  "len": 66852,
+  "hash": "bbed6775468e691a",
+  "len": 66897,
   "dates": [
    "december 14, 2026",
    "december 29, 2023",
@@ -603,8 +603,8 @@
   "url": "https://www.dhs.wisconsin.gov/opioids/settlement-funds.htm"
  },
  "co-coac-infrastructure-share-r5": {
-  "hash": "10b933ca563a440b",
-  "len": 39336,
+  "hash": "e8e021331d0f5d06",
+  "len": 39368,
   "dates": [
    "april 13, 2023",
    "april 16, 2024",
@@ -684,8 +684,8 @@
   "url": "https://www.grants.gov/search-results-detail/363652"
  },
  "wi-dhs-reentry-navigation-tac-fy27": {
-  "hash": "813807d08c80a261",
-  "len": 7645,
+  "hash": "371d98d3b835d7b6",
+  "len": 7690,
   "dates": [
    "december 11, 2026",
    "november 2, 2026",
@@ -745,10 +745,9 @@
   "url": "https://mh.alabama.gov/wp-content/uploads/2026/10/2027-09-Adolescent-Treatment.pdf"
  },
  "la-ebr-baton-rouge-opioid-abatement-nofa-watch": {
-  "hash": "46063f7f370d92e4",
-  "len": 6999,
+  "hash": "11a1a226dd0ca974",
+  "len": 6800,
   "dates": [
-   "december 8, 2026",
    "october 13, 2026",
    "october 19, 2029"
   ],
@@ -761,8 +760,8 @@
   "url": "https://kyoaac.ky.gov/pdfs/FINAL%202026%20NOFO%20Treatment%20Recovery.pdf"
  },
  "or-osptr-opioid-settlement-community-grant": {
-  "hash": "9495aca1893e3d56",
-  "len": 6741,
+  "hash": "2ac211b319f1753c",
+  "len": 7373,
   "dates": [
    "07/01/2027",
    "10/15/2026",
@@ -775,7 +774,9 @@
    "11/20/2026",
    "11/20/26",
    "11/23/2026",
-   "12/17/2026"
+   "12/09/2026",
+   "12/17/2026",
+   "november 16, 2026"
   ],
   "url": "https://oregonbuys.gov/bso/external/bidDetail.sda?docId=S-44300-00017937&external=true&parentUrl=close"
  },
@@ -904,8 +905,8 @@
   "url": "https://www.blackhawkcounty.iowa.gov/844/Opioid-Settlement-Funds"
  },
  "nv-dhs-frn-opioid-settlement-nofo-watch": {
-  "hash": "97f8e7350ab7390f",
-  "len": 2651,
+  "hash": "10ab36c7680a678a",
+  "len": 2623,
   "dates": [
    "11/12/2025",
    "december 25, 2026"
@@ -913,8 +914,8 @@
   "url": "https://www.dhs.nv.gov/Programs/frn/nofo/"
  },
  "nv-dpbh-sor-next-cycle-watch": {
-  "hash": "85f2a1407d068512",
-  "len": 2186,
+  "hash": "dd6eb5204c34e33c",
+  "len": 2198,
   "dates": [
    "01/08/2026",
    "december 25, 2026",
@@ -1103,15 +1104,20 @@
   "url": "https://deopioidsettlementfunds.org/grants/general-grants"
  },
  "de-dosc-oiff-grants-2027-watch": {
-  "hash": "45fd1094b4d16952",
-  "len": 44554,
+  "hash": "be5480892177f12d",
+  "len": 62697,
   "dates": [
    "august 11, 2026",
    "august 13, 2026",
    "august 6, 2026",
+   "december 5, 2026",
    "july 1, 2026",
    "june 24, 2026",
+   "november 21, 2026",
+   "november 24, 2026",
    "november 5, 2026",
+   "november 7, 2026",
+   "november 9, 2026",
    "october 17, 2026",
    "october 26, 2026",
    "october 28, 2026",
@@ -1124,8 +1130,8 @@
   "url": "https://deopioidsettlementfunds.org/grants/opioid-impact-fee-fund-grants"
  },
  "de-dsamh-sor-tap-tier-b-c-next-watch": {
-  "hash": "975e3d02015a45e8",
-  "len": 26438,
+  "hash": "cb3a8f0191b0dd59",
+  "len": 26434,
   "dates": [
    "june 3, 2026",
    "may 20, 2026",

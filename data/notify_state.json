@@ -4,6 +4,9 @@
   "ct-dmhas-recovery-centers-2027": "2026-11-23",
   "sd-dss-rfp21517-justice-impacted-fy27": "2026-12-01"
  },
- "health_alerted": {},
+ "health_alerted": {
+  "ai_pass": "2026-12-10",
+  "winners": "2026-12-10"
+ },
  "digest_sent": "2026-11-23"
 }
