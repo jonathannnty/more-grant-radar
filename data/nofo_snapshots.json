@@ -94,8 +94,8 @@
   "url": "https://www.grants.gov/search-results-detail/360366"
  },
  "samhsa-sm-26-015": {
-  "hash": "b990bf780d5182d1",
-  "len": 47827,
+  "hash": "eaf668abcd247bf8",
+  "len": 48631,
   "dates": [
    "08/18/2026",
    "august 17, 2026",
@@ -279,8 +279,8 @@
   "url": "http://grants.nih.gov/grants/guide/pa-files/PAR-25-144.html"
  },
  "bja-cossup-tta-fy26": {
-  "hash": "e9421e7fdb0623d9",
-  "len": 3040,
+  "hash": "2a277107c59d4291",
+  "len": 3083,
   "dates": [
    "november 2, 2026",
    "november 9, 2026",
@@ -289,8 +289,8 @@
   "url": "https://bja.ojp.gov/funding/opportunities/o-bja-2026-172724"
  },
  "bja-adult-treatment-court-fy26": {
-  "hash": "e7cef2e8a511254a",
-  "len": 3009,
+  "hash": "8dce2f719782e97e",
+  "len": 2942,
   "dates": [
    "november 6, 2026",
    "october 30, 2026",
@@ -396,8 +396,8 @@
   "url": "https://simpler.grants.gov/opportunity/579974eb-28f3-4ba0-8741-fa1a1183cd3e"
  },
  "samhsa-ed-alt-ti-27-005": {
-  "hash": "ec9877ed737de0b5",
-  "len": 51140,
+  "hash": "9c032e59e49b7677",
+  "len": 46525,
   "dates": [
    "10/30/2026"
   ],
@@ -603,8 +603,8 @@
   "url": "https://www.dhs.wisconsin.gov/opioids/settlement-funds.htm"
  },
  "co-coac-infrastructure-share-r5": {
-  "hash": "e8e021331d0f5d06",
-  "len": 39368,
+  "hash": "f83d7ea20c52eebc",
+  "len": 39718,
   "dates": [
    "april 13, 2023",
    "april 16, 2024",
@@ -713,8 +713,8 @@
  },
  "sc-scorf-opioid-recovery-fund-watch": {},
  "sc-bhdd-osus-subgrant-watch": {
-  "hash": "89263200141a8829",
-  "len": 17534,
+  "hash": "b8f5abb5eb63b417",
+  "len": 17513,
   "dates": [
    "07/31/2026",
    "08/01/2022",
@@ -745,8 +745,8 @@
   "url": "https://mh.alabama.gov/wp-content/uploads/2026/10/2027-09-Adolescent-Treatment.pdf"
  },
  "la-ebr-baton-rouge-opioid-abatement-nofa-watch": {
-  "hash": "11a1a226dd0ca974",
-  "len": 6800,
+  "hash": "22056c828a8e9b7b",
+  "len": 6711,
   "dates": [
    "october 13, 2026",
    "october 19, 2029"
@@ -905,8 +905,8 @@
   "url": "https://www.blackhawkcounty.iowa.gov/844/Opioid-Settlement-Funds"
  },
  "nv-dhs-frn-opioid-settlement-nofo-watch": {
-  "hash": "2f9d8773c6801f55",
-  "len": 2642,
+  "hash": "6050b8ea9dec441e",
+  "len": 2653,
   "dates": [
    "11/12/2025",
    "december 25, 2026"
@@ -914,8 +914,8 @@
   "url": "https://www.dhs.nv.gov/Programs/frn/nofo/"
  },
  "nv-dpbh-sor-next-cycle-watch": {
-  "hash": "550241deef17960f",
-  "len": 2214,
+  "hash": "d89155bee7908f10",
+  "len": 2221,
   "dates": [
    "01/08/2026",
    "december 25, 2026",
@@ -1015,10 +1015,11 @@
   "url": "https://www.maine.gov/ag/about-us/special-projects/maine-recovery-council"
  },
  "ri-eohhs-osac-statewide-abatement-watch": {
-  "hash": "8696ec6373bfd76e",
-  "len": 15506,
+  "hash": "c65b7e41a929a771",
+  "len": 15617,
   "dates": [
    "06/22/2026",
+   "april 1, 2027",
    "april 27, 2023",
    "april 29, 2022",
    "august 24, 2023",
@@ -1035,6 +1036,7 @@
    "january 18, 2023",
    "january 3, 2023",
    "january 30, 2024",
+   "july 1, 2027",
    "july 15, 2026",
    "july 18, 2022",
    "july 19, 2023",
@@ -1055,9 +1057,7 @@
    "may 19, 2022",
    "may 23, 2022",
    "may 27, 2026",
-   "may 28, 2025",
-   "november 21, 2024",
-   "november 29, 2022"
+   "may 28, 2025"
   ],
   "url": "https://eohhs.ri.gov/Opioid-Settlement-Advisory-Committee"
  },
@@ -1130,8 +1130,8 @@
   "url": "https://deopioidsettlementfunds.org/grants/opioid-impact-fee-fund-grants"
  },
  "de-dsamh-sor-tap-tier-b-c-next-watch": {
-  "hash": "78ffbed0d1915994",
-  "len": 26440,
+  "hash": "a9356e80e03985d4",
+  "len": 26449,
   "dates": [
    "june 3, 2026",
    "may 20, 2026",
@@ -1152,5 +1152,43 @@
   "len": 291793,
   "dates": [],
   "url": "https://dss.sd.gov/docs/rfp/21517/21517.pdf"
- }
+ },
+ "nd-hhs-osf-grant-2027-2029-watch": {
+  "hash": "1c1ca68c0ce5cec1",
+  "len": 71249,
+  "dates": [],
+  "url": "https://www.hhs.nd.gov/sites/default/files/documents/BH/Opioids/Settlement/2025_ND-OSF-Grant--Notice-of-Funding-exclusion.pdf"
+ },
+ "ak-fnsb-opioid-remediation-grant-watch": {
+  "hash": "f6850fad8259cd72",
+  "len": 3072,
+  "dates": [
+   "august 27, 2026",
+   "july 27, 2026",
+   "november 25, 2026",
+   "october 25, 2026"
+  ],
+  "url": "https://www.co.fairbanks.ak.us/1202/Opioid-Remediation-Grant"
+ },
+ "dc-dbh-ooa-opioid-abatement-rfa-watch": {
+  "hash": "35c671a346dedce3",
+  "len": 6269,
+  "dates": [
+   "september 30, 2026"
+  ],
+  "url": "https://dbh.dc.gov/page/office-opioid-abatement"
+ },
+ "vt-osac-oasf-fy29-watch": {
+  "hash": "2710a786c9846037",
+  "len": 42151,
+  "dates": [],
+  "url": "https://www.healthvermont.gov/sites/default/files/document/dsu-osac-fy28-funding-process.pdf"
+ },
+ "wy-wdh-bhd-bhc-treatment-fy28": {
+  "hash": "669ea20488569f1b",
+  "len": 662,
+  "dates": [],
+  "url": "https://drive.google.com/drive/folders/1f3SyTWbEGpAedV84LrGXlKfn5Uv_TVw0?usp=sharing"
+ },
+ "wy-laramie-county-opioid-settlement-2027-watch": {}
 }
