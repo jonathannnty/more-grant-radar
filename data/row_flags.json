@@ -30,13 +30,6 @@
   ],
   "url": "https://www.dpbh.nv.gov/programs/bh-wellness-and-prevention-bbhwp/sor/sor4rfa/"
  },
- "wi-dhs-reentry-navigation-tac-fy27": {
-  "date": "2026-11-23",
-  "added_dates": [
-   "november 23, 2026"
-  ],
-  "url": "https://www.dhs.wisconsin.gov/contracts/reentry-navigation-support-and-training-assistance-center-funding-application.htm"
- },
  "hrsa-rcorp-fy27": {
   "date": "2026-12-02",
   "added_dates": [
@@ -114,5 +107,13 @@
    "december 11, 2026"
   ],
   "url": "https://www.dhs.wisconsin.gov/opioids/settlement-funds.htm"
+ },
+ "mt-moat-region2-feb2027": {
+  "date": "2026-12-15",
+  "added_dates": [
+   "february 15, 2027",
+   "march 9, 2027"
+  ],
+  "url": "https://montanaopioid.org/abatement-region-2/"
  }
 }
