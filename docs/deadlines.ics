@@ -80,6 +80,24 @@ DESCRIPTION:[Grant Radar] PCORI — Addressing Substance Use (Cycle 3 2026) — 
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:ca-shasta-county-osf-rfp-27-19-due-20270112@more-grant-radar
+DTSTAMP:20261216T120000Z
+DTSTART;VALUE=DATE:20270112
+SUMMARY:[Grant Radar] Shasta County Opioid Settlement Funding Opportunities RFP — due
+DESCRIPTION:Shasta County is putting $1.5M of opioid settlement money into competitive 12-36 month contracts for treatment access\, MOUD expansion\, recovery and justice diversion. A Shasta-based SUD provider or justice-diversion program could budget MORE clinician training to strengthen its 'achievable and measurable outcomes' (20%) and 'organizational capacity' (20%) scores.\n\nPath: Line-item · Priority 2.0\nhttps://procurement.opengov.com/portal/shastaca/projects/327409
+URL:https://procurement.opengov.com/portal/shastaca/projects/327409
+BEGIN:VALARM
+TRIGGER:-P14D
+ACTION:DISPLAY
+DESCRIPTION:[Grant Radar] Shasta County Opioid Settlement Funding Opportunities RFP — due
+END:VALARM
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:[Grant Radar] Shasta County Opioid Settlement Funding Opportunities RFP — due
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:nih-heal-impowr-rm1-due-20270126@more-grant-radar
 DTSTAMP:20261216T120000Z
 DTSTART;VALUE=DATE:20270126
@@ -278,9 +296,9 @@ DESCRIPTION:[Grant Radar] York County PA opioid settlement — next cycle (unver
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:hrsa-rcorp-fy27-watch-20270111@more-grant-radar
+UID:hrsa-rcorp-fy27-watch-20270301@more-grant-radar
 DTSTAMP:20261216T120000Z
-DTSTART;VALUE=DATE:20270111
+DTSTART;VALUE=DATE:20270301
 SUMMARY:[Grant Radar] HRSA RCORP — FY27 cycle (Overdose Response\, HRSA-27-040 forecast) — cycle watch
 DESCRIPTION:HRSA has forecast an FY27 RCORP-Overdose Response round (35 × $300K) that lists for-profits as eligible. MORE fits as the evidence-based treatment/workforce piece. Training allowability is unconfirmed until the NOFO posts.\n\nPath: Direct · Priority 16.4\nhttps://simpler.grants.gov/opportunity/6e9b19d6-ad0b-423f-830e-97341e72b6da
 URL:https://simpler.grants.gov/opportunity/6e9b19d6-ad0b-423f-830e-97341e72b6da
@@ -318,7 +336,7 @@ UID:ks-sedgwick-wichita-2026-watch-20270501@more-grant-radar
 DTSTAMP:20261216T120000Z
 DTSTART;VALUE=DATE:20270501
 SUMMARY:[Grant Radar] Sedgwick County / Wichita KS opioid settlement RFPs (4 programs) — cycle watch
-DESCRIPTION:For-profits check a box on the response form and apply directly — and RFP 26-0081's Workforce Support goal ($580K\, awards to $200K) explicitly funds 'continuing education and skill-building training' for behavioral-health clinicians. A straight MORE training proposal.\n\nPath: Direct · Priority 15.9\nhttps://www.sedgwickcounty.org/media/73907/26-0081-integrated-care_aod.pdf
+DESCRIPTION:For-profits can apply directly\; RFP 26-0081 Workforce Support goal funded clinician training. Round closed 2026-09-15\; next round not yet announced.\n\nPath: Direct · Priority 15.9\nhttps://www.sedgwickcounty.org/media/73907/26-0081-integrated-care_aod.pdf
 URL:https://www.sedgwickcounty.org/media/73907/26-0081-integrated-care_aod.pdf
 BEGIN:VALARM
 TRIGGER:-P14D
@@ -426,7 +444,7 @@ UID:al-admh-settlement-r4-watch-20270701@more-grant-radar
 DTSTAMP:20261216T120000Z
 DTSTART;VALUE=DATE:20270701
 SUMMARY:[Grant Radar] Alabama ADMH Opioid Settlement Round 4 (RFP 2027-04) — cycle watch
-DESCRIPTION:Round 4 closed\; awardees pending. A Round 5 RFP is not yet announced. MORE training would be a line item in certified nonprofit providers' proposals.\n\nPath: Line-item · Priority 9.1\nhttps://mh.alabama.gov/wp-content/uploads/2026/07/RFP-2027-04-Opioid-Settlement-Round-4.pdf
+DESCRIPTION:Round 4 closed and awardees are posted\; no Round 5 RFP announced yet. MORE training would be a line item in certified nonprofit providers' proposals\; use the Round 4 awardee list as partner leads.\n\nPath: Line-item · Priority 9.1\nhttps://mh.alabama.gov/wp-content/uploads/2026/07/RFP-2027-04-Opioid-Settlement-Round-4.pdf
 URL:https://mh.alabama.gov/wp-content/uploads/2026/07/RFP-2027-04-Opioid-Settlement-Round-4.pdf
 BEGIN:VALARM
 TRIGGER:-P14D
@@ -707,6 +725,42 @@ BEGIN:VALARM
 TRIGGER:-P3D
 ACTION:DISPLAY
 DESCRIPTION:[Grant Radar] North Dakota Opioid Settlement Fund (OSF) Grant\, 2027-2029 biennium (next cycle) — cycle watch
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tx-oafc-2027-grant-plan-watch-watch-20270131@more-grant-radar
+DTSTAMP:20261216T120000Z
+DTSTART;VALUE=DATE:20270131
+SUMMARY:[Grant Radar] Texas OAFC 2027 Grant Issuance Plan (next targeted / CORE cycles) — cycle watch
+DESCRIPTION:Texas's statewide opioid settlement council awards competitive grants each year\, and its 2026 cycles included Workforce Development and Training as a funded category open to any entity doing business in Texas. If the 2027 plan keeps the MOUD/criminal-justice focus\, MORE training for MOUD prescribers and jail/reentry clinicians could be proposed directly or bundled into a provider's application.\n\nPath: Direct · Priority 3.0\nhttps://comptroller.texas.gov/programs/opioid-council/grants/grant-opp.php
+URL:https://comptroller.texas.gov/programs/opioid-council/grants/grant-opp.php
+BEGIN:VALARM
+TRIGGER:-P14D
+ACTION:DISPLAY
+DESCRIPTION:[Grant Radar] Texas OAFC 2027 Grant Issuance Plan (next targeted / CORE cycles) — cycle watch
+END:VALARM
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:[Grant Radar] Texas OAFC 2027 Grant Issuance Plan (next targeted / CORE cycles) — cycle watch
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fl-hillsborough-county-osf-rfa-2027-watch-watch-20270301@more-grant-radar
+DTSTAMP:20261216T120000Z
+DTSTART;VALUE=DATE:20270301
+SUMMARY:[Grant Radar] Hillsborough County Opioid Settlement Fund Request for Applications (next cycle\, anticipated 2027) — cycle watch
+DESCRIPTION:County opioid-settlement RFA. Last cycle let for-profit corporations apply and named 'training providers to offer or refer to multi-modal\, evidence-informed treatment of pain' (A.1) as a priority strategy. MORE clinician training for opioid misuse and chronic pain fits that strategy and the Treatment domain. This assumes the 2027 RFA keeps the same eligibility and strategies.\n\nPath: Direct · Priority 3.0\nhttps://hcfl.gov/residents/health-care-plan/opioid-use-disorder-resources/opioid-settlement-fund-rfa-information
+URL:https://hcfl.gov/residents/health-care-plan/opioid-use-disorder-resources/opioid-settlement-fund-rfa-information
+BEGIN:VALARM
+TRIGGER:-P14D
+ACTION:DISPLAY
+DESCRIPTION:[Grant Radar] Hillsborough County Opioid Settlement Fund Request for Applications (next cycle\, anticipated 2027) — cycle watch
+END:VALARM
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:[Grant Radar] Hillsborough County Opioid Settlement Fund Request for Applications (next cycle\, anticipated 2027) — cycle watch
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -1463,6 +1517,96 @@ BEGIN:VALARM
 TRIGGER:-P3D
 ACTION:DISPLAY
 DESCRIPTION:[Grant Radar] Laramie County Opioid Settlement Funds Grant Application (next cycle) — cycle watch
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ca-contra-costa-3vcf-opioid-settlement-community-grants-2027-due-20270301@more-grant-radar
+DTSTAMP:20261216T120000Z
+DTSTART;VALUE=DATE:20270301
+SUMMARY:[Grant Radar] Contra Costa County Opioid Settlement Community Grants (inaugural round) — due
+DESCRIPTION:Contra Costa County opioid settlement money\, granted through 3VCF\, goes to nonprofits improving OUD treatment\, recovery and harm reduction\, with priority for California's High Impact Abatement Activities. A Contra Costa nonprofit treatment or recovery provider could name More Therapy as its MORE training vendor in a 12-18 month project to improve treatment effectiveness.\n\nPath: Sub · Priority 2.0\nhttps://3vcf.org/nonprofits/contra-costa-county-opioid-grants/
+URL:https://3vcf.org/nonprofits/contra-costa-county-opioid-grants/
+BEGIN:VALARM
+TRIGGER:-P14D
+ACTION:DISPLAY
+DESCRIPTION:[Grant Radar] Contra Costa County Opioid Settlement Community Grants (inaugural round) — due
+END:VALARM
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:[Grant Radar] Contra Costa County Opioid Settlement Community Grants (inaugural round) — due
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fl-jacksonville-ospg-fy27-28-watch-watch-20270415@more-grant-radar
+DTSTAMP:20261216T120000Z
+DTSTART;VALUE=DATE:20270415
+SUMMARY:[Grant Radar] City of Jacksonville Opioid Settlement Proceeds Grants (OSPG) Program – FY 2027-2028 cycle — cycle watch
+DESCRIPTION:Annual city opioid-settlement grants with Treatment and Recovery Support categories. FY26-27 treatment awards were up to $500\,000 each (Gateway\, Sulzbacher). MORE training for grantee clinicians could be a budget line in a provider's Treatment application.\n\nPath: Line-item · Priority 2.0\nhttps://www.jacksonville.gov/departments/boards-and-commissions/opioid-settlement-proceeds-grants-program
+URL:https://www.jacksonville.gov/departments/boards-and-commissions/opioid-settlement-proceeds-grants-program
+BEGIN:VALARM
+TRIGGER:-P14D
+ACTION:DISPLAY
+DESCRIPTION:[Grant Radar] City of Jacksonville Opioid Settlement Proceeds Grants (OSPG) Program – FY 2027-2028 cycle — cycle watch
+END:VALARM
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:[Grant Radar] City of Jacksonville Opioid Settlement Proceeds Grants (OSPG) Program – FY 2027-2028 cycle — cycle watch
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ny-oasas-rfp-26018-first-responder-bh-coe-due-20270205@more-grant-radar
+DTSTAMP:20261216T120000Z
+DTSTART;VALUE=DATE:20270205
+SUMMARY:[Grant Radar] NYS First Responder Behavioral Health Center of Excellence (RFP 26018) — due
+DESCRIPTION:One 5-year contract (up to $1M/yr) for a statewide 'center without walls' that provides training\, TA and coordinated MH/SUD resources to first responders and corrections staff. MORE could be the evidence-based SUD and chronic-pain clinical training module\, offered as a subcontract under a nonprofit bidder (first responders have high rates of chronic pain and opioid exposure).\n\nPath: Sub · Priority 2.0\nhttps://www.nyscr.ny.gov/Ads/Search?Skip=0&UseBookmarks=&UseNotifications=&UseProfile=&SubcontractId=&DivisionId=&Status=Open&Keyword=26018&DateFilter=All&GovernmentId=&Top=25&Sort=-DateIssued
+URL:https://www.nyscr.ny.gov/Ads/Search?Skip=0&UseBookmarks=&UseNotifications=&UseProfile=&SubcontractId=&DivisionId=&Status=Open&Keyword=26018&DateFilter=All&GovernmentId=&Top=25&Sort=-DateIssued
+BEGIN:VALARM
+TRIGGER:-P14D
+ACTION:DISPLAY
+DESCRIPTION:[Grant Radar] NYS First Responder Behavioral Health Center of Excellence (RFP 26018) — due
+END:VALARM
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:[Grant Radar] NYS First Responder Behavioral Health Center of Excellence (RFP 26018) — due
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ny-oasas-opioid-settlement-initiatives-watch-watch-20270301@more-grant-radar
+DTSTAMP:20261216T120000Z
+DTSTART;VALUE=DATE:20270301
+SUMMARY:[Grant Radar] NYS OASAS Opioid Settlement Fund RFAs/RFPs (next cycle) — cycle watch
+DESCRIPTION:NY's state opioid settlement fund regularly issues RFAs to OASAS-certified treatment providers (outpatient\, OTP\, low-threshold buprenorphine\, in-community clinic) and workforce RFPs (e.g.\, Leadership Institute RFP 23027). MORE training could be a line item for provider awardees\, or a direct/sub bid on a future workforce-training RFP.\n\nPath: Line-item · Priority 2.0\nhttps://oasas.ny.gov/opioid-settlement-funding-initiatives
+URL:https://oasas.ny.gov/opioid-settlement-funding-initiatives
+BEGIN:VALARM
+TRIGGER:-P14D
+ACTION:DISPLAY
+DESCRIPTION:[Grant Radar] NYS OASAS Opioid Settlement Fund RFAs/RFPs (next cycle) — cycle watch
+END:VALARM
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:[Grant Radar] NYS OASAS Opioid Settlement Fund RFAs/RFPs (next cycle) — cycle watch
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:pa-delaware-county-osf-rfp-watch-watch-20270201@more-grant-radar
+DTSTAMP:20261216T120000Z
+DTSTART;VALUE=DATE:20270201
+SUMMARY:[Grant Radar] Delaware County PA Opioid Settlement Grant Initiatives RFP (next annual distribution) — cycle watch
+DESCRIPTION:Each year Delaware County puts out RFPs for specific initiatives\, paid for from its roughly $7.1M settlement distribution. A treatment provider bidding on a continuity-of-care or treatment-type initiative could put MORE training in its budget as a line-item. Fit depends on which initiatives County Council approves.\n\nPath: Line-item · Priority 2.0\nhttps://www.delcopa.gov/opioid-settlement
+URL:https://www.delcopa.gov/opioid-settlement
+BEGIN:VALARM
+TRIGGER:-P14D
+ACTION:DISPLAY
+DESCRIPTION:[Grant Radar] Delaware County PA Opioid Settlement Grant Initiatives RFP (next annual distribution) — cycle watch
+END:VALARM
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:[Grant Radar] Delaware County PA Opioid Settlement Grant Initiatives RFP (next annual distribution) — cycle watch
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT

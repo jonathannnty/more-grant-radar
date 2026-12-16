@@ -23,11 +23,12 @@
    "eligibility_text": "",
    "synopsis": "",
    "aln": [],
-   "status": "new",
-   "status_note": "",
+   "status": "rejected",
+   "status_note": "Open (due 2027-02-05) but only not-for-profits are eligible, so More Therapy LLC can't bid directly. It is a single statewide first-responder wellness/peer-support center contract, not addiction or pa",
    "fit_terms": [
     "behavioral health"
-   ]
+   ],
+   "ai_checked": "2026-12-16"
   },
   {
    "key": "settlement_tracker:https://dekalbcounty.org/departments/mental-health-board/grant-application/",
@@ -298,9 +299,10 @@
    "eligibility_text": "",
    "synopsis": "",
    "aln": [],
-   "status": "new",
-   "status_note": "",
-   "fit_terms": []
+   "status": "rejected",
+   "status_note": "Both the xlsx and the SD DSS RFP page (dss.sd.gov/keyresources/rfp.aspx) failed to load with web_fetch (invalid_tool_input), so I can't verify the contents. The lead has no title, deadline, amount or ",
+   "fit_terms": [],
+   "ai_checked": "2026-12-16"
   },
   {
    "key": "states:https://portal.ct.gov/-/media/dmhas/publications/dmhas-msd-bhrp-2027-rfpdocx.pdf?rev=b50c799147d24739adb1f42995cf9c1b&hash=31BD15CDECC534B5BABB29F93F577111",

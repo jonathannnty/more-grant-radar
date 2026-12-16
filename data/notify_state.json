@@ -2,11 +2,13 @@
  "alerted": {
   "ct-dmhas-recovery-centers-2027": "2026-11-23",
   "pa-27-100": "2026-12-10",
-  "sd-dss-rfp21518-treatment-recovery-continuum-fy27": "2026-12-10"
+  "sd-dss-rfp21518-treatment-recovery-continuum-fy27": "2026-12-10",
+  "pcori-substance-use": "2026-12-16",
+  "ca-shasta-county-osf-rfp-27-19": "2026-12-16"
  },
  "health_alerted": {
   "ai_pass": "2026-12-10",
   "winners": "2026-12-10"
  },
- "digest_sent": "2026-12-10"
+ "digest_sent": "2026-12-16"
 }
