@@ -94,13 +94,9 @@
   "url": "https://www.grants.gov/search-results-detail/360366"
  },
  "samhsa-sm-26-015": {
-  "hash": "c4dcb5f97c2c1e38",
-  "len": 53288,
-  "dates": [
-   "08/18/2026",
-   "august 17, 2026",
-   "june 17, 2026"
-  ],
+  "hash": "35b923447dcd62a2",
+  "len": 60296,
+  "dates": [],
   "url": "https://www.samhsa.gov/grants/grant-announcements/sm-26-015"
  },
  "md-orf-2027-moor": {
@@ -279,8 +275,8 @@
   "url": "http://grants.nih.gov/grants/guide/pa-files/PAR-25-144.html"
  },
  "bja-cossup-tta-fy26": {
-  "hash": "3a6f9efd2a7c5360",
-  "len": 3032,
+  "hash": "688594bcdf6769ff",
+  "len": 3150,
   "dates": [
    "november 2, 2026",
    "november 9, 2026",
@@ -289,8 +285,8 @@
   "url": "https://bja.ojp.gov/funding/opportunities/o-bja-2026-172724"
  },
  "bja-adult-treatment-court-fy26": {
-  "hash": "68b265f9d39e6e21",
-  "len": 2883,
+  "hash": "269940ed70a894ff",
+  "len": 2926,
   "dates": [
    "november 6, 2026",
    "october 30, 2026",
@@ -396,11 +392,9 @@
   "url": "https://simpler.grants.gov/opportunity/579974eb-28f3-4ba0-8741-fa1a1183cd3e"
  },
  "samhsa-ed-alt-ti-27-005": {
-  "hash": "5514d258d106581b",
-  "len": 51605,
-  "dates": [
-   "10/30/2026"
-  ],
+  "hash": "1251574a889ae9ee",
+  "len": 61114,
+  "dates": [],
   "url": "https://www.samhsa.gov/grants/grants-dashboard/forecasts"
  },
  "ojjdp-jdtc-fy26": {
@@ -694,8 +688,8 @@
   "url": "https://www.dhs.wisconsin.gov/contracts/reentry-navigation-support-and-training-assistance-center-funding-application.htm"
  },
  "ok-oag-opioid-abatement-educational-2026": {
-  "hash": "d7bd905759666b97",
-  "len": 29011,
+  "hash": "e56e4caad0d0679b",
+  "len": 29123,
   "dates": [
    "april 1, 2026",
    "december 1, 2026",
@@ -781,8 +775,8 @@
   "url": "https://oregonbuys.gov/bso/external/bidDetail.sda?docId=S-44300-00017937&external=true&parentUrl=close"
  },
  "ok-oag-opioid-abatement-government-2027": {
-  "hash": "d7bd905759666b97",
-  "len": 29011,
+  "hash": "e56e4caad0d0679b",
+  "len": 29123,
   "dates": [
    "april 1, 2026",
    "december 1, 2026",
@@ -851,25 +845,15 @@
   "url": "https://sumh.utah.gov/data-reports/opioidlitigation/"
  },
  "ia-hhs-osf-competitive-rfp-next": {
-  "hash": "ecac45bc38ce67d0",
-  "len": 55954,
+  "hash": "5bb47da117874645",
+  "len": 53925,
   "dates": [
    "01/08/2028",
    "01/09/2026",
-   "09/24/2025",
-   "10/30/2025",
-   "11/12/2025",
    "12/23/2025",
-   "december 2, 2025",
-   "december 23, 2025",
    "january 8, 2027",
    "january 8, 2028",
-   "january 9, 2026",
-   "november 12, 2025",
-   "november 19, 2025",
-   "november 24, 2025",
-   "november 7, 2025",
-   "october 31, 2025"
+   "january 9, 2026"
   ],
   "url": "https://www.iowagrants.gov/viewStorefrontOpportunity.do?OIDString=1758745329639%7COpportunity"
  },
@@ -905,18 +889,17 @@
   "url": "https://www.blackhawkcounty.iowa.gov/844/Opioid-Settlement-Funds"
  },
  "nv-dhs-frn-opioid-settlement-nofo-watch": {
-  "hash": "424336712e492d1e",
-  "len": 2661,
+  "hash": "97f8e7350ab7390f",
+  "len": 2651,
   "dates": [
    "11/12/2025",
-   "december 25, 2026",
-   "october 31, 1864"
+   "december 25, 2026"
   ],
   "url": "https://www.dhs.nv.gov/Programs/frn/nofo/"
  },
  "nv-dpbh-sor-next-cycle-watch": {
-  "hash": "9aa7068651f23e89",
-  "len": 2216,
+  "hash": "85f2a1407d068512",
+  "len": 2186,
   "dates": [
    "01/08/2026",
    "december 25, 2026",
@@ -1131,8 +1114,8 @@
   "url": "https://deopioidsettlementfunds.org/grants/opioid-impact-fee-fund-grants"
  },
  "de-dsamh-sor-tap-tier-b-c-next-watch": {
-  "hash": "a9356e80e03985d4",
-  "len": 26449,
+  "hash": "96ce98c4fec35972",
+  "len": 26446,
   "dates": [
    "june 3, 2026",
    "may 20, 2026",
@@ -1191,5 +1174,99 @@
   "dates": [],
   "url": "https://drive.google.com/drive/folders/1f3SyTWbEGpAedV84LrGXlKfn5Uv_TVw0?usp=sharing"
  },
- "wy-laramie-county-opioid-settlement-2027-watch": {}
+ "wy-laramie-county-opioid-settlement-2027-watch": {},
+ "ca-shasta-county-osf-rfp-27-19": {},
+ "ca-contra-costa-3vcf-opioid-settlement-community-grants-2027": {
+  "hash": "6a26615c75c7ac52",
+  "len": 7312,
+  "dates": [
+   "january 14, 2027",
+   "march 1, 2027"
+  ],
+  "url": "https://3vcf.org/nonprofits/contra-costa-county-opioid-grants/"
+ },
+ "tx-oafc-2027-grant-plan-watch": {
+  "hash": "d0970a392708ee3b",
+  "len": 10353,
+  "dates": [
+   "may 31, 2025"
+  ],
+  "url": "https://comptroller.texas.gov/programs/opioid-council/grants/grant-opp.php"
+ },
+ "fl-hillsborough-county-osf-rfa-2027-watch": {
+  "hash": "e697edfd4d558366",
+  "len": 2748,
+  "dates": [
+   "8/13/2026",
+   "january 7, 2026",
+   "january 9, 2026"
+  ],
+  "url": "https://hcfl.gov/residents/health-care-plan/opioid-use-disorder-resources/opioid-settlement-fund-rfa-information"
+ },
+ "fl-jacksonville-ospg-fy27-28-watch": {
+  "hash": "e8e5f371bc795c24",
+  "len": 12391,
+  "dates": [
+   "april 27, 2026",
+   "august 28, 2026",
+   "december 8, 2025",
+   "february 23, 2026",
+   "january 26, 2026",
+   "july 1, 2026",
+   "july 13, 2026",
+   "july 21, 2026",
+   "july 27, 2026",
+   "june 1, 2026",
+   "june 22, 2026",
+   "march 23, 2026",
+   "may 14, 2026",
+   "may 18, 2026",
+   "may 20, 2026",
+   "october 1, 2026",
+   "october 13, 2026",
+   "october 19, 2026",
+   "october 30, 2025",
+   "october 5, 2026",
+   "september 21, 2026",
+   "september 30, 2027"
+  ],
+  "url": "https://www.jacksonville.gov/departments/boards-and-commissions/opioid-settlement-proceeds-grants-program"
+ },
+ "ny-oasas-rfp-26018-first-responder-bh-coe": {
+  "hash": "a09df3f5040d5cd1",
+  "len": 4912,
+  "dates": [
+   "12/11/2026",
+   "2/5/2027"
+  ],
+  "url": "https://www.nyscr.ny.gov/Ads/Search?Skip=0&UseBookmarks=&UseNotifications=&UseProfile=&SubcontractId=&DivisionId=&Status=Open&Keyword=26018&DateFilter=All&GovernmentId=&Top=25&Sort=-DateIssued"
+ },
+ "ny-oasas-opioid-settlement-initiatives-watch": {
+  "hash": "7ef6324a7d85c955",
+  "len": 8434,
+  "dates": [
+   "april 26, 2023",
+   "december 18, 2024",
+   "december 3, 2026",
+   "december 6, 2023",
+   "july 26, 2023",
+   "june 28, 2023",
+   "march 19, 2025",
+   "march 27, 2024",
+   "march 29, 2023",
+   "may 24, 2023",
+   "september 25, 2025"
+  ],
+  "url": "https://oasas.ny.gov/opioid-settlement-funding-initiatives"
+ },
+ "pa-delaware-county-osf-rfp-watch": {
+  "hash": "c727fc3a04535a8d",
+  "len": 9171,
+  "dates": [
+   "10/1/2025",
+   "april 22, 2026",
+   "september 13, 2022"
+  ],
+  "url": "https://www.delcopa.gov/opioid-settlement"
+ }
 }

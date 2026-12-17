@@ -1,90 +1,6 @@
 [
  {
   "phase": "scan_sam",
-  "ts": "2026-11-10T18:21:46Z",
-  "status": "ok",
-  "note": "",
-  "counts": {
-   "relevant": 0
-  }
- },
- {
-  "phase": "scan_states",
-  "ts": "2026-11-10T18:22:00Z",
-  "status": "ok",
-  "note": "137/158 pages read · tracker list updated 2026-08-02",
-  "counts": {
-   "pages": 158,
-   "read": 137,
-   "unreachable": 21,
-   "new_links": 1,
-   "tracker_open": 18
-  }
- },
- {
-  "phase": "nofo_watch",
-  "ts": "2026-11-10T18:22:49Z",
-  "status": "ok",
-  "note": "",
-  "counts": {
-   "checked": 77,
-   "changed": 0,
-   "unreachable": 4
-  }
- },
- {
-  "phase": "promote_leads",
-  "ts": "2026-11-10T18:22:49Z",
-  "status": "ok",
-  "note": "",
-  "counts": {
-   "added": 1,
-   "active": 11,
-   "expired": 0
-  }
- },
- {
-  "phase": "notify",
-  "ts": "2026-11-10T18:22:49Z",
-  "status": "ok",
-  "note": "",
-  "counts": {
-   "sent": 0,
-   "recipients": 2
-  }
- },
- {
-  "phase": "generate",
-  "ts": "2026-11-10T18:22:49Z",
-  "status": "ok",
-  "note": "",
-  "counts": {
-   "rows": 73,
-   "skipped": 0
-  }
- },
- {
-  "phase": "generate",
-  "ts": "2026-11-11T18:11:27Z",
-  "status": "ok",
-  "note": "",
-  "counts": {
-   "rows": 73,
-   "skipped": 0
-  }
- },
- {
-  "phase": "scan_grants_gov",
-  "ts": "2026-11-11T18:11:35Z",
-  "status": "ok",
-  "note": "",
-  "counts": {
-   "queries": 23,
-   "unknown": 26
-  }
- },
- {
-  "phase": "scan_sam",
   "ts": "2026-11-11T18:11:36Z",
   "status": "ok",
   "note": "",
@@ -3157,6 +3073,90 @@
  {
   "phase": "generate",
   "ts": "2026-12-16T20:19:36Z",
+  "status": "ok",
+  "note": "",
+  "counts": {
+   "rows": 104,
+   "skipped": 0
+  }
+ },
+ {
+  "phase": "generate",
+  "ts": "2026-12-17T16:59:41Z",
+  "status": "ok",
+  "note": "",
+  "counts": {
+   "rows": 104,
+   "skipped": 0
+  }
+ },
+ {
+  "phase": "scan_grants_gov",
+  "ts": "2026-12-17T16:59:48Z",
+  "status": "ok",
+  "note": "",
+  "counts": {
+   "queries": 23,
+   "unknown": 23
+  }
+ },
+ {
+  "phase": "scan_sam",
+  "ts": "2026-12-17T16:59:49Z",
+  "status": "ok",
+  "note": "",
+  "counts": {
+   "relevant": 0
+  }
+ },
+ {
+  "phase": "scan_states",
+  "ts": "2026-12-17T17:00:18Z",
+  "status": "ok",
+  "note": "156/183 pages read · tracker list updated 2026-08-02",
+  "counts": {
+   "pages": 183,
+   "read": 156,
+   "unreachable": 27,
+   "new_links": 2,
+   "tracker_open": 18
+  }
+ },
+ {
+  "phase": "nofo_watch",
+  "ts": "2026-12-17T17:01:12Z",
+  "status": "ok",
+  "note": "",
+  "counts": {
+   "checked": 116,
+   "changed": 0,
+   "unreachable": 9
+  }
+ },
+ {
+  "phase": "promote_leads",
+  "ts": "2026-12-17T17:01:13Z",
+  "status": "ok",
+  "note": "",
+  "counts": {
+   "added": 2,
+   "active": 11,
+   "expired": 0
+  }
+ },
+ {
+  "phase": "notify",
+  "ts": "2026-12-17T17:01:13Z",
+  "status": "ok",
+  "note": "",
+  "counts": {
+   "sent": 0,
+   "recipients": 2
+  }
+ },
+ {
+  "phase": "generate",
+  "ts": "2026-12-17T17:01:13Z",
   "status": "ok",
   "note": "",
   "counts": {
