@@ -94,8 +94,8 @@
   "url": "https://www.grants.gov/search-results-detail/360366"
  },
  "samhsa-sm-26-015": {
-  "hash": "35b923447dcd62a2",
-  "len": 60296,
+  "hash": "6b76d36aea296dda",
+  "len": 60211,
   "dates": [],
   "url": "https://www.samhsa.gov/grants/grant-announcements/sm-26-015"
  },
@@ -275,8 +275,8 @@
   "url": "http://grants.nih.gov/grants/guide/pa-files/PAR-25-144.html"
  },
  "bja-cossup-tta-fy26": {
-  "hash": "688594bcdf6769ff",
-  "len": 3150,
+  "hash": "916e98c2b0727371",
+  "len": 3065,
   "dates": [
    "november 2, 2026",
    "november 9, 2026",
@@ -285,8 +285,8 @@
   "url": "https://bja.ojp.gov/funding/opportunities/o-bja-2026-172724"
  },
  "bja-adult-treatment-court-fy26": {
-  "hash": "269940ed70a894ff",
-  "len": 2926,
+  "hash": "8d57662b3a47181f",
+  "len": 2813,
   "dates": [
    "november 6, 2026",
    "october 30, 2026",
@@ -392,8 +392,8 @@
   "url": "https://simpler.grants.gov/opportunity/579974eb-28f3-4ba0-8741-fa1a1183cd3e"
  },
  "samhsa-ed-alt-ti-27-005": {
-  "hash": "1251574a889ae9ee",
-  "len": 61114,
+  "hash": "1092a7405b07a2c1",
+  "len": 61224,
   "dates": [],
   "url": "https://www.samhsa.gov/grants/grants-dashboard/forecasts"
  },
@@ -707,8 +707,8 @@
  },
  "sc-scorf-opioid-recovery-fund-watch": {},
  "sc-bhdd-osus-subgrant-watch": {
-  "hash": "b8f5abb5eb63b417",
-  "len": 17513,
+  "hash": "57ed82b00e3b3c59",
+  "len": 17472,
   "dates": [
    "07/31/2026",
    "08/01/2022",
@@ -889,8 +889,8 @@
   "url": "https://www.blackhawkcounty.iowa.gov/844/Opioid-Settlement-Funds"
  },
  "nv-dhs-frn-opioid-settlement-nofo-watch": {
-  "hash": "97f8e7350ab7390f",
-  "len": 2651,
+  "hash": "10ab36c7680a678a",
+  "len": 2623,
   "dates": [
    "11/12/2025",
    "december 25, 2026"
@@ -898,12 +898,13 @@
   "url": "https://www.dhs.nv.gov/Programs/frn/nofo/"
  },
  "nv-dpbh-sor-next-cycle-watch": {
-  "hash": "85f2a1407d068512",
-  "len": 2186,
+  "hash": "e354a85aeb287bcc",
+  "len": 2224,
   "dates": [
    "01/08/2026",
    "december 25, 2026",
    "january 1, 2025",
+   "october 31, 1864",
    "september 29, 2027"
   ],
   "url": "https://www.dpbh.nv.gov/programs/bh-wellness-and-prevention-bbhwp/sor/sor4rfa/"
@@ -984,8 +985,8 @@
   "url": "https://osp.hawaii.gov/hosac-members/"
  },
  "nh-oacgp-granite-united-way-responsive-watch": {
-  "hash": "0c47e2e05e5a41c2",
-  "len": 13305,
+  "hash": "184114a63277faca",
+  "len": 13301,
   "dates": [
    "july 1, 2026",
    "june 30, 2027"
@@ -1114,8 +1115,8 @@
   "url": "https://deopioidsettlementfunds.org/grants/opioid-impact-fee-fund-grants"
  },
  "de-dsamh-sor-tap-tier-b-c-next-watch": {
-  "hash": "96ce98c4fec35972",
-  "len": 26446,
+  "hash": "873e1ddff10405c5",
+  "len": 26449,
   "dates": [
    "june 3, 2026",
    "may 20, 2026",
