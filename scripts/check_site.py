@@ -149,7 +149,9 @@ def check(docs):
             failures.append(f"{route}: carries the live team feed address")
     if FINDER in data:
         failures.extend(f"{FINDER}: {reason}" for reason in unexpected_finder_keys(data[FINDER]))
-    for source in sorted(set(SCRIPT_SOURCE.findall(INLINE_SCRIPT.sub("", html.get(FINDER, ""))))):
+    # The whole page, not the static markup: INLINE_SCRIPT would strip `<script src = "...">`.
+    # The finder's only inline block is its data, which escapes every "<".
+    for source in sorted(set(SCRIPT_SOURCE.findall(html.get(FINDER, "")))):
         if OTHER_SITE.match(source):
             failures.append(f"{FINDER}: loads a script from another site ({source})")
     finder_text = [(FINDER, html.get(FINDER, ""))] + [

@@ -238,6 +238,8 @@ class PublicGrantTests(unittest.TestCase):
                 "<title>", '<script src="https://cdn.example.org/tracker.js"></script><title>'),
             "loads a script from another site (//cdn.example.org/tracker.js)": good.replace(
                 "<title>", '<script async src="//cdn.example.org/tracker.js"></script><title>'),
+            "loads a script from another site (http://cdn.example.org/spaced.js)": good.replace(
+                "<title>", '<script src = "http://cdn.example.org/spaced.js"></script><title>'),
             "closed entry carries source_url": good.replace(
                 '"grant_id": "closed-example"', '"grant_id": "closed-example", "source_url": "x"'),
             "row carries unexpected key page_flag": good.replace(
