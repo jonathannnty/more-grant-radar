@@ -53,6 +53,8 @@ def build_site(root):
         encoding="utf-8",
     )
     (root / "data/feed_url.txt").write_text("https://example.org/private-feed", encoding="utf-8")
+    (root / "data/row_flags.json").write_text(json.dumps({"public-example": {
+        "date": "2026-12-01", "added_dates": ["2027-01-15"], "url": SOURCE}}), encoding="utf-8")
     return subprocess.run(
         [sys.executable, "-B", "scripts/generate.py", "--today", "2026-12-09"],
         cwd=root, capture_output=True, text=True, encoding="utf-8", check=False,
@@ -92,6 +94,25 @@ class PublicGrantTests(unittest.TestCase):
         self.assertEqual(grant["grant_id"], "example")
         self.assertEqual(grant["milestones"], [{"id": "loi", "label": "Letter of intent"}])
         self.assertNotIn("PRIVATE", json.dumps(grant))
+
+    def test_nested_items_keep_quote_and_drop_everything_else(self):
+        from public_grants import finder_grant, public_grant
+
+        row = dict(self.row,
+                   requirements=[{"id": "license", "label": "State license", "quote": "Must hold a license",
+                                  "contact": "private-contact"}],
+                   milestones=[{"id": "loi", "label": "Letter of intent", "quote": "LOI due",
+                                "contact": "private-contact"}],
+                   page_flag={"date": "2026-12-01", "added_dates": ["2027-01-15"], "url": SOURCE})
+        finder, team = finder_grant(row), public_grant(row)
+        for name, grant in (("finder", finder), ("team", team)):
+            with self.subTest(page=name):
+                self.assertEqual(grant["requirements"][0]["quote"], "Must hold a license")
+                self.assertEqual(grant["milestones"][0]["quote"], "LOI due")
+                self.assertNotIn("contact", grant["requirements"][0])
+                self.assertNotIn("contact", grant["milestones"][0])
+        self.assertNotIn("page_flag", finder)
+        self.assertEqual(team["page_flag"], {"date": "2026-12-01", "added_dates": ["2027-01-15"], "url": SOURCE})
 
     def test_finder_fields_exclude_everything_forbidden(self):
         from public_grants import FINDER_FIELDS, FINDER_FORBIDDEN, finder_data
@@ -213,6 +234,20 @@ class PublicGrantTests(unittest.TestCase):
             "embedded data does not parse": good.replace('{"audience"', '{audience'),
             "refers to ../assets/missing.css": good.replace("../assets/providers.css", "../assets/missing.css"),
             "has a noindex instruction": good.replace("<title>", '<meta name="robots" content="noindex"><title>'),
+            "loads a script from another site (https://cdn.example.org/tracker.js)": good.replace(
+                "<title>", '<script src="https://cdn.example.org/tracker.js"></script><title>'),
+            "loads a script from another site (//cdn.example.org/tracker.js)": good.replace(
+                "<title>", '<script async src="//cdn.example.org/tracker.js"></script><title>'),
+            "closed entry carries source_url": good.replace(
+                '"grant_id": "closed-example"', '"grant_id": "closed-example", "source_url": "x"'),
+            "row carries unexpected key page_flag": good.replace(
+                '"grant_id": "public-example"', '"grant_id": "public-example", "page_flag": {"date": "2026-12-01"}'),
+            "requirements item carries unexpected key reviewer": good.replace(
+                '"grant_id": "public-example"',
+                '"grant_id": "public-example", "requirements": [{"id": "a", "label": "A", "reviewer": "x"}]'),
+            "milestones item carries unexpected key reviewer": good.replace(
+                '"grant_id": "public-example"',
+                '"grant_id": "public-example", "milestones": [{"id": "a", "label": "A", "reviewer": "x"}]'),
         }
         try:
             for message, html in damage.items():
@@ -235,6 +270,16 @@ class PublicGrantTests(unittest.TestCase):
                                     cwd=root, capture_output=True, text=True, encoding="utf-8", check=False)
             self.assertNotEqual(result.returncode, 0)
             self.assertIn("missing site asset(s): providers.css", result.stdout + result.stderr)
+
+    def test_missing_dashboard_template_stops_the_build(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            build_site(root)
+            (root / "site/dashboard.html").unlink()
+            result = subprocess.run([sys.executable, "-B", "scripts/generate.py", "--today", "2026-12-09"],
+                                    cwd=root, capture_output=True, text=True, encoding="utf-8", check=False)
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn("missing site asset(s): dashboard.html", result.stdout + result.stderr)
 
     def test_verification_update_clears_metadata_from_previous_cycle(self):
         from ai_pass import apply_update

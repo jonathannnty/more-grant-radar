@@ -37,11 +37,18 @@ def fields(record, keys):
 
 
 def public_grant(row):
-    return _nested(row, fields(row, GRANT_FIELDS))
+    """A row for the team page: GRANT_FIELDS, cut requirement and milestone items, and page_flag."""
+    grant = _nested(row, fields(row, GRANT_FIELDS))
+    if isinstance(row.get("page_flag"), dict):
+        grant["page_flag"] = fields(row["page_flag"], ("date", "added_dates", "url"))
+    return grant
 
 
-# The customer-facing finder: its own allow-list. A field added to GRANT_FIELDS for the
-# team page does not reach the finder unless it is also named here.
+# The customer-facing finder: its own allow-list. A finder row carries exactly the fields
+# named here, plus `requirements` (items cut to REQUIREMENT_FIELDS) and `milestones` (items
+# cut to MILESTONE_FIELDS). Nothing else reaches it: not page_flag, and not a field added to
+# GRANT_FIELDS for the team page unless it is also named here. scripts/check_site.py fails
+# the build on any other key.
 FINDER_FIELDS = (
     "grant_id", "name", "funder", "program", "channel", "state", "path", "category",
     "accessible_usd", "pool_usd", "deadline", "cycle_watch", "eligibility",
@@ -64,6 +71,7 @@ TEAM_FORBIDDEN = ("owner", "status", "next_action", "notes", "contact")
 
 
 def _nested(row, grant):
+    """Add the row's requirement and milestone lists, each item cut to its allowed fields."""
     if isinstance(row.get("requirements"), list):
         grant["requirements"] = [
             fields(item, REQUIREMENT_FIELDS) for item in row["requirements"] if isinstance(item, dict)
@@ -72,8 +80,6 @@ def _nested(row, grant):
         grant["milestones"] = [
             fields(item, MILESTONE_FIELDS) for item in row["milestones"] if isinstance(item, dict)
         ]
-    if isinstance(row.get("page_flag"), dict):
-        grant["page_flag"] = fields(row["page_flag"], ("date", "added_dates", "url"))
     return grant
 
 

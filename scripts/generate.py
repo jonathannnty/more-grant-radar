@@ -54,7 +54,8 @@ COLS = [
 DATE_FIELDS = ["deadline", "cycle_watch", "last_verified", "next_check", "found_date",
                "award_date", "outreach_by"]
 DIR_COLS = ["state", "agency", "url", "settlement_url", "notes"]
-# Copied from site/ to docs/assets/ on every build. A missing one stops the build.
+# Copied from site/ to docs/assets/ on every build. A missing one, or a missing
+# site/dashboard.html, stops the build before the finder and the team page are written.
 DASHBOARD_ASSETS = (
     "dashboard.css", "dashboard.mjs", "grant-matching.mjs", "more-logo.avif",
     "providers.css", "provider-icons.svg", "octicons-license.txt", "more-favicon.ico", "more-favicon.png",
@@ -241,6 +242,7 @@ JOBS = [
     ("ai_pass", "AI verification + state sweep · weekly", 8),
     ("winners", "Funded-cohort feed · monthly", 32),
     ("notify", "Email alerts", 2),
+    ("check_site", "Site check before publishing", 2),
 ]
 
 
@@ -428,33 +430,31 @@ def main():
     (docs_dir / ".nojekyll").touch()
     (docs_dir / "index.html").write_text(html, encoding="utf-8")
     print("  + docs/index.html (GitHub Pages)")
-    dashboard_template = ROOT / "site/dashboard.html"
-    if dashboard_template.exists():
-        missing = [name for name in DASHBOARD_ASSETS if not (ROOT / "site" / name).exists()]
-        if missing:
-            raise SystemExit("missing site asset(s): " + ", ".join(missing))
-        template = dashboard_template.read_text(encoding="utf-8")
-        public_site = os.environ.get("RADAR_SITE_URL", "https://jonathannnty.github.io/more-grant-radar/")
-        public_site = escape_html(public_site.rstrip("/") + "/")
-        for audience, title, data in (
-                ("providers", "Grants for healthcare organizations", finder_data(site_rows, today, closed_grants(expired))),
-                ("team", "Grants for More Therapy", team_data(site_rows, today))):
-            directory = docs_dir / audience
-            directory.mkdir(exist_ok=True)
-            dashboard_payload = encode_public_payload(data)
-            omit = "team-only" if audience == "providers" else "provider-only"
-            audience_template = re.sub(rf"^ *<!-- {omit} -->\n.*?^ *<!-- /{omit} -->\n", "", template, flags=re.MULTILINE | re.DOTALL)
-            audience_template = re.sub(r"^ *<!-- /?(?:provider|team)-only -->\n", "", audience_template, flags=re.MULTILINE)
-            page = (audience_template.replace("__DASHBOARD_TITLE__", title)
-                            .replace("__DASHBOARD_AUDIENCE__", audience)
-                            .replace("__RADAR_SITE_URL__", public_site)
-                            .replace("/*__DASHBOARD_DATA__*/", dashboard_payload))
-            (directory / "index.html").write_text(page, encoding="utf-8")
-            print(f"  + docs/{audience}/index.html")
-        asset_dir = docs_dir / "assets"
-        asset_dir.mkdir(exist_ok=True)
-        for filename in DASHBOARD_ASSETS:
-            shutil.copyfile(ROOT / "site" / filename, asset_dir / filename)
+    missing = [name for name in ("dashboard.html",) + DASHBOARD_ASSETS if not (ROOT / "site" / name).exists()]
+    if missing:
+        raise SystemExit("missing site asset(s): " + ", ".join(missing))
+    template = (ROOT / "site/dashboard.html").read_text(encoding="utf-8")
+    public_site = os.environ.get("RADAR_SITE_URL", "https://jonathannnty.github.io/more-grant-radar/")
+    public_site = escape_html(public_site.rstrip("/") + "/")
+    for audience, title, data in (
+            ("providers", "Grants for healthcare organizations", finder_data(site_rows, today, closed_grants(expired))),
+            ("team", "Grants for More Therapy", team_data(site_rows, today))):
+        directory = docs_dir / audience
+        directory.mkdir(exist_ok=True)
+        dashboard_payload = encode_public_payload(data)
+        omit = "team-only" if audience == "providers" else "provider-only"
+        audience_template = re.sub(rf"^ *<!-- {omit} -->\n.*?^ *<!-- /{omit} -->\n", "", template, flags=re.MULTILINE | re.DOTALL)
+        audience_template = re.sub(r"^ *<!-- /?(?:provider|team)-only -->\n", "", audience_template, flags=re.MULTILINE)
+        page = (audience_template.replace("__DASHBOARD_TITLE__", title)
+                        .replace("__DASHBOARD_AUDIENCE__", audience)
+                        .replace("__RADAR_SITE_URL__", public_site)
+                        .replace("/*__DASHBOARD_DATA__*/", dashboard_payload))
+        (directory / "index.html").write_text(page, encoding="utf-8")
+        print(f"  + docs/{audience}/index.html")
+    asset_dir = docs_dir / "assets"
+    asset_dir.mkdir(exist_ok=True)
+    for filename in DASHBOARD_ASSETS:
+        shutil.copyfile(ROOT / "site" / filename, asset_dir / filename)
 
     # Apps Script seed payload
     gs = ROOT / "apps_script" / "setup.gs"
