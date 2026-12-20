@@ -1,4 +1,5 @@
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -72,6 +73,7 @@ class PublicGrantTests(unittest.TestCase):
             result = subprocess.run(
                 [sys.executable, "-B", "scripts/generate.py", "--today", "2026-12-09"],
                 cwd=root, capture_output=True, text=True, encoding="utf-8", check=False,
+                env={**os.environ, "RADAR_SITE_URL": "https://example.org/grant-radar"},
             )
             self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
             for route in ("index.html", "providers/index.html", "team/index.html"):
@@ -82,6 +84,24 @@ class PublicGrantTests(unittest.TestCase):
                     for sentinel in ("private-owner", "private-action", "private-contact", "private-note", "private-feed",
                                      "private-coverage", "private-run-note", "private-run-count"):
                         self.assertNotIn(sentinel, html)
+                if route == "providers/index.html":
+                    self.assertIn('href="../assets/more-favicon.ico"', html)
+                    self.assertIn('href="../assets/more-favicon.png"', html)
+                    self.assertNotIn('href="../team/"', html)
+                    self.assertNotIn('class="stats"', html)
+                    self.assertNotIn('class="section-label"', html)
+                    self.assertIn('property="og:url" content="https://example.org/grant-radar/providers/"', html)
+                    self.assertIn('property="og:image" content="https://example.org/grant-radar/assets/provider-share.png"', html)
+                if route == "team/index.html":
+                    self.assertIn('class="stats"', html)
+                    self.assertNotIn('property="og:image"', html)
+                self.assertNotIn('href="data:image/svg', html)
+            self.assertEqual((root / "docs/assets/more-favicon.png").read_bytes(),
+                             (root / "site/more-favicon.png").read_bytes())
+            self.assertEqual((root / "docs/assets/provider-share.png").read_bytes(),
+                             (root / "site/provider-share.png").read_bytes())
+            self.assertEqual((root / "docs/assets/inter-latin.woff2").read_bytes(),
+                             (root / "site/inter-latin.woff2").read_bytes())
             legacy = (root / "docs/index.html").read_text(encoding="utf-8").split("const RADAR = ", 1)[1]
             payload, _ = json.JSONDecoder().raw_decode(legacy)
             self.assertEqual(payload["leads"][0]["source"], "sam")

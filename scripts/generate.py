@@ -20,9 +20,12 @@ import csv
 import io
 import json
 import math
+import os
+import re
 import shutil
 import sys
 from datetime import date, datetime, timedelta, timezone
+from html import escape as escape_html
 from pathlib import Path
 
 if sys.stdout.encoding and sys.stdout.encoding.lower() not in ("utf-8", "utf8"):
@@ -400,18 +403,26 @@ def main():
     dashboard_template = ROOT / "site/dashboard.html"
     if dashboard_template.exists():
         template = dashboard_template.read_text(encoding="utf-8")
+        public_site = os.environ.get("RADAR_SITE_URL", "https://jonathannnty.github.io/more-grant-radar/")
+        public_site = escape_html(public_site.rstrip("/") + "/")
         for audience, title in (("providers", "Grants for healthcare organizations"), ("team", "Grants for More Therapy")):
             directory = docs_dir / audience
             directory.mkdir(exist_ok=True)
             dashboard_payload = encode_public_payload({"audience": audience, "rows": site_rows, "asOf": today.isoformat()})
-            page = (template.replace("__DASHBOARD_TITLE__", title)
+            omit = "team-only" if audience == "providers" else "provider-only"
+            audience_template = re.sub(rf"^ *<!-- {omit} -->\n.*?^ *<!-- /{omit} -->\n", "", template, flags=re.MULTILINE | re.DOTALL)
+            audience_template = re.sub(r"^ *<!-- /?(?:provider|team)-only -->\n", "", audience_template, flags=re.MULTILINE)
+            page = (audience_template.replace("__DASHBOARD_TITLE__", title)
                             .replace("__DASHBOARD_AUDIENCE__", audience)
+                            .replace("__RADAR_SITE_URL__", public_site)
                             .replace("/*__DASHBOARD_DATA__*/", dashboard_payload))
             (directory / "index.html").write_text(page, encoding="utf-8")
             print(f"  + docs/{audience}/index.html")
         asset_dir = docs_dir / "assets"
         asset_dir.mkdir(exist_ok=True)
-        for filename in ("dashboard.css", "dashboard.mjs", "grant-matching.mjs", "more-logo.avif"):
+        for filename in ("dashboard.css", "dashboard.mjs", "grant-matching.mjs", "more-logo.avif",
+                         "providers.css", "provider-icons.svg", "octicons-license.txt", "more-favicon.ico", "more-favicon.png",
+                         "provider-share.png", "inter-latin.woff2", "inter-license.txt"):
             asset = ROOT / "site" / filename
             if asset.exists():
                 shutil.copyfile(asset, asset_dir / filename)

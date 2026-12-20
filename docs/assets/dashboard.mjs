@@ -22,6 +22,65 @@ const dateFormat = new Intl.DateTimeFormat("en-US", { dateStyle: "medium", timeZ
 const shortDateFormat = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
 const currency = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 });
 
+const providerTitles = {
+  "ct-dmhas-recovery-centers-2027": "Recovery Community Centers",
+  "sd-dss-rfp21517-justice-impacted-fy27": "Treatment and Recovery for Justice-Impacted Individuals",
+  "sd-dss-rfp21518-treatment-recovery-continuum-fy27": "Treatment and Recovery Continuum of Care",
+  "wi-dhs-reentry-navigation-tac-fy27": "Reentry Navigation and Training Assistance Center",
+  "nccih-mind-body-ewb-par-25-449": "Mind and Body Interventions for Emotional Well-Being",
+  "heal-translation-rfa-da-27-016": "Translating Addiction Research into Practice",
+  "nih-heal-impowr-rm1": "Research Centers for Chronic Pain and Opioid Use Disorder",
+  "nih-heal-impowr-beacon": "IMPOWR BEACON Coordination Center",
+  "nida-sud-interventions-par-25-446": "Preventing and Treating Substance Use Disorders and Overdose",
+  "pcori-substance-use": "Addressing Substance Use",
+  "tx-oafc-cjs-2026": "Criminal Justice Opioid Abatement Grants",
+  "tx-oafc-core-2026f": "Texas CORE Grants",
+  "va-oaa-fy28": "Virginia Opioid Abatement Grants for Local Governments",
+  "allegheny-osf-2026": "Allegheny County Opioid Settlement Grants",
+  "ca-hcai-wet-obj1": "California Behavioral Health Workforce Training",
+  "hrsa-rcorp-csd-fy27": "Rural Opioid Response: Community Systems Development",
+  "hrsa-rcorp-overdose-response-fy27": "Rural Opioid Response: Overdose Response",
+  "hrsa-rcorp-fy27": "Rural Opioid Response: Overdose Response Forecast",
+  "hrsa-rcorp-cabh-fy27": "Rural Opioid Response: Child and Adolescent Behavioral Health",
+  "nida-pilot-feasibility-r34-par-28-093": "Pilot Studies for Substance Use and HIV Prevention Trials",
+  "al-admh-rfp-2027-09-adolescent-tx": "Region 4 Adolescent Early Intervention and Outpatient Treatment",
+  "la-ebr-baton-rouge-opioid-abatement-nofa-watch": "Baton Rouge and East Baton Rouge Opioid Abatement",
+  "ok-oag-opioid-abatement-government-2027": "Oklahoma Opioid Abatement Grants for Local Government",
+};
+
+const mechanismCode = /\b[RUKPTF]\d{2}(?:\/[RUKPTF]\d{2})*\b/g;
+const noticeCode = /\b(?:RFA-[A-Z]{2,6}-\d{2}-\d{3}|(?:PAR|PA|SM|TI|SP|HRSA)-\d{2}-\d{3}|RFP[ -]\d{4}-\d{2}|RFP DMHAS-OSU-RECOVERY CENTERS-\d{4})\b/g;
+
+function providerFullTitle(name) {
+  return name.replace(/\s*\(([^()]*)\)/g, (group, content) => {
+    if (!content.match(noticeCode) && !content.match(mechanismCode)) return group;
+    const descriptor = content.replace(noticeCode, "").replace(mechanismCode, "")
+      .replace(/\b(?:clinical trial(?: optional|required| not allowed)?|forecast)\b/gi, "").replace(/^[\s,;]+|[\s,;]+$/g, "");
+    return descriptor ? ` (${descriptor})` : "";
+  }).replace(noticeCode, "").replace(mechanismCode, "").replace(/\s{2,}/g, " ").trim()
+    .replace(/\s*—\s*/g, ": ");
+}
+
+export function providerGrantDetails({ name, program = "" }) {
+  return {
+    fullTitle: providerFullTitle(name),
+    mechanism: (name.match(mechanismCode) || program?.match(mechanismCode))?.[0] || program,
+    notice: (name.match(noticeCode) || program?.match(noticeCode))?.[0] || "",
+  };
+}
+
+export function providerGrantTitle(grant) {
+  const { grant_id: id, name } = grant;
+  if (Object.hasOwn(providerTitles, id)) return providerTitles[id];
+  return providerFullTitle(name.replace(/\s+(?:[—–-]\s+)?(?:next (?:cycle|round)\b|cycle\s+\d|FY\d{2,4}\b|\d{4}\s+launch\b).*$/i, "")
+    .replace(/\s*\((?:rolling|next (?:cycle|round)|not yet announced|unverified|FY\d{2,4})[^()]*\)\s*$/i, "")
+    .replace(/\s+Funding (?:Opportunity|Application)\s*$/i, ""));
+}
+
+function providerIcon(name) {
+  return `<svg class="octicon" aria-hidden="true" focusable="false"><use href="../assets/provider-icons.svg#${name}"></use></svg>`;
+}
+
 function dashboardFilters(values) {
   const state = String(values.state || "").toUpperCase();
   return {
@@ -115,14 +174,6 @@ function hasTiming(item, filter, now) {
   return item.timing === filter;
 }
 
-function fact(label, value) {
-  return value ? `<div><dt>${label}</dt><dd>${escape(value)}</dd></div>` : "";
-}
-
-function section(label, value) {
-  return value ? `<div><h4>${label}</h4><p>${escape(value)}</p></div>` : "";
-}
-
 function areaName(area) {
   return area.split(":")[1].split("-").map(part => part[0].toUpperCase() + part.slice(1)).join(" ");
 }
@@ -131,13 +182,22 @@ function initDashboard() {
   const get = id => document.getElementById(id);
   const { audience, rows, asOf } = JSON.parse(get("grants").textContent);
   const providers = audience === "providers";
+  const grantTitle = providers ? providerGrantTitle : row => row.name;
+  const text = providers ? value => escape(String(value ?? "").replace(/\s*—\s*/g, ", ")) : escape;
+  const fact = (label, value) => value ? `<div><dt>${label}</dt><dd>${text(value)}</dd></div>` : "";
+  const section = (label, value) => value ? `<div><h4>${label}</h4><p>${text(value)}</p></div>` : "";
   const form = get("filters");
   const list = get("grant-list");
   const detail = get("grant-details");
+  const headerSize = providers ? new ResizeObserver(([entry]) => {
+    detail.style.setProperty("--detail-header-height", `${entry.target.offsetHeight}px`);
+  }) : null;
   const completed = new Map();
   const confirmed = new Map();
   let filters = readDashboardURL(new URL(location.href));
   let announcement;
+  let renderedGrantId;
+  const splitView = matchMedia("(min-width: 54.1rem)");
 
   const option = (label, value) => new Option(label, value);
   const setOptions = (id, options) => get(id).append(...options.map(([label, value]) => option(label, value)));
@@ -147,7 +207,7 @@ function initDashboard() {
     ? "Find funding for MORE clinician training based on where your organization serves and who can apply."
     : "Find grants More Therapy LLC can pursue directly and see what needs to happen before the deadline.";
   get("updated").textContent = `Radar updated ${dateLabel(asOf)}`;
-  document.querySelector(`[data-nav="${audience}"]`).setAttribute("aria-current", "page");
+  document.querySelector(`[data-nav="${audience}"]`)?.setAttribute("aria-current", "page");
 
   function syncArea() {
     const available = [...new Set(rows.flatMap(row => row.service_areas || []))]
@@ -179,20 +239,26 @@ function initDashboard() {
   }
 
   function renderDetail(item) {
+    headerSize?.disconnect();
     if (!item) {
+      renderedGrantId = undefined;
       detail.innerHTML = '<div class="empty"><h3>Select an opportunity</h3><p>Review eligibility, deadlines, and the funder’s application requirements.</p></div>';
       return;
     }
     const { row, fit, timing, reasons, nextAction, finalDeadline } = item;
+    const title = grantTitle(row);
+    const funder = `${text(row.funder)} · ${text(row.service_area_label || stateName(row.state))}`;
     const notice = httpURL(row.nofo_url) || httpURL(row.source_url);
     const portal = httpURL(row.portal) || httpURL(row.portal?.match(/https?:\/\/[^\s),;]+/)?.[0]);
     const kit = httpURL(row.kit_url);
     const deadline = actionLabel(finalDeadline);
     const stepDate = actionLabel(nextAction);
+    const badges = `${badge(timing)}${(timing === "open" || fit === "outside") ? badge(fit, fits) : ""}`;
+    const headerTitle = `<h3 tabindex="-1" id="detail-title">${text(title)}</h3><p class="grant-funder">${funder}</p>`;
     const checkGroup = (legend, items, type, values) => items.length
       ? `<fieldset><legend>${legend}</legend>${items.map(entry => `<label class="check-label">
           <input type="checkbox" data-check="${escape(entry.id)}" data-type="${type}" ${values.includes(entry.id) ? "checked" : ""}>
-          <span>${escape(entry.label)}${type === "step" && actionLabel(entry) ? " · " + escape(actionLabel(entry)) : ""}</span></label>`).join("")}</fieldset>`
+          <span>${text(entry.label)}${type === "step" && actionLabel(entry) ? " · " + text(actionLabel(entry)) : ""}</span></label>`).join("")}</fieldset>`
       : "";
     const checks = checkGroup("I have completed these prerequisites", (row.milestones || []).filter(entry => entry.required), "step", completed.get(row.grant_id) || [])
       + checkGroup("My organization meets these requirements", row.requirements || [], "requirement", confirmed.get(row.grant_id) || []);
@@ -202,36 +268,64 @@ function initDashboard() {
       fact("Required attachments", row.attachments), fact("Scoring criteria", row.scoring_map),
     ].join("");
 
+    const prerequisite = Boolean(nextAction?.required);
+    const stepSource = httpURL(nextAction?.source_url);
+    const applicationLink = portal || notice;
+    const canApply = timing === "open" || timing === "confirm";
+    const primaryLink = canApply && prerequisite ? stepSource || notice || applicationLink : canApply ? applicationLink : notice || applicationLink;
+    const primaryLabel = canApply && prerequisite ? nextAction.label : canApply ? "View application" : "View funder’s notice";
+    const timingLabel = timing === "announced" ? "Opens" : timing === "closed" ? "Was due" : prerequisite ? "Due" : "Deadline";
+    const providerHeader = providers ? `
+      ${headerTitle}
+      <div class="detail-top">${badges}</div>
+      ${stepDate ? `<p class="detail-deadline">${timingLabel} · <time datetime="${escape(nextAction.due_at || nextAction.date)}">${text(stepDate)}</time></p>` : ""}
+      <div class="header-actions">
+        ${primaryLink ? `<a class="button primary" href="${escape(primaryLink)}">${text(primaryLabel)}</a>` : ""}
+        <button type="button" class="button copy-grant" data-copy-link aria-label="Copy grant link" title="Copy grant link">${providerIcon("link")}</button>
+        <span class="copy-feedback" role="status"></span>
+      </div>` : `<div class="detail-top">${badges}</div>${headerTitle}`;
+    const { fullTitle, mechanism, notice: noticeCode } = providers ? providerGrantDetails(row) : {};
+    const fullTitleBlock = providers ? `<div class="official-title">
+      <h4>Full grant title</h4><p>${text(fullTitle)}</p>
+      <dl class="grant-identifiers">
+        ${fact("Funder", row.funder)}${fact("Funding mechanism", mechanism)}${fact("Notice number", noticeCode)}
+      </dl></div>` : "";
+    const fundingFacts = [
+      !providers || nextAction?.id !== "final" ? fact("Final deadline", deadline) : "",
+      fact("Award or accessible funding", typeof row.accessible_usd === "number" ? currency.format(row.accessible_usd) : ""),
+      fact("Total funding pool", typeof row.pool_usd === "number" ? currency.format(row.pool_usd) : ""),
+    ].join("");
+
     detail.innerHTML = `<div class="detail-head">
-      <button type="button" class="text-button back-results" data-back-results>← Back to results</button>
-      <div class="detail-top">${badge(timing)}${(timing === "open" || fit === "outside") ? badge(fit, fits) : ""}</div>
-      <h3 tabindex="-1" id="detail-title">${escape(row.name)}</h3>
-      <p class="grant-funder">${escape(row.funder)} · ${escape(row.service_area_label || stateName(row.state))}</p>
+      <button type="button" class="text-button back-results" data-back-results>${providers ? providerIcon("arrow-left") : "←"} Back to results</button>
+      ${providerHeader}
     </div>
     <div class="detail-body">
-      ${nextAction ? `<div class="next-step"><h4>${timing === "closed" ? "Last required action" : "Next required action"}</h4>
+      ${!providers && nextAction ? `<div class="next-step"><h4>${timing === "closed" ? "Last required action" : "Next required action"}</h4>
         <p>${escape(nextAction.label || "Confirm with the funder")}</p><p>${escape(stepDate)}</p>
-        ${httpURL(nextAction.source_url) ? `<a href="${escape(httpURL(nextAction.source_url))}">View requirement</a>` : ""}</div>` : ""}
-      <dl class="detail-facts">
-        ${fact("Final deadline", deadline)}
-        ${fact("Award or accessible funding", typeof row.accessible_usd === "number" ? currency.format(row.accessible_usd) : "")}
-        ${fact("Total funding pool", typeof row.pool_usd === "number" ? currency.format(row.pool_usd) : "")}
-      </dl>
+        ${stepSource ? `<a href="${escape(stepSource)}">View requirement</a>` : ""}</div>` : ""}
+      ${fundingFacts ? `<dl class="detail-facts">${fundingFacts}</dl>` : ""}
+      ${fullTitleBlock}
       ${section("How MORE fits", row.heart)}
-      ${reasons.length ? `<div><h4>What to confirm</h4><ul>${[...new Set(reasons)].map(reason => "<li>" + escape(reason) + "</li>").join("")}</ul></div>` : ""}
+      ${reasons.length ? `<div><h4>What to confirm</h4><ul>${[...new Set(reasons)].map(reason => "<li>" + text(reason) + "</li>").join("")}</ul></div>` : ""}
       ${checks}
       ${details ? `<details><summary>Application requirements</summary><dl class="detail-facts">${details}</dl></details>` : ""}
       ${!providers ? section("Registration lead time", row.reg_alert) : ""}
       <div class="detail-actions">
-        ${notice ? `<a class="button primary" href="${escape(notice)}">Funder’s notice</a>` : ""}
-        ${portal && portal !== notice ? `<a class="button" href="${escape(portal)}">Application portal</a>` : ""}
+        ${notice && (!providers || notice !== primaryLink) ? `<a class="button${providers ? "" : " primary"}" href="${escape(notice)}">Funder’s notice</a>` : ""}
+        ${portal && portal !== notice && (!providers || portal !== primaryLink) ? `<a class="button" href="${escape(portal)}">Application portal</a>` : ""}
         ${providers ? (kit
           ? `<a class="button" href="${escape(kit)}">Get the Grant Kit</a>`
           : '<a class="button" href="https://moretherapy.com/contact">Ask about a Grant Kit</a>') : ""}
-        <button type="button" class="button" data-copy-link>Copy grant link</button>
+        ${providers ? "" : '<button type="button" class="button" data-copy-link>Copy grant link</button>'}
       </div>
       ${row.last_verified ? `<p class="verification">Source checked ${escape(dateLabel(row.last_verified))}</p>` : ""}
     </div>`;
+    if (providers && renderedGrantId !== row.grant_id) {
+      detail.scrollTop = 0;
+      renderedGrantId = row.grant_id;
+    }
+    headerSize?.observe(detail.querySelector(".detail-head"));
   }
 
   function render() {
@@ -245,7 +339,7 @@ function initDashboard() {
       }),
     }));
     const candidates = evaluated.filter(item => item.fit !== "outside")
-      .filter(({ row }) => !query || [row.name, row.funder, row.category, row.heart, row.state, row.service_area_label]
+      .filter(({ row }) => !query || [row.name, grantTitle(row), row.funder, row.category, row.heart, row.state, row.service_area_label]
         .filter(Boolean).join(" ").toLowerCase().includes(query));
     const visible = candidates.filter(item => hasTiming(item, view, now));
     visible.sort((a, b) => (a.fit !== "strong") - (b.fit !== "strong") || timeRank[a.timing] - timeRank[b.timing]
@@ -253,26 +347,34 @@ function initDashboard() {
 
     const chosen = filters.grantId
       ? evaluated.find(item => item.row.grant_id === filters.grantId && (providers || item.fit !== "outside"))
-      : (matchMedia("(min-width: 54.1rem)").matches ? visible[0] : null);
-    list.innerHTML = visible.map(({ row, timing, fit, nextAction }) =>
-      `<li><a class="grant-link" href="${escape(currentURL(row.grant_id).href)}" data-grant="${escape(row.grant_id)}"
+      : (splitView.matches ? visible[0] : null);
+    list.innerHTML = visible.map(({ row, timing, fit, nextAction }) => {
+      const date = dateLabel(nextAction?.date || nextAction?.due_at?.slice(0, 10), shortDateFormat);
+      const due = timing === "announced" ? "Opens" : nextAction?.required ? "Prerequisite due" : "Deadline";
+      const funder = providers
+        ? `<span>${text(row.funder.replace(/\s+\(with [^()]+\)$/, ""))}</span><span>${text(row.state === "US" ? "Nationwide" : row.state || stateName(row.state))}</span>`
+        : `${text(row.funder)} · ${text(row.service_area_label || stateName(row.state))}`;
+      const deadline = date ? `<span class="grant-date">${providers ? due : text(nextAction.label)} · ${date}</span>` : "";
+      return `<li><a class="grant-link" href="${escape(currentURL(row.grant_id).href)}" data-grant="${escape(row.grant_id)}"
         ${chosen?.row === row ? 'aria-current="true"' : ""}>
-        <span><span class="grant-name">${escape(row.name)}</span>
-        <span class="grant-funder">${escape(row.funder)} · ${escape(row.service_area_label || stateName(row.state))}</span>
-        <span class="list-meta">${badge(timing)}${fit === "strong" ? badge(fit, fits) : ""}
-        ${nextAction?.date ? `<span class="grant-date">${escape(nextAction.label)} · ${escape(dateLabel(nextAction.date, shortDateFormat))}</span>` : ""}</span></span>
-        <span class="arrow" aria-hidden="true">›</span></a></li>`).join("");
+        <span><span class="grant-name">${text(grantTitle(row))}</span>
+        <span class="grant-funder">${funder}</span>
+        <span class="list-meta">${badge(timing)}${fit === "strong" ? badge(fit, fits) : ""}${providers ? "" : deadline}</span>
+        ${providers ? deadline : ""}</span>
+        ${providers ? "" : '<span class="arrow" aria-hidden="true">›</span>'}</a></li>`;
+    }).join("");
     get("empty").hidden = Boolean(visible.length);
     clearTimeout(announcement);
     announcement = setTimeout(() => {
       get("result-count").textContent = `${visible.length} ${visible.length === 1 ? "result" : "results"}`;
     }, 150);
-    const hasProfile = !providers || (filters.state && filters.organizationType);
-    get("stat-count").textContent = candidates.filter(item => item.timing !== "closed").length;
-    get("stat-strong").textContent = hasProfile ? candidates.filter(item => item.fit === "strong").length : "–";
-    get("stat-soon").textContent = candidates.filter(item => isSoon(item, now)).length;
-    get("stat-scope").textContent = filters.state ? "Matching current filters" : "Across the Radar";
-    get("stat-fit-note").textContent = hasProfile ? "Verified fit and open timing" : "Choose a state and organization type";
+    if (!providers) {
+      get("stat-count").textContent = candidates.filter(item => item.timing !== "closed").length;
+      get("stat-strong").textContent = candidates.filter(item => item.fit === "strong").length;
+      get("stat-soon").textContent = candidates.filter(item => isSoon(item, now)).length;
+      get("stat-scope").textContent = "Across the Radar";
+      get("stat-fit-note").textContent = "Verified fit and open timing";
+    }
     renderDetail(chosen);
   }
 
@@ -286,7 +388,7 @@ function initDashboard() {
   form.addEventListener("submit", event => event.preventDefault());
   form.addEventListener("change", changeFilters);
   get("search").addEventListener("input", changeFilters);
-  get("reset").addEventListener("click", () => {
+  get(providers ? "clear-filters" : "reset").addEventListener("click", () => {
     form.reset();
     changeFilters();
     get("search").focus();
@@ -298,7 +400,12 @@ function initDashboard() {
     filters.grantId = link.dataset.grant;
     history.pushState(null, "", currentURL());
     render();
-    get("detail-title")?.focus();
+    if (providers && !splitView.matches) {
+      detail.scrollIntoView({ block: "start" });
+      get("detail-title")?.focus({ preventScroll: true });
+    } else {
+      get("detail-title")?.focus();
+    }
   });
   detail.addEventListener("change", event => {
     const { check, type } = event.target.dataset;
@@ -326,7 +433,9 @@ function initDashboard() {
     const url = currentURL(selected).href;
     try {
       await navigator.clipboard.writeText(url);
-      button.textContent = "Copied";
+      const feedback = detail.querySelector(".copy-feedback");
+      if (feedback) feedback.textContent = "Link copied";
+      else button.textContent = "Copied";
     } catch {
       const field = document.createElement("input");
       field.type = "url";
@@ -341,8 +450,9 @@ function initDashboard() {
   applyURL();
   render();
   // Shared grant links should land on the detail, including on narrow screens.
-  if (filters.grantId && !matchMedia("(min-width: 54.1rem)").matches) {
-    get("detail-title")?.scrollIntoView();
+  if (filters.grantId && !splitView.matches) {
+    if (providers && get("detail-title")) detail.scrollIntoView({ block: "start" });
+    else get("detail-title")?.scrollIntoView();
   }
 }
 

@@ -5,6 +5,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Grants for healthcare organizations | MORE Grant Radar</title>
   <link rel="stylesheet" href="../assets/dashboard.css">
+  <meta name="description" content="Find grants that can fund MORE clinician training for healthcare organizations.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="MORE Grant Radar">
+  <meta property="og:description" content="Find grants that can fund MORE clinician training for healthcare organizations.">
+  <meta property="og:url" content="https://jonathannnty.github.io/more-grant-radar/providers/">
+  <meta property="og:image" content="https://jonathannnty.github.io/more-grant-radar/assets/provider-share.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="MORE Therapy logo, Grant Radar, Funding for MORE clinician training">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="../assets/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/providers.css">
+  <link rel="icon" type="image/x-icon" href="../assets/more-favicon.ico">
+  <link rel="icon" type="image/png" sizes="381x381" href="../assets/more-favicon.png">
   <script type="module" src="../assets/dashboard.mjs"></script>
 </head>
 <body>
@@ -14,41 +29,34 @@
       <a class="brand" href="https://moretherapy.com/">
         <img src="../assets/more-logo.avif" alt="MORE Therapy" width="140" height="48">
       </a>
-      <nav aria-label="Grant Radar">
-        <a href="../providers/" data-nav="providers">For providers</a>
-        <a href="../team/" data-nav="team">For MORE Therapy</a>
-      </nav>
-      <a class="header-link" href="https://moretherapy.com/">MORE Therapy <span aria-hidden="true">↗</span></a>
+      <span class="page-name">Grant Radar</span>
+      <a class="header-link" href="https://moretherapy.com/">moretherapy.com <svg class="octicon" aria-hidden="true" focusable="false"><use href="../assets/provider-icons.svg#link-external"></use></svg></a>
     </div>
   </header>
   <main class="shell" id="content" tabindex="-1">
     <section class="intro">
       <div class="intro-copy">
-        <p class="section-label">Grant Radar</p>
         <h1>Grants for healthcare organizations</h1>
         <p id="intro-description"></p>
       </div>
       <div class="intro-update" id="updated"></div>
     </section>
-    <dl class="stats" aria-label="Opportunities at a glance">
-      <div><dt>Opportunities</dt><dd id="stat-count">–</dd><span id="stat-scope">Across the Radar</span></div>
-      <div><dt>Strong matches</dt><dd id="stat-strong">–</dd><span id="stat-fit-note">Select a state and organization type</span></div>
-      <div><dt>Action due within 30 days</dt><dd id="stat-soon">–</dd><span>Based on the next required step</span></div>
-    </dl>
     <section class="results-section" aria-labelledby="results-heading">
       <div class="section-heading">
         <h2 id="results-heading">Funding opportunities</h2>
-        <button class="text-button" id="reset" type="button">Clear filters</button>
       </div>
       <form class="filters" id="filters" role="search">
         <label class="field field-search">Search grants
+          <span class="search-control">
+            <svg class="octicon search-icon" aria-hidden="true" focusable="false"><use href="../assets/provider-icons.svg#search"></use></svg>
           <input id="search" type="search" placeholder="Grant name, funder or topic">
+          </span>
         </label>
         <label class="field provider-field">State
           <select id="state"><option value="">All states</option></select>
         </label>
         <label class="field provider-field">Organization type
-          <select id="organization"><option value="">All organization types</option></select>
+          <select id="organization"><option value="">All types</option></select>
         </label>
         <label class="field provider-field" id="area-field" hidden>Service area
           <select id="area"><option value="">Choose an area</option></select>
@@ -63,6 +71,7 @@
             <option value="closed">Closed or prerequisite passed</option>
           </select>
         </label>
+        <button class="button clear-filters" id="clear-filters" type="button">Clear filters</button>
       </form>
       <div class="dashboard-grid">
         <section class="result-panel" aria-labelledby="list-heading">
