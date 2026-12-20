@@ -20,8 +20,12 @@ import csv
 import io
 import json
 import math
+import os
+import re
+import shutil
 import sys
 from datetime import date, datetime, timedelta, timezone
+from html import escape as escape_html
 from pathlib import Path
 
 if sys.stdout.encoding and sys.stdout.encoding.lower() not in ("utf-8", "utf8"):
@@ -29,6 +33,8 @@ if sys.stdout.encoding and sys.stdout.encoding.lower() not in ("utf-8", "utf8"):
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import accelerators  # noqa: E402  (feature 3c/4a/4b: eligibility, reg alerts, fit drafts, checklist)
+
+from public_grants import COVERAGE_FIELDS, LEAD_FIELDS, encode_public_payload, fields, public_grant, public_health
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -171,7 +177,7 @@ def write_ics(row, out_dir):
     ics = "\r\n".join(["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//MORE Grant Radar//EN"]
                       + vevent(row, d, title, kind)
                       + ["END:VCALENDAR", ""])
-    (out_dir / f"{row['grant_id']}.ics").write_text(ics, encoding="utf-8")
+    (out_dir / f"{row['grant_id']}.ics").write_text(ics, encoding="utf-8", newline="")
 
 
 def write_combined_ics(rows, out_path):
@@ -196,17 +202,8 @@ def write_combined_ics(rows, out_path):
             body += vevent(r, r["cycle_watch"].replace("-", ""), f"[Grant Radar] {r['name']} — cycle watch", "watch")
             n += 1
     body += ["END:VCALENDAR", ""]
-    out_path.write_text("\r\n".join(body), encoding="utf-8")
+    out_path.write_text("\r\n".join(body), encoding="utf-8", newline="")
     return n
-
-
-def load_team(path):
-    """Optional data/team.csv (exported from the Sheet's Team tab) overlays
-    status/owner/next_action onto the site. Humans own that data; we only read it."""
-    if not path.exists():
-        return {}
-    with path.open(encoding="utf-8-sig", newline="") as f:
-        return {r["grant_id"].strip(): r for r in csv.DictReader(f) if r.get("grant_id")}
 
 
 def read_json(path, default):
@@ -354,16 +351,15 @@ def main():
     n_feed = write_combined_ics(active, docs_dir / "deadlines.ics")
     print(f"  ✓ docs/deadlines.ics — subscribable feed, {n_feed} event(s)")
 
-    # Site — template + payload (+ optional Team overlay for status/owner + v2 accelerators)
-    team = load_team(ROOT / "data" / "team.csv")
+    # Public site. Team assignments stay in the Team Sheet.
     profile_file = ROOT / "data" / "profile.json"
     profile = json.loads(profile_file.read_text(encoding="utf-8")) if profile_file.exists() else {"gates": {}}
     site_rows = []
     for r in active:
-        t = team.get(r["grant_id"], {})
         try:
             elig_label, elig_note = accelerators.eligibility_label(r, profile)
             extras = {"elig_label": elig_label, "elig_note": elig_note,
+                      "team_fit": accelerators.direct_application_fit(r, profile),
                       "reg_alert": "" if r.get("subcontract_path") else accelerators.reg_alert(r, today),
                       "fit_draft": accelerators.fit_draft(r),
                       "checklist": accelerators.checklist(r, today)}
@@ -372,8 +368,7 @@ def main():
             skipped.append(r["grant_id"] + " (partial)")
             extras = {"elig_label": "Verify eligibility", "elig_note": "", "reg_alert": "",
                       "fit_draft": "", "checklist": []}
-        site_rows.append({**r, "status": t.get("status") or "New", "owner": t.get("owner") or "",
-                          "next_action": t.get("next_action") or "", **extras})
+        site_rows.append({**r, **extras})
     stamp = datetime.now().strftime("%Y-%m-%d %H:%M")
     try:
         import runlog
@@ -382,7 +377,7 @@ def main():
                       skipped=len(skipped))
     except Exception:
         pass
-    health = build_health(today)
+    health = [public_health(record) for record in build_health(today)]
     flags = read_json(ROOT / "data" / "row_flags.json", {})
     for r in site_rows:
         if r["grant_id"] in flags:
@@ -393,27 +388,44 @@ def main():
     closed_recent = sum(1 for l in leads_doc.get("leads", []) if l.get("status") == "expired")
     for c in coverage:
         c["stamp"] = coverage_stamp(c, health, c.get("stamp", ""))
-    payload = "const RADAR = " + json.dumps(
+    site_rows = [public_grant(row) for row in site_rows]
+    payload = "const RADAR = " + encode_public_payload(
         {"today": today.isoformat(),
          "built_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
-         "rows": site_rows, "coverage": coverage, "health": health,
-         "leads": site_leads, "leads_closed": closed_recent},
-        ensure_ascii=False) + ";"
+         "rows": site_rows, "coverage": [fields(channel, COVERAGE_FIELDS) for channel in coverage], "health": health,
+         "leads": [fields(lead, LEAD_FIELDS) for lead in site_leads], "leads_closed": closed_recent}) + ";"
     print(f"  ✓ payload: {len(site_leads)} open leads · health for {len(health)} jobs")
-    # Optional live feed URL (Apps Script Web App /exec) — one line in data/feed_url.txt.
-    feed_file = ROOT / "data" / "feed_url.txt"
-    feed_url = feed_file.read_text(encoding="utf-8").strip() if feed_file.exists() else ""
-    html = (ROOT / "site" / "template.html").read_text(encoding="utf-8")
-    html = (html.replace("/*__RADAR_DATA__*/", payload)
-                .replace("__BUILD_STAMP__", stamp)
-                .replace("__TEAM_FEED_URL__", feed_url))
-    if feed_url:
-        print(f"  ✓ live feed wired: {feed_url}")
-    docs = ROOT / "docs"
-    docs.mkdir(exist_ok=True)
-    (docs / ".nojekyll").touch()
-    (docs / "index.html").write_text(html, encoding="utf-8")
-    print("  ✓ docs/index.html (GitHub Pages)")
+    html = (ROOT / "site/template.html").read_text(encoding="utf-8")
+    html = html.replace("/*__RADAR_DATA__*/", payload).replace("__BUILD_STAMP__", stamp)
+    (docs_dir / ".nojekyll").touch()
+    (docs_dir / "index.html").write_text(html, encoding="utf-8")
+    print("  + docs/index.html (GitHub Pages)")
+    dashboard_template = ROOT / "site/dashboard.html"
+    if dashboard_template.exists():
+        template = dashboard_template.read_text(encoding="utf-8")
+        public_site = os.environ.get("RADAR_SITE_URL", "https://jonathannnty.github.io/more-grant-radar/")
+        public_site = escape_html(public_site.rstrip("/") + "/")
+        for audience, title in (("providers", "Grants for healthcare organizations"), ("team", "Grants for More Therapy")):
+            directory = docs_dir / audience
+            directory.mkdir(exist_ok=True)
+            dashboard_payload = encode_public_payload({"audience": audience, "rows": site_rows, "asOf": today.isoformat()})
+            omit = "team-only" if audience == "providers" else "provider-only"
+            audience_template = re.sub(rf"^ *<!-- {omit} -->\n.*?^ *<!-- /{omit} -->\n", "", template, flags=re.MULTILINE | re.DOTALL)
+            audience_template = re.sub(r"^ *<!-- /?(?:provider|team)-only -->\n", "", audience_template, flags=re.MULTILINE)
+            page = (audience_template.replace("__DASHBOARD_TITLE__", title)
+                            .replace("__DASHBOARD_AUDIENCE__", audience)
+                            .replace("__RADAR_SITE_URL__", public_site)
+                            .replace("/*__DASHBOARD_DATA__*/", dashboard_payload))
+            (directory / "index.html").write_text(page, encoding="utf-8")
+            print(f"  + docs/{audience}/index.html")
+        asset_dir = docs_dir / "assets"
+        asset_dir.mkdir(exist_ok=True)
+        for filename in ("dashboard.css", "dashboard.mjs", "grant-matching.mjs", "more-logo.avif",
+                         "providers.css", "provider-icons.svg", "octicons-license.txt", "more-favicon.ico", "more-favicon.png",
+                         "provider-share.png", "inter-latin.woff2", "inter-license.txt"):
+            asset = ROOT / "site" / filename
+            if asset.exists():
+                shutil.copyfile(asset, asset_dir / filename)
 
     # Apps Script seed payload
     gs = ROOT / "apps_script" / "setup.gs"

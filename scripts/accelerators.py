@@ -82,6 +82,31 @@ def reg_alert(r, today):
     return None
 
 
+def direct_application_fit(row, profile):
+    """Return only the public result of checking More Therapy's profile."""
+    if row.get("path") not in ("Direct", "Direct/Sub") or row.get("subcontract_path"):
+        return "outside"
+    if row.get("forprofit_direct") == "N":
+        return "outside"
+    label, note = eligibility_label(row, profile)
+    if "[NOT met]" in note:
+        return "outside"
+    areas = row.get("service_areas") or []
+    registrations = profile.get("registrations", {})
+    accounts = (row.get("accounts_needed") or "").lower()
+    required = [
+        key for key, terms in (
+            ("sam_uei", ("sam.gov", "uei", "grants.gov")),
+            ("era_commons", ("era commons",)),
+            ("sba_registry", ("sba",)),
+        ) if any(term in accounts for term in terms)
+    ]
+    if (label == "Direct-eligible" and "US" in areas and "for-profit" in (row.get("applicant_types") or [])
+            and all(registrations.get(key) is True for key in required)):
+        return "strong"
+    return "confirm"
+
+
 def fit_draft(r):
     """A tailored first-draft evidence/EBP paragraph the writer edits, not starts blank."""
     funder = r.get("funder") or "the funder"
