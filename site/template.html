@@ -6,7 +6,7 @@
 <meta name="description" content="MORE Grant Radar — every funding route for MORE clinician training, ranked by likelihood × dollars, with direct links to each NOFO.">
 <meta name="robots" content="noindex, nofollow">
 <title>MORE Grant Radar</title>
-<link rel="icon" type="image/png" href="assets/more-favicon.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='none' stroke='%233355cc' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='6.5' fill='none' stroke='%233355cc' stroke-width='2' opacity='.45'/%3E%3Ccircle cx='21.5' cy='11' r='3.2' fill='%23c03b34'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -517,6 +517,8 @@
 
   <nav class="filters" id="filters" aria-label="Filters">
     <select id="fPath" aria-label="Filter by path"><option value="">All paths</option><option>Direct</option><option>Line-item</option><option>Sub</option><option>Grant</option></select>
+    <select id="fStatus" aria-label="Filter by status"><option value="">All statuses</option></select>
+    <select id="fOwner" aria-label="Filter by owner"><option value="">All owners</option></select>
     <input id="fSearch" type="search" placeholder="Search name, funder, state…" aria-label="Search opportunities">
   </nav>
 
@@ -560,6 +562,9 @@
 <script>
 /*__RADAR_DATA__*/
 
+// Live status/owner feed (Apps Script Web App doGet). Empty = use the build-time
+// values baked in below. When set, the site reflects Team-tab edits within seconds.
+const TEAM_FEED_URL = "__TEAM_FEED_URL__";
 
 (async function () {
   'use strict';
@@ -569,6 +574,18 @@
 
   const TODAY = new Date(RADAR.today + 'T12:00:00');
   const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+
+  // Canonical filter lists — mirror the Team-tab dropdowns so every choice shows,
+  // even with no grant currently on it. (Keep in sync with OWNER_LIST/STATUS_LIST
+  // in apps_script/setup.gs.) Any value present in the data but not listed is appended.
+  const OWNER_LIST = ['Jon', 'Asha', 'Dr. Garland', 'Rhea'];
+  const STATUS_LIST = ['New', 'Reviewing', 'Pursuing-Direct', 'Pursuing-Sub', 'Submitted', 'Won', 'Lost', 'Passed'];
+  const unionKeep = (canon, present) => { const l = canon.slice(); present.forEach(x => { if (x && !l.includes(x)) l.push(x); }); return l; };
+  const ownerOptions = () => '<option value="">All owners</option>' +
+    unionKeep(OWNER_LIST, RADAR.rows.map(r => r.owner)).map(o => '<option>' + esc(o) + '</option>').join('') +
+    '<option>Unassigned</option>';
+  const statusOptions = () => '<option value="">All statuses</option>' +
+    unionKeep(STATUS_LIST, RADAR.rows.map(r => r.status || 'New')).map(s => '<option>' + esc(s) + '</option>').join('');
 
   function money(n) {
     if (n == null || isNaN(n)) return null;
@@ -630,6 +647,14 @@
     return '<div class="money">' + big + (small ? '<small>' + esc(small) + '</small>' : '') + '</div>';
   }
 
+  function statusBlock(r) {
+    const s = r.status || 'New';
+    const cls = /campaign/i.test(s) ? ' live' : /^pursuing|^submitted/i.test(s) ? ' pursuing' : '';
+    const owner = r.owner
+      ? '<div class="owner">' + esc(r.owner) + '</div>'
+      : '<div class="owner none">unassigned</div>';
+    return '<div class="status' + cls + '">' + esc(s) + '</div>' + owner;
+  }
 
   function detailCell(title, html) {
     return html ? '<div><h4>' + title + '</h4><p>' + html + '</p></div>' : '';
@@ -682,7 +707,7 @@
 
     const searchText = [r.grant_id, r.name, r.funder, r.program, r.state, r.channel, r.category].join(' ').toLowerCase();
 
-    return '<article class="row' + hot + '" data-id="' + esc(r.grant_id) + '" data-path="' + esc(r.path || '') + '" data-text="' + esc(searchText) + '">' +
+    return '<article class="row' + hot + '" data-id="' + esc(r.grant_id) + '" data-path="' + esc(r.path || '') + '" data-status="' + esc(r.status || 'New') + '" data-owner="' + esc(r.owner || '') + '" data-text="' + esc(searchText) + '">' +
       '<div class="score"><div><div class="n">' + (r.priority != null ? r.priority.toFixed(1) : '—') + '</div><div class="l">priority</div></div>' +
       '<div class="dots" role="img" aria-label="Likelihood ' + like + ' of 5">' + dots + '</div></div>' +
       '<div class="main">' +
@@ -691,7 +716,7 @@
         '<p class="heart">' + heartHTML(r.heart) + '</p>' +
         '<div class="tags">' + eligBadge(r) + pathTags(r.path) + (r.category ? '<span class="tag">' + esc(r.category) + '</span>' : '') + (r.channel ? '<span class="tag">' + esc(r.channel.toLowerCase()) + '</span>' : '') + '</div>' +
       '</div>' +
-      '<div class="right">' + moneyBlock(r) + dueChip(r) + link + '</div>' +
+      '<div class="right">' + moneyBlock(r) + dueChip(r) + statusBlock(r) + link + '</div>' +
       '<div class="details"><div class="details-inner"><div class="details-body">' +
         (r.page_flag ? '<div class="pageflag">⚑ The funder\'s page changed on ' + esc(fmtDate(r.page_flag.date)) + ': new dates ' + esc((r.page_flag.added_dates || []).join(', ')) + '. Check for an extension or a new cycle.</div>' : '') +
         (r.reg_alert ? '<div class="regalert" style="grid-column:1/-1">⏱ ' + esc(r.reg_alert) + '</div>' : '') +
@@ -702,6 +727,7 @@
           (r.funded_list_source ? '<br><b>Funded-list source:</b> ' + esc(r.funded_list_source) : '') +
           '</p></div>' : '') +
         detailCell('Eligibility', r.eligibility ? esc(r.eligibility) : null) +
+        detailCell('Next action', r.next_action ? esc(r.next_action) : (r.notes ? esc(r.notes) : null)) +
         detailCell('Scoring fit', r.scoring_map ? esc(r.scoring_map) : null) +
         checklistHTML(r) +
         (r.fit_draft ? '<div class="draft" style="grid-column:1/-1"><h4>Draft opener — edit before use</h4><p>' + esc(r.fit_draft) + '</p></div>' : '') +
@@ -731,10 +757,13 @@
 
   // Stat strip
   const hot14 = RADAR.rows.filter(r => { const d = runway(r); return d != null && d >= 0 && d <= 14; });
+  const pursuing = RADAR.rows.filter(r => /^pursuing|^submitted|campaign/i.test(r.status || ''));
+  const pursuingSum = pursuing.reduce((s, r) => s + (r.accessible_usd || 0), 0);
   const directOpen = RADAR.rows.filter(r => r.forprofit_direct === 'Y').reduce((s, r) => s + (r.accessible_usd || 0), 0);
   const totalAcc = RADAR.rows.reduce((s, r) => s + (r.accessible_usd || 0), 0);
   $('strip').innerHTML =
     '<div class="cell' + (hot14.length ? ' alert' : '') + '"><div class="k">deadline ≤ 14d</div><div class="v">' + hot14.length + '</div><div class="d">' + (hot14.length ? 'act now: ' + esc(hot14.map(r => r.grant_id.toUpperCase()).join(', ')) : 'nothing burning') + '</div></div>' +
+    '<div class="cell"><div class="k">pipeline</div><div class="v">' + pursuing.length + '</div><div class="d">' + (pursuing.length ? 'pursuing · ' + money(pursuingSum) + ' accessible' : 'mark statuses in the Team sheet') + '</div></div>' +
     '<div class="cell"><div class="k">direct-eligible</div><div class="v">' + (money(directOpen) || '$0') + '</div><div class="d">for-profit-direct accessible dollars</div></div>' +
     '<div class="cell"><div class="k">tracked</div><div class="v">' + RADAR.rows.length + '</div><div class="d">' + (money(totalAcc) || '$0') + ' total accessible</div></div>';
 
@@ -749,7 +778,7 @@
   const fmtTs = ts => ts ? fmtDate(ts.slice(0, 10)) + ' ' + ts.slice(0, 4) : 'never';
   $('healthGrid').innerHTML = H.map(h =>
     '<div class="hj' + (h.ok ? '' : ' bad') + '"><b>' + esc(h.label) + '</b><p>' +
-    (h.status === 'skipped' ? '⚠ skipped' :
+    (h.status === 'skipped' ? '⚠ skipped · ' + esc(h.note) :
      h.last ? (h.ok ? '✓ ' : '⚠ overdue · ') + 'last run ' + esc(fmtTs(h.last)) +
        (Object.keys(h.counts || {}).length ? ' · ' + esc(Object.entries(h.counts).slice(0, 4).map(([k, v]) => k.replace(/_/g, ' ') + ' ' + v).join(', ')) : '')
      : 'not run yet') + '</p></div>').join('');
@@ -761,7 +790,7 @@
     sb.classList.add('show');
   } else if (bad.length) {
     sb.innerHTML = '<b>⚠ ' + bad.length + ' radar job' + (bad.length > 1 ? 's need' : ' needs') + ' attention:</b> ' +
-      esc(bad.map(h => h.label + (h.status === 'skipped' ? ' (skipped)' : h.last ? ' (last ran ' + fmtTs(h.last) + ')' : ' (never ran)')).join(' · ')) +
+      esc(bad.map(h => h.label + (h.status === 'skipped' ? ' (skipped: ' + h.note + ')' : h.last ? ' (last ran ' + fmtTs(h.last) + ')' : ' (never ran)')).join(' · ')) +
       '. Details under “Coverage &amp; radar health” at the bottom.';
     sb.classList.add('show', 'warn');
   }
@@ -800,15 +829,21 @@
     }
   }
 
+  // Filters — full canonical owner + status lists (see helpers above)
+  $('fOwner').innerHTML = ownerOptions();
+  $('fStatus').innerHTML = statusOptions();
+
   const rows = [...document.querySelectorAll('article.row')];
-  const fPath = $('fPath'), fSearch = $('fSearch');
+  const fPath = $('fPath'), fStatus = $('fStatus'), fOwner = $('fOwner'), fSearch = $('fSearch');
   function apply() {
-    const p = fPath.value, q = fSearch.value.trim().toLowerCase();
+    const p = fPath.value, s = fStatus.value, o = fOwner.value, q = fSearch.value.trim().toLowerCase();
     let visible = 0;
     rows.forEach(c => {
       const okP = !p || c.dataset.path.includes(p);
+      const okS = !s || c.dataset.status === s;
+      const okO = !o || (o === 'Unassigned' ? !c.dataset.owner : c.dataset.owner === o);
       const okQ = !q || (c.dataset.text + ' ' + c.textContent.toLowerCase()).includes(q);
-      const show = okP && okQ;
+      const show = okP && okS && okO && okQ;
       c.style.display = show ? '' : 'none';
       if (show) visible++;
     });
@@ -820,10 +855,10 @@
     });
     $('empty').classList.toggle('show', visible === 0);
   }
-  fPath.addEventListener('change', apply);
+  [fPath, fStatus, fOwner].forEach(el => el.addEventListener('change', apply));
   fSearch.addEventListener('input', apply);
   $('reset').addEventListener('click', () => {
-    fPath.value = ''; fSearch.value = ''; apply(); fSearch.focus();
+    fPath.value = ''; fStatus.value = ''; fOwner.value = ''; fSearch.value = ''; apply(); fSearch.focus();
   });
 
   // Theme toggle
@@ -889,6 +924,61 @@
     });
   }, { passive: true });
 
+  // Live overlay — the page is already rendered with build-time status/owner;
+  // this pulls the CURRENT Team-tab values from the Sheet (via the Apps Script
+  // web app) and patches them in without a rebuild. Best-effort: if the feed is
+  // unset, slow, or blocked, the baked-in values simply stand.
+  async function liveOverlay() {
+    if (!TEAM_FEED_URL || TEAM_FEED_URL.indexOf('__') === 0) return;
+    let map;
+    try {
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 20000);  // Apps Script cold start can be ~15s
+      const res = await fetch(TEAM_FEED_URL, { signal: ctrl.signal, redirect: 'follow' });
+      clearTimeout(timer);
+      if (!res.ok) return;
+      map = await res.json();
+    } catch (e) { return; }
+
+    RADAR.rows.forEach(r => {
+      const t = map[r.grant_id]; if (!t) return;
+      if (t.status) r.status = t.status;
+      if (t.owner != null) r.owner = t.owner;
+      if (t.next_action != null) r.next_action = t.next_action;
+    });
+    rows.forEach(el => {
+      const t = map[el.dataset.id]; if (!t) return;
+      el.dataset.status = t.status || 'New';
+      el.dataset.owner = t.owner || '';
+      const ownerEl = el.querySelector('.owner');
+      if (ownerEl) { ownerEl.classList.toggle('none', !t.owner); ownerEl.textContent = t.owner || 'unassigned'; }
+      const statusEl = el.querySelector('.status');
+      if (statusEl) {
+        const s = t.status || 'New';
+        statusEl.className = 'status' + (/campaign/i.test(s) ? ' live' : /^pursuing|^submitted/i.test(s) ? ' pursuing' : '');
+        statusEl.textContent = s;
+      }
+    });
+
+    const curO = fOwner.value; fOwner.innerHTML = ownerOptions(); fOwner.value = curO;
+    const curS = fStatus.value; fStatus.innerHTML = statusOptions(); fStatus.value = curS;
+
+    const hot14b = RADAR.rows.filter(r => { const d = runway(r); return d != null && d >= 0 && d <= 14; });
+    const pursuingB = RADAR.rows.filter(r => /^pursuing|^submitted|campaign/i.test(r.status || ''));
+    const pursuingSumB = pursuingB.reduce((s, r) => s + (r.accessible_usd || 0), 0);
+    const directOpenB = RADAR.rows.filter(r => r.forprofit_direct === 'Y').reduce((s, r) => s + (r.accessible_usd || 0), 0);
+    const totalAccB = RADAR.rows.reduce((s, r) => s + (r.accessible_usd || 0), 0);
+    $('strip').innerHTML =
+      '<div class="cell' + (hot14b.length ? ' alert' : '') + '"><div class="k">deadline ≤ 14d</div><div class="v">' + hot14b.length + '</div><div class="d">' + (hot14b.length ? 'act now: ' + esc(hot14b.map(r => r.grant_id.toUpperCase()).join(', ')) : 'nothing burning') + '</div></div>' +
+      '<div class="cell"><div class="k">pipeline</div><div class="v">' + pursuingB.length + '</div><div class="d">' + (pursuingB.length ? 'pursuing · ' + money(pursuingSumB) + ' accessible' : 'mark statuses in the Team sheet') + '</div></div>' +
+      '<div class="cell"><div class="k">direct-eligible</div><div class="v">' + (money(directOpenB) || '$0') + '</div><div class="d">for-profit-direct accessible dollars</div></div>' +
+      '<div class="cell"><div class="k">tracked</div><div class="v">' + RADAR.rows.length + '</div><div class="d">' + (money(totalAccB) || '$0') + ' total accessible</div></div>';
+
+    apply();
+    const bb = document.querySelector('.buildbar');
+    if (bb) bb.innerHTML = '<b>live</b> · owners &amp; statuses synced from the Team sheet';
+  }
+  liveOverlay();
 })();
 </script>
 </body>

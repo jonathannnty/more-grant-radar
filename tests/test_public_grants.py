@@ -1,5 +1,6 @@
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -12,8 +13,74 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
+SOURCE = "https://example.org/grant"
+KIT = "https://example.org/private-kit"
+OWNER_SENTINELS = ("private-owner", "private-action", "private-contact", "private-note", "private-feed",
+                   "private-coverage", "private-run-note", "private-run-count")
+
+
+def grant(grant_id, path):
+    return {
+        "grant_id": grant_id, "name": "Public example", "funder": "Example agency",
+        "channel": "Foundation", "state": "US", "path": path,
+        "likelihood": 2, "heart": "Training budget", "source_url": SOURCE,
+        "last_verified": "2026-12-09", "deadline": "2027-01-01", "owner": "private-owner",
+        "next_action": "private-action", "contact": "private-contact",
+        "notes": "private-note", "kit_url": KIT, "kit_type": "insert kit",
+    }
+
+
+def build_site(root):
+    """Copy scripts/ and site/ into root, write a two-grant data set, run the generator there."""
+    shutil.copytree(ROOT / "scripts", root / "scripts", ignore=shutil.ignore_patterns("__pycache__"))
+    shutil.copytree(ROOT / "site", root / "site")
+    (root / "data").mkdir()
+    (root / "data/grants.json").write_text(json.dumps({
+        "rows": [grant("public-example", "Direct/Sub"), grant("direct-only-example", "Direct"),
+                 dict(grant("closed-example", "Line-item"), deadline="2026-11-01")],
+        "coverage": [{"channel": "Test", "phase": "notify", "contact": "private-coverage"}],
+    }), encoding="utf-8")
+    (root / "data/runs.json").write_text(json.dumps([{
+        "phase": "notify", "ts": "2026-12-09T12:00:00Z", "status": "skipped",
+        "note": "private-run-note", "counts": {"checked": 1, "contact": "private-run-count"},
+    }]), encoding="utf-8")
+    (root / "data/leads.json").write_text(json.dumps({"leads": [{
+        "title": "A forecast", "source": "sam", "url": SOURCE, "status": "new",
+        "nofo_url": SOURCE + "/notice", "cycle_watch": "2027-01-01", "forprofit_eligible": True,
+    }]}), encoding="utf-8")
+    (root / "data/team.csv").write_text(
+        "grant_id,status,owner,next_action\npublic-example,Reviewing,private-owner,private-action\n",
+        encoding="utf-8",
+    )
+    (root / "data/feed_url.txt").write_text("https://example.org/private-feed", encoding="utf-8")
+    return subprocess.run(
+        [sys.executable, "-B", "scripts/generate.py", "--today", "2026-12-09"],
+        cwd=root, capture_output=True, text=True, encoding="utf-8", check=False,
+        env={**os.environ, "RADAR_SITE_URL": "https://example.org/grant-radar"},
+    )
+
+
+def dashboard_data(html):
+    return json.loads(re.search(r'<script type="application/json" id="grants">(.*?)</script>', html, re.DOTALL).group(1))
+
 
 class PublicGrantTests(unittest.TestCase):
+    row = grant("example", "Line-item")
+
+    @classmethod
+    def setUpClass(cls):
+        cls.directory = tempfile.TemporaryDirectory()
+        cls.root = Path(cls.directory.name)
+        cls.build = build_site(cls.root)
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.directory.cleanup()
+
+    def page(self, route):
+        self.assertEqual(self.build.returncode, 0, self.build.stdout + self.build.stderr)
+        return (self.root / "docs" / route).read_text(encoding="utf-8")
+
     def test_public_projection_omits_team_fields(self):
         from public_grants import public_grant
 
@@ -26,6 +93,31 @@ class PublicGrantTests(unittest.TestCase):
         self.assertEqual(grant["milestones"], [{"id": "loi", "label": "Letter of intent"}])
         self.assertNotIn("PRIVATE", json.dumps(grant))
 
+    def test_finder_fields_exclude_everything_forbidden(self):
+        from public_grants import FINDER_FIELDS, FINDER_FORBIDDEN, finder_data
+
+        self.assertFalse(set(FINDER_FIELDS) & set(FINDER_FORBIDDEN))
+        self.assertFalse({"kit_type", "elig_label", "elig_note", "reg_alert"} & set(FINDER_FIELDS))
+        data = finder_data([grant("a", "Line-item"), grant("b", "Direct"), grant("c", "Sub"), grant("d", "Direct/Sub")],
+                           date(2026, 12, 9))
+        self.assertEqual([row["grant_id"] for row in data["rows"]], ["a", "c", "d"])
+        self.assertEqual((data["audience"], data["asOf"]), ("providers", "2026-12-09"))
+        for name in FINDER_FORBIDDEN:
+            self.assertNotIn(f'"{name}"', json.dumps(data))
+
+    def test_finder_data_lists_only_provider_routes(self):
+        from public_grants import finder_data
+
+        rows = [dict(self.row, grant_id="a", path="Direct"), dict(self.row, grant_id="b", path="Sub")]
+        self.assertEqual([r["grant_id"] for r in finder_data(rows, date(2026, 12, 20))["rows"]], ["b"])
+
+    def test_closed_grants_keep_id_name_and_deadline_for_provider_routes(self):
+        from public_grants import closed_grants
+
+        expired = [{"grant_id": "x", "name": "X", "deadline": "2026-12-14", "path": "Line-item", "heart": "internal"},
+                   {"grant_id": "y", "name": "Y", "deadline": "2026-11-01", "path": "Direct"}]
+        self.assertEqual(closed_grants(expired), [{"grant_id": "x", "name": "X", "deadline": "2026-12-14"}])
+
     def test_payload_escapes_html_script_end(self):
         from public_grants import encode_public_payload
 
@@ -34,93 +126,123 @@ class PublicGrantTests(unittest.TestCase):
         self.assertNotIn("</script>", encoded.lower())
         self.assertEqual(json.loads(encoded), data)
 
-    def test_public_outputs_never_embed_team_export_or_feed(self):
-        source = "https://example.org/grant"
-        row = {
-            "grant_id": "public-example", "name": "Public example", "funder": "Example agency",
-            "channel": "Foundation", "state": "US", "path": "Direct",
-            "likelihood": 2, "heart": "Training budget", "source_url": source,
-            "last_verified": "2026-12-09", "deadline": "2027-01-01", "owner": "private-owner",
-            "next_action": "private-action", "contact": "private-contact",
-            "notes": "private-note",
+    def test_finder_and_team_page_never_embed_team_export_or_feed(self):
+        for route in ("providers/index.html", "team/index.html"):
+            html = self.page(route)
+            with self.subTest(route=route):
+                self.assertIn("public-example", html)
+                self.assertIn(SOURCE, html)
+                for sentinel in OWNER_SENTINELS:
+                    self.assertNotIn(sentinel, html)
+                for row in dashboard_data(html)["rows"]:   # keys, not text: the page has role="status"
+                    self.assertFalse({"owner", "status", "next_action", "notes", "contact"} & set(row))
+                self.assertNotIn('href="data:image/svg', html)
+        providers, team = self.page("providers/index.html"), self.page("team/index.html")
+        self.assertIn('href="../assets/more-favicon.ico"', providers)
+        self.assertIn('href="../assets/more-favicon.png"', providers)
+        self.assertNotIn('href="../team/"', providers)
+        self.assertNotIn('href="../"', providers)
+        self.assertIn('href="../"', team)
+        self.assertNotIn('class="stats"', providers)
+        self.assertNotIn('class="section-label"', providers)
+        self.assertIn('property="og:url" content="https://example.org/grant-radar/providers/"', providers)
+        self.assertIn('property="og:image" content="https://example.org/grant-radar/assets/provider-share.png"', providers)
+        self.assertIn('class="stats"', team)
+        self.assertNotIn('property="og:image"', team)
+        for name in ("more-favicon.png", "provider-share.png", "inter-latin.woff2"):
+            self.assertEqual((self.root / "docs/assets" / name).read_bytes(), (self.root / "site" / name).read_bytes())
+
+    def test_finder_data_has_no_kit_address_or_internal_scoring(self):
+        from public_grants import FINDER_FORBIDDEN
+
+        html = self.page("providers/index.html")
+        self.assertNotIn("private-kit", html)
+        self.assertNotIn("direct-only-example", html)
+        data = dashboard_data(html)
+        rows = data["rows"]
+        self.assertEqual([row["grant_id"] for row in rows], ["public-example"])
+        for name in FINDER_FORBIDDEN:
+            self.assertNotIn(name, rows[0])
+        self.assertEqual(data["closed"], [{"grant_id": "closed-example", "name": "Public example", "deadline": "2026-11-01"}])
+        team_rows = dashboard_data(self.page("team/index.html"))["rows"]
+        self.assertEqual({row["grant_id"] for row in team_rows}, {"public-example", "direct-only-example"})
+
+    def test_original_radar_keeps_owner_status_feed_and_kit_link(self):
+        html = self.page("index.html")
+        payload, _ = json.JSONDecoder().raw_decode(html.split("const RADAR = ", 1)[1])
+        row = next(row for row in payload["rows"] if row["grant_id"] == "public-example")
+        self.assertEqual((row["status"], row["owner"], row["next_action"]), ("Reviewing", "private-owner", "private-action"))
+        self.assertEqual(row["kit_url"], KIT)
+        other = next(row for row in payload["rows"] if row["grant_id"] == "direct-only-example")
+        self.assertEqual((other["status"], other["owner"], other["next_action"]), ("New", "", ""))
+        self.assertIn('const TEAM_FEED_URL = "https://example.org/private-feed";', html)
+        for marker in ('id="fOwner"', 'id="fStatus"', "function statusBlock(r)", "liveOverlay();",
+                       "detailCell('Next action'", 'class="kitbtn"', "const OWNER_LIST = "):
+            self.assertIn(marker, html)
+        self.assertEqual(payload["leads"][0]["source"], "sam")
+        self.assertEqual(payload["leads"][0]["nofo_url"], SOURCE + "/notice")
+        self.assertEqual(payload["leads"][0]["cycle_watch"], "2027-01-01")
+        self.assertTrue(payload["leads"][0]["forprofit_eligible"])
+
+    def test_only_the_finder_may_be_indexed(self):
+        noindex = '<meta name="robots" content="noindex, nofollow">'
+        self.assertIn(noindex, self.page("index.html"))
+        self.assertIn(noindex, self.page("team/index.html"))
+        self.assertNotIn("noindex", self.page("providers/index.html"))
+
+    def test_calendars_use_crlf_once(self):
+        self.page("index.html")
+        for name in ("docs/deadlines.ics", "ics/public-example.ics"):
+            calendar = (self.root / name).read_bytes()
+            self.assertTrue(calendar.startswith(b"BEGIN:VCALENDAR\r\n"))
+            self.assertNotIn(b"\r\r\n", calendar)
+
+    def test_generated_site_passes_its_own_check(self):
+        self.page("index.html")
+        result = subprocess.run([sys.executable, "-B", "scripts/check_site.py", "--no-record"],
+                                cwd=self.root, capture_output=True, text=True, encoding="utf-8", check=False)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+    def test_check_fails_on_each_kind_of_damage(self):
+        self.page("index.html")
+        finder = self.root / "docs/providers/index.html"
+        good = finder.read_text(encoding="utf-8")
+        damage = {
+            "data carries kit_url": good.replace('"grant_id": "public-example"', '"grant_id": "public-example", "kit_url": "x"'),
+            "data carries owner": good.replace('"grant_id": "public-example"', '"grant_id": "public-example", "owner": "x"'),
+            "embedded data does not parse": good.replace('{"audience"', '{audience'),
+            "refers to ../assets/missing.css": good.replace("../assets/providers.css", "../assets/missing.css"),
+            "has a noindex instruction": good.replace("<title>", '<meta name="robots" content="noindex"><title>'),
         }
+        try:
+            for message, html in damage.items():
+                with self.subTest(message=message):
+                    self.assertNotEqual(html, good)
+                    finder.write_text(html, encoding="utf-8")
+                    result = subprocess.run([sys.executable, "-B", "scripts/check_site.py", "--no-record"],
+                                            cwd=self.root, capture_output=True, text=True, encoding="utf-8", check=False)
+                    self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+                    self.assertIn("FAIL providers/index.html: " + message, result.stdout)
+        finally:
+            finder.write_text(good, encoding="utf-8")
+
+    def test_missing_asset_stops_the_build(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
-            shutil.copytree(ROOT / "scripts", root / "scripts", ignore=shutil.ignore_patterns("__pycache__"))
-            shutil.copytree(ROOT / "site", root / "site")
-            (root / "data").mkdir()
-            (root / "data/grants.json").write_text(json.dumps({
-                "rows": [row], "coverage": [{"channel": "Test", "phase": "notify", "contact": "private-coverage"}],
-            }), encoding="utf-8")
-            (root / "data/runs.json").write_text(json.dumps([{
-                "phase": "notify", "ts": "2026-12-09T12:00:00Z", "status": "skipped",
-                "note": "private-run-note", "counts": {"checked": 1, "contact": "private-run-count"},
-            }]), encoding="utf-8")
-            (root / "data/leads.json").write_text(json.dumps({"leads": [{
-                "title": "A forecast", "source": "sam", "url": source, "status": "new",
-                "nofo_url": source + "/notice", "cycle_watch": "2027-01-01", "forprofit_eligible": True,
-            }]}), encoding="utf-8")
-            (root / "data/team.csv").write_text(
-                "grant_id,status,owner,next_action\npublic-example,Reviewing,private-owner,private-action\n",
-                encoding="utf-8",
-            )
-            (root / "data/feed_url.txt").write_text("https://example.org/private-feed", encoding="utf-8")
-            if not (root / "site/dashboard.html").exists():
-                (root / "site/dashboard.html").write_text(
-                    '<script type="application/json" id="grants">/*__DASHBOARD_DATA__*/</script>',
-                    encoding="utf-8",
-                )
-            result = subprocess.run(
-                [sys.executable, "-B", "scripts/generate.py", "--today", "2026-12-09"],
-                cwd=root, capture_output=True, text=True, encoding="utf-8", check=False,
-                env={**os.environ, "RADAR_SITE_URL": "https://example.org/grant-radar"},
-            )
-            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
-            for route in ("index.html", "providers/index.html", "team/index.html"):
-                html = (root / "docs" / route).read_text(encoding="utf-8")
-                with self.subTest(route=route):
-                    self.assertIn("public-example", html)
-                    self.assertIn(source, html)
-                    for sentinel in ("private-owner", "private-action", "private-contact", "private-note", "private-feed",
-                                     "private-coverage", "private-run-note", "private-run-count"):
-                        self.assertNotIn(sentinel, html)
-                if route == "providers/index.html":
-                    self.assertIn('href="../assets/more-favicon.ico"', html)
-                    self.assertIn('href="../assets/more-favicon.png"', html)
-                    self.assertNotIn('href="../team/"', html)
-                    self.assertNotIn('class="stats"', html)
-                    self.assertNotIn('class="section-label"', html)
-                    self.assertIn('property="og:url" content="https://example.org/grant-radar/providers/"', html)
-                    self.assertIn('property="og:image" content="https://example.org/grant-radar/assets/provider-share.png"', html)
-                if route == "team/index.html":
-                    self.assertIn('class="stats"', html)
-                    self.assertNotIn('property="og:image"', html)
-                self.assertNotIn('href="data:image/svg', html)
-            self.assertEqual((root / "docs/assets/more-favicon.png").read_bytes(),
-                             (root / "site/more-favicon.png").read_bytes())
-            self.assertEqual((root / "docs/assets/provider-share.png").read_bytes(),
-                             (root / "site/provider-share.png").read_bytes())
-            self.assertEqual((root / "docs/assets/inter-latin.woff2").read_bytes(),
-                             (root / "site/inter-latin.woff2").read_bytes())
-            legacy = (root / "docs/index.html").read_text(encoding="utf-8").split("const RADAR = ", 1)[1]
-            payload, _ = json.JSONDecoder().raw_decode(legacy)
-            self.assertEqual(payload["leads"][0]["source"], "sam")
-            self.assertEqual(payload["leads"][0]["nofo_url"], source + "/notice")
-            self.assertEqual(payload["leads"][0]["cycle_watch"], "2027-01-01")
-            self.assertTrue(payload["leads"][0]["forprofit_eligible"])
-            for name in ("docs/deadlines.ics", "ics/public-example.ics"):
-                calendar = (root / name).read_bytes()
-                self.assertTrue(calendar.startswith(b"BEGIN:VCALENDAR\r\n"))
-                self.assertNotIn(b"\r\r\n", calendar)
+            build_site(root)
+            (root / "site/providers.css").unlink()
+            result = subprocess.run([sys.executable, "-B", "scripts/generate.py", "--today", "2026-12-09"],
+                                    cwd=root, capture_output=True, text=True, encoding="utf-8", check=False)
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn("missing site asset(s): providers.css", result.stdout + result.stderr)
 
     def test_verification_update_clears_metadata_from_previous_cycle(self):
         from ai_pass import apply_update
 
-        source = "https://example.org/grant"
         row = {
             "grant_id": "example", "name": "Example", "funder": "Example agency", "channel": "Foundation",
             "state": "US", "path": "Direct", "likelihood": 2, "heart": "Training",
-            "source_url": source, "last_verified": "2026-12-09",
+            "source_url": SOURCE, "last_verified": "2026-12-09",
             "deadline": "2026-12-10", "deadline_at": "2026-12-10T15:00:00-05:00",
             "timing_verified": True, "milestones": [{"id": "loi", "date": "2026-12-04"}],
         }
@@ -128,7 +250,7 @@ class PublicGrantTests(unittest.TestCase):
         result = apply_update(data, {
             "grant_id": "example", "deadline": "2026-12-17",
             "evidence": {"deadline_quote": "December 17, 2026"},
-        }, date(2026, 12, 9), {source}, set(), [])
+        }, date(2026, 12, 9), {SOURCE}, set(), [])
         self.assertEqual(result, "example")
         self.assertEqual(row["deadline"], "2026-12-17")
         for key in ("deadline_at", "timing_verified", "milestones"):

@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>__DASHBOARD_TITLE__ | MORE Grant Radar</title>
   <link rel="stylesheet" href="../assets/dashboard.css">
+  <!-- team-only -->
+  <meta name="robots" content="noindex, nofollow">
+  <!-- /team-only -->
   <!-- provider-only -->
   <meta name="description" content="Find grants that can fund MORE clinician training for healthcare organizations.">
   <meta property="og:type" content="website">
@@ -114,7 +117,11 @@
             <h4>No grants match these filters</h4>
             <p>Try a different organization type, service area, or application window.</p>
           </div>
-          <noscript><p class="empty">Enable JavaScript to use the dashboard, or browse the <a href="../">original Grant Radar</a>.</p></noscript>
+          <noscript><p class="empty">Enable JavaScript to use the dashboard.
+            <!-- team-only -->
+            Or browse the <a href="../">original Grant Radar</a>.
+            <!-- /team-only -->
+          </p></noscript>
         </section>
         <section class="detail-panel" id="grant-details" aria-label="Opportunity details">
           <div class="empty"><h3>Select an opportunity</h3><p>Review eligibility, deadlines, and the funder’s application requirements.</p></div>
@@ -125,7 +132,9 @@
   <footer class="site-footer">
     <div class="shell footer-content">
       <span>MORE Therapy · Grant Radar</span>
+      <!-- team-only -->
       <a href="../">Original Radar</a>
+      <!-- /team-only -->
     </div>
   </footer>
   <script type="application/json" id="grants">/*__DASHBOARD_DATA__*/</script>

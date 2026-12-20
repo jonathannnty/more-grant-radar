@@ -10,12 +10,15 @@ GRANT_FIELDS = (
     "source_url", "portal", "accounts_needed", "match_required", "page_limit",
     "attachments", "scoring_map", "kit_type", "kit_url", "last_verified",
     "next_check", "found_date", "subcontract_path", "award_date", "outreach_by",
-    "funded_list_source", "applicant_types", "applicant_types_incomplete", "service_areas", "service_area_label",
+    "funded_list_source", "applicant_types", "applicant_types_complete", "applicant_types_quote",
+    "service_areas", "service_area_label", "requirements_checked", "milestones_checked",
     "application_status", "opens_on", "timing_verified",
-    "deadline_at", "deadline_time_label", "elig_label", "elig_note", "reg_alert", "fit_draft", "checklist",
+    "deadline_at", "deadline_time_label", "details_checked_on", "provider_summary",
+    "elig_label", "elig_note", "reg_alert", "fit_draft", "checklist",
     "team_fit",
 )
-MILESTONE_FIELDS = ("id", "kind", "label", "required", "date", "due_at", "source_url")
+REQUIREMENT_FIELDS = ("id", "label", "quote", "source_url")
+MILESTONE_FIELDS = ("id", "kind", "label", "required", "date", "due_at", "quote", "source_url")
 LEAD_FIELDS = (
     "title", "funder", "url", "nofo_url", "source", "state", "found_date", "deadline",
     "cycle_watch", "deadline_quote", "forprofit_eligible", "synopsis", "award_ceiling",
@@ -34,10 +37,36 @@ def fields(record, keys):
 
 
 def public_grant(row):
-    grant = fields(row, GRANT_FIELDS)
+    return _nested(row, fields(row, GRANT_FIELDS))
+
+
+# The customer-facing finder: its own allow-list. A field added to GRANT_FIELDS for the
+# team page does not reach the finder unless it is also named here.
+FINDER_FIELDS = (
+    "grant_id", "name", "funder", "program", "channel", "state", "path", "category",
+    "accessible_usd", "pool_usd", "deadline", "cycle_watch", "eligibility",
+    "nofo_url", "source_url", "portal", "accounts_needed", "match_required", "page_limit",
+    "attachments", "scoring_map", "last_verified", "applicant_types",
+    "applicant_types_complete", "applicant_types_quote", "service_areas", "service_area_label",
+    "requirements_checked", "milestones_checked",
+    "application_status", "opens_on", "timing_verified", "deadline_at", "deadline_time_label",
+    "details_checked_on", "provider_summary",
+)
+FINDER_PATHS = ("Line-item", "Sub", "Direct/Sub")
+# A grant the finder lists as closed carries only these.
+CLOSED_FIELDS = ("grant_id", "name", "deadline")
+# Never in the finder's data, at any depth (tests and scripts/check_site.py read these).
+FINDER_FORBIDDEN = (
+    "owner", "status", "next_action", "notes", "contact", "likelihood", "priority",
+    "kit_url", "fit_draft", "checklist", "team_fit", "heart",
+)
+TEAM_FORBIDDEN = ("owner", "status", "next_action", "notes", "contact")
+
+
+def _nested(row, grant):
     if isinstance(row.get("requirements"), list):
         grant["requirements"] = [
-            fields(item, ("id", "label", "source_url")) for item in row["requirements"] if isinstance(item, dict)
+            fields(item, REQUIREMENT_FIELDS) for item in row["requirements"] if isinstance(item, dict)
         ]
     if isinstance(row.get("milestones"), list):
         grant["milestones"] = [
@@ -46,6 +75,28 @@ def public_grant(row):
     if isinstance(row.get("page_flag"), dict):
         grant["page_flag"] = fields(row["page_flag"], ("date", "added_dates", "url"))
     return grant
+
+
+def finder_grant(row):
+    return _nested(row, fields(row, FINDER_FIELDS))
+
+
+def closed_grants(expired_rows):
+    """Expired provider-route grants, cut to id, name and deadline, for the finder's closed list."""
+    return [{key: row.get(key) or "" for key in CLOSED_FIELDS}
+            for row in expired_rows if row.get("path") in FINDER_PATHS]
+
+
+def finder_data(rows, today, closed=()):
+    """Embedded data for docs/providers/index.html: provider routes only, finder fields only."""
+    return {"audience": "providers", "asOf": today.isoformat(),
+            "rows": [finder_grant(row) for row in rows if row.get("path") in FINDER_PATHS],
+            "closed": [fields(item, CLOSED_FIELDS) for item in closed]}
+
+
+def team_data(rows, today):
+    """Embedded data for docs/team/index.html: every active grant, public fields, no owner data."""
+    return {"audience": "team", "asOf": today.isoformat(), "rows": [public_grant(row) for row in rows]}
 
 
 def public_health(record):
