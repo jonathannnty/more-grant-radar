@@ -37,16 +37,9 @@
   "url": "https://simpler.grants.gov/opportunity/6e9b19d6-ad0b-423f-830e-97341e72b6da"
  },
  "oneohio-c3": {
-  "hash": "76988b8230954a25",
-  "len": 11030,
-  "dates": [
-   "1/21/26",
-   "1/26/26",
-   "1/7/26",
-   "december 10, 2025",
-   "february 11, 2026",
-   "january 14, 2026"
-  ],
+  "hash": "8eeea79308e102c8",
+  "len": 3076,
+  "dates": [],
   "url": "https://www.oneohiofoundation.com/grants"
  },
  "allegheny-osf-2026": {
@@ -275,8 +268,8 @@
   "url": "http://grants.nih.gov/grants/guide/pa-files/PAR-25-144.html"
  },
  "bja-cossup-tta-fy26": {
-  "hash": "5f2b23620e6e6b02",
-  "len": 2969,
+  "hash": "6439a4c13b4eb0ab",
+  "len": 3094,
   "dates": [
    "november 2, 2026",
    "november 9, 2026",
@@ -285,8 +278,8 @@
   "url": "https://bja.ojp.gov/funding/opportunities/o-bja-2026-172724"
  },
  "bja-adult-treatment-court-fy26": {
-  "hash": "cdf255a515b5d4d1",
-  "len": 3019,
+  "hash": "fa1e913c20c42528",
+  "len": 2871,
   "dates": [
    "november 6, 2026",
    "october 30, 2026",
@@ -889,8 +882,8 @@
   "url": "https://www.blackhawkcounty.iowa.gov/844/Opioid-Settlement-Funds"
  },
  "nv-dhs-frn-opioid-settlement-nofo-watch": {
-  "hash": "10ab36c7680a678a",
-  "len": 2623,
+  "hash": "97f8e7350ab7390f",
+  "len": 2651,
   "dates": [
    "11/12/2025",
    "december 25, 2026"
@@ -898,8 +891,8 @@
   "url": "https://www.dhs.nv.gov/Programs/frn/nofo/"
  },
  "nv-dpbh-sor-next-cycle-watch": {
-  "hash": "d89155bee7908f10",
-  "len": 2221,
+  "hash": "85f2a1407d068512",
+  "len": 2186,
   "dates": [
    "01/08/2026",
    "december 25, 2026",
@@ -1046,20 +1039,23 @@
   "url": "https://eohhs.ri.gov/Opioid-Settlement-Advisory-Committee"
  },
  "mt-moat-region2-feb2027": {
-  "hash": "e3b0c44298fc1c14",
-  "len": 0,
-  "dates": [],
+  "hash": "68ead31692262204",
+  "len": 2179,
+  "dates": [
+   "february 15, 2027",
+   "march 9, 2027"
+  ],
   "url": "https://montanaopioid.org/abatement-region-2/"
  },
  "mt-moat-region1-watch": {
-  "hash": "e3b0c44298fc1c14",
-  "len": 0,
+  "hash": "4d3a228d08c77a9c",
+  "len": 2084,
   "dates": [],
   "url": "https://montanaopioid.org/abatement-region-1/"
  },
  "mt-moat-region5-watch": {
-  "hash": "e3b0c44298fc1c14",
-  "len": 0,
+  "hash": "abebb2ef27d82774",
+  "len": 111066,
   "dates": [],
   "url": "https://montanaopioid.org/wp-content/uploads/2026/02/Opioid-Region-5-Guidelines-for-Grant-Proposal.pdf"
  },
@@ -1111,8 +1107,8 @@
   "url": "https://deopioidsettlementfunds.org/grants/opioid-impact-fee-fund-grants"
  },
  "de-dsamh-sor-tap-tier-b-c-next-watch": {
-  "hash": "e3de82250656be72",
-  "len": 26446,
+  "hash": "74d5841303a8ed2e",
+  "len": 26450,
   "dates": [
    "june 3, 2026",
    "may 20, 2026",
