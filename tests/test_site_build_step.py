@@ -35,6 +35,7 @@ case "$1" in
     printf 'half-built' > docs/index.html
     mkdir -p docs/providers
     printf 'new' > docs/providers/index.html
+    printf 'half-built' > ics/a.ics
     printf 'new' > ics/new.ics
     printf 'rebuilt\\n' >> apps_script/setup.gs
     printf 'rebuilt\\n' >> data/radar.csv
@@ -62,15 +63,22 @@ def reason_to_skip():
     if not (BASH and GIT):
         return "needs bash and git on PATH to run scripts/build_site.sh"
     unreadable = f"the bash on PATH ({BASH}) cannot read this machine's file paths; run the tests from Git Bash"
-    with tempfile.TemporaryDirectory() as folder:
-        probe = Path(folder) / "probe.txt"
-        probe.write_text("probe", encoding="utf-8")
-        # The same path form run_build gives bash for the script.
+    # The probe works in the system's temporary folder, which is never removed: after the WSL launcher has run in a
+    # folder, Windows can refuse for a moment to remove that folder.
+    folder = tempfile.gettempdir()
+    handle, probe = tempfile.mkstemp(prefix="site-build-probe-", suffix=".txt", dir=folder)
+    os.close(handle)
+    try:
+        # The same path form run_build gives bash for the script: relative to the working folder.
+        result = subprocess.run([BASH, "-c", 'test -f "$1"', "_", os.path.basename(probe)], cwd=folder,
+                                env=BASE_ENV, capture_output=True, check=False)
+    except OSError:
+        return unreadable
+    finally:
         try:
-            result = subprocess.run([BASH, "-c", 'test -f "$1"', "_", probe.as_posix()],
-                                    env=BASE_ENV, capture_output=True, check=False)
+            os.remove(probe)
         except OSError:
-            return unreadable
+            pass
     return unreadable if result.returncode != 0 else None
 
 
@@ -128,8 +136,9 @@ class SiteBuildStepTests(unittest.TestCase):
             env["GITHUB_ENV"] = (top / "no such folder" / "github_env").as_posix()
         elif github_env != "unset":
             raise ValueError(f"unknown github_env {github_env!r}")
-        # As the workflow runs it: plain bash, so the script's own `set -eo pipefail` is what applies.
-        result = subprocess.run([BASH, (repo / SCRIPT).as_posix()], cwd=repo, env=env, capture_output=True,
+        # The workflow's own command, `bash scripts/build_site.sh`, from the repository's root: plain bash, so the
+        # script's own `set -eo pipefail` is what applies.
+        result = subprocess.run([BASH, SCRIPT], cwd=repo, env=env, capture_output=True,
                                 text=True, encoding="utf-8", errors="replace", check=False)
         flag_text = flag.read_text(encoding="utf-8") if flag.exists() else ""
         return result, repo, flag_text
@@ -138,6 +147,7 @@ class SiteBuildStepTests(unittest.TestCase):
         output = result.stdout + result.stderr
         self.assertEqual(result.returncode, 0, output)
         self.assertEqual((repo / "docs/index.html").read_text(encoding="utf-8"), "published", output)
+        self.assertEqual((repo / "ics/a.ics").read_text(encoding="utf-8"), "calendar", output)
         self.assertFalse((repo / "docs/providers/index.html").exists(), output)
         self.assertFalse((repo / "ics/new.ics").exists(), output)
         self.assertEqual(git(repo, "status", "--porcelain", "--", *RESTORED), "", output)
@@ -163,6 +173,7 @@ class SiteBuildStepTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0, output)
         self.assertEqual((repo / "docs/index.html").read_text(encoding="utf-8"), "half-built", output)
         self.assertTrue((repo / "docs/providers/index.html").exists(), output)
+        self.assertEqual((repo / "ics/a.ics").read_text(encoding="utf-8"), "half-built", output)
         for name in ("apps_script/setup.gs", "data/radar.csv", "data/archive.csv"):
             self.assertTrue((repo / name).read_text(encoding="utf-8").endswith("rebuilt\n"), name)
         self.assertNotIn("SITE_CHECK_FAILED", flag, output)
@@ -201,6 +212,7 @@ class SiteBuildStepTests(unittest.TestCase):
         output = result.stdout + result.stderr
         self.assertEqual(result.returncode, 0, output)
         self.assertEqual((repo / "docs/index.html").read_text(encoding="utf-8"), "published", output)
+        self.assertEqual((repo / "ics/a.ics").read_text(encoding="utf-8"), "calendar", output)
         # The two paths restored after the one that fails.
         for name in ("data/radar.csv", "data/archive.csv"):
             self.assertEqual((repo / name).read_text(encoding="utf-8"), COMMITTED[name], output)
