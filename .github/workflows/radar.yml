@@ -48,7 +48,19 @@ jobs:
 
       # 1. Refresh: republish first so countdowns stay right even if a scan fails.
       - name: Refresh site
-        run: python scripts/generate.py --today "$(date -u +%F)"
+        run: |
+          failed=""
+          if ! python scripts/generate.py --today "$(date -u +%F)"; then
+            python scripts/runlog.py check_site error --note "generate.py failed; previous pages kept"
+            failed=1
+          elif ! python scripts/check_site.py; then
+            failed=1
+          fi
+          if [ -n "$failed" ]; then
+            git checkout -q HEAD -- docs ics apps_script/setup.gs data/radar.csv data/archive.csv
+            git clean -fdq docs ics
+            echo "SITE_CHECK_FAILED=1" >> "$GITHUB_ENV"
+          fi
 
       - name: Commit refreshed site
         run: |
@@ -99,7 +111,9 @@ jobs:
           # Weekly by "due since the last completed pass" (6.5 days), NOT day-of-week:
           # GitHub starts this cron 8-14h late, so Monday's run can begin on Tuesday UTC
           # and a Monday check skips the whole week (happened 2026-12-07).
-          if python scripts/runlog.py due ai_pass --hours 156 || [ "$FORCE" = "true" ] || [ -f agent/RUN_AI_PASS_NOW ]; then
+          if [ -f agent/AI_PASS_OFF ]; then
+            echo "AI pass is switched off (agent/AI_PASS_OFF present)."
+          elif python scripts/runlog.py due ai_pass --hours 156 || [ "$FORCE" = "true" ] || [ -f agent/RUN_AI_PASS_NOW ]; then
             python scripts/ai_pass.py --today "$(date -u +%F)" \
               || python scripts/runlog.py ai_pass error --note "ai_pass crashed"
             git rm -q --ignore-unmatch agent/RUN_AI_PASS_NOW
@@ -128,7 +142,19 @@ jobs:
       # 5. Publish everything the run learned.
       - name: Rebuild site with new leads and run stamps
         continue-on-error: true   # never lose the scan/AI results below because of a build error
-        run: python scripts/generate.py --today "$(date -u +%F)"
+        run: |
+          failed=""
+          if ! python scripts/generate.py --today "$(date -u +%F)"; then
+            python scripts/runlog.py check_site error --note "generate.py failed; previous pages kept"
+            failed=1
+          elif ! python scripts/check_site.py; then
+            failed=1
+          fi
+          if [ -n "$failed" ]; then
+            git checkout -q HEAD -- docs ics apps_script/setup.gs data/radar.csv data/archive.csv
+            git clean -fdq docs ics
+            echo "SITE_CHECK_FAILED=1" >> "$GITHUB_ENV"
+          fi
 
       - name: Commit data and site
         if: always()
@@ -147,3 +173,7 @@ jobs:
           for n in $(gh issue list --label radar-review --state open --limit 200 --json number --jq '.[].number'); do
             gh issue close "$n" --comment "Superseded by the autonomous radar (v4). New finds now appear on the site the same day under \"Found by the radar\" and are verified weekly. Nothing to triage here." || true
           done
+
+      - name: Fail the run if the site was held back
+        if: always() && env.SITE_CHECK_FAILED == '1'
+        run: exit 1
