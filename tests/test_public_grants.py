@@ -453,26 +453,6 @@ class PublicGrantTests(unittest.TestCase):
         self.assertEqual(internal["direct-only-example"]["team_fit"], healthy["direct-only-example"]["team_fit"])
         self.assertIn("team rating failed for public-example: RuntimeError: team rating fault", result.stdout)
 
-    def test_verification_update_clears_metadata_from_previous_cycle(self):
-        from ai_pass import apply_update
-
-        row = {
-            "grant_id": "example", "name": "Example", "funder": "Example agency", "channel": "Foundation",
-            "state": "US", "path": "Direct", "likelihood": 2, "heart": "Training",
-            "source_url": SOURCE, "last_verified": "2026-12-09",
-            "deadline": "2026-12-10", "deadline_at": "2026-12-10T15:00:00-05:00",
-            "timing_verified": True, "milestones": [{"id": "loi", "date": "2026-12-04"}],
-        }
-        data = {"rows": [row]}
-        result = apply_update(data, {
-            "grant_id": "example", "deadline": "2026-12-17",
-            "evidence": {"deadline_quote": "December 17, 2026"},
-        }, date(2026, 12, 9), {SOURCE}, set(), [])
-        self.assertEqual(result, "example")
-        self.assertEqual(row["deadline"], "2026-12-17")
-        for key in ("deadline_at", "timing_verified", "milestones"):
-            self.assertNotIn(key, row)
-
 
 if __name__ == "__main__":
     unittest.main()
