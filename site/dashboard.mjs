@@ -224,6 +224,11 @@ export function stickOffset(headTop, rowTop) {
   return rowTop === null ? 0 : Math.max(0, Math.round(rowTop - headTop));
 }
 
+// Chrome can leave a focused back link above the screen once the header has stuck; the page then scrolls to the header's start.
+export function revealsHeadStart(narrow, targetTop) {
+  return narrow && targetTop < 0;
+}
+
 function actionLabel(action) {
   if (!action) return "";
   const date = dateLabel(action.date);
@@ -506,6 +511,10 @@ function initDashboard() {
     history.replaceState(null, "", currentURL());
     render();
     [...detail.querySelectorAll("[data-check]")].find(input => input.dataset.check === check && input.dataset.type === type)?.focus({ preventScroll: true });
+  });
+  detail.addEventListener("focusin", event => {
+    if (!providers || !event.target.closest(".detail-head")) return;
+    if (revealsHeadStart(!splitView.matches, event.target.getBoundingClientRect().top)) detail.scrollIntoView({ block: "start" });
   });
   detail.addEventListener("click", async event => {
     if (event.target.closest("[data-back-results]")) {

@@ -139,3 +139,12 @@ test("the check date reads as stored in every zone", () => {
     saved === undefined ? delete process.env.TZ : process.env.TZ = saved;
   }
 });
+
+test("on narrow screens focus on a header control above the screen brings the header's start back", () => {
+  assert.equal(dashboard.revealsHeadStart(true, -291), true);
+  assert.equal(dashboard.revealsHeadStart(true, 0), false);
+  assert.equal(dashboard.revealsHeadStart(true, 63), false);
+  assert.equal(dashboard.revealsHeadStart(false, -291), false);
+  const source = readFileSync(new URL("../site/dashboard.mjs", import.meta.url), "utf8");
+  assert.match(source, /addEventListener\("focusin"[\s\S]*?revealsHeadStart\(!splitView\.matches, event\.target\.getBoundingClientRect\(\)\.top\)/);
+});
