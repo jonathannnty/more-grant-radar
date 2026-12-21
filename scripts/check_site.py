@@ -43,7 +43,7 @@ CSS_URL = re.compile(r'url\(\s*["\']?([^"\')]+)["\']?\s*\)')
 NOINDEX = re.compile(r'<meta name="robots" content="[^"]*noindex')
 FEED = re.compile(r'const TEAM_FEED_URL = "([^"]*)"')
 EXTERNAL = re.compile(r"^(?:[a-z][a-z0-9+.-]*:|//|#)", re.IGNORECASE)
-SCRIPT_SOURCE = re.compile(r"""<script\b[^>]*?\bsrc\s*=\s*["']?([^"'\s>]+)""", re.IGNORECASE)
+SCRIPT_SOURCE = re.compile(r"""<script\b[^>]*?\ssrc\s*=\s*["']?([^"'\s>]+)""", re.IGNORECASE)
 OTHER_SITE = re.compile(r"^(?:https?:)?//", re.IGNORECASE)
 FINDER_ITEM_FIELDS = {"requirements": REQUIREMENT_FIELDS, "milestones": MILESTONE_FIELDS}
 
@@ -77,16 +77,20 @@ def dicts(value):
 
 
 def unexpected_finder_keys(data):
-    """Every key in the finder's data that public_grants.finder_data would never write."""
+    """Every key in the finder's data that public_grants.finder_data would never write.
+
+    FINDER_FORBIDDEN keys are left out: "data carries <key>" already reports them, once."""
     failures = set()
-    row_keys = set(FINDER_FIELDS) | set(FINDER_ITEM_FIELDS)
+    row_keys = set(FINDER_FIELDS) | set(FINDER_ITEM_FIELDS) | set(FINDER_FORBIDDEN)
     for row in dicts(data.get("rows")):
         failures.update(f"row carries unexpected key {key}" for key in set(row) - row_keys)
         for name, allowed in FINDER_ITEM_FIELDS.items():
             for item in dicts(row.get(name)):
-                failures.update(f"{name} item carries unexpected key {key}" for key in set(item) - set(allowed))
+                failures.update(f"{name} item carries unexpected key {key}"
+                                for key in set(item) - set(allowed) - set(FINDER_FORBIDDEN))
     for entry in dicts(data.get("closed")):
-        failures.update(f"closed entry carries {key}" for key in set(entry) - set(CLOSED_FIELDS))
+        failures.update(f"closed entry carries {key}"
+                        for key in set(entry) - set(CLOSED_FIELDS) - set(FINDER_FORBIDDEN))
     return sorted(failures)
 
 
@@ -182,8 +186,8 @@ def main():
             import runlog
             runlog.record("check_site", "error" if failures else "ok",
                           note="; ".join(failures[:3]), errors=len(failures))
-        except Exception:
-            pass
+        except Exception as error:   # the check's own result still decides the exit code
+            print(f"check_site: could not record run ({error})", file=sys.stderr)
     sys.exit(1 if failures else 0)
 
 

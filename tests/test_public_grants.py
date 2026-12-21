@@ -263,6 +263,51 @@ class PublicGrantTests(unittest.TestCase):
         finally:
             finder.write_text(good, encoding="utf-8")
 
+    def check_finder(self, html):
+        """Write html as the finder, run the check without a stamp, put the good page back."""
+        finder = self.root / "docs/providers/index.html"
+        good = finder.read_text(encoding="utf-8")
+        try:
+            finder.write_text(html, encoding="utf-8")
+            return subprocess.run([sys.executable, "-B", "scripts/check_site.py", "--no-record"],
+                                  cwd=self.root, capture_output=True, text=True, encoding="utf-8", check=False)
+        finally:
+            finder.write_text(good, encoding="utf-8")
+
+    def test_script_with_only_data_src_is_not_an_external_script(self):
+        good = self.page("providers/index.html")
+        result = self.check_finder(good.replace(
+            "<title>", '<script data-src="https://cdn.example.org/lazy.js"></script><title>'))
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertIn("check_site: ok", result.stdout)
+
+    def test_forbidden_key_fails_once(self):
+        good = self.page("providers/index.html")
+        damage = {
+            "data carries kit_url": good.replace('"grant_id": "public-example"', '"grant_id": "public-example", "kit_url": "x"'),
+            "data carries owner": good.replace('"grant_id": "public-example"', '"grant_id": "public-example", "owner": "x"'),
+            "data carries heart": good.replace('"grant_id": "closed-example"', '"grant_id": "closed-example", "heart": "x"'),
+        }
+        for message, html in damage.items():
+            with self.subTest(message=message):
+                self.assertNotEqual(html, good)
+                result = self.check_finder(html)
+                self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+                failures = [line for line in result.stdout.splitlines() if line.startswith("FAIL ")]
+                self.assertEqual(failures, ["FAIL providers/index.html: " + message])
+
+    def test_check_reports_a_stamp_it_could_not_record(self):
+        self.page("index.html")
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            shutil.copytree(ROOT / "scripts", root / "scripts", ignore=shutil.ignore_patterns("__pycache__"))
+            (root / "data/runs.json").mkdir(parents=True)   # a folder where the stamp file should be
+            result = subprocess.run([sys.executable, "-B", "scripts/check_site.py", "--docs", str(self.root / "docs")],
+                                    cwd=root, capture_output=True, text=True, encoding="utf-8", check=False)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertIn("check_site: ok", result.stdout)
+        self.assertRegex(result.stderr, r"^check_site: could not record run \(.+\)\n$")
+
     def test_missing_asset_stops_the_build(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
