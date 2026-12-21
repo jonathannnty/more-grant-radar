@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import test from "node:test";
 
 const matching = await import("../site/grant-matching.mjs").catch(() => ({}));
@@ -130,4 +131,12 @@ test("an unlisted organization type is excluded only when the applicant list is 
   assert.equal(evaluate(open, forProfit).fit, "outside");
   assert.equal(evaluate({ ...open, applicant_types_complete: false }, forProfit).fit, "confirm");
   assert.equal(evaluate({ ...open, applicant_types_complete: undefined }, forProfit).fit, "confirm");
+});
+test("the stale-check sentence takes its number of days from MATCH_MAX_AGE_DAYS", () => {
+  const result = evaluate({ ...open, details_checked_on: undefined }, provider);
+  const sentence = result.reasons.find(reason => reason.includes("published rules"));
+  assert.match(sentence, new RegExp(`in the last ${matching.MATCH_MAX_AGE_DAYS} days`));
+  const source = readFileSync(new URL("../site/grant-matching.mjs", import.meta.url), "utf8");
+  assert.doesNotMatch(source, /last 30 days/);
+  assert.match(source, /last \$\{MATCH_MAX_AGE_DAYS\} days/);
 });

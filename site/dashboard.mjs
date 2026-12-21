@@ -184,7 +184,33 @@ export function missingGrantNotice(grantId, closed = [], titleOf = grant => gran
   };
 }
 
-export function providerRatingHTML(row, fit) {
+// The team page keeps its pre-finder notice; only the finder explains a missing or closed grant.
+export function emptyDetailNotice(grantId, audience, closed = [], titleOf) {
+  const providers = audience === "providers";
+  return { ...missingGrantNotice(providers ? grantId : "", closed, titleOf), focusable: Boolean(providers && grantId) };
+}
+
+export function audienceRows(rows, audience) {
+  return audience === "providers" ? rows.filter(isProviderGrant) : rows;
+}
+
+export const requirementLabels = {
+  eligibility: "Eligible applicants", portal: "Submission method", accounts_needed: "Registration",
+  match_required: "Matching funds", attachments: "Required attachments", scoring_map: "Scoring criteria",
+};
+
+export function detailActionsHTML({ notice, portal, primaryLink, providers }) {
+  const actions = [
+    notice && (!providers || notice !== primaryLink) ? `<a class="button${providers ? "" : " primary"}" href="${escape(notice)}">Funder’s notice</a>` : "",
+    portal && portal !== notice && (!providers || portal !== primaryLink) ? `<a class="button" href="${escape(portal)}">Application portal</a>` : "",
+    providers ? "" : '<button type="button" class="button" data-copy-link>Copy grant link</button>',
+  ].filter(Boolean).join("\n        ");
+  return actions ? `<div class="detail-actions">${actions}</div>` : "";
+}
+
+// A closed grant's header shows no rating, so its body shows none either.
+export function providerRatingHTML(row, fit, timing) {
+  if (timing === "closed") return "";
   const quote = String(row.applicant_types_quote ?? "").trim();
   const checked = dateLabel(row.details_checked_on);
   return `<div class="rating"><h4>${escape(fitLabels.providers[fit] ?? "")}</h4>
@@ -235,7 +261,7 @@ function initDashboard() {
   const get = id => document.getElementById(id);
   const { audience, rows: allRows, asOf, closed = [] } = JSON.parse(get("grants").textContent);
   const providers = audience === "providers";
-  const rows = providers ? allRows.filter(isProviderGrant) : allRows;
+  const rows = audienceRows(allRows, audience);
   const fitLabel = fitLabels[providers ? "providers" : "team"];
   const grantTitle = providers ? providerGrantTitle : row => row.name;
   const text = providers ? value => escape(String(value ?? "").replace(/\s*—\s*/g, ", ")) : escape;
@@ -297,8 +323,8 @@ function initDashboard() {
     headerSize?.disconnect();
     if (!item) {
       renderedGrantId = undefined;
-      const missing = missingGrantNotice(filters.grantId, providers ? closed : [], grantTitle);
-      detail.innerHTML = `<div class="empty"><h3${filters.grantId ? ' tabindex="-1" id="detail-title"' : ""}>${text(missing.title)}</h3><p>${text(missing.body)}</p></div>`;
+      const missing = emptyDetailNotice(filters.grantId, audience, closed, grantTitle);
+      detail.innerHTML = `<div class="empty"><h3${missing.focusable ? ' tabindex="-1" id="detail-title"' : ""}>${text(missing.title)}</h3><p>${text(missing.body)}</p></div>`;
       return;
     }
     const { row, fit, timing, reasons, nextAction, finalDeadline } = item;
@@ -318,11 +344,7 @@ function initDashboard() {
       : "";
     const checks = checkGroup("I have completed these prerequisites", (row.milestones || []).filter(entry => entry.required), "step", completed.get(row.grant_id) || [])
       + checkGroup("My organization meets these requirements", row.requirements || [], "requirement", confirmed.get(row.grant_id) || []);
-    const details = [
-      fact("Eligible applicants", row.eligibility), fact("Submission method", row.portal),
-      fact("Registration", row.accounts_needed), fact("Matching funds", row.match_required),
-      fact("Required attachments", row.attachments), fact("Scoring criteria", row.scoring_map),
-    ].join("");
+    const details = Object.entries(requirementLabels).map(([key, label]) => fact(label, row[key])).join("");
 
     const prerequisite = Boolean(nextAction?.required);
     const stepSource = httpURL(nextAction?.source_url);
@@ -352,11 +374,6 @@ function initDashboard() {
       fact("Award or accessible funding", typeof row.accessible_usd === "number" ? currency.format(row.accessible_usd) : ""),
       fact("Total funding pool", typeof row.pool_usd === "number" ? currency.format(row.pool_usd) : ""),
     ].join("");
-    const detailActions = [
-      notice && (!providers || notice !== primaryLink) ? `<a class="button${providers ? "" : " primary"}" href="${escape(notice)}">Funder’s notice</a>` : "",
-      portal && portal !== notice && (!providers || portal !== primaryLink) ? `<a class="button" href="${escape(portal)}">Application portal</a>` : "",
-      providers ? "" : '<button type="button" class="button" data-copy-link>Copy grant link</button>',
-    ].filter(Boolean).join("\n        ");
 
     detail.innerHTML = `<div class="detail-head">
       <button type="button" class="text-button back-results" data-back-results>${providers ? providerIcon("arrow-left") : "←"} Back to results</button>
@@ -366,7 +383,7 @@ function initDashboard() {
       ${!providers && nextAction ? `<div class="next-step"><h4>${timing === "closed" ? "Last required action" : "Next required action"}</h4>
         <p>${escape(nextAction.label || "Confirm with the funder")}</p><p>${escape(stepDate)}</p>
         ${stepSource ? `<a href="${escape(stepSource)}">View requirement</a>` : ""}</div>` : ""}
-      ${providers ? providerRatingHTML(row, fit) : ""}
+      ${providers ? providerRatingHTML(row, fit, timing) : ""}
       ${fundingFacts ? `<dl class="detail-facts">${fundingFacts}</dl>` : ""}
       ${fullTitleBlock}
       ${section("How MORE fits", fitSentence(row, audience))}
@@ -377,7 +394,7 @@ function initDashboard() {
       ${providers ? `<p class="kit-reference">When you request the kit, mention <strong>${text(title)}</strong> (grant ID <code>${escape(row.grant_id)}</code>).
         <button type="button" class="text-button" data-copy-text="${escape(kitRequestText(kitRequest))}">Copy grant details</button>
         <span class="copy-feedback" role="status"></span></p>` : ""}
-      ${detailActions ? `<div class="detail-actions">${detailActions}</div>` : ""}
+      ${detailActionsHTML({ notice, portal, primaryLink, providers })}
       ${row.last_verified ? `<p class="verification">Source checked ${escape(dateLabel(row.last_verified))}</p>` : ""}
     </div>`;
     if (providers && renderedGrantId !== row.grant_id) {

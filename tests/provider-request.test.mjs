@@ -76,3 +76,48 @@ test("providers never read the team-facing sentence", () => {
   assert.equal(dashboard.fitSentence({ heart: row.heart }, "providers"), "");
   assert.equal(dashboard.fitSentence(row, "team"), "Team with Garland/U. Utah.");
 });
+
+test("a closed grant shows no rating block, as its header shows no rating", () => {
+  const row = { applicant_types_quote: "Eligible applicants are nonprofits.", details_checked_on: "2026-12-01" };
+  assert.equal(dashboard.providerRatingHTML(row, "confirm", "closed"), "");
+  assert.equal(dashboard.providerRatingHTML(row, "outside", "closed"), "");
+  assert.match(dashboard.providerRatingHTML(row, "confirm", "open"), /<h4>Check eligibility<\/h4>/);
+  assert.match(dashboard.providerRatingHTML(row, "confirm", "announced"), /<h4>Check eligibility<\/h4>/);
+});
+
+test("the missing and closed notices are for the finder only", () => {
+  const closed = [{ grant_id: "ct-old", name: "Old Grant", deadline: "2026-12-18" }];
+  const before = { title: "Select an opportunity", body: "Review eligibility, deadlines, and the funder’s application requirements.", focusable: false };
+  assert.deepEqual(dashboard.emptyDetailNotice("filtered-out", "team", closed), before);
+  assert.deepEqual(dashboard.emptyDetailNotice("ct-old", "team", closed), before);
+  assert.deepEqual(dashboard.emptyDetailNotice("", "team", closed), before);
+  assert.deepEqual(dashboard.emptyDetailNotice("nope", "providers", closed), {
+    title: "This grant is no longer listed", body: "It may have closed or been withdrawn. Choose another grant from the list.", focusable: true,
+  });
+  assert.equal(dashboard.emptyDetailNotice("ct-old", "providers", closed).title, "This grant has closed");
+  assert.deepEqual(dashboard.emptyDetailNotice("", "providers", closed), before);
+});
+
+test("the detail actions container is written only when it has content", () => {
+  const notice = "https://example.org/notice";
+  const portal = "https://example.org/portal";
+  assert.equal(dashboard.detailActionsHTML({ notice, portal: notice, primaryLink: notice, providers: true }), "");
+  assert.equal(dashboard.detailActionsHTML({ notice: "", portal: "", primaryLink: "", providers: true }), "");
+  assert.equal(dashboard.detailActionsHTML({ notice, portal, primaryLink: portal, providers: true }),
+    `<div class="detail-actions"><a class="button" href="${notice}">Funder’s notice</a></div>`);
+  assert.match(dashboard.detailActionsHTML({ notice: "", portal: "", primaryLink: "", providers: false }),
+    /^<div class="detail-actions"><button type="button" class="button" data-copy-link>Copy grant link<\/button><\/div>$/);
+});
+
+test("the cost-share requirement reads Matching funds", () => {
+  assert.equal(dashboard.requirementLabels.match_required, "Matching funds");
+  assert.ok(!Object.values(dashboard.requirementLabels).includes("Match"));
+});
+
+test("the finder lists only provider routes and the team page lists every row", () => {
+  const rows = ["Line-item", "Sub", "Direct/Sub", "Direct", undefined].map((path, index) => ({ grant_id: "g" + index, path }));
+  assert.deepEqual(dashboard.audienceRows(rows, "providers").map(row => row.path), ["Line-item", "Sub", "Direct/Sub"]);
+  assert.equal(dashboard.audienceRows(rows, "team"), rows);
+  const source = readFileSync(new URL("../site/dashboard.mjs", import.meta.url), "utf8");
+  assert.match(source, /audienceRows\(allRows, audience\)/);
+});

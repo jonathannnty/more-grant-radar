@@ -130,7 +130,7 @@ export function evaluateOpportunity(grant, {
     missingEvidence = missingMatchEvidence(grant, calendarDate);
     if (missingEvidence.length && fit === "strong") fit = "confirm";
     if (missingEvidence.some(item => item !== "application_status")) {
-      reasons.push("More Therapy has not confirmed all of this grant’s published rules in the last 30 days. Confirm eligibility with the funder.");
+      reasons.push(`More Therapy has not confirmed all of this grant’s published rules in the last ${MATCH_MAX_AGE_DAYS} days. Confirm eligibility with the funder.`);
     }
   }
   return { fit, timing, nextAction, reasons, blockedMilestones, finalDeadline, missingEvidence };
