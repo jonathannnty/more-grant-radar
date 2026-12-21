@@ -382,7 +382,6 @@ def main():
         try:
             elig_label, elig_note = accelerators.eligibility_label(r, profile)
             extras = {"elig_label": elig_label, "elig_note": elig_note,
-                      "team_fit": accelerators.direct_application_fit(r, profile),
                       "reg_alert": "" if r.get("subcontract_path") else accelerators.reg_alert(r, today),
                       "fit_draft": accelerators.fit_draft(r),
                       "checklist": accelerators.checklist(r, today)}
@@ -391,6 +390,13 @@ def main():
             skipped.append(r["grant_id"] + " (partial)")
             extras = {"elig_label": "Verify eligibility", "elig_note": "", "reg_alert": "",
                       "fit_draft": "", "checklist": []}
+        # Only the team page reads team_fit: a fault in its rating must not cost the internal page the details above.
+        try:
+            extras["team_fit"] = accelerators.direct_application_fit(r, profile)
+        except Exception as e:
+            print(f"  ⚠ team rating failed for {r['grant_id']}: {type(e).__name__}: {e}")
+            skipped.append(r["grant_id"] + " (team rating)")
+            extras["team_fit"] = "confirm"
         site_rows.append({**r, "status": t.get("status") or "New", "owner": t.get("owner") or "",
                           "next_action": t.get("next_action") or "", **extras})
     stamp = datetime.now().strftime("%Y-%m-%d %H:%M")

@@ -69,6 +69,34 @@ def build_site(root):
     )
 
 
+# Runs the generator of the copy it sits in, with the team page's rating made to fail for one grant.
+TEAM_RATING_FAULT = """import sys
+from unittest import mock
+
+sys.path.insert(0, "scripts")
+import accelerators
+import generate
+
+rate = accelerators.direct_application_fit
+
+
+def faulty(row, profile):
+    if row["grant_id"] == "public-example":
+        raise RuntimeError("team rating fault")
+    return rate(row, profile)
+
+
+sys.argv = ["generate.py", "--today", "2026-12-09"]
+with mock.patch.object(accelerators, "direct_application_fit", faulty):
+    generate.main()
+"""
+INTERNAL_EXTRAS = ("elig_label", "elig_note", "reg_alert", "fit_draft", "checklist")
+
+
+def radar_rows(html):
+    return {row["grant_id"]: row for row in json.JSONDecoder().raw_decode(html.split("const RADAR = ", 1)[1])[0]["rows"]}
+
+
 def dashboard_data(html):
     return json.loads(re.search(r'<script type="application/json" id="grants">(.*?)</script>', html, re.DOTALL).group(1))
 
@@ -401,6 +429,29 @@ class PublicGrantTests(unittest.TestCase):
                                     cwd=root, capture_output=True, text=True, encoding="utf-8", check=False)
             self.assertNotEqual(result.returncode, 0)
             self.assertIn("missing site asset(s): dashboard.html", result.stdout + result.stderr)
+
+    def test_a_fault_in_the_team_rating_leaves_the_internal_page_its_row_details(self):
+        healthy = radar_rows(self.page("index.html"))
+        self.assertTrue(healthy["public-example"]["fit_draft"])
+        self.assertTrue(healthy["public-example"]["checklist"])
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            build_site(root)
+            (root / "fault.py").write_text(TEAM_RATING_FAULT, encoding="utf-8")
+            result = subprocess.run([sys.executable, "-B", "fault.py"], cwd=root, capture_output=True, text=True,
+                                    encoding="utf-8", check=False)
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+            internal = radar_rows((root / "docs/index.html").read_text(encoding="utf-8"))
+            team = {row["grant_id"]: row for row in
+                    dashboard_data((root / "docs/team/index.html").read_text(encoding="utf-8"))["rows"]}
+        for grant_id in ("public-example", "direct-only-example"):
+            with self.subTest(grant=grant_id):
+                self.assertEqual({name: internal[grant_id][name] for name in INTERNAL_EXTRAS},
+                                 {name: healthy[grant_id][name] for name in INTERNAL_EXTRAS})
+        self.assertEqual(internal["public-example"]["team_fit"], "confirm")
+        self.assertEqual(team["public-example"]["team_fit"], "confirm")
+        self.assertEqual(internal["direct-only-example"]["team_fit"], healthy["direct-only-example"]["team_fit"])
+        self.assertIn("team rating failed for public-example: RuntimeError: team rating fault", result.stdout)
 
     def test_verification_update_clears_metadata_from_previous_cycle(self):
         from ai_pass import apply_update
