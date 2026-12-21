@@ -1,8 +1,8 @@
-"""The two generator steps of .github/workflows/radar.yml, run with bash -e in a throwaway git repository.
+"""scripts/build_site.sh, which both generator steps of .github/workflows/radar.yml call, run in a throwaway git repository.
 
-A stub named `python` stands in for the generator, the site check and the run log, so each test can make
-any one of them fail. What is checked is the step body itself: when a build or a check fails, the previous
-pages are put back and the flag is written, even when a helper in the failure branch fails too.
+A stand-in named `python` takes the place of the generator, the site check and the run log, so each test can make
+any one of them fail. What is checked is the script itself: when a build or a check fails, the previous pages are
+put back and the flag is written, even when a helper in the failure branch fails too.
 """
 import os
 import shutil
@@ -14,6 +14,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 WORKFLOW = ROOT / ".github/workflows/radar.yml"
+SCRIPT = "scripts/build_site.sh"
 GENERATOR_STEPS = ("Refresh site", "Rebuild site with new leads and run stamps")
 BASH = shutil.which("bash")
 GIT = shutil.which("git")
@@ -21,7 +22,7 @@ GIT = shutil.which("git")
 COMMITTED = {
     "docs/index.html": "published",
     "ics/a.ics": "calendar",
-    "apps_script/setup.gs": "setup",
+    "apps_script/setup.gs": "setup\n",
     "data/radar.csv": "grant_id\n",
     "data/archive.csv": "grant_id\n",
     "data/runs.json": "[]",
@@ -35,6 +36,9 @@ case "$1" in
     mkdir -p docs/providers
     printf 'new' > docs/providers/index.html
     printf 'new' > ics/new.ics
+    printf 'rebuilt\\n' >> apps_script/setup.gs
+    printf 'rebuilt\\n' >> data/radar.csv
+    printf 'rebuilt\\n' >> data/archive.csv
     exit "$GENERATE_EXIT" ;;
   scripts/check_site.py)
     exit "$CHECK_EXIT" ;;
@@ -46,60 +50,46 @@ case "$1" in
 esac
 """
 
+# Every git call and every bash run in this file starts from this environment. Without the GIT_ variables, a suite
+# run from a git hook (which sets GIT_DIR and GIT_WORK_TREE) cannot reach the real repository.
+BASE_ENV = {name: value for name, value in os.environ.items()
+            if not name.startswith("GIT_")
+            and name not in ("GITHUB_ENV", "GENERATE_EXIT", "CHECK_EXIT", "RUNLOG_EXIT")}
 
-def run_block(workflow_text, step_name):
-    """The text of a step's `run: |` block, with the block's indentation removed.
 
-    Raises ValueError when the step is not found once, has no `run: |` line, or has an empty block.
-    """
-    lines = workflow_text.splitlines()
-    starts = [i for i, line in enumerate(lines) if line.strip() == f"- name: {step_name}"]
-    if len(starts) != 1:
-        raise ValueError(f"step {step_name!r} found {len(starts)} times in {WORKFLOW.name}")
-    step_indent = len(lines[starts[0]]) - len(lines[starts[0]].lstrip())
-    run_at = None
-    for i in range(starts[0] + 1, len(lines)):
-        line = lines[i]
-        indent = len(line) - len(line.lstrip())
-        if line.strip() and indent <= step_indent:
-            break   # the next step, or the end of the steps list
-        if line.strip() == "run: |":
-            run_at = i
-            break
-    if run_at is None:
-        raise ValueError(f"step {step_name!r} has no 'run: |' line")
-    run_indent = len(lines[run_at]) - len(lines[run_at].lstrip())
-    body = []
-    for line in lines[run_at + 1:]:
-        if line.strip() and len(line) - len(line.lstrip()) <= run_indent:
-            break
-        body.append(line)
-    while body and not body[-1].strip():
-        body.pop()
-    if not body:
-        raise ValueError(f"step {step_name!r} has an empty run block")
-    prefix = body[0][:len(body[0]) - len(body[0].lstrip())]
-    if any(line.strip() and not line.startswith(prefix) for line in body):
-        raise ValueError(f"step {step_name!r}: run block lines are not evenly indented")
-    return "\n".join(line[len(prefix):] for line in body) + "\n"
+def reason_to_skip():
+    """Why these tests cannot run here, or None when they can."""
+    if not (BASH and GIT):
+        return "needs bash and git on PATH to run scripts/build_site.sh"
+    unreadable = f"the bash on PATH ({BASH}) cannot read this machine's file paths; run the tests from Git Bash"
+    with tempfile.TemporaryDirectory() as folder:
+        probe = Path(folder) / "probe.txt"
+        probe.write_text("probe", encoding="utf-8")
+        # The same path form run_build gives bash for the script.
+        try:
+            result = subprocess.run([BASH, "-c", 'test -f "$1"', "_", probe.as_posix()],
+                                    env=BASE_ENV, capture_output=True, check=False)
+        except OSError:
+            return unreadable
+    return unreadable if result.returncode != 0 else None
+
+
+SKIP_REASON = reason_to_skip()
 
 
 def git(repo, *args):
-    return subprocess.run([GIT, *args], cwd=repo, capture_output=True, text=True, encoding="utf-8",
-                          errors="replace", check=True).stdout
+    return subprocess.run([GIT, *args], cwd=repo, env=BASE_ENV, capture_output=True, text=True,
+                          encoding="utf-8", errors="replace", check=True).stdout
 
 
-@unittest.skipUnless(BASH and GIT, "needs bash and git on PATH to run the workflow's step bodies")
+@unittest.skipIf(SKIP_REASON, SKIP_REASON)
 class SiteBuildStepTests(unittest.TestCase):
-    @classmethod
-    def setUpClass(cls):
-        text = WORKFLOW.read_text(encoding="utf-8")
-        cls.blocks = {name: run_block(text, name) for name in GENERATOR_STEPS}
+    def run_build(self, generate=0, check=0, runlog=0, prepare=None, github_env="file"):
+        """Run scripts/build_site.sh in a fresh throwaway repository; return (result, repo, flag text).
 
-    def run_step(self, step_name, generate=0, check=0, runlog=0, prepare=None):
-        """Run one step's block in a fresh throwaway repository; return (result, repo, flag text)."""
-        block = self.blocks[step_name]
-        self.assertIn("scripts/generate.py", block)
+        github_env: "file" points GITHUB_ENV at an empty file, "unset" leaves it out of the environment, and
+        "unwritable" points it at a file inside a folder that does not exist.
+        """
         directory = tempfile.TemporaryDirectory()
         self.addCleanup(directory.cleanup)
         top = Path(directory.name)
@@ -113,6 +103,8 @@ class SiteBuildStepTests(unittest.TestCase):
         for name, content in COMMITTED.items():
             (repo / name).parent.mkdir(parents=True, exist_ok=True)
             (repo / name).write_text(content, encoding="utf-8", newline="\n")
+        (repo / SCRIPT).parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(ROOT / SCRIPT, repo / SCRIPT)
         git(repo, "add", "-A")
         git(repo, "commit", "-q", "-m", "published pages")
         if prepare:
@@ -121,81 +113,101 @@ class SiteBuildStepTests(unittest.TestCase):
         stubs.mkdir()
         (stubs / "python").write_text(STUB_PYTHON, encoding="utf-8", newline="\n")
         os.chmod(stubs / "python", 0o755)
-        script = top / "step.sh"
-        script.write_text(block, encoding="utf-8", newline="\n")
         flag = top / "github_env"
-        flag.write_text("", encoding="utf-8")
-        env = {name: value for name, value in os.environ.items()
-               if name not in ("GENERATE_EXIT", "CHECK_EXIT", "RUNLOG_EXIT", "GITHUB_ENV")}
+        env = dict(BASE_ENV)
         env.update({
-            "PATH": str(stubs) + os.pathsep + os.environ.get("PATH", ""),
-            "GITHUB_ENV": flag.as_posix(),
+            "PATH": str(stubs) + os.pathsep + BASE_ENV.get("PATH", ""),
             "GENERATE_EXIT": str(generate),
             "CHECK_EXIT": str(check),
             "RUNLOG_EXIT": str(runlog),
         })
-        # GitHub's default shell for run blocks: bash --noprofile --norc -eo pipefail {0}
-        result = subprocess.run([BASH, "--noprofile", "--norc", "-eo", "pipefail", script.as_posix()],
-                                cwd=repo, env=env, capture_output=True, text=True, encoding="utf-8",
-                                errors="replace", check=False)
-        return result, repo, flag.read_text(encoding="utf-8")
+        if github_env == "file":
+            flag.write_text("", encoding="utf-8")
+            env["GITHUB_ENV"] = flag.as_posix()
+        elif github_env == "unwritable":
+            env["GITHUB_ENV"] = (top / "no such folder" / "github_env").as_posix()
+        elif github_env != "unset":
+            raise ValueError(f"unknown github_env {github_env!r}")
+        # As the workflow runs it: plain bash, so the script's own `set -eo pipefail` is what applies.
+        result = subprocess.run([BASH, (repo / SCRIPT).as_posix()], cwd=repo, env=env, capture_output=True,
+                                text=True, encoding="utf-8", errors="replace", check=False)
+        flag_text = flag.read_text(encoding="utf-8") if flag.exists() else ""
+        return result, repo, flag_text
 
-    def assert_previous_pages_back(self, result, repo, flag):
+    def assert_previous_pages_back(self, result, repo):
         output = result.stdout + result.stderr
         self.assertEqual(result.returncode, 0, output)
         self.assertEqual((repo / "docs/index.html").read_text(encoding="utf-8"), "published", output)
         self.assertFalse((repo / "docs/providers/index.html").exists(), output)
         self.assertFalse((repo / "ics/new.ics").exists(), output)
         self.assertEqual(git(repo, "status", "--porcelain", "--", *RESTORED), "", output)
-        self.assertIn("SITE_CHECK_FAILED=1", flag, output)
 
-    def test_both_generator_steps_have_the_same_body(self):
-        refresh, rebuild = (self.blocks[name] for name in GENERATOR_STEPS)
+    def test_both_generator_steps_call_the_one_script(self):
+        lines = WORKFLOW.read_text(encoding="utf-8").splitlines()
         for name in GENERATOR_STEPS:
             with self.subTest(step=name):
-                self.assertIn("scripts/generate.py", self.blocks[name])
-        self.assertEqual(refresh, rebuild)
+                starts = [i for i, line in enumerate(lines) if line.strip() == f"- name: {name}"]
+                self.assertEqual(len(starts), 1, f"step {name!r} found {len(starts)} times in {WORKFLOW.name}")
+                step_indent = len(lines[starts[0]]) - len(lines[starts[0]].lstrip())
+                runs = []
+                for line in lines[starts[0] + 1:]:
+                    if line.strip() and len(line) - len(line.lstrip()) <= step_indent:
+                        break   # the next step, or the end of the steps list
+                    if line.strip().startswith("run:"):
+                        runs.append(line.strip())
+                self.assertEqual(runs, [f"run: bash {SCRIPT}"])
 
     def test_a_healthy_build_is_left_for_the_commit_step(self):
-        for name in GENERATOR_STEPS:
-            with self.subTest(step=name):
-                result, repo, flag = self.run_step(name)
-                output = result.stdout + result.stderr
-                self.assertEqual(result.returncode, 0, output)
-                self.assertEqual((repo / "docs/index.html").read_text(encoding="utf-8"), "half-built", output)
-                self.assertTrue((repo / "docs/providers/index.html").exists(), output)
-                self.assertNotIn("SITE_CHECK_FAILED", flag, output)
+        result, repo, flag = self.run_build()
+        output = result.stdout + result.stderr
+        self.assertEqual(result.returncode, 0, output)
+        self.assertEqual((repo / "docs/index.html").read_text(encoding="utf-8"), "half-built", output)
+        self.assertTrue((repo / "docs/providers/index.html").exists(), output)
+        for name in ("apps_script/setup.gs", "data/radar.csv", "data/archive.csv"):
+            self.assertTrue((repo / name).read_text(encoding="utf-8").endswith("rebuilt\n"), name)
+        self.assertNotIn("SITE_CHECK_FAILED", flag, output)
 
     def test_a_failed_build_puts_the_previous_pages_back(self):
-        for name in GENERATOR_STEPS:
-            with self.subTest(step=name):
-                self.assert_previous_pages_back(*self.run_step(name, generate=1))
+        result, repo, flag = self.run_build(generate=1)
+        self.assert_previous_pages_back(result, repo)
+        self.assertIn("SITE_CHECK_FAILED=1", flag, result.stdout + result.stderr)
 
     def test_a_failed_check_puts_the_previous_pages_back(self):
-        for name in GENERATOR_STEPS:
-            with self.subTest(step=name):
-                self.assert_previous_pages_back(*self.run_step(name, check=1))
+        result, repo, flag = self.run_build(check=1)
+        self.assert_previous_pages_back(result, repo)
+        self.assertIn("SITE_CHECK_FAILED=1", flag, result.stdout + result.stderr)
 
     def test_a_failed_build_is_still_held_back_when_the_stamp_cannot_be_written(self):
-        for name in GENERATOR_STEPS:
-            with self.subTest(step=name):
-                result, repo, flag = self.run_step(name, generate=1, runlog=1)
-                self.assert_previous_pages_back(result, repo, flag)
-                self.assertIn("could not record the failed build", result.stdout + result.stderr)
+        result, repo, flag = self.run_build(generate=1, runlog=1)
+        self.assert_previous_pages_back(result, repo)
+        self.assertIn("SITE_CHECK_FAILED=1", flag, result.stdout + result.stderr)
+        self.assertIn("could not record the failed build", result.stdout + result.stderr)
+
+    def test_a_failed_build_is_held_back_when_GITHUB_ENV_is_not_set(self):
+        result, repo, _ = self.run_build(generate=1, github_env="unset")
+        self.assert_previous_pages_back(result, repo)
+
+    def test_a_failed_build_is_held_back_when_the_flag_cannot_be_written(self):
+        result, repo, _ = self.run_build(generate=1, github_env="unwritable")
+        self.assert_previous_pages_back(result, repo)
+        self.assertIn("could not record that the site was held back", result.stdout + result.stderr)
 
     def test_one_path_that_cannot_be_restored_does_not_stop_the_others(self):
-        def untrack_archive(repo):
-            git(repo, "rm", "-q", "--cached", "data/archive.csv")
-            git(repo, "commit", "-q", "-m", "archive no longer tracked")
+        def untrack_setup(repo):
+            git(repo, "rm", "-q", "--cached", "apps_script/setup.gs")
+            git(repo, "commit", "-q", "-m", "setup.gs no longer tracked")
 
-        for name in GENERATOR_STEPS:
-            with self.subTest(step=name):
-                result, repo, flag = self.run_step(name, generate=1, prepare=untrack_archive)
-                output = result.stdout + result.stderr
-                self.assertEqual(result.returncode, 0, output)
-                self.assertEqual((repo / "docs/index.html").read_text(encoding="utf-8"), "published", output)
-                self.assertIn("SITE_CHECK_FAILED=1", flag, output)
-                self.assertIn("could not restore data/archive.csv", output)
+        result, repo, flag = self.run_build(generate=1, prepare=untrack_setup)
+        output = result.stdout + result.stderr
+        self.assertEqual(result.returncode, 0, output)
+        self.assertEqual((repo / "docs/index.html").read_text(encoding="utf-8"), "published", output)
+        # The two paths restored after the one that fails.
+        for name in ("data/radar.csv", "data/archive.csv"):
+            self.assertEqual((repo / name).read_text(encoding="utf-8"), COMMITTED[name], output)
+        self.assertFalse((repo / "docs/providers/index.html").exists(), output)
+        self.assertFalse((repo / "ics/new.ics").exists(), output)
+        self.assertIn("SITE_CHECK_FAILED=1", flag, output)
+        self.assertIn("could not restore apps_script/setup.gs", output)
 
 
 if __name__ == "__main__":

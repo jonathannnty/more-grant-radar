@@ -48,22 +48,7 @@ jobs:
 
       # 1. Refresh: republish first so countdowns stay right even if a scan fails.
       - name: Refresh site
-        run: |
-          failed=""
-          if ! python scripts/generate.py --today "$(date -u +%F)"; then
-            failed=1
-            python scripts/runlog.py check_site error --note "generate.py failed; previous pages kept" \
-              || echo "::warning::could not record the failed build in data/runs.json"
-          elif ! python scripts/check_site.py; then
-            failed=1
-          fi
-          if [ -n "$failed" ]; then
-            echo "SITE_CHECK_FAILED=1" >> "$GITHUB_ENV"
-            for path in docs ics apps_script/setup.gs data/radar.csv data/archive.csv; do
-              git checkout -q HEAD -- "$path" || echo "::warning::could not restore $path"
-            done
-            git clean -fdq docs ics || echo "::warning::could not remove new files under docs or ics"
-          fi
+        run: bash scripts/build_site.sh
 
       - name: Commit refreshed site
         run: |
@@ -145,22 +130,7 @@ jobs:
       # 5. Publish everything the run learned.
       - name: Rebuild site with new leads and run stamps
         continue-on-error: true   # never lose the scan/AI results below because of a build error
-        run: |
-          failed=""
-          if ! python scripts/generate.py --today "$(date -u +%F)"; then
-            failed=1
-            python scripts/runlog.py check_site error --note "generate.py failed; previous pages kept" \
-              || echo "::warning::could not record the failed build in data/runs.json"
-          elif ! python scripts/check_site.py; then
-            failed=1
-          fi
-          if [ -n "$failed" ]; then
-            echo "SITE_CHECK_FAILED=1" >> "$GITHUB_ENV"
-            for path in docs ics apps_script/setup.gs data/radar.csv data/archive.csv; do
-              git checkout -q HEAD -- "$path" || echo "::warning::could not restore $path"
-            done
-            git clean -fdq docs ics || echo "::warning::could not remove new files under docs or ics"
-          fi
+        run: bash scripts/build_site.sh
 
       - name: Commit data and site
         if: always()
