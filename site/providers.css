@@ -116,6 +116,7 @@ h1 { max-width: none; font-size: var(--type-page); font-weight: 800; line-height
 .badge[data-state="closed"], .badge[data-state="outside"] { background: oklch(95% 0.026 20); color: oklch(42% 0.137 23); }
 .badge[data-state="announced"], .badge[data-state="watch"] { background: var(--tint); color: var(--accent-text); }
 
+.empty { padding-block: var(--panel-block-inset); padding-inline: var(--panel-inset); }
 .detail-head { position: sticky; inset-block-start: 0; z-index: 1; background: var(--surface); padding-block: var(--panel-block-inset); padding-inline: var(--panel-inset); border-start-end-radius: var(--radius); }
 .detail-head h3 { margin-top: 0; font-size: var(--type-detail); font-weight: 700; line-height: 1.25; letter-spacing: -0.02em; }
 .detail-head .grant-funder { font-size: var(--type-ui); }
@@ -128,6 +129,13 @@ h1 { max-width: none; font-size: var(--type-page); font-weight: 800; line-height
 .header-actions input { max-inline-size: 100%; }
 .detail-body { gap: var(--section-gap); padding-block: var(--panel-block-inset); padding-inline: var(--panel-inset); font-size: var(--type-body); line-height: 1.5; }
 .detail-body h4 { margin-bottom: var(--space-1); font-size: var(--type-body); line-height: 1.25; }
+.rating { display: grid; gap: var(--space-1); }
+.rating h4 { margin-bottom: 0; }
+.funder-quote { margin: 0; border-inline-start: var(--selection-rule) solid var(--line); padding-inline-start: var(--space-3); color: var(--muted); overflow-wrap: break-word; text-wrap: pretty; }
+.kit-reference { font-size: var(--type-meta); }
+.kit-reference code { font: inherit; font-weight: 600; overflow-wrap: anywhere; }
+/* Keep the full target size without stretching the line it sits on. */
+.kit-reference .text-button { margin-block: calc((1lh - var(--target-size)) / 2); }
 .grant-identifiers { display: grid; gap: var(--space-1); margin-top: var(--space-2); color: var(--muted); font-size: var(--type-meta); }
 .grant-identifiers div { display: grid; grid-template-columns: 7.2rem minmax(0, 1fr); gap: var(--space-2); }
 .grant-identifiers dt { color: inherit; font-weight: 650; }
@@ -154,8 +162,9 @@ h1 { max-width: none; font-size: var(--type-page); font-weight: 800; line-height
   .dashboard-grid { grid-template-columns: minmax(0, 1fr); }
   .result-panel { border-inline-end: 0; border-bottom: 1px solid var(--line); border-radius: var(--radius) var(--radius) 0 0; }
   .detail-panel { border-radius: 0 0 var(--radius) var(--radius); }
-  .detail-head { border-start-end-radius: 0; }
-  .detail-body :is(a, input, summary, fieldset, :target) { scroll-margin-block-start: calc(var(--detail-header-height, 12rem) + 0.5rem); }
+  /* A tall header sticks by its lower part (timing, match and actions), leaving half the screen for the grant. */
+  .detail-head { border-start-end-radius: 0; inset-block-start: min(0px, 50dvh - var(--detail-header-height, 0px)); }
+  .detail-body :is(a, input, summary, fieldset, :target) { scroll-margin-block-start: calc(min(var(--detail-header-height, 12rem), 50dvh) + 0.5rem); }
   .back-results { align-items: center; gap: var(--space-2); margin-block-end: var(--space-3); padding-inline: 0; }
 }
 @media (max-width: 38rem) {
