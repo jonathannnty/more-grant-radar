@@ -276,9 +276,20 @@ class PublicGrantTests(unittest.TestCase):
 
     def test_script_with_only_data_src_is_not_an_external_script(self):
         good = self.page("providers/index.html")
-        result = self.check_finder(good.replace(
-            "<title>", '<script data-src="https://cdn.example.org/lazy.js"></script><title>'))
+        html = good.replace("<title>", '<script data-src="https://cdn.example.org/lazy.js"></script><title>')
+        self.assertNotEqual(html, good)
+        result = self.check_finder(html)
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertIn("check_site: ok", result.stdout)
+
+    def test_script_with_only_data_src_is_an_inline_script(self):
+        good = self.page("providers/index.html")
+        html = good.replace("<title>", '<script data-src="https://cdn.example.org/lazy.js">'
+                                       'const sheet = \'<link href="missing.css">\';</script><title>')
+        self.assertNotEqual(html, good)
+        result = self.check_finder(html)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertNotIn("missing.css", result.stdout)
         self.assertIn("check_site: ok", result.stdout)
 
     def test_forbidden_key_fails_once(self):

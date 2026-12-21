@@ -35,7 +35,7 @@ RADAR, FINDER, TEAM = "index.html", "providers/index.html", "team/index.html"
 PLACEHOLDERS = ("/*__RADAR_DATA__*/", "__BUILD_STAMP__", "__TEAM_FEED_URL__", "/*__DASHBOARD_DATA__*/",
                 "__DASHBOARD_TITLE__", "__DASHBOARD_AUDIENCE__", "__RADAR_SITE_URL__")
 DATA_BLOCK = re.compile(r'<script type="application/json" id="grants">(.*?)</script>', re.DOTALL)
-INLINE_SCRIPT = re.compile(r"<script(?![^>]*\bsrc=)[^>]*>.*?</script>", re.DOTALL)
+INLINE_SCRIPT = re.compile(r"<script(?![^>]*\ssrc=)[^>]*>.*?</script>", re.DOTALL)
 REFERENCE = re.compile(r'\b(?:href|src)="([^"]*)"')
 SHARE_IMAGE = re.compile(r'<meta property="og:image" content="[^"]*/assets/([^"/]+)"')
 MODULE_IMPORT = re.compile(r'\b(?:from|import)\s*"(\.[^"]+)"')
