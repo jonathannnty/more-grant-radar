@@ -31,6 +31,15 @@ export function missingMatchEvidence(grant, utcToday) {
   return missing;
 }
 
+// Whether anything about who can apply has been recorded for the grant. With nothing recorded, the page already
+// says "Check eligibility"; only an incomplete or out-of-date record is worth a sentence of its own.
+export function hasRecordedDetails(grant) {
+  return (Array.isArray(grant.applicant_types) && grant.applicant_types.length > 0)
+    || (typeof grant.applicant_types_quote === "string" && Boolean(grant.applicant_types_quote.trim()))
+    || grant.requirements_checked === true || grant.milestones_checked === true
+    || datePattern.test(grant.details_checked_on || "");
+}
+
 function milestoneState(milestone, now, calendarDate) {
   const timestamp = milestone.due_at;
   if (typeof timestamp === "string" && offsetPattern.test(timestamp)) {
@@ -135,7 +144,7 @@ export function evaluateOpportunity(grant, {
   if (audience !== "team" && fit !== "outside") {
     missingEvidence = missingMatchEvidence(grant, utcDate(now));
     if (missingEvidence.length && fit === "strong") fit = "confirm";
-    if (missingEvidence.some(item => item !== "application_status")) {
+    if (missingEvidence.some(item => item !== "application_status") && hasRecordedDetails(grant)) {
       reasons.push(`More Therapy has not confirmed all of this grant’s published rules in the last ${MATCH_MAX_AGE_DAYS} days. Confirm eligibility with the funder.`);
     }
   }

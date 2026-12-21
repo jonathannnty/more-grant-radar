@@ -167,3 +167,43 @@ test("the stale-check sentence takes its number of days from MATCH_MAX_AGE_DAYS"
   assert.doesNotMatch(source, /last 30 days/);
   assert.match(source, /last \$\{MATCH_MAX_AGE_DAYS\} days/);
 });
+
+const unconfirmed = /has not confirmed all of this grant’s published rules/;
+const bare = { grant_id: "bare", state: "CT", path: "Line-item", deadline: "2027-03-01" };
+test("a grant with nothing recorded is not told its rules are unconfirmed, and is still never a match", () => {
+  const result = evaluate(bare, provider);
+  assert.equal(result.fit, "confirm");
+  assert.deepEqual(result.missingEvidence,
+    ["applicant_types", "applicant_types_quote", "requirements", "milestones", "application_status", "details_checked_on"]);
+  assert.deepEqual(result.reasons.filter(reason => unconfirmed.test(reason)), []);
+  assert.ok(result.reasons.length > 0);
+});
+test("a grant with a funder quote and a check 31 days old is told its rules are unconfirmed", () => {
+  const stale = { ...bare, applicant_types_quote: "Eligible applicants are nonprofits.", details_checked_on: "2026-11-08" };
+  const result = evaluate(stale, provider);
+  assert.equal(result.fit, "confirm");
+  assert.ok(result.missingEvidence.includes("details_checked_on"));
+  assert.deepEqual(result.reasons.filter(reason => unconfirmed.test(reason)), [
+    `More Therapy has not confirmed all of this grant’s published rules in the last ${matching.MATCH_MAX_AGE_DAYS} days. Confirm eligibility with the funder.`,
+  ]);
+});
+test("any one recorded who-can-apply detail counts as some recorded details", () => {
+  const recorded = matching.hasRecordedDetails;
+  for (const nothing of [{}, bare, { applicant_types: [] }, { applicant_types: null }, { applicant_types_quote: "  " },
+    { applicant_types_quote: null }, { requirements_checked: false }, { milestones_checked: "yes" }, { details_checked_on: "" },
+    { details_checked_on: null }, { applicant_types_complete: true }, { application_status: "open", requirements: [], milestones: [] }]) {
+    assert.equal(recorded(nothing), false, JSON.stringify(nothing));
+  }
+  for (const something of [{ applicant_types: ["nonprofit"] }, { applicant_types_quote: "Eligible applicants are nonprofits." },
+    { requirements_checked: true }, { milestones_checked: true }, { details_checked_on: "2026-11-08" }]) {
+    assert.equal(recorded(something), true, JSON.stringify(something));
+    const reasons = evaluate({ ...bare, ...something }, provider).reasons;
+    assert.equal(reasons.filter(reason => unconfirmed.test(reason)).length, 1, JSON.stringify(something));
+  }
+});
+test("a complete, fresh record is not told its rules are unconfirmed", () => {
+  assert.deepEqual(evaluate(open, provider).reasons.filter(reason => unconfirmed.test(reason)), []);
+  const notOpen = evaluate({ ...open, application_status: undefined, opens_on: "2026-12-01" }, provider);
+  assert.deepEqual(notOpen.missingEvidence, ["application_status"]);
+  assert.deepEqual(notOpen.reasons.filter(reason => unconfirmed.test(reason)), []);
+});
