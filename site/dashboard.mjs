@@ -194,10 +194,25 @@ export function audienceRows(rows, audience) {
   return audience === "providers" ? rows.filter(isProviderGrant) : rows;
 }
 
+const factHTML = (label, value, text = escape) => value ? `<div><dt>${label}</dt><dd>${text(value)}</dd></div>` : "";
+
+// The team page lists these under "Application requirements". They were written as the team's working notes,
+// so the finder's rows do not carry them (FINDER_HELD_BACK in scripts/public_grants.py) and the finder shows none.
 export const requirementLabels = {
   eligibility: "Eligible applicants", portal: "Submission method", accounts_needed: "Registration",
   match_required: "Matching funds", attachments: "Required attachments", scoring_map: "Scoring criteria",
 };
+
+export function applicationRequirementsHTML(row, providers) {
+  const facts = providers ? "" : Object.entries(requirementLabels).map(([key, label]) => factHTML(label, row[key])).join("");
+  return facts ? `<details><summary>Application requirements</summary><dl class="detail-facts">${facts}</dl></details>` : "";
+}
+
+// The finder's rows carry the portal's address alone (portal_url); the team page reads it out of the portal text.
+export function portalLink(row, providers) {
+  if (providers) return httpURL(row.portal_url);
+  return httpURL(row.portal) || httpURL(row.portal?.match(/https?:\/\/[^\s),;]+/)?.[0]);
+}
 
 export function detailActionsHTML({ notice, portal, primaryLink, providers }) {
   const actions = [
@@ -275,7 +290,7 @@ function initDashboard() {
   const fitLabel = fitLabels[providers ? "providers" : "team"];
   const grantTitle = providers ? providerGrantTitle : row => row.name;
   const text = providers ? value => escape(String(value ?? "").replace(/\s*—\s*/g, ", ")) : escape;
-  const fact = (label, value) => value ? `<div><dt>${label}</dt><dd>${text(value)}</dd></div>` : "";
+  const fact = (label, value) => factHTML(label, value, text);
   const section = (label, value) => value ? `<div><h4>${label}</h4><p>${text(value)}</p></div>` : "";
   const form = get("filters");
   const list = get("grant-list");
@@ -345,7 +360,7 @@ function initDashboard() {
     const title = grantTitle(row);
     const funder = `${text(row.funder)} · ${text(row.service_area_label || stateName(row.state))}`;
     const notice = httpURL(row.nofo_url) || httpURL(row.source_url);
-    const portal = httpURL(row.portal) || httpURL(row.portal?.match(/https?:\/\/[^\s),;]+/)?.[0]);
+    const portal = portalLink(row, providers);
     const kitRequest = { grantId: row.grant_id, grantName: title, state: filters.state, organizationType: filters.organizationType };
     const deadline = actionLabel(finalDeadline);
     const stepDate = actionLabel(nextAction);
@@ -358,7 +373,6 @@ function initDashboard() {
       : "";
     const checks = checkGroup("I have completed these prerequisites", (row.milestones || []).filter(entry => entry.required), "step", completed.get(row.grant_id) || [])
       + checkGroup("My organization meets these requirements", row.requirements || [], "requirement", confirmed.get(row.grant_id) || []);
-    const details = Object.entries(requirementLabels).map(([key, label]) => fact(label, row[key])).join("");
 
     const prerequisite = Boolean(nextAction?.required);
     const stepSource = httpURL(nextAction?.source_url);
@@ -403,7 +417,7 @@ function initDashboard() {
       ${section("How MORE fits", fitSentence(row, audience))}
       ${reasons.length ? `<div><h4>What to confirm</h4><ul>${[...new Set(reasons)].map(reason => "<li>" + text(reason) + "</li>").join("")}</ul></div>` : ""}
       ${checks}
-      ${details ? `<details><summary>Application requirements</summary><dl class="detail-facts">${details}</dl></details>` : ""}
+      ${applicationRequirementsHTML(row, providers)}
       ${!providers ? section("Registration lead time", row.reg_alert) : ""}
       ${providers ? `<p class="kit-reference">When you request the kit, mention <strong>${text(title)}</strong> (grant ID <code>${escape(row.grant_id)}</code>).
         <button type="button" class="text-button" data-copy-text="${escape(kitRequestText(kitRequest))}">Copy grant details</button>

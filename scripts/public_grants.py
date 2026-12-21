@@ -1,6 +1,8 @@
 """Explicit projections for the public Radar pages."""
 
 import json
+import re
+from urllib.parse import urlsplit
 
 
 GRANT_FIELDS = (
@@ -45,20 +47,30 @@ def public_grant(row):
 
 
 # The customer-facing finder: its own allow-list. A finder row carries exactly the fields
-# named here, plus `requirements` (items cut to REQUIREMENT_FIELDS) and `milestones` (items
-# cut to MILESTONE_FIELDS). Nothing else reaches it: not page_flag, and not a field added to
-# GRANT_FIELDS for the team page unless it is also named here. scripts/check_site.py fails
-# the build on any other key.
+# named here, plus the FINDER_DERIVED ones, `requirements` (items cut to REQUIREMENT_FIELDS)
+# and `milestones` (items cut to MILESTONE_FIELDS). Nothing else reaches it: not page_flag,
+# and not a field added to GRANT_FIELDS for the team page unless it is also named here.
+# scripts/check_site.py fails the build on any other key.
 FINDER_FIELDS = (
     "grant_id", "name", "funder", "program", "channel", "state", "path", "category",
-    "accessible_usd", "pool_usd", "deadline", "cycle_watch", "eligibility",
-    "nofo_url", "source_url", "portal", "accounts_needed", "match_required", "page_limit",
-    "attachments", "scoring_map", "last_verified", "applicant_types",
+    "accessible_usd", "pool_usd", "deadline", "cycle_watch",
+    "nofo_url", "source_url", "last_verified", "applicant_types",
     "applicant_types_complete", "applicant_types_quote", "service_areas", "service_area_label",
     "requirements_checked", "milestones_checked",
     "application_status", "opens_on", "timing_verified", "deadline_at", "deadline_time_label",
     "details_checked_on", "provider_summary",
 )
+# Held back from the finder: these were written as the team's working notes, and some say
+# things an applicant must not read. The team page still shows them. A field returns to
+# FINDER_FIELDS only after its text has been written for applicants and read with that
+# question in mind.
+FINDER_HELD_BACK = (
+    "eligibility", "portal", "accounts_needed", "match_required", "page_limit",
+    "attachments", "scoring_map",
+)
+# Worked out for the finder from a held-back field, never copied from the row.
+FINDER_DERIVED = ("portal_url",)
+WEB_ADDRESS = re.compile(r"https?://[^\s),;]+")
 FINDER_PATHS = ("Line-item", "Sub", "Direct/Sub")
 # A grant the finder lists as closed carries only these.
 CLOSED_FIELDS = ("grant_id", "name", "deadline")
@@ -83,8 +95,26 @@ def _nested(row, grant):
     return grant
 
 
+def portal_address(portal):
+    """The first web address in a row's portal text, or "" when it holds none."""
+    found = WEB_ADDRESS.search(portal) if isinstance(portal, str) else None
+    if not found:
+        return ""
+    try:
+        parts = urlsplit(found.group())
+    except ValueError:
+        return ""
+    return found.group() if parts.scheme in ("http", "https") and parts.netloc else ""
+
+
 def finder_grant(row):
-    return _nested(row, fields(row, FINDER_FIELDS))
+    """A row for the finder: FINDER_FIELDS, cut requirement and milestone items, and the
+    application portal's address (portal_url) when the portal text holds one."""
+    grant = _nested(row, fields(row, FINDER_FIELDS))
+    address = portal_address(row.get("portal"))
+    if address:
+        grant["portal_url"] = address
+    return grant
 
 
 def closed_grants(expired_rows):

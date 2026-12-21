@@ -7,7 +7,8 @@ Reads only docs/: the three pages, their embedded data and docs/assets/.
   3. the finder's data has no kit address and no owner data; the team page has no owner data;
      neither carries the live team feed address
   4. the finder's rows, their requirement and milestone items, and its closed entries carry only
-     the keys the projection in public_grants.py allows
+     the keys the projection in public_grants.py allows; a field held back from the finder
+     (FINDER_HELD_BACK) is refused like any other
   5. the original Radar still carries owner and status
   6. the finder has no noindex instruction; the other two pages have one
   7. the finder loads no script from another site
@@ -28,7 +29,8 @@ if sys.stdout.encoding and sys.stdout.encoding.lower() not in ("utf-8", "utf8"):
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from public_grants import (  # noqa: E402
-    CLOSED_FIELDS, FINDER_FIELDS, FINDER_FORBIDDEN, MILESTONE_FIELDS, REQUIREMENT_FIELDS, TEAM_FORBIDDEN)
+    CLOSED_FIELDS, FINDER_DERIVED, FINDER_FIELDS, FINDER_FORBIDDEN, MILESTONE_FIELDS, REQUIREMENT_FIELDS,
+    TEAM_FORBIDDEN)
 
 ROOT = Path(__file__).resolve().parents[1]
 RADAR, FINDER, TEAM = "index.html", "providers/index.html", "team/index.html"
@@ -81,7 +83,7 @@ def unexpected_finder_keys(data):
 
     FINDER_FORBIDDEN keys are left out: "data carries <key>" already reports them, once."""
     failures = set()
-    row_keys = set(FINDER_FIELDS) | set(FINDER_ITEM_FIELDS) | set(FINDER_FORBIDDEN)
+    row_keys = set(FINDER_FIELDS) | set(FINDER_DERIVED) | set(FINDER_ITEM_FIELDS) | set(FINDER_FORBIDDEN)
     for row in dicts(data.get("rows")):
         failures.update(f"row carries unexpected key {key}" for key in set(row) - row_keys)
         for name, allowed in FINDER_ITEM_FIELDS.items():

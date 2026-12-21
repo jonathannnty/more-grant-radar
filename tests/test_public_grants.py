@@ -17,6 +17,13 @@ SOURCE = "https://example.org/grant"
 KIT = "https://example.org/private-kit"
 OWNER_SENTINELS = ("private-owner", "private-action", "private-contact", "private-note", "private-feed",
                    "private-coverage", "private-run-note", "private-run-count")
+PORTAL = "https://example.org/apply"
+# The seven fields the finder holds back: written as the team's working notes, shown on the team page only.
+HELD_BACK = {
+    "eligibility": "held-eligibility", "portal": f"Funder portal ({PORTAL}), held-portal",
+    "accounts_needed": "held-accounts", "match_required": "held-match", "page_limit": "held-pages",
+    "attachments": "held-attachments", "scoring_map": "held-scoring",
+}
 
 
 def grant(grant_id, path):
@@ -26,7 +33,7 @@ def grant(grant_id, path):
         "likelihood": 2, "heart": "Training budget", "source_url": SOURCE,
         "last_verified": "2026-12-09", "deadline": "2027-01-01", "owner": "private-owner",
         "next_action": "private-action", "contact": "private-contact",
-        "notes": "private-note", "kit_url": KIT, "kit_type": "insert kit",
+        "notes": "private-note", "kit_url": KIT, "kit_type": "insert kit", **HELD_BACK,
     }
 
 
@@ -126,6 +133,48 @@ class PublicGrantTests(unittest.TestCase):
         for name in FINDER_FORBIDDEN:
             self.assertNotIn(f'"{name}"', json.dumps(data))
 
+    def test_finder_holds_back_the_team_working_notes(self):
+        from public_grants import FINDER_DERIVED, FINDER_FIELDS, FINDER_HELD_BACK, finder_grant, public_grant
+
+        self.assertEqual(set(FINDER_HELD_BACK), set(HELD_BACK))
+        self.assertFalse(set(FINDER_HELD_BACK) & set(FINDER_FIELDS))
+        self.assertEqual(FINDER_DERIVED, ("portal_url",))
+        finder, team = finder_grant(self.row), public_grant(self.row)
+        for name, value in HELD_BACK.items():
+            with self.subTest(field=name):
+                self.assertNotIn(name, finder)
+                self.assertEqual(team[name], value)
+        self.assertNotIn("held-", json.dumps(finder))
+        self.assertNotIn("portal_url", team)
+
+    def test_finder_keeps_only_the_address_of_the_application_portal(self):
+        from public_grants import finder_grant
+
+        for portal, expected in (
+            ("Prior round guidance. Foundant application, https://www.example.org/Logon?urlkey=abc (linked from the page)",
+             "https://www.example.org/Logon?urlkey=abc"),
+            ("Neighborly (https://portal.example.org/City/Participant)", "https://portal.example.org/City/Participant"),
+            ("http://example.org/first; then https://example.org/second", "http://example.org/first"),
+            (PORTAL, PORTAL),
+            ("Email submission to the county grants office", None),
+            ("ftp://example.org/apply", None),
+            ("mailto:grants@example.org", None),
+            ("https://", None),
+            ("https:///apply", None),
+            ("", None),
+            (None, None),
+            (["https://example.org/in-a-list"], None),
+        ):
+            with self.subTest(portal=portal):
+                finder = finder_grant(dict(self.row, portal=portal))
+                self.assertNotIn("portal", finder)
+                if expected is None:
+                    self.assertNotIn("portal_url", finder)
+                else:
+                    self.assertEqual(finder["portal_url"], expected)
+        without = {key: value for key, value in self.row.items() if key != "portal"}
+        self.assertNotIn("portal_url", finder_grant(without))
+
     def test_finder_data_lists_only_provider_routes(self):
         from public_grants import finder_data
 
@@ -188,6 +237,17 @@ class PublicGrantTests(unittest.TestCase):
         team_rows = dashboard_data(self.page("team/index.html"))["rows"]
         self.assertEqual({row["grant_id"] for row in team_rows}, {"public-example", "direct-only-example"})
 
+    def test_built_finder_holds_back_the_working_notes_and_the_team_page_keeps_them(self):
+        html = self.page("providers/index.html")
+        self.assertNotIn("held-", html)
+        row = dashboard_data(html)["rows"][0]
+        for name in HELD_BACK:
+            self.assertNotIn(name, row)
+        self.assertEqual(row["portal_url"], PORTAL)
+        for row in dashboard_data(self.page("team/index.html"))["rows"]:
+            self.assertEqual({name: row.get(name) for name in HELD_BACK}, HELD_BACK)
+            self.assertNotIn("portal_url", row)
+
     def test_original_radar_keeps_owner_status_feed_and_kit_link(self):
         html = self.page("index.html")
         payload, _ = json.JSONDecoder().raw_decode(html.split("const RADAR = ", 1)[1])
@@ -242,6 +302,8 @@ class PublicGrantTests(unittest.TestCase):
                 "<title>", '<script src = "http://cdn.example.org/spaced.js"></script><title>'),
             "closed entry carries source_url": good.replace(
                 '"grant_id": "closed-example"', '"grant_id": "closed-example", "source_url": "x"'),
+            "row carries unexpected key eligibility": good.replace(
+                '"grant_id": "public-example"', '"grant_id": "public-example", "eligibility": "x"'),
             "row carries unexpected key page_flag": good.replace(
                 '"grant_id": "public-example"', '"grant_id": "public-example", "page_flag": {"date": "2026-12-01"}'),
             "requirements item carries unexpected key reviewer": good.replace(

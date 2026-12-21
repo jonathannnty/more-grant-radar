@@ -148,3 +148,56 @@ test("on narrow screens focus on a header control above the screen brings the he
   const source = readFileSync(new URL("../site/dashboard.mjs", import.meta.url), "utf8");
   assert.match(source, /addEventListener\("focusin"[\s\S]*?revealsHeadStart\(!splitView\.matches, event\.target\.getBoundingClientRect\(\)\.top\)/);
 });
+
+test("the finder's application link comes from portal_url and the team page's from the portal text", () => {
+  const row = { portal: "Funder portal (https://example.org/team-portal), then email", portal_url: "https://example.org/apply" };
+  assert.equal(dashboard.portalLink(row, true), "https://example.org/apply");
+  assert.equal(dashboard.portalLink(row, false), "https://example.org/team-portal");
+  assert.equal(dashboard.portalLink({ portal: row.portal }, true), "");
+  assert.equal(dashboard.portalLink({ portal_url: row.portal_url }, false), "");
+  assert.equal(dashboard.portalLink({ portal: "https://example.org/whole" }, false), "https://example.org/whole");
+  assert.equal(dashboard.portalLink({ portal_url: "javascript:alert(1)" }, true), "");
+  assert.equal(dashboard.portalLink({}, true), "");
+  assert.equal(dashboard.portalLink({ portal: null }, false), "");
+});
+
+const workingNotes = {
+  eligibility: "Nonprofits & counties", portal: "Grants.gov (partner applies)", accounts_needed: "None for More Therapy",
+  match_required: "None", page_limit: "10 pages", attachments: "Budget <draft>", scoring_map: "C EBP 5 pts (name MORE)",
+};
+
+test("the finder writes no Application requirements block, whatever the row carries", () => {
+  assert.equal(dashboard.applicationRequirementsHTML({}, true), "");
+  assert.equal(dashboard.applicationRequirementsHTML(workingNotes, true), "");
+  // Recorded requirements and mandatory steps are check lists above the block, on both pages; they are not its content.
+  const recorded = {
+    requirements: [{ id: "license", label: "State license", quote: "Must hold a license" }],
+    milestones: [{ id: "loi", label: "Letter of intent", required: true, date: "2027-01-15" }],
+  };
+  assert.equal(dashboard.applicationRequirementsHTML(recorded, true), "");
+  assert.equal(dashboard.applicationRequirementsHTML({ ...workingNotes, ...recorded }, true), "");
+});
+
+test("the team page writes the Application requirements block only when it has content", () => {
+  assert.equal(dashboard.applicationRequirementsHTML({}, false), "");
+  assert.equal(dashboard.applicationRequirementsHTML({ page_limit: "10 pages", eligibility: "", portal: null }, false), "");
+  assert.equal(dashboard.applicationRequirementsHTML(workingNotes, false),
+    '<details><summary>Application requirements</summary><dl class="detail-facts">'
+    + "<div><dt>Eligible applicants</dt><dd>Nonprofits &amp; counties</dd></div>"
+    + "<div><dt>Submission method</dt><dd>Grants.gov (partner applies)</dd></div>"
+    + "<div><dt>Registration</dt><dd>None for More Therapy</dd></div>"
+    + "<div><dt>Matching funds</dt><dd>None</dd></div>"
+    + "<div><dt>Required attachments</dt><dd>Budget &lt;draft&gt;</dd></div>"
+    + "<div><dt>Scoring criteria</dt><dd>C EBP 5 pts (name MORE)</dd></div>"
+    + "</dl></details>");
+  assert.equal(dashboard.applicationRequirementsHTML({ match_required: "25% — cash" }, false),
+    '<details><summary>Application requirements</summary><dl class="detail-facts">'
+    + "<div><dt>Matching funds</dt><dd>25% — cash</dd></div></dl></details>");
+});
+
+test("the page builds its portal link and its requirements block through the tested functions", () => {
+  const source = readFileSync(new URL("../site/dashboard.mjs", import.meta.url), "utf8");
+  assert.match(source, /const portal = portalLink\(row, providers\);/);
+  assert.match(source, /\$\{applicationRequirementsHTML\(row, providers\)\}/);
+  assert.equal(source.match(/<summary>Application requirements<\/summary>/g).length, 1);
+});
