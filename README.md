@@ -117,6 +117,32 @@ Two rails stay intact:
 - **`partner_match` / `outreach_wave` stay local (PII).** They read the enriched
   contacts export and are out of scope for CI — they never run in the workflow.
 
+## Pages, tests and the build guard
+
+`generate.py` builds three pages into `docs/`, which GitHub Pages serves:
+
+- `docs/index.html` is the internal Radar, for More Therapy's staff. It carries owner, status and next action.
+- `docs/team/` is the team page, also for staff: the grants More Therapy can apply for itself. It carries no owner data.
+- `docs/providers/` is the grant finder, for healthcare organizations and open to the public. It lists only the
+  Line-item, Sub and Direct/Sub grants, and only the fields `scripts/public_grants.py` allows it.
+
+Run both test suites before pushing:
+
+```
+python -m unittest discover -s tests -p "test_*.py"
+node --test tests/*.test.mjs
+```
+
+On Windows, run the Python suite from Git Bash. From PowerShell the `bash` on PATH is the WSL launcher, so the
+seven tests that run `scripts/build_site.sh` are skipped; the suite still ends `OK`.
+
+The daily job builds the site through `scripts/build_site.sh`. When `generate.py` or `scripts/check_site.py` fails,
+the script puts the previously published pages, calendars, `radar.csv`, `archive.csv` and `setup.gs` back, so nothing
+half-built is published. The run then ends red, even if a later build in the same run passes.
+
+A file named `agent/AI_PASS_OFF` switches the weekly AI check off: while it is in the repository, the daily job
+skips `scripts/ai_pass.py`. Delete the file to switch the check back on.
+
 ## Subcontract / post-award tracking
 
 Some rows aren't ours to apply for, but MORE can be a named EBP/training partner
