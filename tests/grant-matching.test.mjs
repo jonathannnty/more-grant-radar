@@ -87,7 +87,7 @@ for (const [name, change, missing] of [
   ["mandatory steps that were never looked for", { milestones_checked: undefined }, "milestones"],
   ["a missing check date", { details_checked_on: undefined }, "details_checked_on"],
   ["a check older than 30 days", { details_checked_on: "2026-11-08" }, "details_checked_on"],
-  ["a check dated in the future", { details_checked_on: "2026-12-10" }, "details_checked_on"],
+  ["a check dated in the future", { details_checked_on: "2026-12-11" }, "details_checked_on"],
 ]) {
   test(name + " shows Check eligibility", () => {
     const result = evaluate({ ...open, ...change }, provider);
@@ -99,6 +99,33 @@ test("a check exactly 30 days old still counts", () => {
   assert.equal(evaluate({ ...open, details_checked_on: "2026-11-09" }, provider).fit, "strong");
 });
 const complete = open;
+// The weekly check stamps details_checked_on with its run's UTC date.
+function inZone(zone, run) {
+  const saved = process.env.TZ;
+  process.env.TZ = zone;
+  try { return run(); } finally { saved === undefined ? delete process.env.TZ : process.env.TZ = saved; }
+}
+const lateWest = { ...provider, now: new Date("2026-12-10T03:00:00Z") };
+test("a check stamped with today's UTC date counts for a visitor whose local date is still yesterday", () => {
+  inZone("America/Los_Angeles", () => {
+    assert.equal(lateWest.now.getDate(), 9);
+    const result = evaluate({ ...open, details_checked_on: "2026-12-10" }, lateWest);
+    assert.equal(result.fit, "strong");
+    assert.deepEqual(result.missingEvidence, []);
+  });
+});
+test("a check dated after today's UTC date is not a match", () => {
+  inZone("America/Los_Angeles", () => {
+    const result = evaluate({ ...open, details_checked_on: "2026-12-11" }, lateWest);
+    assert.equal(result.fit, "confirm");
+    assert.deepEqual(result.missingEvidence, ["details_checked_on"]);
+  });
+});
+test("today's UTC date does not depend on the visitor's zone", () => {
+  for (const zone of ["America/Los_Angeles", "UTC", "Pacific/Kiritimati"]) {
+    inZone(zone, () => assert.equal(matching.utcDate?.(new Date("2026-12-10T03:00:00Z")), "2026-12-10"));
+  }
+});
 test("a check 31 days old is not a match", () => {
   const grant = { ...complete, details_checked_on: "2026-11-19" };
   assert.deepEqual(missingMatchEvidence(grant, "2026-12-20"), ["details_checked_on"]);

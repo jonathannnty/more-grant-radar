@@ -127,3 +127,15 @@ test("on narrow screens the header sticks at the top of its badge row", () => {
   assert.equal(dashboard.stickOffset(100, null), 0);
   assert.equal(dashboard.stickOffset(100, 90), 0);
 });
+
+test("the check date reads as stored in every zone", () => {
+  const saved = process.env.TZ;
+  try {
+    for (const zone of ["America/Los_Angeles", "UTC", "Pacific/Kiritimati"]) {
+      process.env.TZ = zone;
+      assert.match(dashboard.providerRatingHTML({ details_checked_on: "2026-12-21" }, "strong", "open"), /Funder’s rules checked Dec 21, 2026/);
+    }
+  } finally {
+    saved === undefined ? delete process.env.TZ : process.env.TZ = saved;
+  }
+});

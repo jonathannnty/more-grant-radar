@@ -8,8 +8,14 @@ export function isProviderGrant(grant) {
   return PROVIDER_PATHS.includes(grant?.path);
 }
 
+// Today's date on the UTC clock, which is the clock the weekly check stamps details_checked_on with.
+export function utcDate(now) {
+  return now.toISOString().slice(0, 10);
+}
+
 // A match needs each of these recorded on the grant. Absent, null, or stale all count as missing.
-export function missingMatchEvidence(grant, calendarDate) {
+// utcToday is today's date in UTC (see utcDate), so a check stamped today counts in every zone.
+export function missingMatchEvidence(grant, utcToday) {
   const missing = [];
   if (!(Array.isArray(grant.applicant_types) && grant.applicant_types.length && grant.applicant_types_complete === true)) {
     missing.push("applicant_types");
@@ -20,7 +26,7 @@ export function missingMatchEvidence(grant, calendarDate) {
   if (grant.application_status !== "open") missing.push("application_status");
   const checked = grant.details_checked_on;
   const age = datePattern.test(checked || "")
-    ? (Date.parse(calendarDate + "T00:00:00Z") - Date.parse(checked + "T00:00:00Z")) / 86400000 : NaN;
+    ? (Date.parse(utcToday + "T00:00:00Z") - Date.parse(checked + "T00:00:00Z")) / 86400000 : NaN;
   if (!(age >= 0 && age <= MATCH_MAX_AGE_DAYS)) missing.push("details_checked_on");
   return missing;
 }
@@ -127,7 +133,7 @@ export function evaluateOpportunity(grant, {
   if (timing !== "open" && fit === "strong") fit = "confirm";
   let missingEvidence = [];
   if (audience !== "team" && fit !== "outside") {
-    missingEvidence = missingMatchEvidence(grant, calendarDate);
+    missingEvidence = missingMatchEvidence(grant, utcDate(now));
     if (missingEvidence.length && fit === "strong") fit = "confirm";
     if (missingEvidence.some(item => item !== "application_status")) {
       reasons.push(`More Therapy has not confirmed all of this grant’s published rules in the last ${MATCH_MAX_AGE_DAYS} days. Confirm eligibility with the funder.`);
