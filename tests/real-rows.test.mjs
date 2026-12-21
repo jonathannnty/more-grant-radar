@@ -51,3 +51,13 @@ test("no real grant's short title is empty, cut off, or carries a working note",
 test("no real grant's full title is empty, cut off, or carries a working note", () => {
   assert.deepEqual(titleFaults(row => dashboard.providerGrantDetails(row).fullTitle), []);
 });
+
+test("the hand-written title map names only grants the finder can list", () => {
+  const providerIds = new Set(providerRows.map(row => row.grant_id));
+  const paths = new Map(rows.map(row => [row.grant_id, row.path]));
+  const strangers = Object.keys(dashboard.providerTitles ?? { "the map is not exported": "" })
+    .filter(id => !providerIds.has(id))
+    .map(id => `${id}: ${paths.has(id) ? "route " + paths.get(id) : "not in data/grants.json"}`);
+  assert.deepEqual(strangers, []);
+  assert.ok(Object.keys(dashboard.providerTitles).length > 0);
+});

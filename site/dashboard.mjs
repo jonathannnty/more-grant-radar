@@ -25,25 +25,21 @@ const dateFormat = new Intl.DateTimeFormat("en-US", { dateStyle: "medium", timeZ
 const shortDateFormat = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
 const currency = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 });
 
-const providerTitles = {
+export const providerTitles = {
   "ct-dmhas-recovery-centers-2027": "Recovery Community Centers",
   "sd-dss-rfp21517-justice-impacted-fy27": "Treatment and Recovery for Justice-Impacted Individuals",
   "sd-dss-rfp21518-treatment-recovery-continuum-fy27": "Treatment and Recovery Continuum of Care",
   "wi-dhs-reentry-navigation-tac-fy27": "Reentry Navigation and Training Assistance Center",
   "nccih-mind-body-ewb-par-25-449": "Mind and Body Interventions for Emotional Well-Being",
-  "heal-translation-rfa-da-27-016": "Translating Addiction Research into Practice",
   "nih-heal-impowr-rm1": "Research Centers for Chronic Pain and Opioid Use Disorder",
   "nih-heal-impowr-beacon": "IMPOWR BEACON Coordination Center",
   "nida-sud-interventions-par-25-446": "Preventing and Treating Substance Use Disorders and Overdose",
-  "pcori-substance-use": "Addressing Substance Use",
-  "tx-oafc-cjs-2026": "Criminal Justice Opioid Abatement Grants",
   "tx-oafc-core-2026f": "Texas CORE Grants",
   "va-oaa-fy28": "Virginia Opioid Abatement Grants for Local Governments",
   "allegheny-osf-2026": "Allegheny County Opioid Settlement Grants",
   "ca-hcai-wet-obj1": "California Behavioral Health Workforce Training",
   "hrsa-rcorp-csd-fy27": "Rural Opioid Response: Community Systems Development",
   "hrsa-rcorp-overdose-response-fy27": "Rural Opioid Response: Overdose Response",
-  "hrsa-rcorp-fy27": "Rural Opioid Response: Overdose Response Forecast",
   "hrsa-rcorp-cabh-fy27": "Rural Opioid Response: Child and Adolescent Behavioral Health",
   "nida-pilot-feasibility-r34-par-28-093": "Pilot Studies for Substance Use and HIV Prevention Trials",
   "al-admh-rfp-2027-09-adolescent-tx": "Region 4 Adolescent Early Intervention and Outpatient Treatment",
