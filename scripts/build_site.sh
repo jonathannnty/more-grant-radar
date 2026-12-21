@@ -1,6 +1,7 @@
 # The site build step: run the generator and the site check, and keep the previously published pages if either fails.
 # Both generator steps of .github/workflows/radar.yml (Refresh site, and Rebuild site with new leads and run stamps) call it.
 # Nothing after a failure may end it early: every command in the failure branch either cannot fail or is followed by ||.
+# Any failed build in a run marks the whole run red, even if a later build in the same run passes.
 set -eo pipefail
 failed=""
 if ! python scripts/generate.py --today "$(date -u +%F)"; then

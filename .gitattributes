@@ -1,0 +1,2 @@
+# Shell scripts stay LF: GitHub's Linux runner fails on a CRLF copy, and Git Bash on Windows runs one without complaint, so no local test would catch it.
+*.sh text eol=lf
