@@ -54,8 +54,30 @@ const providerTitles = {
 const mechanismCode = /\b[RUKPTF]\d{2}(?:\/[RUKPTF]\d{2})*\b/g;
 const noticeCode = /\b(?:RFA-[A-Z]{2,6}-\d{2}-\d{3}|(?:PAR|PA|SM|TI|SP|HRSA)-\d{2}-\d{3}|RFP[ -]\d{4}-\d{2}|RFP DMHAS-OSU-RECOVERY CENTERS-\d{4})\b/g;
 
+// What a grant's name says after its title. `tail` starts a trailing part (" – Cycle 4", ", next cycle (2026-2027)");
+// `bracket` opens a trailing bracket that goes whole ("(rolling, quarterly awards)"). A trailing part never starts
+// inside a bracket: cutting "(Year 5, next cycle)" at "next cycle" left "(Year 5," as the title.
+function trailingCut(tail, bracket) {
+  const part = new RegExp(String.raw`(?:,\s*|\s+(?:[—–-]\s+)?)(?:${tail})(?:[^()]|\([^()]*\))*$`, "i");
+  const whole = new RegExp(String.raw`\s*\((?:${bracket})[^()]*\)\s*$`, "i");
+  return name => name.replace(part, "").replace(whole, "");
+}
+
+// The team's working notes in a grant's name: neither title shows them.
+const nextRound = String.raw`next (?:[\w-]+ )?(?:cycle|round)\b`;
+const workingNote = `${nextRound}|not yet announced|unverified`;
+const cutWorkingNotes = trailingCut(nextRound, workingNote);
+const noteLaterInBracket = new RegExp(String.raw`[,;]\s*(?:${workingNote})[^()]*\)\s*$`, "i");
+const watchPart = /\s+[—–-]\s+(?:(?!\s[—–-]\s).)*\bwatch\s*$/i;
+// The short title also leaves one round's number, its year and "rolling" to the full title.
+const cutRoundDetails = trailingCut(String.raw`${nextRound}|cycle\s+\d|FY\d{2,4}\b|\d{4}\s+launch\b`, String.raw`rolling|${workingNote}|FY\d{2,4}`);
+
+function withoutWorkingNotes(name) {
+  return cutWorkingNotes(name).replace(noteLaterInBracket, ")").replace(watchPart, "");
+}
+
 function providerFullTitle(name) {
-  return name.replace(/\s*\(([^()]*)\)/g, (group, content) => {
+  return withoutWorkingNotes(name).replace(/\s*\(([^()]*)\)/g, (group, content) => {
     if (!content.match(noticeCode) && !content.match(mechanismCode)) return group;
     const descriptor = content.replace(noticeCode, "").replace(mechanismCode, "")
       .replace(/\b(?:clinical trial(?: optional|required| not allowed)?|forecast)\b/gi, "").replace(/^[\s,;]+|[\s,;]+$/g, "");
@@ -75,9 +97,7 @@ export function providerGrantDetails({ name, program = "" }) {
 export function providerGrantTitle(grant) {
   const { grant_id: id, name } = grant;
   if (Object.hasOwn(providerTitles, id)) return providerTitles[id];
-  return providerFullTitle(name.replace(/\s+(?:[—–-]\s+)?(?:next (?:cycle|round)\b|cycle\s+\d|FY\d{2,4}\b|\d{4}\s+launch\b).*$/i, "")
-    .replace(/\s*\((?:rolling|next (?:cycle|round)|not yet announced|unverified|FY\d{2,4})[^()]*\)\s*$/i, "")
-    .replace(/\s+Funding (?:Opportunity|Application)\s*$/i, ""));
+  return providerFullTitle(cutRoundDetails(name).replace(/\s+Funding (?:Opportunity|Application)\s*$/i, ""));
 }
 
 function providerIcon(name) {
