@@ -8,7 +8,8 @@ Reads only docs/: the three pages, their embedded data and docs/assets/.
      neither carries the live team feed address
   4. the finder's rows, their requirement and milestone items, and its closed entries carry only
      the keys the projection in public_grants.py allows; a field held back from the finder
-     (FINDER_HELD_BACK) is refused like any other
+     (FINDER_HELD_BACK) is refused like any other; every finder row is on a provider route
+     (FINDER_PATHS)
   5. the original Radar still carries owner and status
   6. the finder has no noindex instruction; the other two pages have one
   7. the finder loads no script from another site
@@ -29,8 +30,8 @@ if sys.stdout.encoding and sys.stdout.encoding.lower() not in ("utf-8", "utf8"):
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from public_grants import (  # noqa: E402
-    CLOSED_FIELDS, FINDER_DERIVED, FINDER_FIELDS, FINDER_FORBIDDEN, MILESTONE_FIELDS, REQUIREMENT_FIELDS,
-    TEAM_FORBIDDEN)
+    CLOSED_FIELDS, FINDER_DERIVED, FINDER_FIELDS, FINDER_FORBIDDEN, FINDER_PATHS, MILESTONE_FIELDS,
+    REQUIREMENT_FIELDS, TEAM_FORBIDDEN)
 
 ROOT = Path(__file__).resolve().parents[1]
 RADAR, FINDER, TEAM = "index.html", "providers/index.html", "team/index.html"
@@ -155,6 +156,9 @@ def check(docs):
             failures.append(f"{route}: carries the live team feed address")
     if FINDER in data:
         failures.extend(f"{FINDER}: {reason}" for reason in unexpected_finder_keys(data[FINDER]))
+        # The projection and the page's own filter keep other routes out; this is the check on both.
+        routes = {str(row.get("path")) for row in dicts(data[FINDER].get("rows"))} - set(FINDER_PATHS)
+        failures.extend(f"{FINDER}: row has route {route}" for route in sorted(routes))
     # The whole page, not the static markup: INLINE_SCRIPT would strip `<script src = "...">`.
     # The finder's only inline block is its data, which escapes every "<".
     for source in sorted(set(SCRIPT_SOURCE.findall(html.get(FINDER, "")))):

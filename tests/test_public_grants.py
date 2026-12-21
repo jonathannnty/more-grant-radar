@@ -302,6 +302,7 @@ class PublicGrantTests(unittest.TestCase):
                 "<title>", '<script src = "http://cdn.example.org/spaced.js"></script><title>'),
             "closed entry carries source_url": good.replace(
                 '"grant_id": "closed-example"', '"grant_id": "closed-example", "source_url": "x"'),
+            "row has route Direct": good.replace('"path": "Direct/Sub"', '"path": "Direct"'),
             "row carries unexpected key eligibility": good.replace(
                 '"grant_id": "public-example"', '"grant_id": "public-example", "eligibility": "x"'),
             "row carries unexpected key page_flag": good.replace(
