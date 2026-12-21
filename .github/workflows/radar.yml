@@ -51,15 +51,18 @@ jobs:
         run: |
           failed=""
           if ! python scripts/generate.py --today "$(date -u +%F)"; then
-            python scripts/runlog.py check_site error --note "generate.py failed; previous pages kept"
             failed=1
+            python scripts/runlog.py check_site error --note "generate.py failed; previous pages kept" \
+              || echo "::warning::could not record the failed build in data/runs.json"
           elif ! python scripts/check_site.py; then
             failed=1
           fi
           if [ -n "$failed" ]; then
-            git checkout -q HEAD -- docs ics apps_script/setup.gs data/radar.csv data/archive.csv
-            git clean -fdq docs ics
             echo "SITE_CHECK_FAILED=1" >> "$GITHUB_ENV"
+            for path in docs ics apps_script/setup.gs data/radar.csv data/archive.csv; do
+              git checkout -q HEAD -- "$path" || echo "::warning::could not restore $path"
+            done
+            git clean -fdq docs ics || echo "::warning::could not remove new files under docs or ics"
           fi
 
       - name: Commit refreshed site
@@ -145,15 +148,18 @@ jobs:
         run: |
           failed=""
           if ! python scripts/generate.py --today "$(date -u +%F)"; then
-            python scripts/runlog.py check_site error --note "generate.py failed; previous pages kept"
             failed=1
+            python scripts/runlog.py check_site error --note "generate.py failed; previous pages kept" \
+              || echo "::warning::could not record the failed build in data/runs.json"
           elif ! python scripts/check_site.py; then
             failed=1
           fi
           if [ -n "$failed" ]; then
-            git checkout -q HEAD -- docs ics apps_script/setup.gs data/radar.csv data/archive.csv
-            git clean -fdq docs ics
             echo "SITE_CHECK_FAILED=1" >> "$GITHUB_ENV"
+            for path in docs ics apps_script/setup.gs data/radar.csv data/archive.csv; do
+              git checkout -q HEAD -- "$path" || echo "::warning::could not restore $path"
+            done
+            git clean -fdq docs ics || echo "::warning::could not remove new files under docs or ics"
           fi
 
       - name: Commit data and site
