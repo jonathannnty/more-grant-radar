@@ -37,9 +37,16 @@
   "url": "https://simpler.grants.gov/opportunity/6e9b19d6-ad0b-423f-830e-97341e72b6da"
  },
  "oneohio-c3": {
-  "hash": "8eeea79308e102c8",
-  "len": 3076,
-  "dates": [],
+  "hash": "76988b8230954a25",
+  "len": 11030,
+  "dates": [
+   "1/21/26",
+   "1/26/26",
+   "1/7/26",
+   "december 10, 2025",
+   "february 11, 2026",
+   "january 14, 2026"
+  ],
   "url": "https://www.oneohiofoundation.com/grants"
  },
  "allegheny-osf-2026": {
@@ -268,8 +275,8 @@
   "url": "http://grants.nih.gov/grants/guide/pa-files/PAR-25-144.html"
  },
  "bja-cossup-tta-fy26": {
-  "hash": "6439a4c13b4eb0ab",
-  "len": 3094,
+  "hash": "762241edbee1ae64",
+  "len": 2992,
   "dates": [
    "november 2, 2026",
    "november 9, 2026",
@@ -278,8 +285,8 @@
   "url": "https://bja.ojp.gov/funding/opportunities/o-bja-2026-172724"
  },
  "bja-adult-treatment-court-fy26": {
-  "hash": "fa1e913c20c42528",
-  "len": 2871,
+  "hash": "d602859e07096674",
+  "len": 2853,
   "dates": [
    "november 6, 2026",
    "october 30, 2026",
@@ -424,8 +431,8 @@
   "url": "https://www.azahcccs.gov/Resources/Grants/"
  },
  "az-state-opioid-settlement-watch": {
-  "hash": "8f65192556c0b73e",
-  "len": 9771,
+  "hash": "2a2e78b05bdc3083",
+  "len": 10345,
   "dates": [
    "6/30/26",
    "7/1/25",
@@ -556,11 +563,11 @@
   "url": "https://stopoverdose.maryland.gov/grants/"
  },
  "wi-dhs-osf-moud-provider-training": {
-  "hash": "39a7f990da0c0f6d",
-  "len": 66881,
+  "hash": "903dd5377c726c23",
+  "len": 67099,
   "dates": [
-   "december 11, 2026",
    "december 14, 2026",
+   "december 21, 2026",
    "december 29, 2023",
    "december 30, 2022",
    "december 30, 2025",
@@ -786,8 +793,8 @@
   "url": "https://oklahoma.gov/oag/resources/grants/opioid-abatement-grant.html"
  },
  "ct-osac-funding-recommendation-watch": {
-  "hash": "ee7ce77e21b5759f",
-  "len": 12546,
+  "hash": "b470d0479475f792",
+  "len": 12365,
   "dates": [
    "09/25/2026",
    "3/3/26",
@@ -809,7 +816,6 @@
    "november 14, 2023",
    "november 19, 2024",
    "october 1, 2023",
-   "october 1, 2026",
    "october 13, 2026",
    "september 10, 2024",
    "september 12, 2023",
@@ -838,15 +844,25 @@
   "url": "https://sumh.utah.gov/data-reports/opioidlitigation/"
  },
  "ia-hhs-osf-competitive-rfp-next": {
-  "hash": "5bb47da117874645",
-  "len": 53925,
+  "hash": "e10af9f3f00ff755",
+  "len": 56494,
   "dates": [
    "01/08/2028",
    "01/09/2026",
+   "09/24/2025",
+   "10/30/2025",
+   "11/12/2025",
    "12/23/2025",
+   "december 2, 2025",
+   "december 23, 2025",
    "january 8, 2027",
    "january 8, 2028",
-   "january 9, 2026"
+   "january 9, 2026",
+   "november 12, 2025",
+   "november 19, 2025",
+   "november 24, 2025",
+   "november 7, 2025",
+   "october 31, 2025"
   ],
   "url": "https://www.iowagrants.gov/viewStorefrontOpportunity.do?OIDString=1758745329639%7COpportunity"
  },
@@ -882,8 +898,8 @@
   "url": "https://www.blackhawkcounty.iowa.gov/844/Opioid-Settlement-Funds"
  },
  "nv-dhs-frn-opioid-settlement-nofo-watch": {
-  "hash": "97f8e7350ab7390f",
-  "len": 2651,
+  "hash": "13c4bbde74fb9ba3",
+  "len": 2778,
   "dates": [
    "11/12/2025",
    "december 25, 2026"
@@ -891,8 +907,8 @@
   "url": "https://www.dhs.nv.gov/Programs/frn/nofo/"
  },
  "nv-dpbh-sor-next-cycle-watch": {
-  "hash": "85f2a1407d068512",
-  "len": 2186,
+  "hash": "87d9774bf1d814f5",
+  "len": 2334,
   "dates": [
    "01/08/2026",
    "december 25, 2026",
@@ -1170,8 +1186,8 @@
  "wy-laramie-county-opioid-settlement-2027-watch": {},
  "ca-shasta-county-osf-rfp-27-19": {},
  "ca-contra-costa-3vcf-opioid-settlement-community-grants-2027": {
-  "hash": "6a26615c75c7ac52",
-  "len": 7312,
+  "hash": "b9db161995528934",
+  "len": 7292,
   "dates": [
    "january 14, 2027",
    "march 1, 2027"
@@ -1261,5 +1277,308 @@
    "september 13, 2022"
   ],
   "url": "https://www.delcopa.gov/opioid-settlement"
+ },
+ "ny-broome-opioid-settlement-rfp-next": {
+  "hash": "8d4e250aea79d206",
+  "len": 3908,
+  "dates": [
+   "may 1, 2025"
+  ],
+  "url": "https://broomecountyny.gov/boac/OpioidSettlementFunds/"
+ },
+ "ny-westchester-ori-rfp-next": {
+  "hash": "ff5ecf6ff480d035",
+  "len": 290336,
+  "dates": [],
+  "url": "https://rfp.westchestergov.com/rfp/downloadFile?parameter1=43008_RFP_ORI_Community_Engagement_and_Impact_2026.10.05.09.57.24.pdf"
+ },
+ "il-rcca-otpp-3-2027": {
+  "hash": "25c6cb08fb344e96",
+  "len": 106921,
+  "dates": [
+   "april 1, 2027",
+   "december 2, 2026",
+   "february 18, 2027",
+   "january 15, 2027",
+   "january 4, 2027",
+   "july 1, 2026",
+   "july 1, 2027",
+   "july 1, 2028",
+   "july 1, 2029",
+   "june 30, 2027",
+   "june 30, 2028",
+   "june 30, 2029",
+   "march 31, 2030",
+   "november 18, 2026",
+   "october 1, 2024"
+  ],
+  "url": "https://ilrcca.com/nofo-content/nofo-otpp-3/"
+ },
+ "il-madison-mcmhb-system-development-fy27": {
+  "hash": "f27f8b4e28328016",
+  "len": 59578,
+  "dates": [],
+  "url": "https://www.grantinterface.com/Form/Preview/QuestionList?urlKey=MCMHB&form=1906570&opportunity=421716"
+ },
+ "il-champaign-ccmhb-py2028": {
+  "hash": "0aa1809f31d48106",
+  "len": 194875,
+  "dates": [],
+  "url": "https://www.champaigncountyil.gov/MHBDDB/PDFS/MHB%20Funding%20Priorities%20for%20PY2028.pdf"
+ },
+ "il-dekalb-cmhb-gy2028": {
+  "hash": "b70e7773bca23f61",
+  "len": 298667,
+  "dates": [],
+  "url": "https://dekalbcounty.org/wp-content/uploads/2018/07/mh-funding-guidelines.pdf"
+ },
+ "il-mchenry-mhb-opioid-settlement-fy28": {
+  "hash": "e234d9baa40b4f22",
+  "len": 192519,
+  "dates": [],
+  "url": "https://mc708.org/wp-content/uploads/2026/05/FY27-MHB-Requirements-and-Guidelines-for-Allocation-of-Opioid-Settlement-Funds-ADA-version.pdf"
+ },
+ "fl-polk-opioid-abatement-loi-2027": {
+  "hash": "299d57f5f74be0f7",
+  "len": 278008,
+  "dates": [],
+  "url": "https://www.polkfl.gov/wp-content/uploads/2025/12/ADA-Request-for-Opioid-Funding-Standard-Operating-Procedure-updated-121225.pdf"
+ },
+ "fl-pasco-opioid-tpr-fund-year5": {
+  "hash": "5266acdcdcffc71f",
+  "len": 153042,
+  "dates": [],
+  "url": "https://cms1files.revize.com/pasco/Documents/Services/Support%20Services/Opioid%20TPR_Application_FAQ__YEAR%204.pdf"
+ },
+ "fl-volusia-opioid-abatement-cycle-6": {
+  "hash": "48bc020587837719",
+  "len": 168745,
+  "dates": [],
+  "url": "https://www.volusia.org/file/7548/Opioid-Abatement-Funding-Information-5th-cycle-updated-ADA.pdf"
+ },
+ "fl-dcf-cjmhsa-reinvestment-grant-next": {
+  "hash": "3e914baf1c42f985",
+  "len": 274256,
+  "dates": [],
+  "url": "https://www.usf.edu/cbcs/bhsp/tac/documents/florida-main/cjmhsa-reinvestment-grantee-applications/dcfrfa2526024.pdf"
+ },
+ "fl-sefbhn-indian-river-opioid-rfa-fy2728": {
+  "hash": "dcebbc3c175b0b60",
+  "len": 283032,
+  "dates": [],
+  "url": "https://sefbhn.org/wp-content/uploads/2026/09/Indian_River_Opioid_Abatement_RFA-with-Rubric.pdf"
+ },
+ "mi-mdhhs-settlement-matching-initiative-2027": {
+  "hash": "1f53044db812925a",
+  "len": 117369,
+  "dates": [],
+  "url": "https://www.michigan.gov/opioids/-/media/Project/Websites/opioids/documents/Opioid-Settlement-Docs/Letter-of-Intent-to-Apply---County-Matching.docx?rev=349dbb29811a4c40b274729f10e71a1e&hash=388410BF6D7E237655BD29BBD14F6814"
+ },
+ "mi-saginaw-county-opioid-settlement-q2-2027": {
+  "hash": "df236d8883b91a46",
+  "len": 116014,
+  "dates": [],
+  "url": "https://surveygizmolibrary.s3.amazonaws.com/library/699684/CountyOpioidSettlementRFP_UPDATED10_14_26.pdf"
+ },
+ "mi-bay-county-opioid-remediation-bacf-2027": {
+  "hash": "8e31d8ed28e27b4c",
+  "len": 103317,
+  "dates": [],
+  "url": "https://bayfoundation.org/wp-content/uploads/2026/07/Bay-County-Opioid-Remediation-Grant-Program-Guidelines-2.pdf"
+ },
+ "mi-clinton-county-opioid-settlement-2028-cycle": {
+  "hash": "04de64a38d8e8453",
+  "len": 301343,
+  "dates": [],
+  "url": "https://www.clinton-county.org/DocumentCenter/View/10056"
+ },
+ "mi-kalamazoo-kzcf-opioid-substance-use-grant-2027": {
+  "hash": "ea8df806f422135c",
+  "len": 66611,
+  "dates": [
+   "august 12, 2026",
+   "march 1, 2026"
+  ],
+  "url": "https://kzcf.org/funds-in-motion/opioid-remediation-grants/"
+ },
+ "nc-gcc-jag-community-based-2027": {
+  "hash": "fce841402fba59d7",
+  "len": 359893,
+  "dates": [
+   "12/11/2026",
+   "april 4, 2022",
+   "december 1, 2026",
+   "december 31, 2029",
+   "january 1, 2028",
+   "january 31, 2027",
+   "november 1, 2026",
+   "october 1, 2024",
+   "october 1, 2027",
+   "october 27, 2026",
+   "september 30, 2028",
+   "september 30, 2029"
+  ],
+  "url": "https://www.ncdps.gov/about-dps/boards-and-commissions/governors-crime-commission/grant-information/gcc-request-applications"
+ },
+ "nc-gcc-rsat-local-jails-2027": {
+  "hash": "fce841402fba59d7",
+  "len": 359893,
+  "dates": [
+   "12/11/2026",
+   "april 4, 2022",
+   "december 1, 2026",
+   "december 31, 2029",
+   "january 1, 2028",
+   "january 31, 2027",
+   "november 1, 2026",
+   "october 1, 2024",
+   "october 1, 2027",
+   "october 27, 2026",
+   "september 30, 2028",
+   "september 30, 2029"
+  ],
+  "url": "https://www.ncdps.gov/about-dps/boards-and-commissions/governors-crime-commission/grant-information/gcc-request-applications"
+ },
+ "nc-forsyth-opioid-settlement-2027": {
+  "hash": "48c8d826ac93475d",
+  "len": 5102,
+  "dates": [
+   "april 1, 2027",
+   "february 15, 2027",
+   "january 15, 2027",
+   "july 1, 2027"
+  ],
+  "url": "https://www.forsyth.cc/opioid_settlement.aspx"
+ },
+ "nc-orange-opioid-settlement-2027": {
+  "hash": "ecca8c120e0dfb20",
+  "len": 37342,
+  "dates": [],
+  "url": "https://orangecountync.gov/DocumentCenter/View/36194/Orange-Opioid-Settlement-Funds-RFA-Application-Form-Template-121825-002"
+ },
+ "nc-mcdowell-opioid-settlement-2027": {
+  "hash": "399fb239df821acc",
+  "len": 226664,
+  "dates": [],
+  "url": "https://mcdowellnc.gov/opioid-settlement-funds/McDowell_County_Opioid_Funding_Request_FY27.pdf"
+ },
+ "in-evansville-opioid-settlement-fund-2027": {
+  "hash": "7ffb7e0d633030f3",
+  "len": 5196,
+  "dates": [
+   "december 16, 2026",
+   "december 31, 2026",
+   "november 04, 2026",
+   "november 4, 2026",
+   "october 06, 2025",
+   "october 17, 2025",
+   "october 31, 2025",
+   "september 19, 2025"
+  ],
+  "url": "https://www.evansville.in.gov/CivicAlerts.aspx?AID=97"
+ },
+ "in-fort-wayne-osf-round-4-2027": {
+  "hash": "d22834e0aba4e850",
+  "len": 208812,
+  "dates": [],
+  "url": "https://engage.cityoffortwayne.org/download_file/8553/1118"
+ },
+ "in-porter-county-opioid-settlement-2027": {
+  "hash": "0313ea70c33ee6d8",
+  "len": 131628,
+  "dates": [],
+  "url": "https://www.portercountyin.gov/DocumentCenter/View/56061/Porter-County-Opioid-Funding-Application-2026"
+ },
+ "in-morgan-county-mooresville-opioid-settlement-2027": {
+  "hash": "d696a7ef66591bfd",
+  "len": 121161,
+  "dates": [],
+  "url": "https://kendrickfoundation.org/wp-content/uploads/2026/01/RFP-MCMHTF-2026_FINAL-1.pdf"
+ },
+ "in-iocs-problem-solving-court-grants-cy2028": {
+  "hash": "c644bee8d6f9b82a",
+  "len": 2116,
+  "dates": [
+   "02/02/2025",
+   "04/23/2025"
+  ],
+  "url": "https://gn.ecivis.com/GO/gn_redir/T/1l2p4spu0ncir"
+ },
+ "in-johnson-county-opioid-remediation-2027": {
+  "hash": "e289416f1846736b",
+  "len": 277592,
+  "dates": [],
+  "url": "https://johnsoncounty.in.gov/egov/documents/1748374207_6641.pdf"
+ },
+ "in-bartholomew-county-asap-opioid-settlement-2027": {
+  "hash": "24e9a96d82ded1fd",
+  "len": 207547,
+  "dates": [],
+  "url": "https://asapbc.org/s/OSF-Process-and-Application-9-2026.pdf"
+ },
+ "in-lafayette-opioid-settlement-grant-2028": {
+  "hash": "7de5cf70bb002022",
+  "len": 40160,
+  "dates": [],
+  "url": "https://lafayette.in.gov/DocumentCenter/View/20956"
+ },
+ "ga-cacj-accountability-court-operating-fy28": {
+  "hash": "ffc88b68158be57e",
+  "len": 152882,
+  "dates": [],
+  "url": "https://cacj.georgia.gov/document/document/fy27-accountability-court-solicitation-packetfinalpdf/download"
+ },
+ "ga-gocat-state-regional-2027": {
+  "hash": "1b29cad43c8b02ec",
+  "len": 253281,
+  "dates": [],
+  "url": "https://www.gaopioidtrust.org/wp-content/uploads/Notice-of-Funding-Opportunity-2026-FINAL.pdf"
+ },
+ "ga-cobb-opioid-abatement-next-round": {
+  "hash": "894356264a06b41d",
+  "len": 7443,
+  "dates": [
+   "april 23, 2024",
+   "july 11, 2025"
+  ],
+  "url": "https://www.cobbcounty.gov/communications/info-center/apply-opioid-abatement-assistance"
+ },
+ "wa-ncw-opioid-settlement-rfp-cy2028": {
+  "hash": "19c079f61d05fc80",
+  "len": 281710,
+  "dates": [],
+  "url": "https://s18637.pcdn.co/wp-content/uploads/sites/24/2026-NCW-Regional-Opioid-Fund-RFP-Final.pdf"
+ },
+ "wa-king-county-ccc-levy-bh-workforce-2027": {
+  "hash": "8504f14cda1dedc2",
+  "len": 6001,
+  "dates": [
+   "november 10, 2026",
+   "november 6, 2026"
+  ],
+  "url": "https://dchsblog.com/2026/11/06/how-king-county-is-growing-the-behavioral-health-workforce/"
+ },
+ "wa-kitsap-treatment-sales-tax-rfp-2028": {
+  "hash": "11d50b400906a073",
+  "len": 293632,
+  "dates": [],
+  "url": "https://kitsap.gov/das/Documents/2026-022%20RFP%20MHCDTC.pdf"
+ },
+ "wa-clark-county-opioid-funds-rfp-2027": {
+  "hash": "85242acf34dea98d",
+  "len": 302732,
+  "dates": [],
+  "url": "https://s18637.pcdn.co/wp-content/uploads/sites/24/2026-CC-Opioid-Fund-RFP.pdf"
+ },
+ "wa-stevens-county-opioid-abatement-fy2028": {
+  "hash": "4216ccd2dbcb8db5",
+  "len": 17970,
+  "dates": [
+   "december 31, 2027",
+   "january 1, 2027",
+   "september 19, 2026",
+   "september 22, 2026"
+  ],
+  "url": "https://www.netchd.org/FormCenter/Community-Health-10/Stevens-County-FY2027-Application-for-Op-147"
  }
 }

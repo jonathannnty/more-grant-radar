@@ -1,10 +1,13 @@
 {
  "oneohio-c3": {
-  "date": "2026-12-14",
+  "date": "2026-12-21",
   "added_dates": [
    "1/21/26",
    "1/26/26",
-   "1/7/26"
+   "1/7/26",
+   "december 10, 2025",
+   "february 11, 2026",
+   "january 14, 2026"
   ],
   "url": "https://www.oneohiofoundation.com/grants"
  },
@@ -102,9 +105,9 @@
   "url": "https://eohhs.ri.gov/Opioid-Settlement-Advisory-Committee"
  },
  "wi-dhs-osf-moud-provider-training": {
-  "date": "2026-12-12",
+  "date": "2026-12-21",
   "added_dates": [
-   "december 11, 2026"
+   "december 21, 2026"
   ],
   "url": "https://www.dhs.wisconsin.gov/opioids/settlement-funds.htm"
  },
@@ -115,5 +118,17 @@
    "march 9, 2027"
   ],
   "url": "https://montanaopioid.org/abatement-region-2/"
+ },
+ "ia-hhs-osf-competitive-rfp-next": {
+  "date": "2026-12-21",
+  "added_dates": [
+   "09/24/2025",
+   "10/30/2025",
+   "11/12/2025",
+   "december 2, 2025",
+   "december 23, 2025",
+   "november 12, 2025"
+  ],
+  "url": "https://www.iowagrants.gov/viewStorefrontOpportunity.do?OIDString=1758745329639%7COpportunity"
  }
 }
