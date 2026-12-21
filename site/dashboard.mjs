@@ -219,6 +219,11 @@ export function providerRatingHTML(row, fit, timing) {
       ${checked ? `<p class="verification">Funder’s rules checked ${escape(checked)}</p>` : ""}</div>`;
 }
 
+// How far the narrow-screen header scrolls before it sticks: the back link, title and funder line above its badge row.
+export function stickOffset(headTop, rowTop) {
+  return rowTop === null ? 0 : Math.max(0, Math.round(rowTop - headTop));
+}
+
 function actionLabel(action) {
   if (!action) return "";
   const date = dateLabel(action.date);
@@ -271,7 +276,11 @@ function initDashboard() {
   const list = get("grant-list");
   const detail = get("grant-details");
   const headerSize = providers ? new ResizeObserver(([entry]) => {
-    detail.style.setProperty("--detail-header-height", `${entry.target.offsetHeight}px`);
+    const head = entry.target;
+    const row = head.querySelector(".detail-top");
+    detail.style.setProperty("--detail-header-height", `${head.offsetHeight}px`);
+    detail.style.setProperty("--detail-stick-offset",
+      `${stickOffset(head.getBoundingClientRect().top, row ? row.getBoundingClientRect().top : null)}px`);
   }) : null;
   const completed = new Map();
   const confirmed = new Map();

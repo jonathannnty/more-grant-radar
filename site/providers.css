@@ -162,9 +162,9 @@ h1 { max-width: none; font-size: var(--type-page); font-weight: 800; line-height
   .dashboard-grid { grid-template-columns: minmax(0, 1fr); }
   .result-panel { border-inline-end: 0; border-bottom: 1px solid var(--line); border-radius: var(--radius) var(--radius) 0 0; }
   .detail-panel { border-radius: 0 0 var(--radius) var(--radius); }
-  /* A tall header sticks by its lower part (timing, match and actions), leaving half the screen for the grant. */
-  .detail-head { border-start-end-radius: 0; inset-block-start: min(0px, 50dvh - var(--detail-header-height, 0px)); }
-  .detail-body :is(a, input, summary, fieldset, :target) { scroll-margin-block-start: calc(min(var(--detail-header-height, 12rem), 50dvh) + 0.5rem); }
+  /* The header pins from its badge row down (badges, deadline and actions); the back link, title and funder line scroll away. */
+  .detail-head { border-start-end-radius: 0; inset-block-start: calc(-1 * var(--detail-stick-offset, 0px)); }
+  .detail-body :is(a, input, summary, fieldset, :target) { scroll-margin-block-start: calc(var(--detail-header-height, 12rem) - var(--detail-stick-offset, 0px) + 0.5rem); }
   .back-results { align-items: center; gap: var(--space-2); margin-block-end: var(--space-3); padding-inline: 0; }
 }
 @media (max-width: 38rem) {

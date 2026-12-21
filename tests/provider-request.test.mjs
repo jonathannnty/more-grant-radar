@@ -121,3 +121,9 @@ test("the finder lists only provider routes and the team page lists every row", 
   const source = readFileSync(new URL("../site/dashboard.mjs", import.meta.url), "utf8");
   assert.match(source, /audienceRows\(allRows, audience\)/);
 });
+
+test("on narrow screens the header sticks at the top of its badge row", () => {
+  assert.equal(dashboard.stickOffset(100, 340), 240);
+  assert.equal(dashboard.stickOffset(100, null), 0);
+  assert.equal(dashboard.stickOffset(100, 90), 0);
+});
