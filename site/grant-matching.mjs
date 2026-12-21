@@ -1,6 +1,30 @@
 const datePattern = /^\d{4}-\d{2}-\d{2}$/;
 const offsetPattern = /(?:Z|[+-]\d{2}:\d{2})$/;
 
+export const PROVIDER_PATHS = ["Line-item", "Sub", "Direct/Sub"];
+export const MATCH_MAX_AGE_DAYS = 30;
+
+export function isProviderGrant(grant) {
+  return PROVIDER_PATHS.includes(grant?.path);
+}
+
+// A match needs each of these recorded on the grant. Absent, null, or stale all count as missing.
+export function missingMatchEvidence(grant, calendarDate) {
+  const missing = [];
+  if (!(Array.isArray(grant.applicant_types) && grant.applicant_types.length && grant.applicant_types_complete === true)) {
+    missing.push("applicant_types");
+  }
+  if (typeof grant.applicant_types_quote !== "string" || !grant.applicant_types_quote.trim()) missing.push("applicant_types_quote");
+  if (grant.requirements_checked !== true) missing.push("requirements");
+  if (grant.milestones_checked !== true) missing.push("milestones");
+  if (grant.application_status !== "open") missing.push("application_status");
+  const checked = grant.details_checked_on;
+  const age = datePattern.test(checked || "")
+    ? (Date.parse(calendarDate + "T00:00:00Z") - Date.parse(checked + "T00:00:00Z")) / 86400000 : NaN;
+  if (!(age >= 0 && age <= MATCH_MAX_AGE_DAYS)) missing.push("details_checked_on");
+  return missing;
+}
+
 function milestoneState(milestone, now, calendarDate) {
   const timestamp = milestone.due_at;
   if (typeof timestamp === "string" && offsetPattern.test(timestamp)) {
@@ -14,7 +38,7 @@ function milestoneState(milestone, now, calendarDate) {
 }
 
 function providerFit(grant, state, serviceAreas, organizationType, reasons) {
-  if (grant.path === "Direct" && !grant.applicant_types?.length) return "outside";
+  if (!isProviderGrant(grant)) return "outside";
   if (state && grant.state && !grant.service_areas?.length && ![state, "US"].includes(grant.state)) return "outside";
 
   const geography = grant.service_areas || [];
@@ -29,7 +53,8 @@ function providerFit(grant, state, serviceAreas, organizationType, reasons) {
 
   const types = grant.applicant_types || [];
   const typeMatches = Boolean(organizationType) && types.includes(organizationType);
-  if (organizationType && types.length && !typeMatches && !grant.applicant_types_incomplete) return "outside";
+  // Hide a grant for an unlisted type only when the list is known complete; otherwise it stays listed as "confirm".
+  if (organizationType && types.length && !typeMatches && grant.applicant_types_complete === true) return "outside";
   if (!locationMatches) reasons.push(local.length ? "Select the area your organization serves." : "Confirm the grant’s service area.");
   if (!typeMatches) reasons.push("Confirm the eligible organization type.");
   return locationMatches && typeMatches ? "strong" : "confirm";
@@ -100,5 +125,13 @@ export function evaluateOpportunity(grant, {
   }
 
   if (timing !== "open" && fit === "strong") fit = "confirm";
-  return { fit, timing, nextAction, reasons, blockedMilestones, finalDeadline };
+  let missingEvidence = [];
+  if (audience !== "team" && fit !== "outside") {
+    missingEvidence = missingMatchEvidence(grant, calendarDate);
+    if (missingEvidence.length && fit === "strong") fit = "confirm";
+    if (missingEvidence.some(item => item !== "application_status")) {
+      reasons.push("More Therapy has not confirmed all of this grant’s published rules in the last 30 days. Confirm eligibility with the funder.");
+    }
+  }
+  return { fit, timing, nextAction, reasons, blockedMilestones, finalDeadline, missingEvidence };
 }

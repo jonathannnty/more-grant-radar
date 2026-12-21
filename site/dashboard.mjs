@@ -1,4 +1,4 @@
-import { evaluateOpportunity } from "./grant-matching.mjs";
+import { evaluateOpportunity, isProviderGrant } from "./grant-matching.mjs";
 
 const stateCodes = "AL AK AZ AR CA CO CT DE DC FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY".split(" ");
 const organizations = {
@@ -17,6 +17,9 @@ const timings = {
 };
 const timingOptions = ["open", "soon", "confirm", "future", "closed"];
 const fits = { strong: "Strong match", confirm: "Check eligibility", outside: "Outside selected criteria" };
+export const fitLabels = { team: fits, providers: { ...fits, strong: "Matches the funder’s published rules" } };
+export const eligibilityNotice = "The funder decides eligibility.";
+export const kitRequestBase = "https://moretherapy.com/contact";
 const timeRank = { open: 0, confirm: 1, announced: 2, watch: 3, closed: 4 };
 const dateFormat = new Intl.DateTimeFormat("en-US", { dateStyle: "medium", timeZone: "UTC" });
 const shortDateFormat = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
@@ -140,6 +143,56 @@ function dateLabel(date, formatter = dateFormat) {
   return Number.isNaN(parsed.getTime()) ? "" : formatter.format(parsed);
 }
 
+export function kitRequestText({ grantId, grantName, state = "", organizationType = "" }) {
+  const clean = dashboardFilters({ state, organizationType });
+  return [
+    `Grant kit request: ${grantName} (${grantId})`,
+    clean.state && `State: ${stateName(clean.state)}`,
+    clean.organizationType && `Organization type: ${organizations[clean.organizationType]}`,
+  ].filter(Boolean).join(". ") + ".";
+}
+
+export function kitRequestURL(request, base = kitRequestBase) {
+  const clean = dashboardFilters(request);
+  const url = new URL(base);
+  const fields = {
+    message: kitRequestText(request), grant_id: request.grantId, grant_name: request.grantName,
+    grant_state: clean.state, grant_org_type: clean.organizationType,
+  };
+  for (const [name, value] of Object.entries(fields)) if (value) url.searchParams.set(name, value);
+  // The contact form was checked with %20 spaces; URLSearchParams writes "+".
+  url.search = url.search.replace(/\+/g, "%20");
+  return url;
+}
+
+export function fitSentence(row, audience) {
+  return (audience === "providers" ? row.provider_summary : row.heart) || "";
+}
+
+export function missingGrantNotice(grantId, closed = [], titleOf = grant => grant.name) {
+  if (!grantId) {
+    return { title: "Select an opportunity", body: "Review eligibility, deadlines, and the funder’s application requirements." };
+  }
+  const grant = closed.find(item => item.grant_id === grantId);
+  if (!grant) {
+    return { title: "This grant is no longer listed", body: "It may have closed or been withdrawn. Choose another grant from the list." };
+  }
+  const date = dateLabel(grant.deadline);
+  return {
+    title: "This grant has closed",
+    body: `${titleOf(grant)} ${date ? "closed on " + date : "is no longer accepting applications"}. Choose another grant from the list.`,
+  };
+}
+
+export function providerRatingHTML(row, fit) {
+  const quote = String(row.applicant_types_quote ?? "").trim();
+  const checked = dateLabel(row.details_checked_on);
+  return `<div class="rating"><h4>${escape(fitLabels.providers[fit] ?? "")}</h4>
+      <p>${eligibilityNotice}</p>
+      ${quote ? `<blockquote class="funder-quote">${escape(quote)}</blockquote>` : ""}
+      ${checked ? `<p class="verification">Funder’s rules checked ${escape(checked)}</p>` : ""}</div>`;
+}
+
 function actionLabel(action) {
   if (!action) return "";
   const date = dateLabel(action.date);
@@ -180,8 +233,10 @@ function areaName(area) {
 
 function initDashboard() {
   const get = id => document.getElementById(id);
-  const { audience, rows, asOf } = JSON.parse(get("grants").textContent);
+  const { audience, rows: allRows, asOf, closed = [] } = JSON.parse(get("grants").textContent);
   const providers = audience === "providers";
+  const rows = providers ? allRows.filter(isProviderGrant) : allRows;
+  const fitLabel = fitLabels[providers ? "providers" : "team"];
   const grantTitle = providers ? providerGrantTitle : row => row.name;
   const text = providers ? value => escape(String(value ?? "").replace(/\s*—\s*/g, ", ")) : escape;
   const fact = (label, value) => value ? `<div><dt>${label}</dt><dd>${text(value)}</dd></div>` : "";
@@ -242,7 +297,8 @@ function initDashboard() {
     headerSize?.disconnect();
     if (!item) {
       renderedGrantId = undefined;
-      detail.innerHTML = '<div class="empty"><h3>Select an opportunity</h3><p>Review eligibility, deadlines, and the funder’s application requirements.</p></div>';
+      const missing = missingGrantNotice(filters.grantId, providers ? closed : [], grantTitle);
+      detail.innerHTML = `<div class="empty"><h3${filters.grantId ? ' tabindex="-1" id="detail-title"' : ""}>${text(missing.title)}</h3><p>${text(missing.body)}</p></div>`;
       return;
     }
     const { row, fit, timing, reasons, nextAction, finalDeadline } = item;
@@ -250,10 +306,10 @@ function initDashboard() {
     const funder = `${text(row.funder)} · ${text(row.service_area_label || stateName(row.state))}`;
     const notice = httpURL(row.nofo_url) || httpURL(row.source_url);
     const portal = httpURL(row.portal) || httpURL(row.portal?.match(/https?:\/\/[^\s),;]+/)?.[0]);
-    const kit = httpURL(row.kit_url);
+    const kitRequest = { grantId: row.grant_id, grantName: title, state: filters.state, organizationType: filters.organizationType };
     const deadline = actionLabel(finalDeadline);
     const stepDate = actionLabel(nextAction);
-    const badges = `${badge(timing)}${(timing === "open" || fit === "outside") ? badge(fit, fits) : ""}`;
+    const badges = `${badge(timing)}${((providers ? timing !== "closed" : timing === "open") || fit === "outside") ? badge(fit, fitLabel) : ""}`;
     const headerTitle = `<h3 tabindex="-1" id="detail-title">${text(title)}</h3><p class="grant-funder">${funder}</p>`;
     const checkGroup = (legend, items, type, values) => items.length
       ? `<fieldset><legend>${legend}</legend>${items.map(entry => `<label class="check-label">
@@ -264,7 +320,7 @@ function initDashboard() {
       + checkGroup("My organization meets these requirements", row.requirements || [], "requirement", confirmed.get(row.grant_id) || []);
     const details = [
       fact("Eligible applicants", row.eligibility), fact("Submission method", row.portal),
-      fact("Registration", row.accounts_needed), fact("Match", row.match_required),
+      fact("Registration", row.accounts_needed), fact("Matching funds", row.match_required),
       fact("Required attachments", row.attachments), fact("Scoring criteria", row.scoring_map),
     ].join("");
 
@@ -280,7 +336,8 @@ function initDashboard() {
       <div class="detail-top">${badges}</div>
       ${stepDate ? `<p class="detail-deadline">${timingLabel} · <time datetime="${escape(nextAction.due_at || nextAction.date)}">${text(stepDate)}</time></p>` : ""}
       <div class="header-actions">
-        ${primaryLink ? `<a class="button primary" href="${escape(primaryLink)}">${text(primaryLabel)}</a>` : ""}
+        <a class="button primary" href="${escape(kitRequestURL(kitRequest).href)}">Request the grant kit</a>
+        ${primaryLink ? `<a class="button" href="${escape(primaryLink)}">${text(primaryLabel)}</a>` : ""}
         <button type="button" class="button copy-grant" data-copy-link aria-label="Copy grant link" title="Copy grant link">${providerIcon("link")}</button>
         <span class="copy-feedback" role="status"></span>
       </div>` : `<div class="detail-top">${badges}</div>${headerTitle}`;
@@ -295,6 +352,11 @@ function initDashboard() {
       fact("Award or accessible funding", typeof row.accessible_usd === "number" ? currency.format(row.accessible_usd) : ""),
       fact("Total funding pool", typeof row.pool_usd === "number" ? currency.format(row.pool_usd) : ""),
     ].join("");
+    const detailActions = [
+      notice && (!providers || notice !== primaryLink) ? `<a class="button${providers ? "" : " primary"}" href="${escape(notice)}">Funder’s notice</a>` : "",
+      portal && portal !== notice && (!providers || portal !== primaryLink) ? `<a class="button" href="${escape(portal)}">Application portal</a>` : "",
+      providers ? "" : '<button type="button" class="button" data-copy-link>Copy grant link</button>',
+    ].filter(Boolean).join("\n        ");
 
     detail.innerHTML = `<div class="detail-head">
       <button type="button" class="text-button back-results" data-back-results>${providers ? providerIcon("arrow-left") : "←"} Back to results</button>
@@ -304,21 +366,18 @@ function initDashboard() {
       ${!providers && nextAction ? `<div class="next-step"><h4>${timing === "closed" ? "Last required action" : "Next required action"}</h4>
         <p>${escape(nextAction.label || "Confirm with the funder")}</p><p>${escape(stepDate)}</p>
         ${stepSource ? `<a href="${escape(stepSource)}">View requirement</a>` : ""}</div>` : ""}
+      ${providers ? providerRatingHTML(row, fit) : ""}
       ${fundingFacts ? `<dl class="detail-facts">${fundingFacts}</dl>` : ""}
       ${fullTitleBlock}
-      ${section("How MORE fits", row.heart)}
+      ${section("How MORE fits", fitSentence(row, audience))}
       ${reasons.length ? `<div><h4>What to confirm</h4><ul>${[...new Set(reasons)].map(reason => "<li>" + text(reason) + "</li>").join("")}</ul></div>` : ""}
       ${checks}
       ${details ? `<details><summary>Application requirements</summary><dl class="detail-facts">${details}</dl></details>` : ""}
       ${!providers ? section("Registration lead time", row.reg_alert) : ""}
-      <div class="detail-actions">
-        ${notice && (!providers || notice !== primaryLink) ? `<a class="button${providers ? "" : " primary"}" href="${escape(notice)}">Funder’s notice</a>` : ""}
-        ${portal && portal !== notice && (!providers || portal !== primaryLink) ? `<a class="button" href="${escape(portal)}">Application portal</a>` : ""}
-        ${providers ? (kit
-          ? `<a class="button" href="${escape(kit)}">Get the Grant Kit</a>`
-          : '<a class="button" href="https://moretherapy.com/contact">Ask about a Grant Kit</a>') : ""}
-        ${providers ? "" : '<button type="button" class="button" data-copy-link>Copy grant link</button>'}
-      </div>
+      ${providers ? `<p class="kit-reference">When you request the kit, mention <strong>${text(title)}</strong> (grant ID <code>${escape(row.grant_id)}</code>).
+        <button type="button" class="text-button" data-copy-text="${escape(kitRequestText(kitRequest))}">Copy grant details</button>
+        <span class="copy-feedback" role="status"></span></p>` : ""}
+      ${detailActions ? `<div class="detail-actions">${detailActions}</div>` : ""}
       ${row.last_verified ? `<p class="verification">Source checked ${escape(dateLabel(row.last_verified))}</p>` : ""}
     </div>`;
     if (providers && renderedGrantId !== row.grant_id) {
@@ -339,7 +398,7 @@ function initDashboard() {
       }),
     }));
     const candidates = evaluated.filter(item => item.fit !== "outside")
-      .filter(({ row }) => !query || [row.name, grantTitle(row), row.funder, row.category, row.heart, row.state, row.service_area_label]
+      .filter(({ row }) => !query || [row.name, grantTitle(row), row.funder, row.category, fitSentence(row, audience), row.state, row.service_area_label]
         .filter(Boolean).join(" ").toLowerCase().includes(query));
     const visible = candidates.filter(item => hasTiming(item, view, now));
     visible.sort((a, b) => (a.fit !== "strong") - (b.fit !== "strong") || timeRank[a.timing] - timeRank[b.timing]
@@ -359,7 +418,7 @@ function initDashboard() {
         ${chosen?.row === row ? 'aria-current="true"' : ""}>
         <span><span class="grant-name">${text(grantTitle(row))}</span>
         <span class="grant-funder">${funder}</span>
-        <span class="list-meta">${badge(timing)}${fit === "strong" ? badge(fit, fits) : ""}${providers ? "" : deadline}</span>
+        <span class="list-meta">${badge(timing)}${fit === "strong" ? badge(fit, fitLabel) : ""}${providers ? "" : deadline}</span>
         ${providers ? deadline : ""}</span>
         ${providers ? "" : '<span class="arrow" aria-hidden="true">›</span>'}</a></li>`;
     }).join("");
@@ -425,6 +484,17 @@ function initDashboard() {
   detail.addEventListener("click", async event => {
     if (event.target.closest("[data-back-results]")) {
       (list.querySelector("[aria-current]") || get("search")).focus();
+      return;
+    }
+    const copyText = event.target.closest("[data-copy-text]");
+    if (copyText) {
+      const feedback = copyText.parentElement.querySelector(".copy-feedback");
+      try {
+        await navigator.clipboard.writeText(copyText.dataset.copyText);
+        feedback.textContent = "Grant details copied";
+      } catch {
+        feedback.textContent = copyText.dataset.copyText;
+      }
       return;
     }
     const button = event.target.closest("[data-copy-link]");

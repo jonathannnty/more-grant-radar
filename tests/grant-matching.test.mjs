@@ -1,12 +1,19 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
-const evaluate = (await import("../site/grant-matching.mjs").catch(() => ({}))).evaluateOpportunity;
+const matching = await import("../site/grant-matching.mjs").catch(() => ({}));
+const evaluate = matching.evaluateOpportunity;
+const missingMatchEvidence = matching.missingMatchEvidence;
 const grant = {
   grant_id: "ct-recovery",
   state: "CT",
   service_areas: ["CT"],
   applicant_types: ["nonprofit"],
+  applicant_types_complete: true,
+  applicant_types_quote: "Eligible applicants are private nonprofit organizations.",
+  requirements_checked: true,
+  milestones_checked: true,
+  details_checked_on: "2026-12-01",
   application_status: "open",
   timing_verified: true,
   deadline: "2026-12-18",
@@ -63,4 +70,64 @@ test("organization-specific requirements must be confirmed even with a matching 
   const licensed = { ...grant, milestones: [], requirements: [{ id: "license", label: "Licensed treatment provider" }] };
   assert.equal(evaluate?.(licensed, provider).fit, "confirm");
   assert.equal(evaluate(licensed, { ...provider, confirmedRequirements: ["license"] }).fit, "strong");
+});
+
+const open = { ...grant, milestones: [] };
+test("a grant with every recorded detail is a match", () => {
+  const result = evaluate(open, provider);
+  assert.equal(result.fit, "strong");
+  assert.deepEqual(result.missingEvidence, []);
+});
+for (const [name, change, missing] of [
+  ["a missing completeness mark", { applicant_types_complete: undefined }, "applicant_types"],
+  ["an incomplete applicant list", { applicant_types_complete: false }, "applicant_types"],
+  ["a missing funder quote", { applicant_types_quote: " " }, "applicant_types_quote"],
+  ["requirements that were never looked for", { requirements_checked: undefined, requirements: [] }, "requirements"],
+  ["mandatory steps that were never looked for", { milestones_checked: undefined }, "milestones"],
+  ["a missing check date", { details_checked_on: undefined }, "details_checked_on"],
+  ["a check older than 30 days", { details_checked_on: "2026-11-08" }, "details_checked_on"],
+  ["a check dated in the future", { details_checked_on: "2026-12-10" }, "details_checked_on"],
+]) {
+  test(name + " shows Check eligibility", () => {
+    const result = evaluate({ ...open, ...change }, provider);
+    assert.equal(result.fit, "confirm");
+    assert.deepEqual(result.missingEvidence, [missing]);
+  });
+}
+test("a check exactly 30 days old still counts", () => {
+  assert.equal(evaluate({ ...open, details_checked_on: "2026-11-09" }, provider).fit, "strong");
+});
+const complete = open;
+test("a check 31 days old is not a match", () => {
+  const grant = { ...complete, details_checked_on: "2026-11-19" };
+  assert.deepEqual(missingMatchEvidence(grant, "2026-12-20"), ["details_checked_on"]);
+});
+test("applications must be recorded as open", () => {
+  const inferred = { ...open, application_status: undefined, opens_on: "2026-12-01" };
+  const result = evaluate(inferred, provider);
+  assert.equal(result.timing, "open");
+  assert.equal(result.fit, "confirm");
+  assert.deepEqual(result.missingEvidence, ["application_status"]);
+});
+test("a grant with no recorded details is never a match", () => {
+  const bare = { grant_id: "bare", state: "CT", path: "Line-item", deadline: "2027-03-01" };
+  assert.equal(evaluate(bare, provider).fit, "confirm");
+});
+test("direct-only grants never reach providers", () => {
+  assert.equal(evaluate({ ...open, path: "Direct" }, provider).fit, "outside");
+  assert.equal(evaluate({ ...open, path: undefined }, provider).fit, "outside");
+  assert.deepEqual(["Line-item", "Sub", "Direct/Sub", "Direct", "", undefined].map(path => matching.isProviderGrant({ path })),
+    [true, true, true, false, false, false]);
+});
+test("the team view keeps its own rating", () => {
+  const direct = { grant_id: "d", path: "Direct", forprofit_direct: "Y", team_fit: "strong", application_status: "open", timing_verified: true, deadline: "2027-03-01" };
+  const result = evaluate(direct, { ...provider, audience: "team" });
+  assert.equal(result.fit, "strong");
+  assert.deepEqual(result.missingEvidence, []);
+});
+test("an unlisted organization type is excluded only when the applicant list is complete", () => {
+  const forProfit = { ...provider, organizationType: "for-profit" };
+  assert.equal(evaluate(open, forProfit).fit, "outside");
+  assert.equal(evaluate({ ...open, applicant_types_complete: false }, forProfit).fit, "confirm");
+  assert.equal(evaluate({ ...open, applicant_types_complete: undefined }, forProfit).fit, "confirm");
 });
