@@ -1,6 +1,11 @@
+import contextlib
 import copy
+import io
 import json
+import os
 import sys
+import tempfile
+import types
 import unittest
 from datetime import date
 from pathlib import Path
@@ -75,8 +80,7 @@ class AiPassTests(unittest.TestCase):
         result = apply_verdicts(src, [verdict("update", patch)], set(), {SOURCE},
                                 ["Applications are due April 30, 2027."], TODAY, log)
         self.assertEqual(result, {"added": [], "updated": [], "rejected": 0, "watched": 0, "outcome": None})
-        # The row is unchanged but for the code's note that it was tried today.
-        self.assertEqual(src, {"rows": [dict(before["rows"][0], recheck_tried="2026-12-22")]})
+        self.assertEqual(src, before)
         self.assertEqual(log, ["refused example: deadline 2027-03-15 not found on any fetched page"])
 
         # The same verdict goes through when the fetched page carries the date.
@@ -840,9 +844,10 @@ class RecheckOrderTests(unittest.TestCase):
         ]
         flags = {"flag-fresh": {"date": "2026-12-15", "added_dates": ["march 1, 2027"], "url": SOURCE}}
         order = ai_pass.recheck_order(rows, flags, RECHECK_DAY, 10)
+        # In tier 2 the row with a deadline comes before the older row without one.
         self.assertEqual([(ai_pass.recheck_tier(r, RECHECK_DAY, flags), r["grant_id"]) for r in order], [
-            (0, "hand-typed"), (0, "quoted-applicant-bare-steps"), (1, "flag-fresh"), (2, "open-by-status"),
-            (2, "open-by-deadline"), (3, "old-direct"), (3, "newer-direct"), (3, "checked-direct")])
+            (0, "hand-typed"), (0, "quoted-applicant-bare-steps"), (1, "flag-fresh"), (2, "open-by-deadline"),
+            (2, "open-by-status"), (3, "old-direct"), (3, "newer-direct"), (3, "checked-direct")])
 
     def test_details_a_check_verified_by_their_own_quotes_do_not_put_a_row_in_tier_0(self):
         checked = checked_row()
@@ -908,6 +913,68 @@ class RecheckOrderTests(unittest.TestCase):
         self.assertEqual(result["updated"], ["example"], log)
         self.assertEqual(ai_pass.recheck_tier(src["rows"][0], TODAY + ai_pass.timedelta(days=7), {}), 3)
 
+    def test_flag_dates_in_each_format_the_page_watcher_writes_are_read(self):
+        for text, expected in (("1/21/26", date(2026, 1, 21)), ("12/09/2026", date(2026, 12, 9)),
+                               ("february 15, 2027", date(2027, 2, 15)), ("2027-02-15", date(2027, 2, 15)),
+                               ("October 31, 1864", date(1864, 10, 31)), ("TBD", None),
+                               # nofo_watch's pattern leaves the comma out at times, and allows 1 or 2 digit days
+                               ("march 9 2027", date(2027, 3, 9)), ("march 09, 2027", date(2027, 3, 9)),
+                               ("  FEBRUARY 15, 2027 ", date(2027, 2, 15)),
+                               # it also matches a three-digit year, and a date may not exist
+                               ("1/7/202", None), ("2/30/2027", None), ("13/1/2026", None), ("feb 15, 2027", None),
+                               ("smarch 15, 2027", None), ("", None), (None, None)):
+            with self.subTest(text=text):
+                self.assertEqual(ai_pass.flag_date(text), expected)
+
+    def test_a_flag_with_an_upcoming_date_puts_a_row_first(self):
+        row = dict(self.row, path="Direct", last_verified="2026-12-10", next_check="2026-12-17")
+        for added in (["march 1, 2027"], ["1/21/26", "december 23, 2026"]):   # today itself counts as upcoming
+            with self.subTest(added=added):
+                flags = {"example": {"date": "2026-12-15", "added_dates": added, "url": SOURCE}}
+                self.assertIs(ai_pass.flag_has_upcoming_date(flags["example"], RECHECK_DAY), True)
+                self.assertEqual(ai_pass.recheck_tier(row, RECHECK_DAY, flags), 1)
+
+    def test_a_flag_with_only_past_dates_is_second_not_first(self):
+        row = dict(self.row, path="Direct", last_verified="2026-12-10", next_check="2027-01-06")
+        for added in (["october 31, 1864"], ["1/21/26", "december 5, 2026"], ["TBD"], []):
+            with self.subTest(added=added):
+                flags = {"example": {"date": "2026-12-15", "added_dates": added, "url": SOURCE}}
+                self.assertIs(ai_pass.flag_has_upcoming_date(flags["example"], RECHECK_DAY), False)
+                self.assertIs(ai_pass.is_due(row, RECHECK_DAY, flags), True)   # still due: the page did change
+                self.assertEqual(ai_pass.recheck_tier(row, RECHECK_DAY, flags), 2)
+
+    def test_inside_the_second_group_the_soonest_deadline_comes_first(self):
+        rows = [
+            tracked_row(grant_id="due-feb-22", path="Line-item", deadline="2027-02-22", last_verified="2026-10-20",
+                        next_check="2026-10-27"),
+            tracked_row(grant_id="due-jan-04", path="Direct", deadline="2027-01-04", last_verified="2026-12-10",
+                        next_check="2026-12-17"),
+            tracked_row(grant_id="no-deadline", path="Sub", **status_details(), last_verified="2026-11-01",
+                        next_check="2026-11-08"),
+        ]
+        order = ai_pass.recheck_order(rows, {}, RECHECK_DAY, 10)
+        self.assertEqual([(ai_pass.recheck_tier(r, RECHECK_DAY, {}), r["grant_id"]) for r in order],
+                         [(2, "due-jan-04"), (2, "due-feb-22"), (2, "no-deadline")])
+
+    def test_in_the_second_group_a_passed_deadline_waits_with_the_rows_without_one(self):
+        rows = [
+            tracked_row(grant_id="no-deadline-newer", path="Sub", **status_details(), last_verified="2026-11-01",
+                        next_check="2026-11-08"),
+            tracked_row(grant_id="passed-older", path="Sub", **status_details(), deadline="2026-12-01",
+                        last_verified="2026-10-01", next_check="2026-10-08"),
+            tracked_row(grant_id="due-feb-22", path="Line-item", deadline="2027-02-22", last_verified="2026-12-10",
+                        next_check="2026-12-17"),
+            tracked_row(grant_id="due-feb-22-older", path="Sub", deadline="2027-02-22", last_verified="2026-11-20",
+                        next_check="2026-11-27"),
+            tracked_row(grant_id="tier-1", path="Direct", last_verified="2026-12-20", next_check="2026-12-27"),
+            tracked_row(grant_id="tier-3", path="Direct", last_verified="2026-08-01", next_check="2026-08-08"),
+        ]
+        flags = {"tier-1": {"date": "2026-12-21", "added_dates": ["march 1, 2027"], "url": SOURCE}}
+        order = ai_pass.recheck_order(rows, flags, RECHECK_DAY, 10)
+        self.assertEqual([(ai_pass.recheck_tier(r, RECHECK_DAY, flags), r["grant_id"]) for r in order], [
+            (1, "tier-1"), (2, "due-feb-22-older"), (2, "due-feb-22"), (2, "passed-older"), (2, "no-deadline-newer"),
+            (3, "tier-3")])
+
     def test_flag_older_than_last_verified_does_not_count(self):
         row = dict(self.row, path="Direct", last_verified="2026-12-16", next_check="2027-01-06")
         for flag_day, fresh in (("2026-12-14", False), ("2026-12-16", False), ("2026-12-17", True)):
@@ -931,9 +998,11 @@ class RecheckOrderTests(unittest.TestCase):
         refused = {"grant_id": "fails", "deadline": "2027-03-15",
                    "evidence": {"deadline_quote": "Applications are due March 15, 2027."}}
         log = []
-        result = ai_pass.apply_verdicts(src, [verdict("update", refused), verdict("reject", {"grant_id": "rejected"})],
-                                        set(), {SOURCE}, ["Applications are due April 30, 2027."], tried_on, log)
-        self.assertEqual((result["updated"], result["rejected"]), ([], 1))
+        refusal = ai_pass.apply_verdicts(src, [verdict("update", refused)], set(), {SOURCE},
+                                         ["Applications are due April 30, 2027."], tried_on, log, recheck="fails")
+        rejection = ai_pass.apply_verdicts(src, [verdict("reject", {"grant_id": "rejected"})], set(), {SOURCE},
+                                           ["Applications are due April 30, 2027."], tried_on, log, recheck="rejected")
+        self.assertEqual((refusal["updated"], rejection["rejected"]), ([], 1))
         stamped = {r["grant_id"]: (r.get("recheck_tried"), r["last_verified"]) for r in src["rows"]}
         self.assertEqual(stamped, {"fails": ("2026-12-16", "2026-08-04"), "rejected": ("2026-12-16", "2026-08-04"),
                                    "untried": (None, "2026-08-04")})
@@ -942,7 +1011,8 @@ class RecheckOrderTests(unittest.TestCase):
                          ["untried", "fails", "rejected"])
 
         # A verdict that goes through refreshes last_verified and stamps nothing.
-        ai_pass.apply_verdicts(src, [verdict("update", {"grant_id": "untried"})], set(), {SOURCE}, [], tried_on, [])
+        ai_pass.apply_verdicts(src, [verdict("update", {"grant_id": "untried"})], set(), {SOURCE}, [], tried_on, [],
+                               recheck="untried")
         self.assertNotIn("recheck_tried", src["rows"][2])
         self.assertEqual(ai_pass.last_touched(src["rows"][2]), "2026-12-16")
 
@@ -1024,6 +1094,142 @@ class RecheckOrderTests(unittest.TestCase):
                     with mock.patch.object(generate, "read_json", return_value=runs):
                         health = {h["phase"]: h for h in generate.build_health(TODAY)}
                     self.assertIs(health["ai_pass"]["ok"], ok)
+
+
+class FakeAPIError(Exception):
+    """Stands in for anthropic.APIError."""
+
+
+def fake_anthropic():
+    """A stand-in for the anthropic package: a client whose key check passes. The test replaces
+    ai_pass.converse, so the client is never asked for a message."""
+    mod = types.ModuleType("anthropic")
+    mod.APIError = FakeAPIError
+    mod.AuthenticationError = type("AuthenticationError", (FakeAPIError,), {})
+    mod.Anthropic = lambda: SimpleNamespace(models=SimpleNamespace(retrieve=lambda model: None))
+    return mod
+
+
+class RecheckTriedTests(unittest.TestCase):
+    """recheck_tried is stamped only on the row being re-checked, when its re-check did not refresh it."""
+    maxDiff = None
+
+    def setUp(self):
+        self.saved_today = ai_pass.TODAY_ISO[0]
+        ai_pass.TODAY_ISO[0] = TODAY.isoformat()
+
+    def tearDown(self):
+        ai_pass.TODAY_ISO[0] = self.saved_today
+
+    def test_a_lead_or_sweep_verdict_naming_a_tracked_row_does_not_stamp_it(self):
+        verdicts = (("a rejection saying it is already tracked",
+                     verdict("reject", {"grant_id": "example"}, reason="Already tracked as example.")),
+                    ("a refused update", verdict("update", {"grant_id": "example", "deadline": "2027-03-15",
+                                                            "evidence": {"deadline_quote": DEADLINE_QUOTE}})),
+                    ("a watch that cannot be applied", verdict("watch", {"grant_id": "example"})))
+        for label, v in verdicts:
+            with self.subTest(label):
+                src = {"rows": [tracked_row()]}
+                before = copy.deepcopy(src)
+                ai_pass.apply_verdicts(src, [v], set(), {SOURCE}, ["Applications are due April 30, 2027."],
+                                       TODAY, [])
+                self.assertEqual(src, before)
+
+    def test_a_watch_verdict_for_the_rechecked_row_that_cannot_be_applied_stamps_it(self):
+        cases = (("no source_url", {"grant_id": "example"}, []),
+                 ("cites a page not fetched", {"grant_id": "example", "source_url": "https://elsewhere.example.org/next"},
+                  ["refused example: cites no page that was actually fetched"]))
+        for label, row, expected_log in cases:
+            with self.subTest(label):
+                src = {"rows": [tracked_row()]}
+                before = copy.deepcopy(src)
+                log = []
+                result = ai_pass.apply_verdicts(src, [verdict("watch", row, reason="Next cycle not posted.")], set(),
+                                                {SOURCE}, [MARKDOWN_PAGE], TODAY, log, recheck="example")
+                self.assertEqual((result["added"], result["watched"]), ([], 1))
+                self.assertEqual(src, {"rows": [dict(before["rows"][0], recheck_tried="2026-12-22")]})
+                self.assertEqual(log, expected_log)
+
+    def test_a_verdict_refused_by_apply_row_after_grounding_stamps_the_rechecked_row(self):
+        cases = (("an SEO-farm source", {"grant_id": "example", "source_url": "https://www.grantwatch.com/grant/1"},
+                  "refused example: source_url is an SEO-farm domain"),
+                 ("no fetched page cited", {"grant_id": "example", "source_url": "https://elsewhere.example.org/a",
+                                            "nofo_url": "https://elsewhere.example.org/b"},
+                  "refused example: cites no page that was actually fetched"))
+        for label, patch, refusal in cases:
+            with self.subTest(label):
+                src = {"rows": [tracked_row()]}
+                before = copy.deepcopy(src)
+                log = []
+                result = ai_pass.apply_verdicts(src, [verdict("update", patch)], set(), {SOURCE}, [MARKDOWN_PAGE],
+                                                TODAY, log, recheck="example")
+                self.assertEqual(result["updated"], [])
+                self.assertEqual(src, {"rows": [dict(before["rows"][0], recheck_tried="2026-12-22")]})
+                self.assertEqual(log, [refusal])
+
+    def test_a_recheck_with_no_verdict_for_its_row_stamps_it(self):
+        for label, verdicts in (("no verdict at all", []),
+                                ("a verdict for another row", [verdict("update", {"grant_id": "other"})])):
+            with self.subTest(label):
+                src = {"rows": [tracked_row(), tracked_row(grant_id="other")]}
+                result = ai_pass.apply_verdicts(src, verdicts, set(), {SOURCE}, [], TODAY, [], recheck="example")
+                rows = {r["grant_id"]: r for r in src["rows"]}
+                self.assertEqual(rows["example"]["recheck_tried"], "2026-12-22")
+                self.assertEqual(rows["example"]["last_verified"], "2026-10-01")
+                self.assertNotIn("recheck_tried", rows["other"])
+                self.assertEqual(result["updated"], [v["subject"] for v in verdicts])
+
+    def test_the_recheck_loop_stamps_its_row_when_the_conversation_fails_or_says_nothing(self):
+        # The seam: main() calls the module-level converse and imports anthropic; both are replaced here,
+        # and the data files are temporary ones. No network, no key, no package.
+        def due(gid):
+            return tracked_row(grant_id=gid, path="Direct", last_verified="2026-11-24", next_check="2026-12-01")
+        rows = [due("errors"), due("silent"), due("answers-for-another"), due("answered"),
+                tracked_row(grant_id="bystander", path="Direct", last_verified="2026-12-20", next_check="2027-01-10"),
+                tracked_row(grant_id="quiet", path="Direct", last_verified="2026-12-20", next_check="2027-01-10")]
+        lead = {"key": "lead-1", "title": "A lead", "status": "new", "url": "https://example.org/lead"}
+        rechecked = []
+
+        def converse(client, budget, task, model=ai_pass.MODEL):
+            if "LEAD:" in task:   # a lead and a sweep verdict that name tracked rows not being re-checked
+                return [verdict("reject", {"grant_id": "bystander"}, reason="Already tracked.")], set(), []
+            if "Discovery sweep" in task:
+                return [verdict("reject", {"grant_id": "quiet"}, reason="Already tracked.")], set(), []
+            gid = json.loads(task.split("ROW:\n", 1)[1])["grant_id"]
+            rechecked.append(gid)
+            if gid == "errors":
+                raise FakeAPIError("overloaded")
+            if gid == "silent":
+                return [], set(), []
+            if gid == "answers-for-another":
+                return [verdict("update", {"grant_id": "bystander"})], set(), []
+            return [verdict("update", {"grant_id": gid})], set(), []
+
+        with tempfile.TemporaryDirectory() as tmp:
+            grants, leads = Path(tmp) / "grants.json", Path(tmp) / "leads.json"
+            grants.write_text(json.dumps({"rows": rows}), encoding="utf-8")
+            leads.write_text(json.dumps({"leads": [lead]}), encoding="utf-8")
+            with mock.patch.object(ai_pass, "GRANTS", grants), mock.patch.object(ai_pass, "LEADS", leads), \
+                    mock.patch.object(ai_pass, "FLAGS", Path(tmp) / "row_flags.json"), \
+                    mock.patch.object(ai_pass, "converse", side_effect=converse), \
+                    mock.patch.object(ai_pass.runlog, "record") as record, \
+                    mock.patch.dict(sys.modules, {"anthropic": fake_anthropic()}), \
+                    mock.patch.dict(os.environ, {"ANTHROPIC_API_KEY": "placeholder, never sent"}), \
+                    mock.patch.object(sys, "argv", ["ai_pass.py", "--today", "2026-12-23", "--max-usd", "8"]), \
+                    contextlib.redirect_stdout(io.StringIO()):
+                ai_pass.main()
+            stored = {r["grant_id"]: r for r in json.loads(grants.read_text(encoding="utf-8"))["rows"]}
+
+        self.assertEqual(rechecked, ["errors", "silent", "answers-for-another", "answered"])
+        self.assertEqual({gid: (r.get("recheck_tried"), r["last_verified"]) for gid, r in stored.items()}, {
+            "errors": ("2026-12-23", "2026-11-24"),
+            "silent": ("2026-12-23", "2026-11-24"),
+            "answers-for-another": ("2026-12-23", "2026-11-24"),
+            "answered": (None, "2026-12-23"),
+            "bystander": (None, "2026-12-23"),
+            "quiet": (None, "2026-12-20"),
+        })
+        self.assertEqual(record.call_args.kwargs["errors"], 1)
 
 
 if __name__ == "__main__":

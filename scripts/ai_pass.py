@@ -653,33 +653,26 @@ def parse_row(v, log):
         return {}
 
 
-def apply_verdicts(src, verdicts, fetched, allowed, texts, today, log):
+def apply_verdicts(src, verdicts, fetched, allowed, texts, today, log, recheck=None):
     """Ground and apply the verdicts of one conversation to src. No file or network access.
     Returns {"added": [ids], "updated": [ids], "rejected": int, "watched": int,
     "outcome": (status, note) or None}; outcome is what a lead's status becomes.
-    A verdict about a tracked row that is refused or rejected stamps recheck_tried = today on it."""
+    `recheck` is the grant_id of the tracked row this conversation re-checked (None for a lead or the
+    sweep). If no verdict refreshed that row (none was about it, or it was refused or rejected), it is
+    stamped recheck_tried = today, so the next week's order puts it behind rows not yet tried. No other
+    row is ever stamped."""
     added, updated, rejected, watched = [], [], 0, 0
     outcome = None
     cur_by_id = {r["grant_id"]: r for r in src["rows"]}
-
-    def tried(row, v):
-        """A verdict about a tracked row was refused or rejected: note that the row was tried today,
-        so the next week's order puts it behind rows not yet tried."""
-        for key in (row.get("grant_id"), v.get("subject")):
-            if isinstance(key, str) and key in cur_by_id:
-                cur_by_id[key]["recheck_tried"] = today.isoformat()
-                return
 
     for v in verdicts:
         row = parse_row(v, log)
         d = v.get("decision")
         verified = set()
-        gid = None
         if row and d in ("add", "update", "watch"):
             row = normalize(row)
             cur = cur_by_id.get(row.get("grant_id"))
             if not grounded(row, cur, texts, log):
-                tried(row, v)
                 continue
             verified = ground_details(row, cur, texts, log, urls=fetched | allowed)
         if d == "add" and row:
@@ -705,8 +698,8 @@ def apply_verdicts(src, verdicts, fetched, allowed, texts, today, log):
         elif d == "reject":
             rejected += 1
             outcome = outcome or ("rejected", v.get("reason", "")[:200])
-        if not gid and d in ("add", "update", "watch", "reject"):
-            tried(row, v)
+    if recheck in cur_by_id and recheck not in added + updated:
+        cur_by_id[recheck]["recheck_tried"] = today.isoformat()
     return {"added": added, "updated": updated, "rejected": rejected, "watched": watched, "outcome": outcome}
 
 
@@ -714,6 +707,35 @@ def flag_is_fresh(row, flags):
     """A page-change flag (data/row_flags.json) counts only if it was raised after the row was last verified."""
     f = flags.get(row["grant_id"])
     return bool(f) and str(f.get("date") or "") > str(row.get("last_verified") or "")
+
+
+def flag_date(text):
+    """A date string of a flag's added_dates, as the page watcher (nofo_watch.py) writes them, read as a
+    date: M/D/YY (20YY), M/D/YYYY, "Month D, YYYY" (full month name, the comma optional) or YYYY-MM-DD,
+    any case, surrounding spaces ignored. None for anything else, or a date that does not exist."""
+    if not isinstance(text, str):
+        return None
+    t = text.strip().lower()
+    try:
+        m = re.fullmatch(r"(\d{1,2})/(\d{1,2})/(\d{2}|\d{4})", t)
+        if m:
+            month, day, year = (int(x) for x in m.groups())
+            return date(2000 + year if len(m.group(3)) == 2 else year, month, day)
+        m = re.fullmatch(r"([a-z]+)\s+(\d{1,2}),?\s+(\d{4})", t)
+        if m and m.group(1) in MONTHS:
+            return date(int(m.group(3)), MONTHS.index(m.group(1)) + 1, int(m.group(2)))
+        if re.fullmatch(r"\d{4}-\d{2}-\d{2}", t):
+            return date.fromisoformat(t)
+    except ValueError:
+        pass
+    return None
+
+
+def flag_has_upcoming_date(flag, today):
+    """True when one of the flag's added_dates reads as a date on or after `today`. A page that gained only
+    past or unreadable dates (news, an archive, a holiday) has not shown a new round or a moved deadline."""
+    dates = flag.get("added_dates")
+    return isinstance(dates, list) and any(d is not None and d >= today for d in map(flag_date, dates))
 
 
 def is_due(row, today, flags):
@@ -761,15 +783,17 @@ def carries_unquoted_details(row):
 
 
 def recheck_tier(row, today, flags):
-    """0 = carries hand-typed details never checked or tried; 1 = fresh page-change flag; 2 = open to providers,
-    or a deadline within DUE_SOON_DAYS on any route; 3 = the rest."""
+    """0 = carries hand-typed details never checked or tried; 1 = a fresh page-change flag that gained an
+    upcoming date; 2 = any other fresh flag, open to providers, or a deadline within DUE_SOON_DAYS on any
+    route; 3 = the rest."""
     if carries_unquoted_details(row):
         return 0
-    if flag_is_fresh(row, flags):
+    fresh = flag_is_fresh(row, flags)
+    if fresh and flag_has_upcoming_date(flags[row["grant_id"]], today):
         return 1
     dl = row.get("deadline")
     due_soon = bool(dl) and 0 <= (date.fromisoformat(dl) - today).days <= DUE_SOON_DAYS
-    return 2 if provider_open(row, today) or due_soon else 3
+    return 2 if fresh or provider_open(row, today) or due_soon else 3
 
 
 def last_touched(row):
@@ -778,9 +802,15 @@ def last_touched(row):
 
 
 def recheck_order(rows, flags, today, limit):
-    """The due rows by tier, then the longest untouched first (file order breaks ties), cut to `limit`."""
-    due = [(recheck_tier(r, today, flags), last_touched(r), i, r) for i, r in enumerate(rows) if is_due(r, today, flags)]
-    return [r for *_, r in sorted(due, key=lambda x: x[:3])][:limit]
+    """The due rows by tier, then the longest untouched first (file order breaks ties), cut to `limit`.
+    Inside tier 2 the soonest deadline comes first; rows without a deadline today or later follow them."""
+    def key(i, r):
+        tier = recheck_tier(r, today, flags)
+        dl = date.fromisoformat(r["deadline"]) if r.get("deadline") else None
+        soonest = dl if tier == 2 and dl and dl >= today else date.max
+        return tier, soonest, last_touched(r), i
+    due = [(key(i, r), r) for i, r in enumerate(rows) if is_due(r, today, flags)]
+    return [r for _, r in sorted(due, key=lambda x: x[0])][:limit]
 
 
 def detail_coverage(rows, today):
@@ -852,9 +882,9 @@ def main():
         GRANTS.write_text(json.dumps(src, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
         LEADS.write_text(json.dumps(leads_doc, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
 
-    def handle(verdicts, fetched, allowed, lead=None, texts=()):
+    def handle(verdicts, fetched, allowed, lead=None, texts=(), recheck=None):
         nonlocal rejected, watched
-        result = apply_verdicts(src, verdicts, fetched, allowed, texts, today, log)
+        result = apply_verdicts(src, verdicts, fetched, allowed, texts, today, log, recheck=recheck)
         added.extend(result["added"])
         updated.extend(result["updated"])
         rejected += result["rejected"]
@@ -900,10 +930,12 @@ def main():
                 f"ROW:\n{json.dumps(r, ensure_ascii=False, indent=1)}")
         try:
             verdicts, fetched, texts = converse(client, budget, task)
-            handle(verdicts, fetched, {r.get("source_url"), r.get("nofo_url")} - {None}, texts=texts)
+            handle(verdicts, fetched, {r.get("source_url"), r.get("nofo_url")} - {None}, texts=texts,
+                   recheck=r["grant_id"])
         except anthropic.APIError as e:
             errors += 1
             log.append(f"recheck {r['grant_id']}: {type(e).__name__}: {str(e)[:120]}")
+            r["recheck_tried"] = today.isoformat()   # r is the row in src, so a row that fails every week moves back
 
     # 3. discovery sweep
     dirmap = {s["state"]: s for s in src.get("state_directory", [])}
