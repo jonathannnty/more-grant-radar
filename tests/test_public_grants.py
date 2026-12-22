@@ -18,6 +18,8 @@ KIT = "https://example.org/private-kit"
 OWNER_SENTINELS = ("private-owner", "private-action", "private-contact", "private-note", "private-feed",
                    "private-coverage", "private-run-note", "private-run-count")
 PORTAL = "https://example.org/apply"
+CLOSED_ROUND_NOTICE = "https://kendrickfoundation.org/wp-content/uploads/2026/01/RFP-MCMHTF-2026_FINAL-1.pdf"
+CLOSED_ROUND_PORTAL = "https://smr.to/p107639"
 # The seven fields the finder holds back: written as the team's working notes, shown on the team page only.
 HELD_BACK = {
     "eligibility": "held-eligibility", "portal": f"Funder portal ({PORTAL}), held-portal",
@@ -202,6 +204,34 @@ class PublicGrantTests(unittest.TestCase):
                     self.assertEqual(finder["portal_url"], expected)
         without = {key: value for key, value in self.row.items() if key != "portal"}
         self.assertNotIn("portal_url", finder_grant(without))
+
+    # Morgan County's notice and portal addresses belong to its closed 2026-27 round.
+    closed_round = dict(row, nofo_url=CLOSED_ROUND_NOTICE,
+                        portal=f"Prior round or published program guidance. Smarter Select (2026 link: {CLOSED_ROUND_PORTAL})")
+
+    def test_finder_drops_a_closed_rounds_notice_and_portal(self):
+        from public_grants import FINDER_PAST_ROUND_LINKS, finder_grant
+
+        self.assertEqual(FINDER_PAST_ROUND_LINKS, {CLOSED_ROUND_NOTICE, CLOSED_ROUND_PORTAL})
+        finder = finder_grant(self.closed_round)
+        self.assertNotIn("nofo_url", finder)
+        self.assertNotIn("portal_url", finder)
+        self.assertEqual(finder["source_url"], SOURCE)
+
+    def test_finder_shows_a_new_rounds_addresses(self):
+        from public_grants import finder_grant
+
+        finder = finder_grant(dict(self.closed_round, nofo_url="https://example.org/rfp-2027.pdf",
+                                   portal="Smarter Select (https://smr.to/p200000)"))
+        self.assertEqual(finder["nofo_url"], "https://example.org/rfp-2027.pdf")
+        self.assertEqual(finder["portal_url"], "https://smr.to/p200000")
+
+    def test_team_page_keeps_the_closed_rounds_links(self):
+        from public_grants import team_data
+
+        team = team_data([self.closed_round], date(2026, 12, 22))["rows"][0]
+        self.assertEqual(team["nofo_url"], CLOSED_ROUND_NOTICE)
+        self.assertEqual(team["portal"], self.closed_round["portal"])
 
     def test_finder_data_lists_only_provider_routes(self):
         from public_grants import finder_data

@@ -77,10 +77,43 @@ test("the full title drops the team's working notes and keeps the round's own de
     "McHenry County Mental Health Board NOFA - Opioid Settlement Funds (FY28 cycle)");
 });
 
+// Six real names whose working notes the finder used to show.
+const withWorkingNotes = [
+  ["wv-wvff-opioid-settlement-next-cycle-watch",
+    "West Virginia First Foundation – next opioid settlement grant cycle (after 2026 Community Catalyst Grant)",
+    "West Virginia First Foundation opioid settlement grants"],
+  ["pa-delaware-county-osf-rfp-watch", "Delaware County PA Opioid Settlement Grant Initiatives RFP (next annual distribution)",
+    "Delaware County PA Opioid Settlement Grant Initiatives RFP"],
+  ["fl-dcf-cjmhsa-reinvestment-grant-next",
+    "Criminal Justice, Mental Health, and Substance Abuse (CJMHSA) Reinvestment Grant (next RFA)",
+    "Criminal Justice, Mental Health, and Substance Abuse (CJMHSA) Reinvestment Grant"],
+  ["in-morgan-county-mooresville-opioid-settlement-2027", "Morgan County - Mooresville Opioid Settlement Grants (next RFP)",
+    "Morgan County - Mooresville Opioid Settlement Grants"],
+  ["ga-cobb-opioid-abatement-next-round", "Cobb County Opioid Abatement Fund community grants (second round, not yet scheduled)",
+    "Cobb County Opioid Abatement Fund community grants (second round)"],
+  ["hi-osp-hosac-county-microgrants-watch", "Hawaii Opioid Settlement Program – County Microgrants (planned)",
+    "Hawaii Opioid Settlement Program – County Microgrants"],
+];
+
+test("six real titles lose the team's working notes", () => {
+  for (const [grant_id, name, title] of withWorkingNotes) {
+    assert.equal(dashboard.providerGrantTitle({ grant_id, name }), title, grant_id);
+    assert.equal(dashboard.providerGrantDetails({ grant_id, name }).fullTitle, title, grant_id);
+  }
+});
+
+test("the rules clean those names without the title map", () => {
+  // West Virginia's name has no clean form to cut down to: its title is hand-written.
+  for (const [, name, title] of withWorkingNotes.filter(([id]) => id !== "wv-wvff-opioid-settlement-next-cycle-watch")) {
+    assert.equal(dashboard.providerGrantTitle({ name }), title, name);
+    assert.equal(dashboard.providerGrantDetails({ name }).fullTitle, title, name);
+  }
+});
+
 test("a name that only mentions a watch, a cycle or a round as part of its own words is left alone", () => {
   for (const name of ["Neighborhood Watch Opioid Response Grants", "Watch Me Grow – Family Recovery Grants",
-    "West Virginia First Foundation – next opioid settlement grant cycle (after 2026 Community Catalyst Grant)",
-    "Cobb County Opioid Abatement Fund community grants (second round, not yet scheduled)"]) {
+    "Next Step Recovery Grants (Next Generation Peer Workforce)",
+    "Planned Recovery Housing Grants (planned giving match)"]) {
     assert.equal(dashboard.providerGrantTitle({ name }), name);
     assert.equal(dashboard.providerGrantDetails({ name }).fullTitle, name);
   }

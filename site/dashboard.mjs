@@ -45,6 +45,14 @@ export const providerTitles = {
   "al-admh-rfp-2027-09-adolescent-tx": "Region 4 Adolescent Early Intervention and Outpatient Treatment",
   "la-ebr-baton-rouge-opioid-abatement-nofa-watch": "Baton Rouge and East Baton Rouge Opioid Abatement",
   "ok-oag-opioid-abatement-government-2027": "Oklahoma Opioid Abatement Grants for Local Government",
+  // Hand-written: the name is mostly the team's note ("next … grant cycle (after …)"), with no clean title to cut down to.
+  "wv-wvff-opioid-settlement-next-cycle-watch": "West Virginia First Foundation opioid settlement grants",
+};
+
+// Hand-written full titles, for names the rules below cannot clean (providerGrantDetails reads it).
+export const providerFullTitles = {
+  // Hand-written: the name is mostly the team's note ("next … grant cycle (after …)"), with no clean title to cut down to.
+  "wv-wvff-opioid-settlement-next-cycle-watch": "West Virginia First Foundation opioid settlement grants",
 };
 
 const mechanismCode = /\b[RUKPTF]\d{2}(?:\/[RUKPTF]\d{2})*\b/g;
@@ -53,20 +61,26 @@ const noticeCode = /\b(?:RFA-[A-Z]{2,6}-\d{2}-\d{3}|(?:PAR|PA|SM|TI|SP|HRSA)-\d{
 // What a grant's name says after its title. `tail` starts a trailing part (" – Cycle 4", ", next cycle (2026-2027)");
 // `bracket` opens a trailing bracket that goes whole ("(rolling, quarterly awards)"). A trailing part never starts
 // inside a bracket: cutting "(Year 5, next cycle)" at "next cycle" left "(Year 5," as the title.
-function trailingCut(tail, bracket) {
+// `noteBracket` is a whole trailing bracket's text, matched case-sensitively ("(next RFP)", "(planned)").
+function trailingCut(tail, bracket, noteBracket) {
   const part = new RegExp(String.raw`(?:,\s*|\s+(?:[—–-]\s+)?)(?:${tail})(?:[^()]|\([^()]*\))*$`, "i");
   const whole = new RegExp(String.raw`\s*\((?:${bracket})[^()]*\)\s*$`, "i");
-  return name => name.replace(part, "").replace(whole, "");
+  const note = new RegExp(String.raw`\s*\((?:${noteBracket})\)\s*$`);
+  return name => name.replace(part, "").replace(whole, "").replace(note, "");
 }
 
 // The team's working notes in a grant's name: neither title shows them.
 const nextRound = String.raw`next (?:[\w-]+ )?(?:cycle|round)\b`;
-const workingNote = `${nextRound}|not yet announced|unverified`;
-const cutWorkingNotes = trailingCut(nextRound, workingNote);
+const workingNote = `${nextRound}|not yet (?:announced|scheduled)|unverified`;
+// A trailing bracket that opens with a lowercase "next " ("(next RFA)", "(next annual distribution)") or is
+// "(planned)". Case-sensitive: a capital "(Next Generation …)" or "(Planned …)" is the funder's own words.
+const noteBracket = String.raw`next [^()]*|planned`;
+const cutWorkingNotes = trailingCut(nextRound, workingNote, noteBracket);
 const noteLaterInBracket = new RegExp(String.raw`[,;]\s*(?:${workingNote})[^()]*\)\s*$`, "i");
 const watchPart = /\s+[—–-]\s+(?:(?!\s[—–-]\s).)*\bwatch\s*$/i;
 // The short title also leaves one round's number, its year and "rolling" to the full title.
-const cutRoundDetails = trailingCut(String.raw`${nextRound}|cycle\s+\d|FY\d{2,4}\b|\d{4}\s+launch\b`, String.raw`rolling|${workingNote}|FY\d{2,4}`);
+const cutRoundDetails = trailingCut(String.raw`${nextRound}|cycle\s+\d|FY\d{2,4}\b|\d{4}\s+launch\b`,
+  String.raw`rolling|${workingNote}|FY\d{2,4}`, noteBracket);
 
 function withoutWorkingNotes(name) {
   return cutWorkingNotes(name).replace(noteLaterInBracket, ")").replace(watchPart, "");
@@ -82,9 +96,9 @@ function providerFullTitle(name) {
     .replace(/\s*—\s*/g, ": ");
 }
 
-export function providerGrantDetails({ name, program = "" }) {
+export function providerGrantDetails({ grant_id: id, name, program = "" }) {
   return {
-    fullTitle: providerFullTitle(name),
+    fullTitle: Object.hasOwn(providerFullTitles, id) ? providerFullTitles[id] : providerFullTitle(name),
     mechanism: (name.match(mechanismCode) || program?.match(mechanismCode))?.[0] || program,
     notice: (name.match(noticeCode) || program?.match(noticeCode))?.[0] || "",
   };
