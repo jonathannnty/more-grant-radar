@@ -842,8 +842,8 @@ class StaleDetailTests(unittest.TestCase):
                   "2026-12-10", "2026-12-29"),
                  ("only the applicant quote", applicant_details(), "2026-12-10", "2026-12-29"),
                  ("only the status quote", status_details(), "2026-12-10", "2026-12-29"),
-                 ("status quote not on the page", {**full, "status_quote": "Applications are taken by invitation only."},
-                  "2026-12-10", "2026-12-29"))
+                 ("status quote not on the page",
+                  {**full, "status_quote": "Applications are taken by invitation only."}, "2026-12-10", "2026-12-29"))
         for label, sent, checked_on, next_check in cases:
             with self.subTest(label):
                 row = self.update({"grant_id": "example", **copy.deepcopy(sent)})
@@ -1112,7 +1112,8 @@ class RecheckOrderTests(unittest.TestCase):
                       ("a time of day without a deadline quote", {"deadline": "2027-03-15",
                                                                  "deadline_at": "2027-03-15T17:00:00-04:00"}),
                       ("a time label not in the deadline quote", {
-                          "deadline": "2027-03-15", "evidence": {"deadline_quote": "Applications are due March 15, 2027."},
+                          "deadline": "2027-03-15",
+                          "evidence": {"deadline_quote": "Applications are due March 15, 2027."},
                           "deadline_time_label": "11:59 PM ET"}),
                       ("a deadline_at that is not the label's time", {
                           "deadline": "2027-03-15", "evidence": {"deadline_quote": DEADLINE_QUOTE},

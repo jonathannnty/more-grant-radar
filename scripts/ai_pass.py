@@ -461,8 +461,7 @@ def _ground_details(row, cur, texts, log, urls):
     area = ("service_areas", "service_area_label", "service_area_quote")
     status = ("application_status", "status_quote", "opens_on")
     deadline_time = ("deadline_time_label", "deadline_at")
-    lists = (("requirements", "requirements_checked"), ("milestones", "milestones_checked"))
-    sent = DETAIL_FIELDS   # the groups above, in this order
+    sent = DETAIL_FIELDS   # the groups above, the two lists with their marks between area and status
     not_found = "quote not found on a fetched page"
 
     for k in CODE_OWNED + ("applicant_types_incomplete",):   # written by code only, or retired
