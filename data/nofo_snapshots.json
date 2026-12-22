@@ -275,8 +275,8 @@
   "url": "http://grants.nih.gov/grants/guide/pa-files/PAR-25-144.html"
  },
  "bja-cossup-tta-fy26": {
-  "hash": "762241edbee1ae64",
-  "len": 2992,
+  "hash": "d439f9870c6a294d",
+  "len": 3067,
   "dates": [
    "november 2, 2026",
    "november 9, 2026",
@@ -285,8 +285,8 @@
   "url": "https://bja.ojp.gov/funding/opportunities/o-bja-2026-172724"
  },
  "bja-adult-treatment-court-fy26": {
-  "hash": "d602859e07096674",
-  "len": 2853,
+  "hash": "332fed4f03f16dc3",
+  "len": 2911,
   "dates": [
    "november 6, 2026",
    "october 30, 2026",
@@ -793,7 +793,7 @@
   "url": "https://oklahoma.gov/oag/resources/grants/opioid-abatement-grant.html"
  },
  "ct-osac-funding-recommendation-watch": {
-  "hash": "b470d0479475f792",
+  "hash": "63f8b9c39d5130c0",
   "len": 12365,
   "dates": [
    "09/25/2026",
@@ -898,8 +898,8 @@
   "url": "https://www.blackhawkcounty.iowa.gov/844/Opioid-Settlement-Funds"
  },
  "nv-dhs-frn-opioid-settlement-nofo-watch": {
-  "hash": "13c4bbde74fb9ba3",
-  "len": 2778,
+  "hash": "2f9d8773c6801f55",
+  "len": 2642,
   "dates": [
    "11/12/2025",
    "december 25, 2026"
@@ -907,12 +907,13 @@
   "url": "https://www.dhs.nv.gov/Programs/frn/nofo/"
  },
  "nv-dpbh-sor-next-cycle-watch": {
-  "hash": "87d9774bf1d814f5",
-  "len": 2334,
+  "hash": "e354a85aeb287bcc",
+  "len": 2224,
   "dates": [
    "01/08/2026",
    "december 25, 2026",
    "january 1, 2025",
+   "october 31, 1864",
    "september 29, 2027"
   ],
   "url": "https://www.dpbh.nv.gov/programs/bh-wellness-and-prevention-bbhwp/sor/sor4rfa/"
@@ -1123,8 +1124,8 @@
   "url": "https://deopioidsettlementfunds.org/grants/opioid-impact-fee-fund-grants"
  },
  "de-dsamh-sor-tap-tier-b-c-next-watch": {
-  "hash": "74d5841303a8ed2e",
-  "len": 26450,
+  "hash": "873e1ddff10405c5",
+  "len": 26449,
   "dates": [
    "june 3, 2026",
    "may 20, 2026",
@@ -1269,13 +1270,9 @@
   "url": "https://oasas.ny.gov/opioid-settlement-funding-initiatives"
  },
  "pa-delaware-county-osf-rfp-watch": {
-  "hash": "c727fc3a04535a8d",
-  "len": 9171,
-  "dates": [
-   "10/1/2025",
-   "april 22, 2026",
-   "september 13, 2022"
-  ],
+  "hash": "e2761b190719fa8b",
+  "len": 452,
+  "dates": [],
   "url": "https://www.delcopa.gov/opioid-settlement"
  },
  "ny-broome-opioid-settlement-rfp-next": {
@@ -1315,8 +1312,8 @@
   "url": "https://ilrcca.com/nofo-content/nofo-otpp-3/"
  },
  "il-madison-mcmhb-system-development-fy27": {
-  "hash": "f27f8b4e28328016",
-  "len": 59578,
+  "hash": "f6a18a3061007b83",
+  "len": 57941,
   "dates": [],
   "url": "https://www.grantinterface.com/Form/Preview/QuestionList?urlKey=MCMHB&form=1906570&opportunity=421716"
  },
@@ -1393,8 +1390,8 @@
   "url": "https://www.clinton-county.org/DocumentCenter/View/10056"
  },
  "mi-kalamazoo-kzcf-opioid-substance-use-grant-2027": {
-  "hash": "ea8df806f422135c",
-  "len": 66611,
+  "hash": "69cd1101c9758715",
+  "len": 66602,
   "dates": [
    "august 12, 2026",
    "march 1, 2026"
@@ -1402,8 +1399,8 @@
   "url": "https://kzcf.org/funds-in-motion/opioid-remediation-grants/"
  },
  "nc-gcc-jag-community-based-2027": {
-  "hash": "fce841402fba59d7",
-  "len": 359893,
+  "hash": "7ac1a8e4c931d92e",
+  "len": 365620,
   "dates": [
    "12/11/2026",
    "april 4, 2022",
@@ -1421,8 +1418,8 @@
   "url": "https://www.ncdps.gov/about-dps/boards-and-commissions/governors-crime-commission/grant-information/gcc-request-applications"
  },
  "nc-gcc-rsat-local-jails-2027": {
-  "hash": "fce841402fba59d7",
-  "len": 359893,
+  "hash": "7ac1a8e4c931d92e",
+  "len": 365620,
   "dates": [
    "12/11/2026",
    "april 4, 2022",
@@ -1440,8 +1437,8 @@
   "url": "https://www.ncdps.gov/about-dps/boards-and-commissions/governors-crime-commission/grant-information/gcc-request-applications"
  },
  "nc-forsyth-opioid-settlement-2027": {
-  "hash": "48c8d826ac93475d",
-  "len": 5102,
+  "hash": "40298e51b17d744e",
+  "len": 5065,
   "dates": [
    "april 1, 2027",
    "february 15, 2027",
