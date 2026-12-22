@@ -71,8 +71,8 @@ FINDER_HELD_BACK = (
 # Worked out for the finder from a held-back field, never copied from the row.
 FINDER_DERIVED = ("portal_url",)
 # Notice and portal addresses of a round that has closed, which the finder must not offer as the
-# next one's. Exact addresses: a new address recorded for the next round passes through. The team
-# page and the internal Radar keep them.
+# next one's. A new address recorded for the next round passes through; one trailing "/" or "."
+# does not make an address new (is_past_round_link). The team page and the internal Radar keep them.
 FINDER_PAST_ROUND_LINKS = frozenset((
     # Morgan County - Mooresville's 2026-27 RFP and its Smarter Select program (closed per its task force page, 2026-12-22).
     "https://kendrickfoundation.org/wp-content/uploads/2026/01/RFP-MCMHTF-2026_FINAL-1.pdf",
@@ -103,27 +103,37 @@ def _nested(row, grant):
     return grant
 
 
+def is_past_round_link(address):
+    """Whether address is in FINDER_PAST_ROUND_LINKS, each side read without one trailing "/" or "."."""
+    def key(link):
+        return link[:-1] if link.endswith(("/", ".")) else link
+    return isinstance(address, str) and key(address) in {key(link) for link in FINDER_PAST_ROUND_LINKS}
+
+
 def portal_address(portal):
-    """The first web address in a row's portal text, or "" when it holds none."""
-    found = WEB_ADDRESS.search(portal) if isinstance(portal, str) else None
-    if not found:
+    """The first web address in a row's portal text that is not a closed round's, or "" when it holds none."""
+    if not isinstance(portal, str):
         return ""
-    try:
-        parts = urlsplit(found.group())
-    except ValueError:
-        return ""
-    return found.group() if parts.scheme in ("http", "https") and parts.netloc else ""
+    for found in WEB_ADDRESS.finditer(portal):
+        address = found.group()
+        try:
+            parts = urlsplit(address)
+        except ValueError:
+            continue
+        if parts.scheme in ("http", "https") and parts.netloc and not is_past_round_link(address):
+            return address
+    return ""
 
 
 def finder_grant(row):
     """A row for the finder: FINDER_FIELDS, cut requirement and milestone items, and the
     application portal's address (portal_url) when the portal text holds one. A notice or portal
-    address in FINDER_PAST_ROUND_LINKS is left out."""
+    address of a closed round (is_past_round_link) is left out."""
     grant = _nested(row, fields(row, FINDER_FIELDS))
-    if isinstance(grant.get("nofo_url"), str) and grant["nofo_url"] in FINDER_PAST_ROUND_LINKS:
+    if is_past_round_link(grant.get("nofo_url")):
         del grant["nofo_url"]
     address = portal_address(row.get("portal"))
-    if address and address not in FINDER_PAST_ROUND_LINKS:
+    if address:
         grant["portal_url"] = address
     return grant
 

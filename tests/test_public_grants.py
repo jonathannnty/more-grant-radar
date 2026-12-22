@@ -185,6 +185,7 @@ class PublicGrantTests(unittest.TestCase):
              "https://www.example.org/Logon?urlkey=abc"),
             ("Neighborly (https://portal.example.org/City/Participant)", "https://portal.example.org/City/Participant"),
             ("http://example.org/first; then https://example.org/second", "http://example.org/first"),
+            ("https:///apply, then https://example.org/apply", "https://example.org/apply"),
             (PORTAL, PORTAL),
             ("Email submission to the county grants office", None),
             ("ftp://example.org/apply", None),
@@ -225,6 +226,28 @@ class PublicGrantTests(unittest.TestCase):
                                    portal="Smarter Select (https://smr.to/p200000)"))
         self.assertEqual(finder["nofo_url"], "https://example.org/rfp-2027.pdf")
         self.assertEqual(finder["portal_url"], "https://smr.to/p200000")
+
+    def test_finder_takes_the_next_rounds_portal_address_after_the_closed_ones(self):
+        from public_grants import finder_grant
+
+        next_round = "https://smr.to/p200000"
+        for portal, expected in (
+            (f"Smarter Select (2026 link: {CLOSED_ROUND_PORTAL}; 2027 link: {next_round})", next_round),
+            (f"Smarter Select ({next_round})", next_round),
+            (f"Smarter Select ({next_round}/)", next_round + "/"),
+        ):
+            with self.subTest(portal=portal):
+                self.assertEqual(finder_grant(dict(self.closed_round, portal=portal)).get("portal_url"), expected)
+
+    def test_finder_drops_a_closed_rounds_address_with_a_trailing_slash_or_period(self):
+        from public_grants import finder_grant
+
+        for mark in ("/", "."):
+            with self.subTest(mark=mark):
+                finder = finder_grant(dict(self.closed_round, nofo_url=CLOSED_ROUND_NOTICE + mark,
+                                           portal=f"Smarter Select at {CLOSED_ROUND_PORTAL}{mark}"))
+                self.assertNotIn("nofo_url", finder)
+                self.assertNotIn("portal_url", finder)
 
     def test_team_page_keeps_the_closed_rounds_links(self):
         from public_grants import team_data
