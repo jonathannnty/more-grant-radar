@@ -177,7 +177,7 @@ h1 { max-width: none; font-size: var(--type-page); font-weight: 800; line-height
   .clear-filters { padding-inline: var(--space-3); }
   .field { flex-basis: 8rem; }
   .field-search { flex-basis: 100%; }
-  .grant-list { max-height: 36rem; }
+  .grant-list { max-height: 36rem; overscroll-behavior: auto; }
   .grant-identifiers div { display: block; }
   .grant-identifiers :is(dt, dd) { display: inline; }
   .grant-identifiers dd::before { content: " · "; }
