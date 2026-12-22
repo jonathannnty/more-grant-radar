@@ -29,6 +29,7 @@ import re
 import sys
 import unicodedata
 import urllib.parse
+from collections import Counter
 from datetime import date, datetime, timedelta
 from pathlib import Path
 
@@ -103,6 +104,9 @@ SWEEP_RESERVE = float(os.environ.get("AI_PASS_SWEEP_RESERVE_USD", "4"))
 PRICES = {"claude-sonnet-5-5": (2.0, 10.0), "claude-opus-5-5": (4.0, 20.0)}
 PRICE_SEARCH = 10.0 / 1000
 MAX_TURNS = 24
+MAX_CUT_OFFS = 2   # answers cut off at max_tokens that a conversation may go on after
+CUT_OFF_RESEND = "Your answer was cut off. Resend this verdict alone, shorter."
+CUT_OFF_CONTINUE = "Your answer was cut off. Continue."
 POISONED = ("grantfinder", "grantsights", "grantarchive", "grantwatch", "instrumentl", "grantforward")
 STATES_ROTATION = ["CA", "TX", "FL", "NY", "PA", "OH", "IL", "MI", "NC", "GA", "NJ", "VA", "WA", "AZ",
                    "MA", "TN", "IN", "MO", "MD", "WI", "CO", "MN", "SC", "AL", "LA", "KY", "OR", "OK",
@@ -195,10 +199,27 @@ class Budget:
         return self.max - self.spent
 
 
-def converse(client, budget, task, model=MODEL):
-    """Run one task to completion. Returns (verdicts, fetched_urls, fetched_texts)."""
+def _row_json_parses(inp):
+    """True when a submit_verdict input carries row_json that is a whole JSON object."""
+    if not (isinstance(inp, dict) and isinstance(inp.get("row_json"), str)):
+        return False
+    try:
+        return isinstance(json.loads(inp["row_json"]), dict)
+    except json.JSONDecodeError:
+        return False
+
+
+def converse(client, budget, task, model=MODEL, log=None, name="conversation", stats=None):
+    """Run one task to completion. Returns (verdicts, fetched_urls, fetched_texts).
+    An answer cut off at max_tokens is logged (to `log`, as `name`) and counted (stats["cut_off"]); every
+    tool call in it is answered in one user message, a submit_verdict whose row_json does not parse with an
+    error asking for it again (it is not recorded), and an answer with no tool call is told to continue.
+    After MAX_CUT_OFFS cut-offs the next one ends the conversation."""
+    log = log if log is not None else []
+    stats = stats if stats is not None else Counter()
     messages = [{"role": "user", "content": task}]
     verdicts, fetched, texts = [], set(), []
+    cut_offs = 0
     for _ in range(MAX_TURNS):
         if budget.left <= 0:
             break
@@ -223,6 +244,27 @@ def converse(client, budget, task, model=MODEL):
                             "bash_code_execution_tool_result"):
                 texts.extend(page_texts(b.model_dump()))
         messages.append({"role": "assistant", "content": resp.content})
+        if resp.stop_reason == "max_tokens":
+            cut_offs += 1
+            stats["cut_off"] += 1
+            log.append(f"{name}: answer cut off at max_tokens")
+            results = []
+            for b in resp.content:
+                if b.type != "tool_use":
+                    continue
+                if b.name == "submit_verdict" and not _row_json_parses(b.input):
+                    results.append({"type": "tool_result", "tool_use_id": b.id, "is_error": True,
+                                    "content": CUT_OFF_RESEND})
+                    continue
+                if b.name == "submit_verdict":
+                    verdicts.append(dict(b.input))
+                results.append({"type": "tool_result", "tool_use_id": b.id, "content": "recorded"})
+            if cut_offs > MAX_CUT_OFFS:
+                log.append(f"{name}: stopped after {cut_offs} answers cut off at max_tokens")
+                break
+            # Never send a list that ends on the assistant turn: that request is refused.
+            messages.append({"role": "user", "content": results or CUT_OFF_CONTINUE})
+            continue
         if resp.stop_reason == "pause_turn":
             continue
         calls = [b for b in resp.content if b.type == "tool_use" and b.name == "submit_verdict"]
@@ -1085,6 +1127,7 @@ def main():
         print(f"ai_pass: key check inconclusive ({type(e).__name__}); continuing")
     budget = Budget(args.max_usd)
     log, added, updated, rejected, watched, errors = [], [], [], 0, 0, 0
+    stats = Counter()   # cut_off (converse), for the run stamp
     tracked = sorted(r["grant_id"] for r in src["rows"])
 
     def checkpoint():
@@ -1119,7 +1162,7 @@ def main():
                 f"Already tracked grant_ids (do not duplicate; use `update` if it is one of these): "
                 f"{', '.join(tracked)}\n\nLEAD:\n{json.dumps(l, ensure_ascii=False, indent=1)}")
         try:
-            verdicts, fetched, texts = converse(client, budget, task)
+            verdicts, fetched, texts = converse(client, budget, task, log=log, name=f"lead {l['key']}", stats=stats)
             if l.get("source") == "grants_gov":  # the scanner's official API record is primary evidence
                 texts = texts + [json.dumps(l, ensure_ascii=False), l.get("deadline_quote") or ""]
             handle(verdicts, fetched, {l.get("url"), l.get("nofo_url")} - {None}, lead=l, texts=texts)
@@ -1137,7 +1180,8 @@ def main():
         if budget.left <= SWEEP_RESERVE:  # keep money for the state sweep
             break
         try:
-            verdicts, fetched, texts = converse(client, budget, recheck_task(r, today, flags))
+            verdicts, fetched, texts = converse(client, budget, recheck_task(r, today, flags), log=log,
+                                                name=f"recheck {r['grant_id']}", stats=stats)
             handle(verdicts, fetched, {r.get("source_url"), r.get("nofo_url")} - {None}, texts=texts,
                    recheck=r["grant_id"])
         except anthropic.APIError as e:
@@ -1165,7 +1209,8 @@ def main():
                 f"Submit a verdict for each opportunity you verify (add or watch); skip anything closed. "
                 f"Do not duplicate tracked grant_ids: {', '.join(tracked)}")
         try:
-            verdicts, fetched, texts = converse(client, budget, task, model=SWEEP_MODEL)
+            verdicts, fetched, texts = converse(client, budget, task, model=SWEEP_MODEL, log=log,
+                                                name=f"sweep {code}", stats=stats)
             handle(verdicts, fetched, set(), texts=texts)
         except anthropic.APIError as e:
             errors += 1

@@ -1,3 +1,4 @@
+import collections
 import contextlib
 import copy
 import io
@@ -1587,6 +1588,107 @@ class BadVerdictTests(unittest.TestCase):
         self.assertEqual(src["rows"][0]["likelihood"], 2)
 
 
+def block(kind, **fields):
+    """A response content block as the SDK gives it: attributes, and model_dump for result blocks."""
+    return SimpleNamespace(type=kind, model_dump=lambda: {"type": kind, **fields}, **fields)
+
+
+def verdict_call(tool_id, row_json):
+    return block("tool_use", id=tool_id, name="submit_verdict",
+                 input={"decision": "update", "subject": "example", "reason": "checked", "row_json": row_json})
+
+
+class FakeClient:
+    """Stands in for anthropic.Anthropic(): answers each messages.create with the next canned response and
+    keeps the roles of the message list each call was sent. No network, no key."""
+
+    def __init__(self, responses):
+        self.responses = list(responses)
+        self.sent = []   # per call: the list of (role, content) sent
+        self.beta = SimpleNamespace(messages=SimpleNamespace(create=self.create))
+
+    def create(self, **request):
+        self.sent.append([(m["role"], copy.deepcopy(m["content"])) for m in request["messages"]])
+        stop_reason, content = self.responses.pop(0)
+        return SimpleNamespace(stop_reason=stop_reason, content=content, usage=None)
+
+
+class ConverseTests(unittest.TestCase):
+    """converse with a fake client: an answer cut off at max_tokens is not lost silently."""
+
+    GOOD = json.dumps({"grant_id": "example", "heart": "Training money"})
+    TRUNCATED = '{"grant_id": "example", "heart": "Train'
+
+    def run_converse(self, responses):
+        client, log, stats = FakeClient(responses), [], collections.Counter()
+        verdicts, _, _ = ai_pass.converse(client, ai_pass.Budget(8.0), "TASK", log=log, name="recheck example",
+                                          stats=stats)
+        for n, sent in enumerate(client.sent, 1):
+            with self.subTest(call=n):
+                self.assertEqual(sent[-1][0], "user")   # never a request that ends on the assistant turn
+        return client, verdicts, log, stats
+
+    def test_a_verdict_cut_off_mid_way_is_answered_as_an_error_and_its_resend_recorded(self):
+        first = [block("text", text="Recording."), verdict_call("t1", self.GOOD), verdict_call("t2", self.TRUNCATED)]
+        client, verdicts, log, stats = self.run_converse([
+            ("max_tokens", first),
+            ("end_turn", [verdict_call("t3", self.GOOD)]),
+        ])
+        self.assertEqual(len(client.sent), 2)
+        answer = client.sent[1][-1][1]
+        self.assertEqual(answer, [
+            {"type": "tool_result", "tool_use_id": "t1", "content": "recorded"},
+            {"type": "tool_result", "tool_use_id": "t2", "is_error": True,
+             "content": "Your answer was cut off. Resend this verdict alone, shorter."}])
+        self.assertEqual([v["row_json"] for v in verdicts], [self.GOOD, self.GOOD])
+        self.assertEqual(log, ["recheck example: answer cut off at max_tokens"])
+        self.assertEqual(stats["cut_off"], 1)
+
+    def test_a_cut_off_without_a_tool_call_is_told_to_continue(self):
+        client, verdicts, log, stats = self.run_converse([
+            ("max_tokens", [block("text", text="Let me look at the eligibility sec")]),
+            ("tool_use", [verdict_call("t1", self.GOOD)]),
+            ("end_turn", [block("text", text="Done.")]),
+        ])
+        self.assertEqual(client.sent[1][-1], ("user", "Your answer was cut off. Continue."))
+        self.assertEqual(client.sent[1][-2][0], "assistant")
+        self.assertEqual(len(client.sent), 3)
+        self.assertEqual([v["row_json"] for v in verdicts], [self.GOOD])
+        self.assertEqual(stats["cut_off"], 1)
+
+    def test_a_missing_or_broken_row_json_counts_as_cut_off(self):
+        for label, call in (("no row_json", block("tool_use", id="t1", name="submit_verdict",
+                                                     input={"decision": "update", "subject": "example"})),
+                            ("row_json not an object", verdict_call("t1", "[1, 2")),
+                            ("no input", block("tool_use", id="t1", name="submit_verdict", input=None))):
+            with self.subTest(label):
+                client, verdicts, _, _ = self.run_converse([("max_tokens", [call]), ("end_turn", [])])
+                self.assertEqual(verdicts, [])
+                self.assertIs(client.sent[1][-1][1][0]["is_error"], True)
+
+    def test_a_third_cut_off_ends_the_conversation(self):
+        cut = ("max_tokens", [block("text", text="Thinking about")])
+        client, verdicts, log, stats = self.run_converse([cut, cut, cut, ("end_turn", [verdict_call("t1", self.GOOD)])])
+        self.assertEqual(len(client.sent), 3)
+        self.assertEqual(verdicts, [])
+        self.assertEqual(stats["cut_off"], 3)
+        self.assertEqual(log, ["recheck example: answer cut off at max_tokens"] * 3
+                         + ["recheck example: stopped after 3 answers cut off at max_tokens"])
+
+    def test_the_stop_reasons_handled_before_are_handled_as_before(self):
+        # pause_turn resends with the assistant turn last (the server resumes it); refusal and a turn
+        # without a verdict end the conversation; tool_use gets "recorded" and goes on.
+        client, verdicts, log, stats = self.run_converse([
+            ("tool_use", [verdict_call("t1", self.GOOD)]),
+            ("end_turn", [block("text", text="Nothing else.")]),
+        ])
+        self.assertEqual((len(client.sent), len(verdicts), log, stats["cut_off"]), (2, 1, [], 0))
+        client = FakeClient([("pause_turn", [block("text", text="Searching")]), ("refusal", [])])
+        ai_pass.converse(client, ai_pass.Budget(8.0), "TASK")
+        self.assertEqual([m[0] for m in client.sent[1]], ["user", "assistant"])
+        self.assertEqual(len(client.sent), 2)
+
+
 class FakeAPIError(Exception):
     """Stands in for anthropic.APIError."""
 
@@ -1685,7 +1787,7 @@ class RecheckTriedTests(unittest.TestCase):
         lead = {"key": "lead-1", "title": "A lead", "status": "new", "url": "https://example.org/lead"}
         rechecked = []
 
-        def converse(client, budget, task, model=ai_pass.MODEL):
+        def converse(client, budget, task, model=ai_pass.MODEL, **kwargs):
             if "LEAD:" in task:   # a lead and a sweep verdict that name tracked rows not being re-checked
                 return [verdict("reject", {"grant_id": "bystander"}, reason="Already tracked.")], set(), []
             if "Discovery sweep" in task:
@@ -1736,7 +1838,7 @@ class RecheckTriedTests(unittest.TestCase):
                  {"key": "lead-ok", "title": "Another lead", "status": "new", "url": "https://example.org/b"}]
         sweeps = []
 
-        def converse(client, budget, task, model=ai_pass.MODEL):
+        def converse(client, budget, task, model=ai_pass.MODEL, **kwargs):
             if "LEAD:" in task:
                 if "lead-crashes" in task:
                     raise KeyError("content")
@@ -1787,7 +1889,7 @@ class RecheckTriedTests(unittest.TestCase):
         # does not catch, as a killed job would be.)
         rows = [tracked_row(grant_id="errors", path="Direct", last_verified="2026-11-24", next_check="2026-12-01")]
 
-        def converse(client, budget, task, model=ai_pass.MODEL):
+        def converse(client, budget, task, model=ai_pass.MODEL, **kwargs):
             if "Discovery sweep" in task:
                 raise RunStopped("the run crashed")
             raise FakeAPIError("overloaded")
