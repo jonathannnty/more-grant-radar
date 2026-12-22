@@ -325,9 +325,10 @@ def ground_details(row, cur, texts, log, urls=None):
     what the verdict proposes (for an update, the patch); `cur` is the tracked row, if any.
     `urls`, when given, are the addresses an item's source_url may name (fetched in this check,
     or allowed); any other is replaced by the row's source_url.
-    Returns the names of the details left in `row`, all of them verified here. The checked marks of
-    the requirement and step lists are always among them when the list or its mark was sent:
-    True only when earned in this check, else False."""
+    Returns the names of the details left in `row`, all of them verified here. When any page text
+    was fetched, the checked marks of the requirement and step lists are always among them if the
+    list or its mark was sent: True only when earned in this check, else False. With no page text
+    nothing is left and the set is empty."""
     gid = row.get("grant_id") or "new"
     applicant = ("applicant_types", "applicant_types_complete", "applicant_types_quote")
     area = ("service_areas", "service_area_label", "service_area_quote")
@@ -352,16 +353,14 @@ def ground_details(row, cur, texts, log, urls=None):
 
     pages = [t for t in texts if isinstance(t, str) and t]
     if not pages:
-        # Nothing can be earned: a list or mark that was sent leaves its mark stored as False.
-        marks = {checked for key, checked in lists if key in row or checked in row}
-        gone = [k for k in sent if k in row and k not in marks]
+        # Nothing can be checked: every detail sent goes, the marks too, and the tracked row keeps
+        # the details it has (an unreachable page is not evidence that they changed).
+        gone = [k for k in sent if k in row]
         for k in gone:
             row.pop(k)
-        for checked in marks:
-            row[checked] = False
         if gone:
             log.append(f"{gid}: {len(gone)} details dropped, no page text was fetched")
-        return marks
+        return set()
     blob = _flat(" ".join(pages))
     keyed = [quote_key(p) for p in pages]   # each page put in comparable form once per check
 

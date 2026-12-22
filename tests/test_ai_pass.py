@@ -431,9 +431,9 @@ class QuoteCheckTests(unittest.TestCase):
                 row = self.detail_row()
                 log = []
                 verified = ai_pass.ground_details(row, None, texts, log)
-                # The two checked marks were sent and not earned, so they are stored as False.
-                self.assertEqual(row, dict(self.row, requirements_checked=False, milestones_checked=False))
-                self.assertEqual(verified, {"requirements_checked", "milestones_checked"})
+                # The marks go with the rest: a stored row keeps its own until a page can be read.
+                self.assertEqual(row, self.row)
+                self.assertEqual(verified, set())
                 self.assertEqual(len(log), 1)
                 self.assertIn("no page text was fetched", log[0])
         # The same row with the page keeps every detail.
@@ -723,6 +723,53 @@ class StaleDetailTests(unittest.TestCase):
         self.assertKept(row, applicant_details(), applicant_details())
         self.assertGone(row, ("application_status", "milestones", "applicant_types_incomplete", "requirements",
                               "service_areas", "details_checked_on"))
+
+    def test_update_with_no_page_text_leaves_the_stored_details_and_marks_alone(self):
+        cur = checked_row()
+        for mark in ("applicant_types_complete", "requirements_checked", "milestones_checked"):
+            self.assertIs(cur[mark], True)
+        # The model sends a new list and every mark, but no page could be fetched.
+        patch = {"grant_id": "example", **applicant_details(), "applicant_types_complete": False,
+                 "requirements": [], "requirements_checked": False,
+                 "milestones": [NEW_MILESTONE], "milestones_checked": True, **status_details()}
+        row = self.update(patch, cur=cur, texts=[])
+        for mark in ("applicant_types_complete", "requirements_checked", "milestones_checked"):
+            with self.subTest(mark=mark):
+                self.assertIs(row[mark], True)
+        self.assertKept(row, [k for k in ai_pass.DATE_DETAILS + ai_pass.APPLICANT_DETAILS if k in checked_row()])
+        self.assertEqual(row["details_checked_on"], "2026-12-10")
+        self.assertEqual(row["last_verified"], "2026-12-22")
+        self.assertEqual(date.fromisoformat(row["next_check"]) - TODAY, ai_pass.timedelta(days=ai_pass.RECHECK_DAYS))
+
+    def test_each_trigger_removes_only_its_own_groups_details(self):
+        new_page = "https://example.org/new-page"
+        changes = {"deadline": "2027-04-30", "nofo_url": new_page, "source_url": new_page,
+                   "eligibility": "Nonprofits, local governments and Tribes.", "state": "PA", "path": "Direct"}
+        triggers = list(dict.fromkeys(ai_pass.DATE_TRIGGERS + ai_pass.APPLICANT_TRIGGERS))
+        self.assertEqual(sorted(changes), sorted(triggers))
+        groups = ((ai_pass.DATE_TRIGGERS, [k for k in ai_pass.DATE_DETAILS if k in checked_row()]),
+                  (ai_pass.APPLICANT_TRIGGERS, [k for k in ai_pass.APPLICANT_DETAILS if k in checked_row()]))
+        self.assertEqual([len(keys) for _, keys in groups], [8, 8])
+        for field in triggers:
+            with self.subTest(trigger=field):
+                # An update that changes only this field and supplies no details.
+                patch, texts = {"grant_id": "example", field: changes[field]}, [MARKDOWN_PAGE]
+                if field == "deadline":
+                    patch["evidence"] = {"deadline_quote": "Applications for the 2027 cycle are due April 30, 2027"}
+                    texts = [NEW_CYCLE_PAGE]
+                src = {"rows": [checked_row()]}
+                log = []
+                result = ai_pass.apply_verdicts(src, [verdict("update", patch)], {new_page}, {SOURCE}, texts,
+                                                TODAY, log)
+                self.assertEqual(result["updated"], ["example"], log)
+                row = src["rows"][0]
+                self.assertEqual(row[field], changes[field])
+                for group_triggers, keys in groups:
+                    if field in group_triggers:
+                        self.assertGone(row, keys)
+                    else:
+                        self.assertKept(row, keys)
+                self.assertNotIn("details_checked_on", row)
 
     def test_checked_row_is_due_again_after_21_days_not_7(self):
         self.assertEqual((ai_pass.RECHECK_DAYS, ai_pass.DETAIL_RECHECK_DAYS), (7, 21))
