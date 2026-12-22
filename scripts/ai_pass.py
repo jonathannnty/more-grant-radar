@@ -1018,13 +1018,16 @@ def carries_unquoted_details(row):
 
 def recheck_tier(row, today, flags):
     """0 = carries hand-typed details never checked or tried; 1 = a fresh page-change flag that gained an
-    upcoming date; 2 = any other fresh flag, open to providers, or a deadline within DUE_SOON_DAYS on any
-    route; 3 = the rest."""
+    upcoming date, unless a check already tried the row on or after the flag's date and failed (then 2);
+    2 = any other fresh flag, open to providers, or a deadline within DUE_SOON_DAYS on any route; 3 = the rest.
+    The tried flag still counts as fresh for is_due and the task text (flag_is_fresh is not changed)."""
     if carries_unquoted_details(row):
         return 0
     fresh = flag_is_fresh(row, flags)
     if fresh and flag_has_upcoming_date(flags[row["grant_id"]], today):
-        return 1
+        tried = str(flags[row["grant_id"]].get("date") or "") <= str(row.get("recheck_tried") or "")
+        if not tried:
+            return 1
     dl = row.get("deadline")
     due_soon = bool(dl) and 0 <= (date.fromisoformat(dl) - today).days <= DUE_SOON_DAYS
     return 2 if fresh or provider_open(row, today) or due_soon else 3
@@ -1037,12 +1040,14 @@ def last_touched(row):
 
 def recheck_order(rows, flags, today, limit):
     """The due rows by tier, then the longest untouched first (file order breaks ties), cut to `limit`.
-    Inside tier 2 the soonest deadline comes first; rows without a deadline today or later follow them."""
+    Inside tier 2, rows whose last check failed (recheck_tried later than last_verified) come after the
+    rest; then the soonest deadline comes first, and rows without a deadline today or later follow them."""
     def key(i, r):
         tier = recheck_tier(r, today, flags)
         dl = date.fromisoformat(r["deadline"]) if r.get("deadline") else None
         soonest = dl if tier == 2 and dl and dl >= today else date.max
-        return tier, soonest, last_touched(r), i
+        failed = tier == 2 and str(r.get("recheck_tried") or "") > str(r.get("last_verified") or "")
+        return tier, failed, soonest, last_touched(r), i
     due = [(key(i, r), r) for i, r in enumerate(rows) if is_due(r, today, flags)]
     return [r for _, r in sorted(due, key=lambda x: x[0])][:limit]
 

@@ -1213,6 +1213,55 @@ class RecheckOrderTests(unittest.TestCase):
         self.assertNotIn("recheck_tried", src["rows"][2])
         self.assertEqual(ai_pass.last_touched(src["rows"][2]), "2026-12-16")
 
+    def test_a_tier_1_row_that_failed_drops_to_tier_2(self):
+        row = tracked_row(path="Direct", last_verified="2026-12-10", next_check="2026-12-17")
+        flags = {"example": {"date": "2026-12-15", "added_dates": ["march 1, 2027"], "url": SOURCE}}
+        self.assertEqual(ai_pass.recheck_tier(row, RECHECK_DAY, flags), 1)
+        for tried, tier in (("2026-12-14", 1), ("2026-12-15", 2), ("2026-12-23", 2)):
+            with self.subTest(recheck_tried=tried):
+                self.assertEqual(ai_pass.recheck_tier(dict(row, recheck_tried=tried), RECHECK_DAY, flags), tier)
+        # The flag still counts as fresh elsewhere: the row is due, and the task text names the new dates.
+        tried_row = dict(row, recheck_tried="2026-12-23")
+        self.assertIs(ai_pass.flag_is_fresh(tried_row, flags), True)
+        self.assertIs(ai_pass.is_due(tried_row, date(2026, 12, 30), flags), True)
+        self.assertIn("the page watcher saw new dates", ai_pass.recheck_task(tried_row, RECHECK_DAY, flags))
+        # A newer flag after the failed try puts it back in tier 1.
+        newer = {"example": dict(flags["example"], date="2026-12-26")}
+        self.assertEqual(ai_pass.recheck_tier(tried_row, date(2026, 12, 30), newer), 1)
+
+    def test_a_tier_2_row_that_failed_goes_behind_the_untried_ones(self):
+        rows = [tracked_row(grant_id="due-jan-04-failed", path="Line-item", deadline="2027-01-04",
+                            last_verified="2026-12-10", next_check="2026-12-17", recheck_tried="2026-12-16"),
+                tracked_row(grant_id="due-feb-22", path="Line-item", deadline="2027-02-22",
+                            last_verified="2026-12-10", next_check="2026-12-17"),
+                tracked_row(grant_id="no-deadline", path="Sub", **status_details(), last_verified="2026-11-01",
+                            next_check="2026-11-08"),
+                # Tried before it was last verified: the try did not fail for good, so it keeps its place.
+                tracked_row(grant_id="due-jan-05-tried-then-verified", path="Line-item", deadline="2027-01-05",
+                            last_verified="2026-12-12", next_check="2026-12-19", recheck_tried="2026-12-09")]
+        order = ai_pass.recheck_order(rows, {}, RECHECK_DAY, 10)
+        self.assertEqual([(ai_pass.recheck_tier(r, RECHECK_DAY, {}), r["grant_id"]) for r in order], [
+            (2, "due-jan-05-tried-then-verified"), (2, "due-feb-22"), (2, "no-deadline"), (2, "due-jan-04-failed")])
+
+    def test_rows_that_failed_do_not_keep_their_slots_the_next_week(self):
+        # The reviewer's case: ten rows picked for 2026-12-23 (six with a flag that gained an upcoming date,
+        # four grants closing soonest), all ten tried and failed. Eight more grants are due too.
+        flagged = [tracked_row(grant_id=f"flag-{n}", path="Direct", last_verified="2026-12-01",
+                               next_check="2027-01-20") for n in range(6)]
+        flags = {r["grant_id"]: {"date": "2026-12-15", "added_dates": ["march 1, 2027"], "url": SOURCE}
+                 for r in flagged}
+        closing = [tracked_row(grant_id=f"closing-{n:02d}", path="Line-item", deadline=f"2027-01-{n + 4:02d}",
+                               last_verified="2026-12-01", next_check="2026-12-08") for n in range(12)]
+        rows = flagged + closing
+        first = self.ids(ai_pass.recheck_order(rows, flags, RECHECK_DAY, 10))
+        self.assertEqual(first, [f"flag-{n}" for n in range(6)] + [f"closing-{n:02d}" for n in range(4)])
+        for r in rows:
+            if r["grant_id"] in first:
+                r["recheck_tried"] = "2026-12-23"
+        second = self.ids(ai_pass.recheck_order(rows, flags, date(2026, 12, 30), 10))
+        self.assertEqual(second, [f"closing-{n:02d}" for n in range(4, 12)] + ["closing-00", "closing-01"])
+        self.assertEqual(len(set(second) - set(first)), 8)
+
     def test_limit_is_respected_and_not_due_rows_are_left_out(self):
         due = [tracked_row(grant_id=f"due-{n:02d}", path="Direct", last_verified=f"2026-11-{n + 1:02d}",
                            next_check=f"2026-11-{n + 8:02d}") for n in range(12)]
