@@ -256,6 +256,20 @@ class PublicGrantTests(unittest.TestCase):
         self.assertEqual(team["nofo_url"], CLOSED_ROUND_NOTICE)
         self.assertEqual(team["portal"], self.closed_round["portal"])
 
+    def test_finder_row_carries_no_closed_round_address_and_the_team_page_keeps_them(self):
+        from public_grants import finder_grant, team_data
+
+        # The weekly check may also write the closed round's RFP, one of the row's fetched pages, into source_url.
+        for source in (CLOSED_ROUND_NOTICE, CLOSED_ROUND_PORTAL + "/"):
+            with self.subTest(source_url=source):
+                row = dict(self.closed_round, source_url=source)
+                finder = json.dumps(finder_grant(row))
+                for address in (CLOSED_ROUND_NOTICE, CLOSED_ROUND_PORTAL):
+                    self.assertNotIn(address, finder)
+                team = team_data([row], date(2026, 12, 22))["rows"][0]
+                self.assertEqual((team["nofo_url"], team["source_url"], team["portal"]),
+                                 (CLOSED_ROUND_NOTICE, source, row["portal"]))
+
     def test_finder_data_lists_only_provider_routes(self):
         from public_grants import finder_data
 
@@ -434,6 +448,15 @@ class PublicGrantTests(unittest.TestCase):
         result = self.check_finder(html)
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assertNotIn("missing.css", result.stdout)
+        self.assertIn("check_site: ok", result.stdout)
+
+    def test_check_accepts_a_finder_row_with_no_notice_or_source_address(self):
+        # What the finder publishes for a grant whose every link belongs to a closed round.
+        good = self.page("providers/index.html")
+        html = good.replace(f'"source_url": "{SOURCE}", ', "", 1)
+        self.assertFalse({"nofo_url", "source_url"} & set(dashboard_data(html)["rows"][0]))
+        result = self.check_finder(html)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assertIn("check_site: ok", result.stdout)
 
     def test_forbidden_key_fails_once(self):

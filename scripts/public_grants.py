@@ -71,8 +71,10 @@ FINDER_HELD_BACK = (
 # Worked out for the finder from a held-back field, never copied from the row.
 FINDER_DERIVED = ("portal_url",)
 # Notice and portal addresses of a round that has closed, which the finder must not offer as the
-# next one's. A new address recorded for the next round passes through; one trailing "/" or "."
-# does not make an address new (is_past_round_link). The team page and the internal Radar keep them.
+# next one's: finder_grant leaves them out of a row's nofo_url, source_url and portal address
+# (requirement and milestone items are not read). A new address recorded for the next round passes
+# through; one trailing "/" or "." does not make an address new (is_past_round_link). The team page
+# and the internal Radar keep them.
 FINDER_PAST_ROUND_LINKS = frozenset((
     # Morgan County - Mooresville's 2026-27 RFP and its Smarter Select program (closed per its task force page, 2026-12-22).
     "https://kendrickfoundation.org/wp-content/uploads/2026/01/RFP-MCMHTF-2026_FINAL-1.pdf",
@@ -127,11 +129,12 @@ def portal_address(portal):
 
 def finder_grant(row):
     """A row for the finder: FINDER_FIELDS, cut requirement and milestone items, and the
-    application portal's address (portal_url) when the portal text holds one. A notice or portal
-    address of a closed round (is_past_round_link) is left out."""
+    application portal's address (portal_url) when the portal text holds one. A notice, source or
+    portal address of a closed round (is_past_round_link) is left out."""
     grant = _nested(row, fields(row, FINDER_FIELDS))
-    if is_past_round_link(grant.get("nofo_url")):
-        del grant["nofo_url"]
+    for name in ("nofo_url", "source_url"):
+        if is_past_round_link(grant.get(name)):
+            del grant[name]
     address = portal_address(row.get("portal"))
     if address:
         grant["portal_url"] = address
