@@ -26,8 +26,9 @@ import json
 import os
 import re
 import sys
+import unicodedata
 import urllib.parse
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta
 from pathlib import Path
 
 if sys.stdout.encoding and sys.stdout.encoding.lower() not in ("utf-8", "utf8"):
@@ -105,6 +106,13 @@ STATES_PER_WEEK = 5
 # Fields people own (or that record history): the AI pass never overwrites them.
 KEEP_HUMAN = {"found_date", "kit_url", "kit_type", "subcontract_path", "award_date", "outreach_by",
               "prep_needed", "funded_list_source"}
+# Who-can-apply details: the model sends them with quotes; ground_details keeps only what it finds.
+ORG_TYPES = ("nonprofit", "for-profit", "government", "tribal", "higher-education")
+APP_STATUS = ("open", "announced", "watch", "closed")
+MILESTONE_KINDS = ("letter-of-intent", "registration", "pre-application", "conference", "portal-access", "other")
+SERVICE_AREA = re.compile(r"^(US|[A-Z]{2}(:[a-z0-9-]+)?)$")
+CODE_OWNED = ("details_checked_on", "timing_verified", "recheck_tried")   # never taken from the model
+QUOTE_MIN = 20   # letters and digits a quote must have, so a few common words cannot match by chance
 
 VERDICT_TOOL = {
     "name": "submit_verdict",
@@ -253,6 +261,223 @@ def amount_on_page(n, blob):
     return any(f in blob for f in forms)
 
 
+def quote_key(text):
+    """The form in which a quote and a page are compared: NFKC, lowercase, markdown links reduced
+    to their text, tags removed, then only a-z and 0-9. Spaces go too, so a word hyphenated across
+    a PDF line break still matches, and curly quotes, dashes and markdown marks never matter."""
+    t = unicodedata.normalize("NFKC", str(text or "")).lower()
+    t = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", t)   # markdown link -> its text
+    t = re.sub(r"<[^>]+>", " ", t)                    # stray tags
+    return re.sub(r"[^a-z0-9]+", "", t)
+
+
+def quote_on_page(quote, pages):
+    """True if the quote is on one of the pages (fetched page texts, each kept apart). A quote may
+    skip words with ... or the ellipsis character; every piece must then be on the same page.
+    False when the quote has fewer than QUOTE_MIN letters and digits."""
+    if not isinstance(quote, str):
+        return False
+    parts = [p for p in (quote_key(s) for s in re.split(r"\.{3,}|\u2026", quote)) if p]
+    if sum(len(p) for p in parts) < QUOTE_MIN:
+        return False
+    return any(all(p in page for p in parts) for page in map(quote_key, pages))
+
+
+def _iso_date(v):
+    """True for a real date written YYYY-MM-DD."""
+    if not (isinstance(v, str) and re.fullmatch(r"\d{4}-\d{2}-\d{2}", v)):
+        return False
+    try:
+        date.fromisoformat(v)
+    except ValueError:
+        return False
+    return True
+
+
+def _time_on_day(v, day):
+    """True for an ISO date-time with a UTC offset that falls on `day` (YYYY-MM-DD)."""
+    if not (isinstance(v, str) and v[:10] == day):
+        return False
+    try:
+        return datetime.fromisoformat(v).tzinfo is not None
+    except ValueError:
+        return False
+
+
+def ground_details(row, cur, texts, log):
+    """Remove from `row` every who-can-apply detail whose quote is not on a page fetched in this
+    check, and every detail sent in the wrong shape; the rest of the row is untouched. `row` is
+    what the verdict proposes (for an update, the patch); `cur` is the tracked row, if any.
+    Returns the names of the details left in `row`, all of them verified here."""
+    gid = row.get("grant_id") or "new"
+    applicant = ("applicant_types", "applicant_types_complete", "applicant_types_quote")
+    area = ("service_areas", "service_area_label", "service_area_quote")
+    status = ("application_status", "status_quote", "opens_on")
+    deadline_time = ("deadline_time_label", "deadline_at")
+    sent = applicant + area + ("requirements", "requirements_checked", "milestones", "milestones_checked") \
+        + status + deadline_time
+    not_found = "quote not found on a fetched page"
+
+    for k in CODE_OWNED + ("applicant_types_incomplete",):   # written by code only, or retired
+        row.pop(k, None)
+    for k in sent:   # null means "not sent"
+        if k in row and row[k] is None:
+            row.pop(k)
+
+    def drop(keys, why):
+        gone = [k for k in keys if k in row]
+        for k in gone:
+            row.pop(k)
+        if gone:
+            log.append(f"{gid}: {', '.join(gone)} dropped, {why}")
+
+    pages = [t for t in texts if isinstance(t, str) and t]
+    if not pages:
+        gone = [k for k in sent if k in row]
+        for k in gone:
+            row.pop(k)
+        if gone:
+            log.append(f"{gid}: {len(gone)} details dropped, no page text was fetched")
+        return set()
+    blob = _flat(" ".join(pages))
+    verified = set()
+
+    if any(k in row for k in applicant):
+        types, unknown = row.get("applicant_types"), []
+        if isinstance(types, list):
+            unknown = [t for t in types if t not in ORG_TYPES]
+            for t in unknown:
+                log.append(f"{gid}: applicant type {str(t)[:40]!r} dropped, not one of the five")
+            types = list(dict.fromkeys(t for t in types if t in ORG_TYPES))
+        if not isinstance(types, list):
+            drop(applicant, "applicant_types is not a list")
+        elif not types:
+            drop(applicant, "no applicant type is one of the five")
+        elif not quote_on_page(row.get("applicant_types_quote"), pages):
+            drop(applicant, not_found)
+        else:
+            row["applicant_types"] = types
+            # Complete only on the model's own true, and only if every type it listed was mapped.
+            if row.get("applicant_types_complete") is not True or unknown:
+                row.pop("applicant_types_complete", None)
+            verified.update(k for k in applicant if k in row)
+
+    if any(k in row for k in area):
+        def area_ok(a):
+            return isinstance(a, str) and SERVICE_AREA.fullmatch(a) is not None
+        areas = row.get("service_areas")
+        if isinstance(areas, list):
+            for a in areas:
+                if not area_ok(a):
+                    log.append(f"{gid}: service area {str(a)[:40]!r} dropped, not US, ST or ST:place")
+            areas = list(dict.fromkeys(a for a in areas if area_ok(a)))
+        label = row.get("service_area_label")
+        if not isinstance(areas, list):
+            drop(area, "service_areas is not a list")
+        elif not areas:
+            drop(area, "no service area in the US, ST or ST:place form")
+        elif not quote_on_page(row.get("service_area_quote"), pages):
+            drop(area, not_found)
+        else:
+            row["service_areas"] = areas
+            if "service_area_label" in row and not (isinstance(label, str) and label.strip()):
+                drop(("service_area_label",), "service_area_label is not text")
+            verified.update(k for k in area if k in row)
+
+    def ground_items(key, checked, what, problem):
+        """Keep the items of row[key] that have a label and no problem; checked stays only on
+        the model's own true with nothing dropped (pages exist, or we would have returned)."""
+        if key not in row:
+            drop((checked,), f"sent without {key}")
+            return
+        items = row[key]
+        if not isinstance(items, list):
+            drop((key, checked), f"{key} is not a list")
+            return
+        kept = []
+        for i, item in enumerate(items, 1):
+            label = item.get("label") if isinstance(item, dict) else None
+            if not (isinstance(label, str) and label.strip()):
+                log.append(f"{gid}: {what} {i} dropped, not an item with a label")
+                continue
+            why = problem(item)
+            if why:
+                log.append(f"{gid}: {what} {label[:60]!r} dropped, {why}")
+                continue
+            item = dict(item)
+            if not (isinstance(item.get("id"), str) and item["id"].strip()):
+                item["id"] = re.sub(r"[^a-z0-9]+", "-", label.lower()).strip("-")[:60].strip("-") or f"{what}-{i}"
+            if not (isinstance(item.get("source_url"), str) and item["source_url"]):
+                item["source_url"] = row.get("source_url") or (cur or {}).get("source_url")
+            kept.append(item)
+        row[key] = kept
+        verified.add(key)
+        if row.get(checked) is True and len(kept) == len(items):
+            verified.add(checked)
+        else:
+            row.pop(checked, None)
+
+    def requirement_problem(item):
+        return None if quote_on_page(item.get("quote"), pages) else not_found
+
+    def milestone_problem(item):
+        day = item.get("date")
+        if not quote_on_page(item.get("quote"), pages):
+            return not_found
+        if not _iso_date(day):
+            return f"date {str(day)[:20]!r} is not YYYY-MM-DD"
+        if not date_on_page(day, blob):
+            return f"date {day} not found on a fetched page"
+        return None
+
+    if "requirements" in row or "requirements_checked" in row:
+        ground_items("requirements", "requirements_checked", "requirement", requirement_problem)
+    if "milestones" in row or "milestones_checked" in row:
+        ground_items("milestones", "milestones_checked", "milestone", milestone_problem)
+        for m in row.get("milestones", []):
+            if m.get("kind") not in MILESTONE_KINDS:
+                m["kind"] = "other"
+            m["required"] = m.get("required") is True
+            if m.get("due_at") is None:
+                m.pop("due_at", None)
+            elif not _time_on_day(m["due_at"], m["date"]):
+                m.pop("due_at")
+                log.append(f"{gid}: due_at of milestone {m['label'][:60]!r} dropped, not a time on {m['date']}")
+
+    if any(k in row for k in status):
+        if row.get("application_status") not in APP_STATUS:
+            drop(status, "application_status is not one of " + ", ".join(APP_STATUS))
+        elif not quote_on_page(row.get("status_quote"), pages):
+            drop(status, not_found)
+        else:
+            row["timing_verified"] = True
+            opens = row.get("opens_on")
+            if "opens_on" in row and not _iso_date(opens):
+                drop(("opens_on",), f"{str(opens)[:20]!r} is not YYYY-MM-DD")
+            elif "opens_on" in row and not date_on_page(opens, blob):
+                drop(("opens_on",), f"date {opens} not found on a fetched page")
+            verified.update(k for k in status + ("timing_verified",) if k in row)
+
+    if any(k in row for k in deadline_time):
+        deadline = row["deadline"] if "deadline" in row else (cur or {}).get("deadline")
+        evidence = {}
+        for ev in ((cur or {}).get("evidence"), row.get("evidence")):
+            if isinstance(ev, dict):
+                evidence.update(ev)
+        label = row.get("deadline_time_label")
+        if not deadline:
+            drop(deadline_time, "the row has no deadline")
+        elif not quote_on_page(evidence.get("deadline_quote"), pages):
+            drop(deadline_time, "deadline quote not found on a fetched page")
+        else:
+            if "deadline_time_label" in row and not (isinstance(label, str) and label.strip()):
+                drop(("deadline_time_label",), "deadline_time_label is not text")
+            if "deadline_at" in row and not _time_on_day(row["deadline_at"], deadline):
+                drop(("deadline_at",), f"not a time with offset on the deadline {deadline}")
+            verified.update(k for k in deadline_time if k in row)
+    return verified
+
+
 TODAY_ISO = [date.today().isoformat()]
 
 
@@ -365,8 +590,10 @@ def apply_verdicts(src, verdicts, fetched, allowed, texts, today, log):
         d = v.get("decision")
         if row and d in ("add", "update", "watch"):
             row = normalize(row)
-            if not grounded(row, cur_by_id.get(row.get("grant_id")), texts, log):
+            cur = cur_by_id.get(row.get("grant_id"))
+            if not grounded(row, cur, texts, log):
                 continue
+            ground_details(row, cur, texts, log)
         if d == "add" and row:
             existed = row.get("grant_id") in {r["grant_id"] for r in src["rows"]}
             gid = apply_row(src, row, today, fetched, allowed, log)

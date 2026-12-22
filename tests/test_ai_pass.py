@@ -10,8 +10,30 @@ from types import SimpleNamespace
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
+import ai_pass  # noqa: E402
+
 SOURCE = "https://example.org/grant"
 TODAY = date(2026, 12, 22)
+
+# Canned fetched-page text. A markdown page with a link, bold text and a non-breaking space:
+MARKDOWN_PAGE = (
+    "## Who may apply\n"
+    "**Eligible applicants** are [non-profit organizations](https://example.org/np), units of local "
+    "government, and federally recognized Tribes located in Bucks\u00a0County.\n\n"
+    "### Requirements\n"
+    "- Applicants must hold a current state behavioral health license.\n"
+    "- Applicants must be enrolled in Medicaid as a provider.\n\n"
+    "### Timeline\n"
+    "A letter of intent is required by **February 1, 2027**.\n"
+    "Applications are being accepted now. The portal opened January 5, 2027.\n"
+    "Applications are due **March 15, 2027 at 5:00 PM ET**.\n"
+)
+# A page with curly quotes, a curly apostrophe and em dashes:
+CURLY_PAGE = ("The Foundation\u2019s \u201cCommunity Recovery\u201d fund \u2014 open to nonprofits and tribal "
+              "governments \u2014 accepts applications through March 15, 2027.")
+# A PDF's extracted text, with words hyphenated across line breaks:
+PDF_PAGE = ("Section 3. Eligibility\nEligible applicants are non-profit organi-\nzations and institutions "
+            "of higher edu-\ncation that serve residents of Ohio counties.")
 
 
 def tracked_row(**changes):
@@ -133,6 +155,325 @@ class AiPassTests(unittest.TestCase):
         self.assertEqual(row["heart"], "Training money for addiction clinicians")
         self.assertEqual((row["last_verified"], row["next_check"]), ("2026-12-22", "2026-12-29"))
         self.assertEqual(log, [])
+
+
+class QuoteCheckTests(unittest.TestCase):
+    def setUp(self):
+        self.saved_today = ai_pass.TODAY_ISO[0]
+        ai_pass.TODAY_ISO[0] = TODAY.isoformat()
+        self.row = tracked_row()
+        self.today = TODAY
+        self.page = MARKDOWN_PAGE
+        self.quote = "Eligible applicants are non-profit organizations, units of local government"
+
+    def tearDown(self):
+        ai_pass.TODAY_ISO[0] = self.saved_today
+
+    def detail_row(self, **changes):
+        """self.row carrying one of each detail, every quote on self.page; `changes` override."""
+        details = dict(
+            applicant_types=["nonprofit", "government", "tribal"], applicant_types_complete=True,
+            applicant_types_quote=self.quote,
+            service_areas=["PA:bucks-county"], service_area_label="Bucks County, Pennsylvania",
+            service_area_quote="federally recognized Tribes located in Bucks County",
+            requirements=[{"id": "state-license", "label": "Hold a current state behavioral health license.",
+                           "quote": "Applicants must hold a current state behavioral health license.",
+                           "source_url": SOURCE}],
+            requirements_checked=True,
+            milestones=[{"id": "loi", "kind": "letter-of-intent", "label": "Letter of intent", "required": True,
+                         "date": "2027-02-01", "quote": "A letter of intent is required by February 1, 2027.",
+                         "source_url": SOURCE}],
+            milestones_checked=True,
+            application_status="open", status_quote="Applications are being accepted now.",
+        )
+        return {**self.row, **details, **changes}
+
+    # quote_key / quote_on_page
+
+    def test_quote_found_despite_markdown_case_and_curly_punctuation(self):
+        self.assertTrue(ai_pass.quote_on_page(
+            "ELIGIBLE APPLICANTS ARE NON-PROFIT ORGANIZATIONS, UNITS OF LOCAL GOVERNMENT", [MARKDOWN_PAGE]))
+        self.assertTrue(ai_pass.quote_on_page("federally recognized Tribes located in Bucks County",
+                                              [MARKDOWN_PAGE]))
+        self.assertTrue(ai_pass.quote_on_page(
+            "The Foundation's \"Community Recovery\" fund - open to nonprofits and tribal governments - accepts",
+            [CURLY_PAGE]))
+        self.assertEqual(ai_pass.quote_key("[Non-profit](https://example.org/np) <b>groups</b> \u2014 \u201cok\u201d"),
+                         "nonprofitgroupsok")
+
+    def test_quote_found_across_pdf_line_break_hyphen(self):
+        self.assertTrue(ai_pass.quote_on_page(
+            "non-profit organizations and institutions of higher education that serve residents", [PDF_PAGE]))
+
+    def test_quote_with_ellipsis_needs_every_piece_on_one_page(self):
+        pages = [MARKDOWN_PAGE, CURLY_PAGE, PDF_PAGE]
+        self.assertTrue(ai_pass.quote_on_page("Eligible applicants are non-profit ... federally recognized Tribes",
+                                              pages))
+        self.assertTrue(ai_pass.quote_on_page("Eligible applicants are non-profit \u2026 institutions of higher",
+                                              pages))
+        # Both pieces exist, but on different pages.
+        self.assertFalse(ai_pass.quote_on_page("federally recognized Tribes ... institutions of higher education",
+                                               pages))
+
+    def test_quote_shorter_than_minimum_is_rejected(self):
+        self.assertEqual(ai_pass.QUOTE_MIN, 20)
+        self.assertTrue(ai_pass.quote_on_page("of local government, and", [MARKDOWN_PAGE]))    # 20 letters
+        self.assertFalse(ai_pass.quote_on_page("local government, and", [MARKDOWN_PAGE]))      # 18 letters
+        self.assertFalse(ai_pass.quote_on_page("Tribes ... located ... in", [MARKDOWN_PAGE]))
+        for quote in ("", "...", None, ["Eligible applicants are non-profit organizations"]):
+            with self.subTest(quote=quote):
+                self.assertFalse(ai_pass.quote_on_page(quote, [MARKDOWN_PAGE]))
+
+    def test_quote_not_on_any_page_is_rejected(self):
+        quote = "Eligible applicants are for-profit companies and non-profit organizations"
+        self.assertFalse(ai_pass.quote_on_page(quote, [MARKDOWN_PAGE, CURLY_PAGE, PDF_PAGE]))
+        self.assertFalse(ai_pass.quote_on_page(self.quote, []))
+
+    # ground_details
+
+    def test_ground_details_drops_applicant_types_when_quote_missing(self):
+        row = dict(self.row, applicant_types=["nonprofit"], applicant_types_complete=True,
+                   applicant_types_quote="Eligible applicants are for-profit companies and hospitals")
+        log = []
+        verified = ai_pass.ground_details(row, None, [self.page], log)
+        for key in ("applicant_types", "applicant_types_complete", "applicant_types_quote"):
+            self.assertNotIn(key, row)
+        self.assertEqual(verified, set())
+        self.assertEqual(log, ["example: applicant_types, applicant_types_complete, applicant_types_quote "
+                               "dropped, quote not found on a fetched page"])
+
+        row = dict(self.row, applicant_types=["nonprofit"], applicant_types_quote=self.quote)
+        verified = ai_pass.ground_details(row, None, [self.page], [])
+        self.assertEqual(row["applicant_types"], ["nonprofit"])
+        self.assertEqual(verified, {"applicant_types", "applicant_types_quote"})
+
+    def test_ground_details_keeps_only_requirements_whose_quote_is_found(self):
+        row = dict(self.row, requirements=[
+            {"label": "Hold a current state behavioral health license.",
+             "quote": "Applicants must hold a current state behavioral health license."},
+            {"id": "joint-commission", "label": "Be accredited by the Joint Commission.",
+             "quote": "Applicants must be accredited by the Joint Commission."},
+        ])
+        log = []
+        verified = ai_pass.ground_details(row, None, [self.page], log)
+        self.assertEqual(row["requirements"], [{
+            "id": "hold-a-current-state-behavioral-health-license",
+            "label": "Hold a current state behavioral health license.",
+            "quote": "Applicants must hold a current state behavioral health license.", "source_url": SOURCE}])
+        self.assertIn("requirements", verified)
+        self.assertEqual(log, ["example: requirement 'Be accredited by the Joint Commission.' dropped, "
+                               "quote not found on a fetched page"])
+
+    def test_requirements_checked_is_dropped_when_any_requirement_was_dropped(self):
+        found = {"label": "Hold a license.", "quote": "Applicants must hold a current state behavioral health license."}
+        lost = {"label": "Be accredited.", "quote": "Applicants must be accredited by the Joint Commission."}
+        row = dict(self.row, requirements=[found, lost], requirements_checked=True)
+        verified = ai_pass.ground_details(row, None, [self.page], [])
+        self.assertNotIn("requirements_checked", row)
+        self.assertNotIn("requirements_checked", verified)
+
+        row = dict(self.row, requirements=[found], requirements_checked=True)
+        verified = ai_pass.ground_details(row, None, [self.page], [])
+        self.assertIs(row["requirements_checked"], True)
+        self.assertIn("requirements_checked", verified)
+
+        # "Looked, there are none" is a verified answer too.
+        row = dict(self.row, requirements=[], requirements_checked=True)
+        ai_pass.ground_details(row, None, [self.page], [])
+        self.assertEqual((row["requirements"], row["requirements_checked"]), ([], True))
+
+        # A checked mark without the list it vouches for is not kept.
+        row = dict(self.row, requirements_checked=True)
+        ai_pass.ground_details(row, None, [self.page], [])
+        self.assertNotIn("requirements_checked", row)
+
+    def test_completeness_mark_is_true_only_when_model_sent_true(self):
+        for sent in (False, "true", 1, "yes"):
+            with self.subTest(sent=sent):
+                row = dict(self.row, applicant_types=["nonprofit"], applicant_types_quote=self.quote,
+                           applicant_types_complete=sent)
+                verified = ai_pass.ground_details(row, None, [self.page], [])
+                self.assertNotIn("applicant_types_complete", row)
+                self.assertNotIn("applicant_types_complete", verified)
+                self.assertEqual(row["applicant_types"], ["nonprofit"])
+        row = dict(self.row, applicant_types=["nonprofit"], applicant_types_quote=self.quote,
+                   applicant_types_complete=True)
+        verified = ai_pass.ground_details(row, None, [self.page], [])
+        self.assertIs(row["applicant_types_complete"], True)
+        self.assertIn("applicant_types_complete", verified)
+
+    def test_milestone_date_must_appear_on_page(self):
+        def milestone(day, **more):
+            return {"id": "loi", "kind": "letter-of-intent", "label": "Letter of intent", "required": True,
+                    "date": day, "quote": "A letter of intent is required by February 1, 2027.", **more}
+
+        row = dict(self.row, milestones=[milestone("2027-02-01"), milestone("2027-02-03"), milestone("Feb 1")],
+                   milestones_checked=True)
+        log = []
+        verified = ai_pass.ground_details(row, None, [self.page], log)
+        self.assertEqual([m["date"] for m in row["milestones"]], ["2027-02-01"])
+        self.assertEqual(row["milestones"][0]["source_url"], SOURCE)
+        self.assertNotIn("milestones_checked", row)
+        self.assertEqual(verified, {"milestones"})
+        self.assertEqual(log, ["example: milestone 'Letter of intent' dropped, date 2027-02-03 not found on a "
+                               "fetched page",
+                               "example: milestone 'Letter of intent' dropped, date 'Feb 1' is not YYYY-MM-DD"])
+
+        # An unknown kind becomes "other"; required is a true boolean; a due_at on another day is dropped.
+        row = dict(self.row, milestones=[milestone("2027-02-01", kind="webinar", required="yes",
+                                                   due_at="2027-02-02T17:00:00-05:00")])
+        ai_pass.ground_details(row, None, [self.page], [])
+        self.assertEqual(row["milestones"][0]["kind"], "other")
+        self.assertIs(row["milestones"][0]["required"], False)
+        self.assertNotIn("due_at", row["milestones"][0])
+        row = dict(self.row, milestones=[milestone("2027-02-01", due_at="2027-02-01T17:00:00-05:00")])
+        ai_pass.ground_details(row, None, [self.page], [])
+        self.assertEqual(row["milestones"][0]["due_at"], "2027-02-01T17:00:00-05:00")
+
+    def test_status_needs_quote_and_sets_timing_verified(self):
+        row = dict(self.row, application_status="open", status_quote="Applications are being accepted now.",
+                   opens_on="2027-01-05")
+        verified = ai_pass.ground_details(row, None, [self.page], [])
+        self.assertEqual((row["application_status"], row["opens_on"], row["timing_verified"]),
+                         ("open", "2027-01-05", True))
+        self.assertEqual(verified, {"application_status", "status_quote", "opens_on", "timing_verified"})
+
+        row = dict(self.row, application_status="open", status_quote="Applications are accepted on a rolling basis.",
+                   opens_on="2027-01-05")
+        log = []
+        verified = ai_pass.ground_details(row, None, [self.page], log)
+        for key in ("application_status", "status_quote", "opens_on", "timing_verified"):
+            self.assertNotIn(key, row)
+        self.assertEqual(verified, set())
+        self.assertEqual(log, ["example: application_status, status_quote, opens_on dropped, quote not found on "
+                               "a fetched page"])
+
+        row = dict(self.row, application_status="rolling", status_quote="Applications are being accepted now.")
+        ai_pass.ground_details(row, None, [self.page], [])
+        self.assertNotIn("application_status", row)
+        self.assertNotIn("timing_verified", row)
+
+        # A verified status keeps its place while an opening date not on the page is dropped.
+        row = dict(self.row, application_status="announced", status_quote="Applications are being accepted now.",
+                   opens_on="2027-01-06")
+        ai_pass.ground_details(row, None, [self.page], [])
+        self.assertEqual(row["application_status"], "announced")
+        self.assertNotIn("opens_on", row)
+
+    def test_model_cannot_set_details_checked_or_timing_verified(self):
+        row = dict(self.row, details_checked_on="2026-12-22", timing_verified=True, recheck_tried="2026-12-22",
+                   applicant_types_incomplete=True)
+        verified = ai_pass.ground_details(row, None, [self.page], [])
+        for key in ("details_checked_on", "timing_verified", "recheck_tried", "applicant_types_incomplete"):
+            self.assertNotIn(key, row)
+        self.assertEqual(verified, set())
+        self.assertEqual(row, self.row)
+
+    def test_unknown_applicant_type_is_dropped(self):
+        row = dict(self.row, applicant_types=["nonprofit", "hospital"], applicant_types_complete=True,
+                   applicant_types_quote=self.quote)
+        log = []
+        ai_pass.ground_details(row, None, [self.page], log)
+        self.assertEqual(row["applicant_types"], ["nonprofit"])
+        # The list the model mapped was not all mapped, so it is not marked complete.
+        self.assertNotIn("applicant_types_complete", row)
+        self.assertEqual(log, ["example: applicant type 'hospital' dropped, not one of the five"])
+
+        row = dict(self.row, applicant_types=["hospital"], applicant_types_quote=self.quote)
+        ai_pass.ground_details(row, None, [self.page], [])
+        self.assertNotIn("applicant_types", row)
+        self.assertNotIn("applicant_types_quote", row)
+
+    def test_service_areas_need_the_pattern_and_a_quote(self):
+        quote = "federally recognized Tribes located in Bucks County"
+        row = dict(self.row, service_areas=["PA:bucks-county", "Bucks County", "pa", "US\n"],
+                   service_area_label="Bucks County, Pennsylvania", service_area_quote=quote)
+        log = []
+        verified = ai_pass.ground_details(row, None, [self.page], log)
+        self.assertEqual(row["service_areas"], ["PA:bucks-county"])
+        self.assertEqual(verified, {"service_areas", "service_area_label", "service_area_quote"})
+        self.assertEqual(len(log), 3)
+
+        row = dict(self.row, service_areas=["PA:bucks-county"], service_area_label="Bucks County",
+                   service_area_quote="Applicants must serve Bucks County residents only")
+        ai_pass.ground_details(row, None, [self.page], [])
+        for key in ("service_areas", "service_area_label", "service_area_quote"):
+            self.assertNotIn(key, row)
+
+    def test_deadline_time_needs_the_deadline_quote_and_the_same_day(self):
+        cur = tracked_row(deadline="2027-03-15",
+                          evidence={"deadline_quote": "Applications are due March 15, 2027 at 5:00 PM ET."})
+        patch = {"grant_id": "example", "deadline_time_label": "5:00 PM ET",
+                 "deadline_at": "2027-03-15T17:00:00-04:00"}
+        verified = ai_pass.ground_details(patch, cur, [self.page], [])
+        self.assertEqual(verified, {"deadline_time_label", "deadline_at"})
+
+        patch = {"grant_id": "example", "deadline_time_label": "5:00 PM ET",
+                 "deadline_at": "2027-03-16T17:00:00-04:00"}
+        ai_pass.ground_details(patch, cur, [self.page], [])
+        self.assertEqual(patch, {"grant_id": "example", "deadline_time_label": "5:00 PM ET"})
+
+        # No deadline in force, or its quote is not on this check's pages: both are dropped.
+        for row, texts in ((dict(patch, deadline=None), [self.page]), (dict(patch), [CURLY_PAGE])):
+            with self.subTest(row=row, texts=texts):
+                ai_pass.ground_details(row, cur, texts, [])
+                self.assertNotIn("deadline_time_label", row)
+
+    def test_no_fetched_text_drops_every_detail(self):
+        for texts in ([], ["", None], ()):
+            with self.subTest(texts=texts):
+                row = self.detail_row()
+                log = []
+                verified = ai_pass.ground_details(row, None, texts, log)
+                self.assertEqual(row, self.row)
+                self.assertEqual(verified, set())
+                self.assertEqual(len(log), 1)
+                self.assertIn("no page text was fetched", log[0])
+        # The same row with the page keeps every detail.
+        row = self.detail_row()
+        verified = ai_pass.ground_details(row, None, [self.page], [])
+        self.assertEqual(row, dict(self.detail_row(), timing_verified=True))
+        self.assertEqual(verified, set(row) - set(self.row))
+
+    def test_applicant_types_sent_as_a_string_is_dropped_and_the_row_still_builds(self):
+        row = dict(self.row, applicant_types="nonprofit", applicant_types_quote=self.quote)
+        ai_pass.ground_details(row, None, [self.page], [])
+        self.assertNotIn("applicant_types", row)
+        ai_pass.smoke(row, self.today)
+
+    def test_detail_items_in_the_wrong_shape_are_dropped_one_by_one(self):
+        row = self.detail_row(
+            requirements="Applicants must hold a current state behavioral health license.",
+            milestones=["2027-02-01", {"label": "Letter of intent", "date": "2027-02-01",
+                                       "quote": "A letter of intent is required by February 1, 2027."}],
+            service_areas="PA")
+        log = []
+        ai_pass.ground_details(row, None, [self.page], log)
+        self.assertNotIn("requirements", row)
+        self.assertNotIn("requirements_checked", row)
+        self.assertNotIn("service_areas", row)
+        self.assertEqual([m["label"] for m in row["milestones"]], ["Letter of intent"])
+        self.assertNotIn("milestones_checked", row)
+        self.assertEqual(row["applicant_types"], ["nonprofit", "government", "tribal"])
+        self.assertTrue(row["timing_verified"])
+        self.assertEqual(len(log), 3)   # requirements, one milestone item, service_areas
+        ai_pass.smoke(row, self.today)
+
+    def test_apply_verdicts_applies_the_row_without_the_details_it_could_not_find(self):
+        new = tracked_row(grant_id="new-grant", applicant_types=["nonprofit"], applicant_types_complete=True,
+                          applicant_types_quote=self.quote, application_status="open",
+                          status_quote="Applications are taken by invitation only.", timing_verified=True)
+        new.pop("last_verified")
+        src = {"rows": [tracked_row()]}
+        log = []
+        result = ai_pass.apply_verdicts(src, [verdict("add", new)], set(), {SOURCE}, [self.page], TODAY, log)
+        self.assertEqual(result["added"], ["new-grant"])
+        added = src["rows"][1]
+        self.assertEqual((added["applicant_types"], added["applicant_types_complete"]), (["nonprofit"], True))
+        for key in ("application_status", "status_quote", "timing_verified"):
+            self.assertNotIn(key, added)
+        self.assertEqual(log, ["new-grant: application_status, status_quote dropped, quote not found on a "
+                               "fetched page"])
 
 
 if __name__ == "__main__":
