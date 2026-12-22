@@ -245,7 +245,8 @@ class QuoteCheckTests(unittest.TestCase):
         row = dict(self.row, applicant_types=["nonprofit"], applicant_types_quote=self.quote)
         verified = ai_pass.ground_details(row, None, [self.page], [])
         self.assertEqual(row["applicant_types"], ["nonprofit"])
-        self.assertEqual(verified, {"applicant_types", "applicant_types_quote"})
+        self.assertIs(row["applicant_types_complete"], False)
+        self.assertEqual(verified, {"applicant_types", "applicant_types_complete", "applicant_types_quote"})
 
     def test_ground_details_keeps_only_requirements_whose_quote_is_found(self):
         row = dict(self.row, requirements=[
@@ -288,13 +289,15 @@ class QuoteCheckTests(unittest.TestCase):
         self.assertNotIn("requirements_checked", row)
 
     def test_completeness_mark_is_true_only_when_model_sent_true(self):
-        for sent in (False, "true", 1, "yes"):
+        # A verified applicant list always carries the mark; it is True only on the model's own true.
+        for sent in ("not sent", False, "true", 1, "yes"):
             with self.subTest(sent=sent):
-                row = dict(self.row, applicant_types=["nonprofit"], applicant_types_quote=self.quote,
-                           applicant_types_complete=sent)
+                row = dict(self.row, applicant_types=["nonprofit"], applicant_types_quote=self.quote)
+                if sent != "not sent":
+                    row["applicant_types_complete"] = sent
                 verified = ai_pass.ground_details(row, None, [self.page], [])
-                self.assertNotIn("applicant_types_complete", row)
-                self.assertNotIn("applicant_types_complete", verified)
+                self.assertIs(row["applicant_types_complete"], False)
+                self.assertIn("applicant_types_complete", verified)
                 self.assertEqual(row["applicant_types"], ["nonprofit"])
         row = dict(self.row, applicant_types=["nonprofit"], applicant_types_quote=self.quote,
                    applicant_types_complete=True)
@@ -375,8 +378,8 @@ class QuoteCheckTests(unittest.TestCase):
         log = []
         ai_pass.ground_details(row, None, [self.page], log)
         self.assertEqual(row["applicant_types"], ["nonprofit"])
-        # The list the model mapped was not all mapped, so it is not marked complete.
-        self.assertNotIn("applicant_types_complete", row)
+        # The list the model mapped was not all mapped, so it is marked not complete.
+        self.assertIs(row["applicant_types_complete"], False)
         self.assertEqual(log, ["example: applicant type 'hospital' dropped, not one of the five"])
 
         row = dict(self.row, applicant_types=["hospital"], applicant_types_quote=self.quote)
@@ -474,6 +477,22 @@ class QuoteCheckTests(unittest.TestCase):
             self.assertNotIn(key, added)
         self.assertEqual(log, ["new-grant: application_status, status_quote dropped, quote not found on a "
                                "fetched page"])
+
+    def test_update_with_a_list_not_called_complete_clears_the_old_completeness_mark(self):
+        src = {"rows": [tracked_row(applicant_types=["nonprofit", "government", "tribal"],
+                                    applicant_types_complete=True, applicant_types_quote=self.quote)]}
+        for label, sent in (("model sent false", ["nonprofit"]), ("unknown type dropped", ["nonprofit", "hospital"])):
+            with self.subTest(label):
+                cur = src["rows"][0]
+                cur["applicant_types_complete"] = True
+                patch = {"grant_id": "example", "applicant_types": sent, "applicant_types_quote": self.quote,
+                         "applicant_types_complete": label == "unknown type dropped"}
+                result = ai_pass.apply_verdicts(src, [verdict("update", patch)], set(), {SOURCE}, [self.page],
+                                                TODAY, [])
+                self.assertEqual(result["updated"], ["example"])
+                row = src["rows"][0]
+                self.assertEqual(row["applicant_types"], ["nonprofit"])
+                self.assertIs(row["applicant_types_complete"], False)
 
 
 if __name__ == "__main__":

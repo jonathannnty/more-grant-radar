@@ -357,9 +357,9 @@ def ground_details(row, cur, texts, log):
             drop(applicant, not_found)
         else:
             row["applicant_types"] = types
-            # Complete only on the model's own true, and only if every type it listed was mapped.
-            if row.get("applicant_types_complete") is not True or unknown:
-                row.pop("applicant_types_complete", None)
+            # Complete only on the model's own true, and only if every type it listed was mapped. An
+            # unearned mark is stored as False, not left out, so an update cannot keep an old True.
+            row["applicant_types_complete"] = row.get("applicant_types_complete") is True and not unknown
             verified.update(k for k in applicant if k in row)
 
     if any(k in row for k in area):
