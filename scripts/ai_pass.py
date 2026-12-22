@@ -353,6 +353,46 @@ def parse_row(v, log):
         return {}
 
 
+def apply_verdicts(src, verdicts, fetched, allowed, texts, today, log):
+    """Ground and apply the verdicts of one conversation to src. No file or network access.
+    Returns {"added": [ids], "updated": [ids], "rejected": int, "watched": int,
+    "outcome": (status, note) or None}; outcome is what a lead's status becomes."""
+    added, updated, rejected, watched = [], [], 0, 0
+    outcome = None
+    cur_by_id = {r["grant_id"]: r for r in src["rows"]}
+    for v in verdicts:
+        row = parse_row(v, log)
+        d = v.get("decision")
+        if row and d in ("add", "update", "watch"):
+            row = normalize(row)
+            if not grounded(row, cur_by_id.get(row.get("grant_id")), texts, log):
+                continue
+        if d == "add" and row:
+            existed = row.get("grant_id") in {r["grant_id"] for r in src["rows"]}
+            gid = apply_row(src, row, today, fetched, allowed, log)
+            if gid:
+                (updated if existed else added).append(gid)
+                outcome = ("promoted", f"verified as {gid}")
+        elif d == "update" and row:
+            gid = apply_update(src, row, today, fetched, allowed, log)
+            if gid:
+                updated.append(gid)
+                outcome = outcome or ("promoted", f"merged into {gid}")
+        elif d == "watch":
+            watched += 1
+            if row.get("grant_id") and row.get("source_url"):
+                row.setdefault("deadline", None)
+                gid = apply_row(src, row, today, fetched, allowed, log)
+                if gid:
+                    added.append(gid)
+                    outcome = outcome or ("promoted", f"watching as {gid}")  # don't also list it as a lead
+            outcome = outcome or ("watch", v.get("reason", "")[:200])
+        elif d == "reject":
+            rejected += 1
+            outcome = outcome or ("rejected", v.get("reason", "")[:200])
+    return {"added": added, "updated": updated, "rejected": rejected, "watched": watched, "outcome": outcome}
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--today", default=date.today().isoformat())
@@ -418,43 +458,16 @@ def main():
 
     def handle(verdicts, fetched, allowed, lead=None, texts=()):
         nonlocal rejected, watched
-        outcome = None
-        cur_by_id = {r["grant_id"]: r for r in src["rows"]}
-        for v in verdicts:
-            row = parse_row(v, log)
-            d = v.get("decision")
-            if row and d in ("add", "update", "watch"):
-                row = normalize(row)
-                if not grounded(row, cur_by_id.get(row.get("grant_id")), texts, log):
-                    continue
-            if d == "add" and row:
-                existed = row.get("grant_id") in {r["grant_id"] for r in src["rows"]}
-                gid = apply_row(src, row, today, fetched, allowed, log)
-                if gid:
-                    (updated if existed else added).append(gid)
-                    outcome = ("promoted", f"verified as {gid}")
-            elif d == "update" and row:
-                gid = apply_update(src, row, today, fetched, allowed, log)
-                if gid:
-                    updated.append(gid)
-                    outcome = outcome or ("promoted", f"merged into {gid}")
-            elif d == "watch":
-                watched += 1
-                if row.get("grant_id") and row.get("source_url"):
-                    row.setdefault("deadline", None)
-                    gid = apply_row(src, row, today, fetched, allowed, log)
-                    if gid:
-                        added.append(gid)
-                        outcome = outcome or ("promoted", f"watching as {gid}")  # don't also list it as a lead
-                outcome = outcome or ("watch", v.get("reason", "")[:200])
-            elif d == "reject":
-                rejected += 1
-                outcome = outcome or ("rejected", v.get("reason", "")[:200])
+        result = apply_verdicts(src, verdicts, fetched, allowed, texts, today, log)
+        added.extend(result["added"])
+        updated.extend(result["updated"])
+        rejected += result["rejected"]
+        watched += result["watched"]
         checkpoint()
         if lead is not None:
             lead["ai_checked"] = today.isoformat()
-            if outcome:
-                st, note = outcome
+            if result["outcome"]:
+                st, note = result["outcome"]
                 lead["status"] = "new" if st == "watch" else st
                 lead["status_note"] = note
 
