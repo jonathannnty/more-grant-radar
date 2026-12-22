@@ -552,5 +552,211 @@ class QuoteCheckTests(unittest.TestCase):
         self.assertEqual(row, dict(self.detail_row(), timing_verified=True))
 
 
+APPLICANT_QUOTE = "Eligible applicants are non-profit organizations, units of local government"
+STATUS_QUOTE = "Applications are being accepted now."
+DEADLINE_QUOTE = "Applications are due March 15, 2027 at 5:00 PM ET."
+# The funder's page for the next cycle: a new deadline, a new status wording and a new letter of intent.
+NEW_CYCLE_PAGE = ("Applications for the 2027 cycle are due April 30, 2027 at 5:00 PM ET. "
+                  "Applications are open now for the spring round. "
+                  "A letter of intent is required by March 1, 2027.")
+NEW_MILESTONE = {"id": "loi", "kind": "letter-of-intent", "label": "Letter of intent", "required": True,
+                 "date": "2027-03-01", "quote": "A letter of intent is required by March 1, 2027.",
+                 "source_url": SOURCE}
+
+
+def applicant_details():
+    return dict(applicant_types=["nonprofit", "government", "tribal"], applicant_types_complete=True,
+                applicant_types_quote=APPLICANT_QUOTE)
+
+
+def status_details():
+    return dict(application_status="open", status_quote=STATUS_QUOTE)
+
+
+def checked_row(**changes):
+    """A tracked row whose details were all verified on MARKDOWN_PAGE in the check of 2026-12-10."""
+    return tracked_row(
+        deadline="2027-03-15", evidence={"deadline_quote": DEADLINE_QUOTE},
+        deadline_time_label="5:00 PM ET", deadline_at="2027-03-15T17:00:00-04:00",
+        **applicant_details(),
+        service_areas=["PA:bucks-county"], service_area_label="Bucks County, Pennsylvania",
+        service_area_quote="federally recognized Tribes located in Bucks County",
+        requirements=[{"id": "state-license", "label": "Hold a current state behavioral health license.",
+                       "quote": "Applicants must hold a current state behavioral health license.",
+                       "source_url": SOURCE}],
+        requirements_checked=True,
+        milestones=[{"id": "loi", "kind": "letter-of-intent", "label": "Letter of intent", "required": True,
+                     "date": "2027-02-01", "quote": "A letter of intent is required by February 1, 2027.",
+                     "source_url": SOURCE}],
+        milestones_checked=True,
+        **status_details(), opens_on="2027-01-05", timing_verified=True,
+        details_checked_on="2026-12-10", last_verified="2026-12-10", next_check="2026-12-31",
+        **changes)
+
+
+class StaleDetailTests(unittest.TestCase):
+    def setUp(self):
+        self.saved_today = ai_pass.TODAY_ISO[0]
+        ai_pass.TODAY_ISO[0] = TODAY.isoformat()
+
+    def tearDown(self):
+        ai_pass.TODAY_ISO[0] = self.saved_today
+
+    def update(self, patch, cur=None, texts=(MARKDOWN_PAGE,)):
+        """Apply one update verdict to a source holding `cur` (default checked_row()); return the stored row."""
+        src = {"rows": [cur if cur is not None else checked_row()]}
+        log = []
+        result = ai_pass.apply_verdicts(src, [verdict("update", patch)], set(), {SOURCE}, list(texts), TODAY, log)
+        self.assertEqual(result["updated"], ["example"], log)
+        return src["rows"][0]
+
+    def assertKept(self, row, keys, cur=None):
+        cur = cur if cur is not None else checked_row()
+        for key in keys:
+            with self.subTest(kept=key):
+                self.assertEqual(row.get(key), cur[key])
+
+    def assertGone(self, row, keys):
+        for key in keys:
+            with self.subTest(gone=key):
+                self.assertNotIn(key, row)
+
+    def test_update_with_new_deadline_and_no_fresh_details_clears_date_details(self):
+        row = self.update({"grant_id": "example", "deadline": "2027-04-30",
+                           "evidence": {"deadline_quote": "Applications for the 2027 cycle are due April 30, 2027"}},
+                          texts=[NEW_CYCLE_PAGE])
+        self.assertEqual(row["deadline"], "2027-04-30")
+        self.assertGone(row, ai_pass.DATE_DETAILS + ("details_checked_on",))
+        applicant = [k for k in ai_pass.APPLICANT_DETAILS if k in checked_row()]
+        self.assertEqual(len(applicant), 8)
+        self.assertKept(row, applicant)
+        self.assertEqual((row["last_verified"], row["next_check"]), ("2026-12-22", "2026-12-29"))
+
+    def test_update_with_new_deadline_keeps_freshly_supplied_status_and_milestones(self):
+        row = self.update({"grant_id": "example", "deadline": "2027-04-30",
+                           "evidence": {"deadline_quote": "Applications for the 2027 cycle are due April 30, 2027"},
+                           "application_status": "open", "status_quote": "Applications are open now for the spring round.",
+                           "milestones": [NEW_MILESTONE], "milestones_checked": True},
+                          texts=[NEW_CYCLE_PAGE])
+        self.assertEqual((row["application_status"], row["status_quote"]),
+                         ("open", "Applications are open now for the spring round."))
+        self.assertEqual(row["milestones"], [NEW_MILESTONE])
+        self.assertIs(row["milestones_checked"], True)
+        self.assertIs(row["timing_verified"], True)
+        # The old cycle's time of day and opening date were not re-supplied.
+        self.assertGone(row, ("deadline_at", "deadline_time_label", "opens_on"))
+        # Only the status quote was verified, and old details went: the check date goes with them.
+        self.assertNotIn("details_checked_on", row)
+        self.assertKept(row, [k for k in ai_pass.APPLICANT_DETAILS if k in checked_row()])
+        self.assertEqual(row["next_check"], "2026-12-29")
+
+    def test_update_with_new_eligibility_keeps_freshly_supplied_applicant_types(self):
+        cur = checked_row(eligibility="Nonprofits and local governments.")
+        row = self.update({"grant_id": "example", "eligibility": "Nonprofits, local governments and Tribes.",
+                           "applicant_types": ["nonprofit", "government", "tribal"],
+                           "applicant_types_complete": True, "applicant_types_quote": APPLICANT_QUOTE},
+                          cur=cur)
+        self.assertEqual(row["eligibility"], "Nonprofits, local governments and Tribes.")
+        self.assertKept(row, applicant_details(), cur)
+        self.assertGone(row, ("requirements", "requirements_checked", "service_areas", "service_area_label",
+                              "service_area_quote", "details_checked_on"))
+        self.assertKept(row, [k for k in ai_pass.DATE_DETAILS if k in cur], cur)
+
+    def test_unchanged_row_keeps_details_and_their_check_date(self):
+        cur = checked_row()
+        row = self.update({"grant_id": "example", "deadline": "2027-03-15", "source_url": SOURCE, "state": "US",
+                           "path": "Line-item", "evidence": {"deadline_quote": DEADLINE_QUOTE}})
+        self.assertKept(row, [k for k in ai_pass.DATE_DETAILS + ai_pass.APPLICANT_DETAILS if k in cur])
+        self.assertEqual(row["details_checked_on"], "2026-12-10")
+        self.assertEqual((row["last_verified"], row["next_check"]), ("2026-12-22", "2026-12-29"))
+
+    def test_details_checked_stamped_only_when_applicant_and_status_quotes_verified(self):
+        cases = (("both quotes verified", {**applicant_details(), **status_details()}, "2026-12-22", "2027-01-12"),
+                 ("only the applicant quote", applicant_details(), "2026-12-10", "2026-12-29"),
+                 ("only the status quote", status_details(), "2026-12-10", "2026-12-29"),
+                 ("status quote not on the page", {**applicant_details(), **status_details(),
+                                                   "status_quote": "Applications are taken by invitation only."},
+                  "2026-12-10", "2026-12-29"))
+        for label, sent, checked_on, next_check in cases:
+            with self.subTest(label):
+                row = self.update({"grant_id": "example", **sent})
+                self.assertEqual((row["details_checked_on"], row["next_check"], row["last_verified"]),
+                                 (checked_on, next_check, "2026-12-22"))
+
+        # A new row is stamped the same way.
+        for label, sent, stamped in (("both", {**applicant_details(), **status_details()}, True),
+                                     ("applicant only", applicant_details(), False)):
+            with self.subTest(new_row=label):
+                new = dict(tracked_row(grant_id="new-grant"), **sent)
+                src = {"rows": []}
+                result = ai_pass.apply_verdicts(src, [verdict("add", new)], set(), {SOURCE}, [MARKDOWN_PAGE],
+                                                TODAY, [])
+                self.assertEqual(result["added"], ["new-grant"])
+                row = src["rows"][0]
+                self.assertEqual(row.get("details_checked_on"), "2026-12-22" if stamped else None)
+                self.assertEqual(row["next_check"], "2027-01-12" if stamped else "2026-12-29")
+
+    def test_bare_update_refreshes_last_verified_but_not_details_checked(self):
+        for label, patch, texts in (
+                ("a deadline wording", {"grant_id": "example",
+                                        "evidence": {"deadline_quote": "Applications are due March 15, 2027"}},
+                 [MARKDOWN_PAGE]),
+                ("a re-read with nothing new", {"grant_id": "example"}, [])):
+            with self.subTest(label):
+                row = self.update(patch, texts=texts)
+                self.assertEqual(row["last_verified"], "2026-12-22")
+                self.assertEqual(row["details_checked_on"], "2026-12-10")
+                self.assertEqual(row["next_check"], "2026-12-29")
+                self.assertKept(row, [k for k in ai_pass.DATE_DETAILS + ai_pass.APPLICANT_DETAILS
+                                      if k in checked_row()])
+
+    def test_hand_typed_details_are_removed_by_first_check_that_does_not_replace_them(self):
+        hand_typed = dict(application_status="open", milestones=[{"label": "Letter of intent", "date": "2027-02-01"}],
+                          applicant_types=["nonprofit"], applicant_types_incomplete=True,
+                          requirements=[{"label": "Hold a license."}], service_areas=["PA"])
+        row = self.update({"grant_id": "example"}, cur=tracked_row(**hand_typed))
+        self.assertGone(row, hand_typed)
+        self.assertEqual(row["last_verified"], "2026-12-22")
+
+        # The applicant list re-supplied with its quote stays; the rest of the hand-typed details go.
+        row = self.update({"grant_id": "example", **applicant_details()}, cur=tracked_row(**hand_typed))
+        self.assertKept(row, applicant_details(), applicant_details())
+        self.assertGone(row, ("application_status", "milestones", "applicant_types_incomplete", "requirements",
+                              "service_areas", "details_checked_on"))
+
+    def test_checked_row_is_due_again_after_21_days_not_7(self):
+        self.assertEqual((ai_pass.RECHECK_DAYS, ai_pass.DETAIL_RECHECK_DAYS), (7, 21))
+        row = self.update({"grant_id": "example", **applicant_details(), **status_details()})
+        self.assertEqual(row["details_checked_on"], "2026-12-22")
+        self.assertEqual(date.fromisoformat(row["next_check"]) - TODAY, ai_pass.timedelta(days=21))
+        # The next check, if it verifies less, brings the row back after a week.
+        src = {"rows": [row]}
+        ai_pass.apply_verdicts(src, [verdict("update", {"grant_id": "example"})], set(), {SOURCE}, [MARKDOWN_PAGE],
+                               date(2027, 1, 12), [])
+        self.assertEqual((row["next_check"], row["details_checked_on"]), ("2027-01-19", "2026-12-22"))
+
+    def test_apply_verdicts_update_with_quotes_writes_details_and_stamps(self):
+        details = {k: v for k, v in checked_row().items()
+                   if k in ai_pass.DATE_DETAILS + ai_pass.APPLICANT_DETAILS and k != "timing_verified"}
+        cur = tracked_row(deadline="2027-03-15", evidence={"deadline_quote": DEADLINE_QUOTE},
+                          applicant_types_incomplete=True)
+        row = self.update({"grant_id": "example", **copy.deepcopy(details)}, cur=cur)
+        self.assertEqual({k: row.get(k) for k in details}, details)
+        self.assertIs(row["timing_verified"], True)
+        self.assertNotIn("applicant_types_incomplete", row)
+        self.assertEqual((row["details_checked_on"], row["last_verified"], row["next_check"]),
+                         ("2026-12-22", "2026-12-22", "2027-01-12"))
+
+    def test_clear_stale_details_on_a_new_source_keeps_only_what_was_supplied(self):
+        cur = checked_row()
+        merged = dict(cur, source_url="https://example.org/new-page")
+        self.assertIsNone(ai_pass.clear_stale_details(merged, cur, {"applicant_types", "applicant_types_quote",
+                                                                     "status_quote"}))
+        details = set(ai_pass.DATE_DETAILS + ai_pass.APPLICANT_DETAILS)
+        self.assertEqual({k for k in merged if k in details}, {"applicant_types", "applicant_types_quote",
+                                                                "status_quote"})
+        self.assertNotIn("details_checked_on", merged)
+
+
 if __name__ == "__main__":
     unittest.main()

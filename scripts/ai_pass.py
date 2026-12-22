@@ -113,6 +113,16 @@ MILESTONE_KINDS = ("letter-of-intent", "registration", "pre-application", "confe
 SERVICE_AREA = re.compile(r"^(US|[A-Z]{2}(:[a-z0-9-]+)?)$")
 CODE_OWNED = ("details_checked_on", "timing_verified", "recheck_tried")   # never taken from the model
 QUOTE_MIN = 20   # letters and digits a quote must have, so a few common words cannot match by chance
+# When a trigger field changes, the details of its group that the same check did not supply are removed.
+DATE_TRIGGERS = ("deadline", "nofo_url", "source_url")
+DATE_DETAILS = ("deadline_at", "deadline_time_label", "timing_verified", "milestones", "milestones_checked",
+                "opens_on", "application_status", "status_quote")
+APPLICANT_TRIGGERS = ("eligibility", "state", "path", "nofo_url", "source_url")
+APPLICANT_DETAILS = ("applicant_types", "applicant_types_complete", "applicant_types_incomplete",
+                     "applicant_types_quote", "requirements", "requirements_checked", "service_areas",
+                     "service_area_label", "service_area_quote")
+RECHECK_DAYS = 7          # days to the next re-check
+DETAIL_RECHECK_DAYS = 21  # ... after a check that verified both the applicant and the status quote
 
 VERDICT_TOOL = {
     "name": "submit_verdict",
@@ -534,8 +544,28 @@ def grounded(row, cur, texts, log):
     return True
 
 
-def apply_row(src, row, today, fetched, allowed_urls, log):
-    """Validate and add (or merge) a verified row. Returns grant_id or None."""
+def clear_stale_details(merged, cur, supplied):
+    """After a merge onto the tracked row `cur`: when a date trigger (deadline, nofo_url, source_url)
+    changed, the date details this check did not supply are removed; when an applicant trigger
+    (eligibility, state, path, nofo_url, source_url) changed, so are the applicant details it did not
+    supply. A group whose quote field is missing on `cur` (details typed by hand, never checked
+    against a page) is treated as changed. If anything was removed, details_checked_on goes too."""
+    removed = False
+    for triggers, keys, quote in ((DATE_TRIGGERS, DATE_DETAILS, "status_quote"),
+                                  (APPLICANT_TRIGGERS, APPLICANT_DETAILS, "applicant_types_quote")):
+        if not cur.get(quote) or any(merged.get(k) != cur.get(k) for k in triggers):
+            for key in keys:
+                if key in merged and key not in supplied:
+                    del merged[key]
+                    removed = True
+    if removed:
+        merged.pop("details_checked_on", None)
+
+
+def apply_row(src, row, today, fetched, allowed_urls, log, supplied=None):
+    """Validate and add (or merge) a verified row. Returns grant_id or None. `supplied` names the
+    fields this check supplied and verified (default: every non-null field of `row`)."""
+    supplied = set(supplied) if supplied is not None else {k for k, v in row.items() if v is not None}
     for f in ("source_url", "nofo_url"):
         u = row.get(f) or ""
         if any(p in domain(u) for p in POISONED):
@@ -563,12 +593,18 @@ def apply_row(src, row, today, fetched, allowed_urls, log):
             if v is None and k not in ("deadline", "cycle_watch") and cur.get(k) is not None:
                 continue
             merged[k] = v
+        clear_stale_details(merged, cur, supplied)
         row = merged
+    if supplied & set(DATE_DETAILS + APPLICANT_DETAILS):   # the check writes details: the retired mark goes
+        row.pop("applicant_types_incomplete", None)
     row = normalize(row)
     row.setdefault("aliases", [])
     row.setdefault("kit_url", None)
     row["last_verified"] = today.isoformat()
-    row["next_check"] = (today + timedelta(days=7)).isoformat()
+    details_checked = {"applicant_types_quote", "status_quote"} <= supplied
+    if details_checked:
+        row["details_checked_on"] = today.isoformat()
+    row["next_check"] = (today + timedelta(days=DETAIL_RECHECK_DAYS if details_checked else RECHECK_DAYS)).isoformat()
     row.setdefault("found_date", today.isoformat())
     row["verified_by"] = "ai_pass"
     errs = validate(row, today)
@@ -588,7 +624,9 @@ def apply_row(src, row, today, fetched, allowed_urls, log):
     return row["grant_id"]
 
 
-def apply_update(src, patch, today, fetched, allowed_urls, log):
+def apply_update(src, patch, today, fetched, allowed_urls, log, verified=frozenset()):
+    """Merge a patch onto its tracked row. `verified` is what ground_details returned for the patch:
+    only those details count as supplied by this check."""
     gid = patch.get("grant_id")
     cur = next((r for r in src["rows"] if r["grant_id"] == gid), None)
     if not cur:
@@ -597,7 +635,8 @@ def apply_update(src, patch, today, fetched, allowed_urls, log):
     merged = {**cur, **{k: v for k, v in patch.items() if k != "evidence"}}
     merged["evidence"] = {**(cur.get("evidence") or {}), **(patch.get("evidence") or {})}
     allowed = allowed_urls | {cur.get("source_url"), cur.get("nofo_url")} - {None}
-    return apply_row(src, merged, today, fetched, allowed, log)
+    supplied = {k for k, v in patch.items() if v is not None} & set(verified)
+    return apply_row(src, merged, today, fetched, allowed, log, supplied=supplied)
 
 
 def parse_row(v, log):
@@ -619,12 +658,13 @@ def apply_verdicts(src, verdicts, fetched, allowed, texts, today, log):
     for v in verdicts:
         row = parse_row(v, log)
         d = v.get("decision")
+        verified = set()
         if row and d in ("add", "update", "watch"):
             row = normalize(row)
             cur = cur_by_id.get(row.get("grant_id"))
             if not grounded(row, cur, texts, log):
                 continue
-            ground_details(row, cur, texts, log, urls=fetched | allowed)
+            verified = ground_details(row, cur, texts, log, urls=fetched | allowed)
         if d == "add" and row:
             existed = row.get("grant_id") in {r["grant_id"] for r in src["rows"]}
             gid = apply_row(src, row, today, fetched, allowed, log)
@@ -632,7 +672,7 @@ def apply_verdicts(src, verdicts, fetched, allowed, texts, today, log):
                 (updated if existed else added).append(gid)
                 outcome = ("promoted", f"verified as {gid}")
         elif d == "update" and row:
-            gid = apply_update(src, row, today, fetched, allowed, log)
+            gid = apply_update(src, row, today, fetched, allowed, log, verified=verified)
             if gid:
                 updated.append(gid)
                 outcome = outcome or ("promoted", f"merged into {gid}")
