@@ -57,10 +57,14 @@ test("the hand-written title maps name only grants the finder can list", () => {
   const providerIds = new Set(providerRows.map(row => row.grant_id));
   const paths = new Map(rows.map(row => [row.grant_id, row.path]));
   for (const map of ["providerTitles", "providerFullTitles"]) {
-    const strangers = Object.keys(dashboard[map] ?? { "the map is not exported": "" })
+    const titles = dashboard[map];
+    assert.ok(titles !== null && typeof titles === "object" && Object.getPrototypeOf(titles) === Object.prototype,
+      `${map} is not an exported plain object`);
+    const strangers = Object.keys(titles)
       .filter(id => !providerIds.has(id))
       .map(id => `${id}: ${paths.has(id) ? "route " + paths.get(id) : "not in data/grants.json"}`);
     assert.deepEqual(strangers, [], map);
-    assert.ok(Object.keys(dashboard[map]).length > 0, map);
   }
+  // Only providerTitles must hold an entry: providerFullTitles is empty once its last grant leaves the data.
+  assert.ok(Object.keys(dashboard.providerTitles).length > 0, "providerTitles is empty");
 });
