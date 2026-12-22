@@ -6,7 +6,8 @@ Three jobs, in priority order, inside one cost budget:
      opportunities become rows in data/grants.json; the rest are marked
      rejected/watch with a reason, so nothing is silently dropped.
   2. Re-check tracked rows that are due (next_check passed, the page watcher saw
-     new dates, or the deadline passed within 120 days, to find the next cycle).
+     new dates since the last check, or the deadline passed within 120 days, to
+     find the next cycle), most needed first (see recheck_order).
   3. Discovery sweep: a rotating slice of states (all 50 + DC every ~10 weeks)
      for open opioid-settlement / behavioral-health money at state, county and
      city level.
@@ -121,8 +122,14 @@ APPLICANT_TRIGGERS = ("eligibility", "state", "path", "nofo_url", "source_url")
 APPLICANT_DETAILS = ("applicant_types", "applicant_types_complete", "applicant_types_incomplete",
                      "applicant_types_quote", "requirements", "requirements_checked", "service_areas",
                      "service_area_label", "service_area_quote")
+# Each group with its triggers and the quote that shows its details were checked against a page.
+DETAIL_GROUPS = ((DATE_TRIGGERS, DATE_DETAILS, "status_quote"),
+                 (APPLICANT_TRIGGERS, APPLICANT_DETAILS, "applicant_types_quote"))
 RECHECK_DAYS = 7          # days to the next re-check
 DETAIL_RECHECK_DAYS = 21  # ... after a check that verified both the applicant and the status quote
+PROVIDER_PATHS = ("Line-item", "Sub", "Direct/Sub")   # routes a provider like MORE can take
+DUE_SOON_DAYS = 45        # a deadline this close puts any row in the second re-check tier
+DETAIL_FRESH_DAYS = 30    # details checked this recently count as covered in the run stamp
 
 VERDICT_TOOL = {
     "name": "submit_verdict",
@@ -550,8 +557,7 @@ def clear_stale_details(merged, cur, supplied):
     supply. A group whose quote field is missing on `cur` (details typed by hand, never checked
     against a page) is treated as changed. If anything was removed, details_checked_on goes too."""
     removed = False
-    for triggers, keys, quote in ((DATE_TRIGGERS, DATE_DETAILS, "status_quote"),
-                                  (APPLICANT_TRIGGERS, APPLICANT_DETAILS, "applicant_types_quote")):
+    for triggers, keys, quote in DETAIL_GROUPS:
         if not cur.get(quote) or any(merged.get(k) != cur.get(k) for k in triggers):
             for key in keys:
                 if key in merged and key not in supplied:
@@ -650,18 +656,30 @@ def parse_row(v, log):
 def apply_verdicts(src, verdicts, fetched, allowed, texts, today, log):
     """Ground and apply the verdicts of one conversation to src. No file or network access.
     Returns {"added": [ids], "updated": [ids], "rejected": int, "watched": int,
-    "outcome": (status, note) or None}; outcome is what a lead's status becomes."""
+    "outcome": (status, note) or None}; outcome is what a lead's status becomes.
+    A verdict about a tracked row that is refused or rejected stamps recheck_tried = today on it."""
     added, updated, rejected, watched = [], [], 0, 0
     outcome = None
     cur_by_id = {r["grant_id"]: r for r in src["rows"]}
+
+    def tried(row, v):
+        """A verdict about a tracked row was refused or rejected: note that the row was tried today,
+        so the next week's order puts it behind rows not yet tried."""
+        for key in (row.get("grant_id"), v.get("subject")):
+            if isinstance(key, str) and key in cur_by_id:
+                cur_by_id[key]["recheck_tried"] = today.isoformat()
+                return
+
     for v in verdicts:
         row = parse_row(v, log)
         d = v.get("decision")
         verified = set()
+        gid = None
         if row and d in ("add", "update", "watch"):
             row = normalize(row)
             cur = cur_by_id.get(row.get("grant_id"))
             if not grounded(row, cur, texts, log):
+                tried(row, v)
                 continue
             verified = ground_details(row, cur, texts, log, urls=fetched | allowed)
         if d == "add" and row:
@@ -687,7 +705,71 @@ def apply_verdicts(src, verdicts, fetched, allowed, texts, today, log):
         elif d == "reject":
             rejected += 1
             outcome = outcome or ("rejected", v.get("reason", "")[:200])
+        if not gid and d in ("add", "update", "watch", "reject"):
+            tried(row, v)
     return {"added": added, "updated": updated, "rejected": rejected, "watched": watched, "outcome": outcome}
+
+
+def flag_is_fresh(row, flags):
+    """A page-change flag (data/row_flags.json) counts only if it was raised after the row was last verified."""
+    f = flags.get(row["grant_id"])
+    return bool(f) and str(f.get("date") or "") > str(row.get("last_verified") or "")
+
+
+def is_due(row, today, flags):
+    """Due for a re-check: next_check reached, a fresh page-change flag, or the deadline passed within
+    120 days (to look for the next cycle)."""
+    nc, dl = row.get("next_check"), row.get("deadline")
+    closed = bool(dl) and 0 < (today - date.fromisoformat(dl)).days <= 120
+    return bool(nc and date.fromisoformat(nc) <= today) or flag_is_fresh(row, flags) or closed
+
+
+def provider_open(row, today):
+    """On a provider route and open: application_status "open", or a deadline today or later."""
+    if row.get("path") not in PROVIDER_PATHS:
+        return False
+    dl = row.get("deadline")
+    return row.get("application_status") == "open" or bool(dl and date.fromisoformat(dl) >= today)
+
+
+def carries_unquoted_details(row):
+    """True when a group's details sit on the row without the quote that shows they were checked
+    against a page (typed by hand): the next check replaces or removes them."""
+    return any(any(row.get(k) is not None for k in keys) and not row.get(quote) for _, keys, quote in DETAIL_GROUPS)
+
+
+def recheck_tier(row, today, flags):
+    """0 = carries details without their quotes; 1 = fresh page-change flag; 2 = open to providers,
+    or a deadline within DUE_SOON_DAYS on any route; 3 = the rest."""
+    if carries_unquoted_details(row):
+        return 0
+    if flag_is_fresh(row, flags):
+        return 1
+    dl = row.get("deadline")
+    due_soon = bool(dl) and 0 <= (date.fromisoformat(dl) - today).days <= DUE_SOON_DAYS
+    return 2 if provider_open(row, today) or due_soon else 3
+
+
+def last_touched(row):
+    """The later of last_verified and recheck_tried."""
+    return max(str(row.get("last_verified") or ""), str(row.get("recheck_tried") or ""))
+
+
+def recheck_order(rows, flags, today, limit):
+    """The due rows by tier, then the longest untouched first (file order breaks ties), cut to `limit`."""
+    due = [(recheck_tier(r, today, flags), last_touched(r), i, r) for i, r in enumerate(rows) if is_due(r, today, flags)]
+    return [r for *_, r in sorted(due, key=lambda x: x[:3])][:limit]
+
+
+def detail_coverage(rows, today):
+    """For the run stamp: rows open to providers, and how many of them had their details checked
+    0 to DETAIL_FRESH_DAYS days before today."""
+    open_rows = [r for r in rows if provider_open(r, today)]
+
+    def recent(r):
+        v = r.get("details_checked_on")
+        return _iso_date(v) and 0 <= (today - date.fromisoformat(v)).days <= DETAIL_FRESH_DAYS
+    return {"provider_open": len(open_rows), "provider_detailed": sum(1 for r in open_rows if recent(r))}
 
 
 def main():
@@ -710,12 +792,7 @@ def main():
     todo_leads.sort(key=lambda l: (-len(l.get("fit_terms") or []), l.get("deadline") or "9999"))
     todo_leads = todo_leads[: args.max_leads]
 
-    def due(r):
-        nc = r.get("next_check")
-        dl = r.get("deadline")
-        recently_closed = dl and 0 < (today - date.fromisoformat(dl)).days <= 120
-        return (nc and date.fromisoformat(nc) <= today) or r["grant_id"] in flags or recently_closed
-    rechecks = [r for r in src["rows"] if due(r)][: args.max_rechecks]
+    rechecks = recheck_order(src["rows"], flags, today, args.max_rechecks)
     week = today.isocalendar()[1]
     start = (week * STATES_PER_WEEK) % len(STATES_ROTATION)
     sweep = [STATES_ROTATION[(start + i) % len(STATES_ROTATION)] for i in range(args.sweep_states)]
@@ -725,7 +802,7 @@ def main():
         for l in todo_leads:
             print("  lead", l["key"], "|", l.get("title", "")[:70])
         for r in rechecks:
-            print("  recheck", r["grant_id"])
+            print("  recheck", r["grant_id"], "| tier", recheck_tier(r, today, flags), "| last", last_touched(r))
         return
     if not os.environ.get("ANTHROPIC_API_KEY"):
         runlog.record("ai_pass", "skipped", note="no ANTHROPIC_API_KEY secret: leads stay unverified",
@@ -794,7 +871,7 @@ def main():
         if budget.left <= SWEEP_RESERVE:  # keep money for the state sweep
             break
         why = ("the page watcher saw new dates: " + ", ".join(flags[r["grant_id"]]["added_dates"])
-               if r["grant_id"] in flags else "scheduled re-verification")
+               if flag_is_fresh(r, flags) else "scheduled re-verification")
         task = (f"Today is {today}. Re-verify this tracked row ({why}). If its cycle closed, look for the NEXT "
                 f"cycle on the funder's own site and `update` the row to describe it (or `watch` with cycle_watch). "
                 f"If nothing changed, `update` with only grant_id and evidence (that refreshes last_verified).\n\n"
@@ -833,7 +910,7 @@ def main():
         note += " · " + " | ".join(log[:6])
     runlog.record("ai_pass", "ok" if not errors else "partial", note=note[:900],
                   added=len(set(added)), updated=len(set(updated)), rejected=rejected, watch=watched,
-                  errors=errors, swept=len(sweep))
+                  errors=errors, swept=len(sweep), **detail_coverage(src["rows"], today))
     print(f"ai_pass: +{len(set(added))} rows, {len(set(updated))} updated, {rejected} rejected, "
           f"{watched} watch, {errors} errors, ${budget.spent:.2f}")
     for line in log:

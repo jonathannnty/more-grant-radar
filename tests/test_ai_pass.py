@@ -75,7 +75,8 @@ class AiPassTests(unittest.TestCase):
         result = apply_verdicts(src, [verdict("update", patch)], set(), {SOURCE},
                                 ["Applications are due April 30, 2027."], TODAY, log)
         self.assertEqual(result, {"added": [], "updated": [], "rejected": 0, "watched": 0, "outcome": None})
-        self.assertEqual(src, before)
+        # The row is unchanged but for the code's note that it was tried today.
+        self.assertEqual(src, {"rows": [dict(before["rows"][0], recheck_tried="2026-12-22")]})
         self.assertEqual(log, ["refused example: deadline 2027-03-15 not found on any fetched page"])
 
         # The same verdict goes through when the fetched page carries the date.
@@ -803,6 +804,162 @@ class StaleDetailTests(unittest.TestCase):
         self.assertEqual({k for k in merged if k in details}, {"applicant_types", "applicant_types_quote",
                                                                 "status_quote"})
         self.assertNotIn("details_checked_on", merged)
+
+
+RECHECK_DAY = date(2026, 12, 23)
+
+
+class RecheckOrderTests(unittest.TestCase):
+    def setUp(self):
+        self.saved_today = ai_pass.TODAY_ISO[0]
+        ai_pass.TODAY_ISO[0] = TODAY.isoformat()
+        self.row = tracked_row()
+
+    def tearDown(self):
+        ai_pass.TODAY_ISO[0] = self.saved_today
+
+    def ids(self, rows):
+        return [r["grant_id"] for r in rows]
+
+    def test_order_is_unverified_details_then_fresh_flags_then_open_provider_then_oldest(self):
+        rows = [
+            tracked_row(grant_id="old-direct", path="Direct", last_verified="2026-08-04", next_check="2026-08-11"),
+            tracked_row(grant_id="checked-direct", path="Direct", **applicant_details(), **status_details(),
+                        details_checked_on="2026-11-20", last_verified="2026-11-20", next_check="2026-12-11"),
+            tracked_row(grant_id="newer-direct", path="Direct", last_verified="2026-11-01", next_check="2026-11-08"),
+            tracked_row(grant_id="open-by-deadline", path="Line-item", deadline="2027-03-01",
+                        last_verified="2026-12-10", next_check="2026-12-17"),
+            tracked_row(grant_id="open-by-status", path="Sub", **status_details(), last_verified="2026-12-01",
+                        next_check="2026-12-08"),
+            tracked_row(grant_id="flag-fresh", path="Direct", last_verified="2026-12-10", next_check="2026-12-17"),
+            tracked_row(grant_id="hand-typed", path="Line-item", applicant_types=["nonprofit"],
+                        last_verified="2026-12-20", next_check="2026-12-23"),
+            tracked_row(grant_id="quoted-applicant-bare-steps", path="Direct", **applicant_details(),
+                        milestones=[{"label": "Letter of intent", "date": "2027-02-01"}],
+                        last_verified="2026-12-21", next_check="2026-12-23"),
+        ]
+        flags = {"flag-fresh": {"date": "2026-12-15", "added_dates": ["march 1, 2027"], "url": SOURCE}}
+        order = ai_pass.recheck_order(rows, flags, RECHECK_DAY, 10)
+        self.assertEqual([(ai_pass.recheck_tier(r, RECHECK_DAY, flags), r["grant_id"]) for r in order], [
+            (0, "hand-typed"), (0, "quoted-applicant-bare-steps"), (1, "flag-fresh"), (2, "open-by-status"),
+            (2, "open-by-deadline"), (3, "old-direct"), (3, "newer-direct"), (3, "checked-direct")])
+
+    def test_flag_older_than_last_verified_does_not_count(self):
+        row = dict(self.row, path="Direct", last_verified="2026-12-16", next_check="2027-01-06")
+        for flag_day, fresh in (("2026-12-14", False), ("2026-12-16", False), ("2026-12-17", True)):
+            with self.subTest(flag_day=flag_day):
+                flags = {"example": {"date": flag_day, "added_dates": ["march 1, 2027"], "url": SOURCE}}
+                self.assertIs(ai_pass.flag_is_fresh(row, flags), fresh)
+                self.assertIs(ai_pass.is_due(row, RECHECK_DAY, flags), fresh)
+                self.assertEqual(ai_pass.recheck_tier(row, RECHECK_DAY, flags), 1 if fresh else 3)
+        self.assertIs(ai_pass.flag_is_fresh(row, {}), False)
+        self.assertIs(ai_pass.flag_is_fresh(dict(row, last_verified=None), {"example": {"date": "2026-12-01"}}),
+                      True)
+
+    def test_recheck_tried_moves_a_failing_row_behind_untried_rows(self):
+        def old(gid):
+            return tracked_row(grant_id=gid, path="Direct", last_verified="2026-08-04", next_check="2026-08-11")
+
+        src = {"rows": [old("fails"), old("rejected"), old("untried")]}
+        self.assertEqual(self.ids(ai_pass.recheck_order(src["rows"], {}, RECHECK_DAY, 10)),
+                         ["fails", "rejected", "untried"])
+        tried_on = date(2026, 12, 16)
+        refused = {"grant_id": "fails", "deadline": "2027-03-15",
+                   "evidence": {"deadline_quote": "Applications are due March 15, 2027."}}
+        log = []
+        result = ai_pass.apply_verdicts(src, [verdict("update", refused), verdict("reject", {"grant_id": "rejected"})],
+                                        set(), {SOURCE}, ["Applications are due April 30, 2027."], tried_on, log)
+        self.assertEqual((result["updated"], result["rejected"]), ([], 1))
+        stamped = {r["grant_id"]: (r.get("recheck_tried"), r["last_verified"]) for r in src["rows"]}
+        self.assertEqual(stamped, {"fails": ("2026-12-16", "2026-08-04"), "rejected": ("2026-12-16", "2026-08-04"),
+                                   "untried": (None, "2026-08-04")})
+        self.assertEqual(ai_pass.last_touched(src["rows"][0]), "2026-12-16")
+        self.assertEqual(self.ids(ai_pass.recheck_order(src["rows"], {}, RECHECK_DAY, 10)),
+                         ["untried", "fails", "rejected"])
+
+        # A verdict that goes through refreshes last_verified and stamps nothing.
+        ai_pass.apply_verdicts(src, [verdict("update", {"grant_id": "untried"})], set(), {SOURCE}, [], tried_on, [])
+        self.assertNotIn("recheck_tried", src["rows"][2])
+        self.assertEqual(ai_pass.last_touched(src["rows"][2]), "2026-12-16")
+
+    def test_limit_is_respected_and_not_due_rows_are_left_out(self):
+        due = [tracked_row(grant_id=f"due-{n:02d}", path="Direct", last_verified=f"2026-11-{n + 1:02d}",
+                           next_check=f"2026-11-{n + 8:02d}") for n in range(12)]
+        not_due = [
+            tracked_row(grant_id="checked-recently", path="Line-item", deadline="2027-01-20",
+                        last_verified="2026-12-20", next_check="2026-12-27"),
+            tracked_row(grant_id="closed-long-ago", path="Direct", deadline="2026-06-01",
+                        last_verified="2026-12-20", next_check="2026-12-27"),
+            tracked_row(grant_id="never-scheduled", path="Direct"),
+        ]
+        closed_lately = tracked_row(grant_id="closed-lately", path="Direct", deadline="2026-11-30",
+                                    last_verified="2026-12-20", next_check="2026-12-27")
+        rows = not_due[:2] + due + [closed_lately] + not_due[2:]
+        order = ai_pass.recheck_order(rows, {}, RECHECK_DAY, 10)
+        self.assertEqual(self.ids(order), [f"due-{n:02d}" for n in range(10)])
+        everything = ai_pass.recheck_order(rows, {}, RECHECK_DAY, 100)
+        self.assertEqual(self.ids(everything), [f"due-{n:02d}" for n in range(12)] + ["closed-lately"])
+        for row in not_due:
+            with self.subTest(row=row["grant_id"]):
+                self.assertIs(ai_pass.is_due(row, RECHECK_DAY, {}), False)
+
+    def test_provider_open_needs_provider_path_and_open_status_or_future_deadline(self):
+        self.assertEqual(ai_pass.PROVIDER_PATHS, ("Line-item", "Sub", "Direct/Sub"))
+        for path in ai_pass.PROVIDER_PATHS:
+            for changes, expected in (({"application_status": "open"}, True),
+                                      ({"deadline": "2026-12-23"}, True),
+                                      ({"deadline": "2027-06-30"}, True),
+                                      ({"deadline": "2026-12-22"}, False),
+                                      ({"application_status": "announced"}, False),
+                                      ({"application_status": "open", "deadline": "2026-12-01"}, True),
+                                      ({}, False)):
+                with self.subTest(path=path, changes=changes):
+                    row = dict(self.row, path=path, **changes)
+                    self.assertIs(ai_pass.provider_open(row, RECHECK_DAY), expected)
+        for path in ("Direct", "Watch", None):
+            with self.subTest(path=path):
+                row = dict(self.row, path=path, application_status="open", deadline="2027-06-30")
+                self.assertIs(ai_pass.provider_open(row, RECHECK_DAY), False)
+
+    def test_a_direct_grant_due_within_45_days_is_in_the_second_tier(self):
+        row = dict(self.row, path="Direct", deadline="2027-01-05")
+        self.assertEqual(ai_pass.recheck_tier(row, date(2026, 12, 23), {}), 2)
+
+    def test_a_deadline_more_than_45_days_ahead_or_passed_does_not_lift_a_direct_grant(self):
+        for deadline, tier in (("2027-02-06", 2), ("2027-02-07", 3), ("2026-12-23", 2), ("2026-12-22", 3)):
+            with self.subTest(deadline=deadline):
+                row = dict(self.row, path="Direct", deadline=deadline)
+                self.assertEqual(ai_pass.recheck_tier(row, RECHECK_DAY, {}), tier)
+
+    def test_detail_coverage_counts_open_provider_rows_checked_in_the_last_30_days(self):
+        rows = [
+            tracked_row(grant_id="checked-today", application_status="open", details_checked_on="2026-12-23"),
+            tracked_row(grant_id="checked-30-days-ago", deadline="2027-01-31", details_checked_on="2026-11-23"),
+            tracked_row(grant_id="checked-31-days-ago", deadline="2027-01-31", details_checked_on="2026-11-22"),
+            tracked_row(grant_id="dated-tomorrow", deadline="2027-01-31", details_checked_on="2026-12-24"),
+            tracked_row(grant_id="never-checked", path="Sub", deadline="2027-01-31"),
+            tracked_row(grant_id="not-a-date", path="Direct/Sub", deadline="2027-01-31", details_checked_on="soon"),
+            tracked_row(grant_id="direct", path="Direct", deadline="2027-01-31", details_checked_on="2026-12-23"),
+            tracked_row(grant_id="closed", deadline="2026-12-01", details_checked_on="2026-12-23"),
+        ]
+        self.assertEqual(ai_pass.detail_coverage(rows, RECHECK_DAY), {"provider_open": 6, "provider_detailed": 2})
+        self.assertEqual(ai_pass.detail_coverage([], RECHECK_DAY), {"provider_open": 0, "provider_detailed": 0})
+
+    def test_coverage_counts_in_the_run_stamp_do_not_change_its_health(self):
+        import generate
+
+        base = {"phase": "ai_pass", "ts": "2026-12-22T09:00:00Z", "note": ""}
+        stamps = (("ok", {"added": 0, "updated": 0, "rejected": 0, "watch": 0, "errors": 0}, True),
+                  ("partial", {"added": 1, "updated": 1, "rejected": 0, "watch": 0, "errors": 2}, True),
+                  ("partial", {"added": 1, "updated": 0, "rejected": 0, "watch": 0, "errors": 2}, False))
+        for status, counts, ok in stamps:
+            for extra in ({}, {"provider_open": 40, "provider_detailed": 0},
+                          {"provider_open": 0, "provider_detailed": 0}):
+                with self.subTest(status=status, counts=counts, extra=extra):
+                    runs = [dict(base, status=status, counts={**counts, "swept": 5, **extra})]
+                    with mock.patch.object(generate, "read_json", return_value=runs):
+                        health = {h["phase"]: h for h in generate.build_health(TODAY)}
+                    self.assertIs(health["ai_pass"]["ok"], ok)
 
 
 if __name__ == "__main__":
