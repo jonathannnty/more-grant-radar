@@ -1231,6 +1231,34 @@ class RecheckTriedTests(unittest.TestCase):
         })
         self.assertEqual(record.call_args.kwargs["errors"], 1)
 
+    def test_a_failed_recheck_stamp_is_saved_before_the_run_goes_on(self):
+        # The only re-check fails, then the run crashes in the sweep before anything else is saved:
+        # the stamp must already be in the file.
+        rows = [tracked_row(grant_id="errors", path="Direct", last_verified="2026-11-24", next_check="2026-12-01")]
+
+        def converse(client, budget, task, model=ai_pass.MODEL):
+            if "Discovery sweep" in task:
+                raise RuntimeError("the run crashed")
+            raise FakeAPIError("overloaded")
+
+        with tempfile.TemporaryDirectory() as tmp:
+            grants, leads = Path(tmp) / "grants.json", Path(tmp) / "leads.json"
+            grants.write_text(json.dumps({"rows": rows}), encoding="utf-8")
+            leads.write_text(json.dumps({"leads": []}), encoding="utf-8")
+            with mock.patch.object(ai_pass, "GRANTS", grants), mock.patch.object(ai_pass, "LEADS", leads), \
+                    mock.patch.object(ai_pass, "FLAGS", Path(tmp) / "row_flags.json"), \
+                    mock.patch.object(ai_pass, "converse", side_effect=converse), \
+                    mock.patch.object(ai_pass.runlog, "record"), \
+                    mock.patch.dict(sys.modules, {"anthropic": fake_anthropic()}), \
+                    mock.patch.dict(os.environ, {"ANTHROPIC_API_KEY": "placeholder, never sent"}), \
+                    mock.patch.object(sys, "argv", ["ai_pass.py", "--today", "2026-12-23", "--max-usd", "8"]), \
+                    contextlib.redirect_stdout(io.StringIO()):
+                with self.assertRaisesRegex(RuntimeError, "the run crashed"):
+                    ai_pass.main()
+            stored = json.loads(grants.read_text(encoding="utf-8"))["rows"]
+
+        self.assertEqual([(r["grant_id"], r.get("recheck_tried")) for r in stored], [("errors", "2026-12-23")])
+
 
 if __name__ == "__main__":
     unittest.main()

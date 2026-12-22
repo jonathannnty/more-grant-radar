@@ -936,6 +936,7 @@ def main():
             errors += 1
             log.append(f"recheck {r['grant_id']}: {type(e).__name__}: {str(e)[:120]}")
             r["recheck_tried"] = today.isoformat()   # r is the row in src, so a row that fails every week moves back
+            checkpoint()
 
     # 3. discovery sweep
     dirmap = {s["state"]: s for s in src.get("state_directory", [])}
