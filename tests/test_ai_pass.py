@@ -3,6 +3,7 @@ import copy
 import io
 import json
 import os
+import re
 import sys
 import tempfile
 import types
@@ -410,6 +411,20 @@ class QuoteCheckTests(unittest.TestCase):
         ai_pass.ground_details(row, None, [self.page], [])
         for key in ("service_areas", "service_area_label", "service_area_quote"):
             self.assertNotIn(key, row)
+
+    def test_service_areas_use_the_state_codes_the_finder_knows(self):
+        dashboard = (ROOT / "site" / "dashboard.mjs").read_text(encoding="utf-8")
+        finder_codes = re.search(r'const stateCodes = "([A-Z ]+)"\.split', dashboard).group(1).split()
+        self.assertEqual(len(ai_pass.STATE_CODES), 51)
+        self.assertEqual(sorted(ai_pass.STATE_CODES), sorted(finder_codes))
+        quote = "federally recognized Tribes located in Bucks County"
+        row = dict(self.row, service_areas=["PR", "XX", "PR:san-juan", "SD", "PA:bucks-county", "US"],
+                   service_area_quote=quote)
+        log = []
+        ai_pass.ground_details(row, None, [self.page], log)
+        self.assertEqual(row["service_areas"], ["SD", "PA:bucks-county", "US"])
+        self.assertEqual(log, [f"example: service area {a!r} dropped, not US, ST or ST:place"
+                               for a in ("PR", "XX", "PR:san-juan")])
 
     def test_deadline_time_needs_the_deadline_quote_and_the_same_day(self):
         cur = tracked_row(deadline="2027-03-15",

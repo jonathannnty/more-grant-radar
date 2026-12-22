@@ -117,6 +117,10 @@ ORG_TYPES = ("nonprofit", "for-profit", "government", "tribal", "higher-educatio
 APP_STATUS = ("open", "announced", "watch", "closed")
 MILESTONE_KINDS = ("letter-of-intent", "registration", "pre-application", "conference", "portal-access", "other")
 SERVICE_AREA = re.compile(r"^(US|[A-Z]{2}(:[a-z0-9-]+)?)$")
+# The 50 states and DC: the finder's state list (site/dashboard.mjs stateCodes). A service area in any other
+# state code could never match a visitor's state.
+STATE_CODES = frozenset("AL AK AZ AR CA CO CT DE DC FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH "
+                        "NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY".split())
 CODE_OWNED = ("details_checked_on", "timing_verified", "recheck_tried")   # never taken from the model
 QUOTE_MIN = 20   # letters and digits a quote must have, so a few common words cannot match by chance
 # When a trigger field changes, the details of its group that the same check did not supply are removed.
@@ -460,7 +464,7 @@ def ground_details(row, cur, texts, log, urls=None):
 
     if any(k in row for k in area):
         def area_ok(a):
-            return isinstance(a, str) and SERVICE_AREA.fullmatch(a) is not None
+            return isinstance(a, str) and SERVICE_AREA.fullmatch(a) is not None and (a == "US" or a[:2] in STATE_CODES)
         areas = row.get("service_areas")
         if isinstance(areas, list):
             for a in areas:
