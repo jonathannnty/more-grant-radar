@@ -78,7 +78,8 @@ quote is not found. A missing detail is better than a guessed one: leave out wha
 - application_status: `open` (accepting now) | `announced` (opening date published) | `watch` (next round
   not announced) | `closed`. opens_on (YYYY-MM-DD) when announced. status_quote.
 - deadline_time_label (the cut-off time and zone as written) and deadline_at (ISO time with offset):
-  only when evidence.deadline_quote contains them.
+  only when evidence.deadline_quote contains them. Write every ISO time as `2027-01-04T17:00-06:00`
+  (or `...T17:00Z`); any other form is thrown away.
 - provider_summary: only for grants on a Line-item, Sub or Direct/Sub route. Send it only when the row
   has none, or when your verdict changes its eligibility, deadline or name. One or two sentences, at
   most 300 characters, written to the applicant ("you", "your

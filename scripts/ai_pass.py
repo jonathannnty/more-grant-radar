@@ -325,9 +325,13 @@ def _iso_date(v):
     return True
 
 
+# The only date-time form the finder reads (site/grant-matching.mjs offsetPattern, site/dashboard.mjs actionLabel).
+FINDER_TIME = re.compile(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2})?(Z|[+-]\d{2}:\d{2})", re.ASCII)
+
+
 def _time_on_day(v, day):
-    """True for an ISO date-time with a UTC offset that falls on `day` (YYYY-MM-DD)."""
-    if not (isinstance(v, str) and v[:10] == day):
+    """True for an ISO date-time with a UTC offset, written as FINDER_TIME, that falls on `day` (YYYY-MM-DD)."""
+    if not (isinstance(v, str) and v[:10] == day and FINDER_TIME.fullmatch(v)):
         return False
     try:
         return datetime.fromisoformat(v).tzinfo is not None

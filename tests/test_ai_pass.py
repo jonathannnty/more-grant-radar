@@ -430,6 +430,28 @@ class QuoteCheckTests(unittest.TestCase):
                 ai_pass.ground_details(row, cur, texts, [])
                 self.assertNotIn("deadline_time_label", row)
 
+    def test_times_are_kept_only_in_the_form_the_finder_reads(self):
+        rejected = ("2027-01-04T17:00:00-0600", "2027-01-04T17:00-06", "2027-01-04 17:00:00-06:00",
+                    "2027-01-04T17:00:00.5-06:00")
+        accepted = ("2027-01-04T17:00:00-06:00", "2027-01-04T17:00-06:00", "2027-01-04T23:00:00Z")
+        for value in rejected + accepted:
+            with self.subTest(value=value):
+                self.assertIs(ai_pass._time_on_day(value, "2027-01-04"), value in accepted)
+        page = ("PROPOSALS ARE DUE NO LATER THAN 01/04/27 BY 5PM CST. "
+                "A pre-proposal conference is required on January 4, 2027 at 5PM CST.")
+        cur = tracked_row(deadline="2027-01-04",
+                          evidence={"deadline_quote": "PROPOSALS ARE DUE NO LATER THAN 01/04/27 BY 5PM CST"})
+        for value in rejected + ("2027-01-04T17:00:00-06:00",):
+            with self.subTest(through="ground_details", value=value):
+                step = {"id": "conference", "kind": "conference", "label": "Pre-proposal conference", "required": True,
+                        "date": "2027-01-04", "due_at": value,
+                        "quote": "A pre-proposal conference is required on January 4, 2027 at 5PM CST."}
+                patch = {"grant_id": "example", "deadline_time_label": "5PM CST", "deadline_at": value,
+                         "milestones": [step], "milestones_checked": True}
+                ai_pass.ground_details(patch, cur, [page], [])
+                self.assertEqual(patch.get("deadline_at"), None if value in rejected else value)
+                self.assertEqual(patch["milestones"][0].get("due_at"), None if value in rejected else value)
+
     def test_the_time_in_a_label_is_read_in_the_forms_funders_write(self):
         for label, expected in (("5PM", (17, 0)), ("5 p.m.", (17, 0)), ("5:00 PM", (17, 0)),
                                 ("11:59 p.m.", (23, 59)), ("17:00", (17, 0)), ("noon", (12, 0)),
