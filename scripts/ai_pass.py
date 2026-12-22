@@ -426,7 +426,14 @@ def at_is_label_time(at, label):
     return (stamp.hour, stamp.minute) == t
 
 
-def ground_details(row, cur, texts, log, urls=None):
+# The who-can-apply detail fields the model may send; ground_details checks each one.
+DETAIL_FIELDS = ("applicant_types", "applicant_types_complete", "applicant_types_quote", "service_areas",
+                 "service_area_label", "service_area_quote", "requirements", "requirements_checked", "milestones",
+                 "milestones_checked", "application_status", "status_quote", "opens_on", "deadline_time_label",
+                 "deadline_at")
+
+
+def ground_details(row, cur, texts, log, urls=None, stats=None):
     """Remove from `row` every who-can-apply detail whose quote is not on a page fetched in this
     check, and every detail sent in the wrong shape; the rest of the row is untouched. `row` is
     what the verdict proposes (for an update, the patch); `cur` is the tracked row, if any.
@@ -435,14 +442,27 @@ def ground_details(row, cur, texts, log, urls=None):
     Returns the names of the details left in `row`, all of them verified here. When any page text
     was fetched, the checked marks of the requirement and step lists are always among them if the
     list or its mark was sent: True only when earned in this check, else False. With no page text
-    nothing is left and the set is empty."""
+    nothing is left and the set is empty.
+    `stats`, when given, counts the detail fields sent that were kept (details_kept) and dropped
+    (details_dropped), for the run stamp."""
+    offered = [k for k in DETAIL_FIELDS if row.get(k) is not None]
+    verified = _ground_details(row, cur, texts, log, urls)
+    if stats is not None and offered:
+        kept = sum(1 for k in offered if k in row)
+        stats["details_kept"] += kept
+        stats["details_dropped"] += len(offered) - kept
+    return verified
+
+
+def _ground_details(row, cur, texts, log, urls):
+    """ground_details without the counting."""
     gid = row.get("grant_id") or "new"
     applicant = ("applicant_types", "applicant_types_complete", "applicant_types_quote")
     area = ("service_areas", "service_area_label", "service_area_quote")
     status = ("application_status", "status_quote", "opens_on")
     deadline_time = ("deadline_time_label", "deadline_at")
     lists = (("requirements", "requirements_checked"), ("milestones", "milestones_checked"))
-    sent = applicant + area + tuple(k for pair in lists for k in pair) + status + deadline_time
+    sent = DETAIL_FIELDS   # the groups above, in this order
     not_found = "quote not found on a fetched page"
 
     for k in CODE_OWNED + ("applicant_types_incomplete",):   # written by code only, or retired
@@ -876,7 +896,7 @@ def well_formed(row, log):
     return True
 
 
-def apply_verdicts(src, verdicts, fetched, allowed, texts, today, log, recheck=None):
+def apply_verdicts(src, verdicts, fetched, allowed, texts, today, log, recheck=None, stats=None):
     """Ground and apply the verdicts of one conversation to src. No file or network access.
     Returns {"added": [ids], "updated": [ids], "rejected": int, "watched": int,
     "outcome": (status, note) or None}; outcome is what a lead's status becomes.
@@ -885,7 +905,7 @@ def apply_verdicts(src, verdicts, fetched, allowed, texts, today, log, recheck=N
     stamped recheck_tried = today, so the next week's order puts it behind rows not yet tried. No other
     row is ever stamped.
     A verdict that raises while it is handled (a shape nothing else caught) is logged, counted as rejected
-    and skipped; the next verdict of the conversation is still handled."""
+    and skipped; the next verdict of the conversation is still handled. `stats` is passed to ground_details."""
     added, updated, rejected, watched = [], [], 0, 0
     outcome = None
     cur_by_id = {r["grant_id"]: r for r in src["rows"]}
@@ -902,7 +922,7 @@ def apply_verdicts(src, verdicts, fetched, allowed, texts, today, log, recheck=N
                 cur = cur_by_id.get(row.get("grant_id"))
                 if not grounded(row, cur, texts, log):
                     continue
-                verified = ground_details(row, cur, texts, log, urls=fetched | allowed)
+                verified = ground_details(row, cur, texts, log, urls=fetched | allowed, stats=stats)
             if d == "add" and row:
                 existed = row.get("grant_id") in {r["grant_id"] for r in src["rows"]}
                 gid = apply_row(src, row, today, fetched, allowed, log)
@@ -1133,7 +1153,7 @@ def main():
         print(f"ai_pass: key check inconclusive ({type(e).__name__}); continuing")
     budget = Budget(args.max_usd)
     log, added, updated, rejected, watched, errors = [], [], [], 0, 0, 0
-    stats = Counter()   # cut_off (converse), for the run stamp
+    stats = Counter()   # cut_off (converse), details_kept and details_dropped (ground_details), for the run stamp
     tracked = sorted(r["grant_id"] for r in src["rows"])
 
     def checkpoint():
@@ -1142,7 +1162,8 @@ def main():
 
     def handle(verdicts, fetched, allowed, lead=None, texts=(), recheck=None):
         nonlocal rejected, watched
-        result = apply_verdicts(src, verdicts, fetched, allowed, texts, today, log, recheck=recheck)
+        result = apply_verdicts(src, verdicts, fetched, allowed, texts, today, log, recheck=recheck,
+                               stats=stats)
         added.extend(result["added"])
         updated.extend(result["updated"])
         rejected += result["rejected"]
@@ -1233,7 +1254,9 @@ def main():
         note += " · " + " | ".join(log[:6])
     runlog.record("ai_pass", "ok" if not errors else "partial", note=note[:900],
                   added=len(set(added)), updated=len(set(updated)), rejected=rejected, watch=watched,
-                  errors=errors, swept=len(sweep), **detail_coverage(src["rows"], today))
+                  errors=errors, swept=len(sweep), **detail_coverage(src["rows"], today),
+                  details_kept=stats["details_kept"], details_dropped=stats["details_dropped"],
+                  cut_off=stats["cut_off"])
     print(f"ai_pass: +{len(set(added))} rows, {len(set(updated))} updated, {rejected} rejected, "
           f"{watched} watch, {errors} errors, ${budget.spent:.2f}")
     for line in log:

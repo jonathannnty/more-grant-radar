@@ -541,6 +541,26 @@ class QuoteCheckTests(unittest.TestCase):
         patch, verified, log = ground(quote, deadline_at="2027-01-04T17:00:00-06:00")
         self.assertEqual((patch, verified), ({"grant_id": "example"}, set()))
 
+    def test_ground_details_counts_the_details_it_kept_and_dropped(self):
+        stats = collections.Counter()
+        row = self.detail_row(status_quote="Applications are taken by invitation only.")
+        ai_pass.ground_details(row, None, [self.page], [], stats=stats)
+        # Kept: three applicant, three area, two requirement and two step fields; dropped: the two status fields.
+        self.assertEqual(stats, {"details_kept": 10, "details_dropped": 2})
+        ai_pass.ground_details(self.detail_row(), None, [], [], stats=stats)   # no page text: all twelve go
+        self.assertEqual(stats, {"details_kept": 10, "details_dropped": 14})
+        ai_pass.ground_details(dict(self.row), None, [self.page], [], stats=stats)   # nothing sent, nothing counted
+        self.assertEqual(stats, {"details_kept": 10, "details_dropped": 14})
+        # apply_verdicts passes its stats on.
+        stats = collections.Counter()
+        ai_pass.apply_verdicts({"rows": [tracked_row()]}, [verdict("update", self.detail_row())], set(), {SOURCE},
+                               [self.page], TODAY, [], stats=stats)
+        self.assertEqual(dict(stats), {"details_kept": 12, "details_dropped": 0})
+        # The fields counted are the detail groups' fields the model may send.
+        groups = {k for _, keys, _ in ai_pass.DETAIL_GROUPS for k in keys}
+        self.assertEqual(set(ai_pass.DETAIL_FIELDS),
+                         groups - set(ai_pass.CODE_OWNED) - {"applicant_types_incomplete"})
+
     def test_no_fetched_text_drops_every_detail(self):
         for texts in ([], ["", None], ()):
             with self.subTest(texts=texts):
@@ -1334,7 +1354,9 @@ class RecheckOrderTests(unittest.TestCase):
                   ("partial", {"added": 1, "updated": 0, "rejected": 0, "watch": 0, "errors": 2}, False))
         for status, counts, ok in stamps:
             for extra in ({}, {"provider_open": 40, "provider_detailed": 0},
-                          {"provider_open": 0, "provider_detailed": 0}):
+                          {"provider_open": 0, "provider_detailed": 0},
+                          {"details_kept": 0, "details_dropped": 0, "cut_off": 0},
+                          {"details_kept": 30, "details_dropped": 12, "cut_off": 3}):
                 with self.subTest(status=status, counts=counts, extra=extra):
                     runs = [dict(base, status=status, counts={**counts, "swept": 5, **extra})]
                     with mock.patch.object(generate, "read_json", return_value=runs):
@@ -1931,6 +1953,42 @@ class RecheckTriedTests(unittest.TestCase):
                      "unexpected TypeError: 'NoneType' object is not iterable"):
             with self.subTest(line=line):
                 self.assertIn(line, printed)
+
+    def test_the_run_stamp_counts_details_kept_and_dropped_and_cut_offs(self):
+        rows = [tracked_row(grant_id="due", path="Direct", last_verified="2026-11-24", next_check="2026-12-01")]
+        names = []
+
+        def converse(client, budget, task, model=ai_pass.MODEL, log=None, name=None, stats=None):
+            names.append(name)
+            if "ROW:" not in task:
+                return [], set(), []
+            stats["cut_off"] += 2   # as converse counts them
+            log.append(f"{name}: answer cut off at max_tokens")
+            patch = {"grant_id": "due", **applicant_details(),
+                     "application_status": "open", "status_quote": "Applications are taken by invitation only."}
+            return [verdict("update", patch)], set(), [MARKDOWN_PAGE]
+
+        with tempfile.TemporaryDirectory() as tmp:
+            grants, leads_file = Path(tmp) / "grants.json", Path(tmp) / "leads.json"
+            grants.write_text(json.dumps({"rows": rows}), encoding="utf-8")
+            leads_file.write_text(json.dumps({"leads": [{"key": "lead-1", "title": "A lead", "status": "new",
+                                                          "url": "https://example.org/lead"}]}), encoding="utf-8")
+            with mock.patch.object(ai_pass, "GRANTS", grants), mock.patch.object(ai_pass, "LEADS", leads_file), \
+                    mock.patch.object(ai_pass, "FLAGS", Path(tmp) / "row_flags.json"), \
+                    mock.patch.object(ai_pass, "converse", side_effect=converse), \
+                    mock.patch.object(ai_pass.runlog, "record") as record, \
+                    mock.patch.dict(sys.modules, {"anthropic": fake_anthropic()}), \
+                    mock.patch.dict(os.environ, {"ANTHROPIC_API_KEY": "placeholder, never sent"}), \
+                    mock.patch.object(sys, "argv", ["ai_pass.py", "--today", "2026-12-23", "--max-usd", "8",
+                                                    "--sweep-states", "1"]), \
+                    contextlib.redirect_stdout(io.StringIO()):
+                ai_pass.main()
+
+        self.assertEqual(names[:2], ["lead lead-1", "recheck due"])
+        self.assertTrue(names[2].startswith("sweep "))
+        counts = record.call_args.kwargs
+        self.assertEqual((counts["details_kept"], counts["details_dropped"], counts["cut_off"]), (3, 2, 2))
+        self.assertIn("recheck due: answer cut off at max_tokens", counts["note"])
 
     def test_leads_leave_money_for_the_rechecks(self):
         self.assertEqual((ai_pass.SWEEP_RESERVE, ai_pass.RECHECK_RESERVE), (4.0, 1.5))
