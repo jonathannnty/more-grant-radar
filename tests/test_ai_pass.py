@@ -583,6 +583,24 @@ def status_details():
     return dict(application_status="open", status_quote=STATUS_QUOTE)
 
 
+def list_details():
+    """The requirement and step lists of MARKDOWN_PAGE, each with its checked mark."""
+    return dict(requirements=[{"id": "state-license", "label": "Hold a current state behavioral health license.",
+                               "quote": "Applicants must hold a current state behavioral health license.",
+                               "source_url": SOURCE}],
+                requirements_checked=True,
+                milestones=[{"id": "loi", "kind": "letter-of-intent", "label": "Letter of intent", "required": True,
+                             "date": "2027-02-01", "quote": "A letter of intent is required by February 1, 2027.",
+                             "source_url": SOURCE}],
+                milestones_checked=True)
+
+
+# The funder's page later on: the applicant and status sentences are still there, the requirement and the
+# letter of intent are gone.
+LATER_PAGE = ("Eligible applicants are non-profit organizations, units of local government, and federally "
+              "recognized Tribes. Applications are being accepted now.")
+
+
 def checked_row(**changes):
     """A tracked row whose details were all verified on MARKDOWN_PAGE in the check of 2026-12-10."""
     return tracked_row(
@@ -591,14 +609,7 @@ def checked_row(**changes):
         **applicant_details(),
         service_areas=["PA:bucks-county"], service_area_label="Bucks County, Pennsylvania",
         service_area_quote="federally recognized Tribes located in Bucks County",
-        requirements=[{"id": "state-license", "label": "Hold a current state behavioral health license.",
-                       "quote": "Applicants must hold a current state behavioral health license.",
-                       "source_url": SOURCE}],
-        requirements_checked=True,
-        milestones=[{"id": "loi", "kind": "letter-of-intent", "label": "Letter of intent", "required": True,
-                     "date": "2027-02-01", "quote": "A letter of intent is required by February 1, 2027.",
-                     "source_url": SOURCE}],
-        milestones_checked=True,
+        **list_details(),
         **status_details(), opens_on="2027-01-05", timing_verified=True,
         details_checked_on="2026-12-10", last_verified="2026-12-10", next_check="2026-12-31",
         **changes)
@@ -680,21 +691,29 @@ class StaleDetailTests(unittest.TestCase):
         self.assertEqual(row["details_checked_on"], "2026-12-10")
         self.assertEqual((row["last_verified"], row["next_check"]), ("2026-12-22", "2026-12-29"))
 
-    def test_details_checked_stamped_only_when_applicant_and_status_quotes_verified(self):
-        cases = (("both quotes verified", {**applicant_details(), **status_details()}, "2026-12-22", "2027-01-12"),
+    def test_details_checked_stamped_only_when_quotes_and_both_list_marks_verified(self):
+        full = {**applicant_details(), **status_details(), **list_details()}
+        cases = (("both quotes and both list marks", full, "2026-12-22", "2027-01-12"),
+                 ("both lists marked false", {**full, "requirements_checked": False, "milestones_checked": False},
+                  "2026-12-22", "2027-01-12"),
+                 ("both quotes, no list marks", {**applicant_details(), **status_details()},
+                  "2026-12-10", "2026-12-29"),
+                 ("both quotes, only the requirement mark", {**applicant_details(), **status_details(),
+                                                             "requirements_checked": True},
+                  "2026-12-10", "2026-12-29"),
                  ("only the applicant quote", applicant_details(), "2026-12-10", "2026-12-29"),
                  ("only the status quote", status_details(), "2026-12-10", "2026-12-29"),
-                 ("status quote not on the page", {**applicant_details(), **status_details(),
-                                                   "status_quote": "Applications are taken by invitation only."},
+                 ("status quote not on the page", {**full, "status_quote": "Applications are taken by invitation only."},
                   "2026-12-10", "2026-12-29"))
         for label, sent, checked_on, next_check in cases:
             with self.subTest(label):
-                row = self.update({"grant_id": "example", **sent})
+                row = self.update({"grant_id": "example", **copy.deepcopy(sent)})
                 self.assertEqual((row["details_checked_on"], row["next_check"], row["last_verified"]),
                                  (checked_on, next_check, "2026-12-22"))
 
         # A new row is stamped the same way.
-        for label, sent, stamped in (("both", {**applicant_details(), **status_details()}, True),
+        for label, sent, stamped in (("all four", full, True),
+                                     ("both quotes, no list marks", {**applicant_details(), **status_details()}, False),
                                      ("applicant only", applicant_details(), False)):
             with self.subTest(new_row=label):
                 new = dict(tracked_row(grant_id="new-grant"), **sent)
@@ -781,9 +800,38 @@ class StaleDetailTests(unittest.TestCase):
                         self.assertKept(row, keys)
                 self.assertNotIn("details_checked_on", row)
 
+    def test_check_date_is_not_refreshed_by_checks_that_do_not_re_read_the_lists(self):
+        # A full check on 2026-11-01, then three checks that send only the applicant and status details,
+        # against a page that no longer carries the requirement or the letter of intent.
+        src = {"rows": [tracked_row(deadline="2027-03-15", evidence={"deadline_quote": DEADLINE_QUOTE})]}
+        full = {"grant_id": "example", **applicant_details(), **status_details(), **list_details()}
+        log = []
+        ai_pass.apply_verdicts(src, [verdict("update", full)], set(), {SOURCE}, [MARKDOWN_PAGE], date(2026, 11, 1),
+                               log)
+        row = src["rows"][0]
+        self.assertEqual((row["details_checked_on"], row["requirements_checked"], row["milestones_checked"]),
+                         ("2026-11-01", True, True), log)
+        for day in (date(2026, 11, 22), date(2026, 12, 13), date(2027, 1, 3)):
+            with self.subTest(day=day):
+                result = ai_pass.apply_verdicts(
+                    src, [verdict("update", {"grant_id": "example", **applicant_details(), **status_details()})],
+                    set(), {SOURCE}, [LATER_PAGE], day, log)
+                self.assertEqual(result["updated"], ["example"], log)
+                self.assertEqual(src["rows"][0]["last_verified"], day.isoformat())
+                self.assertEqual(src["rows"][0]["details_checked_on"], "2026-11-01")
+                self.assertEqual(src["rows"][0]["next_check"], (day + ai_pass.timedelta(days=7)).isoformat())
+        self.assertEqual(log, [])
+        # A check that sends all four gets the new date.
+        control = copy.deepcopy(src)
+        result = ai_pass.apply_verdicts(control, [verdict("update", full)], set(), {SOURCE}, [MARKDOWN_PAGE],
+                                        date(2027, 1, 3), log)
+        self.assertEqual(result["updated"], ["example"], log)
+        self.assertEqual((control["rows"][0]["details_checked_on"], control["rows"][0]["next_check"]),
+                         ("2027-01-03", "2027-01-24"))
+
     def test_checked_row_is_due_again_after_21_days_not_7(self):
         self.assertEqual((ai_pass.RECHECK_DAYS, ai_pass.DETAIL_RECHECK_DAYS), (7, 21))
-        row = self.update({"grant_id": "example", **applicant_details(), **status_details()})
+        row = self.update({"grant_id": "example", **applicant_details(), **status_details(), **list_details()})
         self.assertEqual(row["details_checked_on"], "2026-12-22")
         self.assertEqual(date.fromisoformat(row["next_check"]) - TODAY, ai_pass.timedelta(days=21))
         # The next check, if it verifies less, brings the row back after a week.

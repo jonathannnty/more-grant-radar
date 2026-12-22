@@ -131,7 +131,11 @@ APPLICANT_DETAILS = ("applicant_types", "applicant_types_complete", "applicant_t
 DETAIL_GROUPS = ((DATE_TRIGGERS, DATE_DETAILS, "status_quote"),
                  (APPLICANT_TRIGGERS, APPLICANT_DETAILS, "applicant_types_quote"))
 RECHECK_DAYS = 7          # days to the next re-check
-DETAIL_RECHECK_DAYS = 21  # ... after a check that verified both the applicant and the status quote
+DETAIL_RECHECK_DAYS = 21  # ... after a check that verified everything in DETAILS_CHECKED_NEEDS
+# What one check must supply for details_checked_on to be stamped. Not service_area_quote: the finder's
+# match does not read service areas.
+DETAILS_CHECKED_NEEDS = frozenset({"applicant_types_quote", "status_quote", "requirements_checked",
+                                   "milestones_checked"})
 PROVIDER_PATHS = ("Line-item", "Sub", "Direct/Sub")   # routes a provider like MORE can take
 DUE_SOON_DAYS = 45        # a deadline this close puts any row in the second re-check tier
 DETAIL_FRESH_DAYS = 30    # details checked this recently count as covered in the run stamp
@@ -680,7 +684,9 @@ def apply_row(src, row, today, fetched, allowed_urls, log, supplied=None):
     row.setdefault("aliases", [])
     row.setdefault("kit_url", None)
     row["last_verified"] = today.isoformat()
-    details_checked = {"applicant_types_quote", "status_quote"} <= supplied
+    # The check date says the finder's evidence was all read in this check: the applicant and status quotes,
+    # and the requirement and step lists (a mark is supplied whether it was stored True or False).
+    details_checked = DETAILS_CHECKED_NEEDS <= supplied
     if details_checked:
         row["details_checked_on"] = today.isoformat()
     row["next_check"] = (today + timedelta(days=DETAIL_RECHECK_DAYS if details_checked else RECHECK_DAYS)).isoformat()
