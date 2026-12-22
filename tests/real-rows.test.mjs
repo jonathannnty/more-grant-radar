@@ -10,8 +10,8 @@ const providerRows = rows.filter(isProviderGrant);
 
 // Working notes the team writes into a grant's name. A grant whose own published name holds one of these words
 // is named in publishedWithRefusedWord, with the reason; today there is none.
-const refused = [/unverified/i, /TBD/i, /next cycle/i, /next round/i, /\bwatch\b/i, /\(next\b/, /not yet scheduled/i,
-  /\(planned\)/, /\bnext (?:[\w-]+ ){1,3}(?:cycle|round)\b/];
+const refused = [/unverified/i, /TBD/i, /next cycle/i, /next round/i, /\bwatch\b/i, /\(next\b/,
+  /not yet (?:announced|scheduled)/i, /\(planned\)/, /\bnext (?:[\w-]+ ){1,3}(?:cycle|round)\b/];
 const publishedWithRefusedWord = [];
 
 function balanced(title) {
