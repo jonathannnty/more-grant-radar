@@ -122,7 +122,7 @@ Two rails stay intact:
 `generate.py` builds three pages into `docs/`, which GitHub Pages serves:
 
 - `docs/index.html` is the internal Radar, for More Therapy's staff. It carries owner, status and next action.
-- `docs/team/` is the team page, also for staff: the grants More Therapy can apply for itself. It carries no owner data.
+- `docs/team/` is the team page, also for staff: every active grant, rated for More Therapy applying itself. It carries no owner data.
 - `docs/providers/` is the grant finder, for healthcare organizations and open to the public. It lists only the
   Line-item, Sub and Direct/Sub grants, and only the fields `scripts/public_grants.py` allows it.
 
