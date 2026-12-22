@@ -532,6 +532,8 @@ def ground_details(row, cur, texts, log, urls=None):
             return f"date {str(day)[:20]!r} is not YYYY-MM-DD"
         if not date_on_page(day, blob):
             return f"date {day} not found on a fetched page"
+        if not date_on_page(day, _flat(item["quote"])):   # a step's date must be its own, not the deadline's
+            return f"date {day} is not in its quote"
         return None
 
     if "requirements" in row or "requirements_checked" in row:

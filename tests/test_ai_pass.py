@@ -342,6 +342,25 @@ class QuoteCheckTests(unittest.TestCase):
         ai_pass.ground_details(row, None, [self.page], [])
         self.assertEqual(row["milestones"][0]["due_at"], "2027-02-01T17:00:00-05:00")
 
+    def test_a_step_date_must_be_in_its_own_quote(self):
+        page = ("All applicants must attend a mandatory pre-proposal conference. Applications are due March 15, 2027. "
+                "A letter of intent is required by February 1, 2027.")
+        undated = {"id": "conference", "kind": "conference", "label": "Pre-proposal conference", "required": True,
+                   "date": "2027-03-15", "quote": "All applicants must attend a mandatory pre-proposal conference."}
+        dated = {"id": "loi", "kind": "letter-of-intent", "label": "Letter of intent", "required": True,
+                 "date": "2027-02-01", "quote": "A letter of intent is required by February 1, 2027."}
+        row = dict(self.row, milestones=[undated, dated], milestones_checked=True)
+        log = []
+        ai_pass.ground_details(row, None, [page], log)
+        self.assertEqual([m["id"] for m in row["milestones"]], ["loi"])
+        self.assertIs(row["milestones_checked"], False)
+        self.assertEqual(log, ["example: milestone 'Pre-proposal conference' dropped, date 2027-03-15 is not in "
+                               "its quote"])
+        # The dated step alone is kept and earns the mark.
+        row = dict(self.row, milestones=[dated], milestones_checked=True)
+        ai_pass.ground_details(row, None, [page], [])
+        self.assertEqual(([m["id"] for m in row["milestones"]], row["milestones_checked"]), (["loi"], True))
+
     def test_status_needs_quote_and_sets_timing_verified(self):
         row = dict(self.row, application_status="open", status_quote="Applications are being accepted now.",
                    opens_on="2027-01-05")
