@@ -5,6 +5,7 @@ import unittest
 from datetime import date
 from pathlib import Path
 from types import SimpleNamespace
+from unittest import mock
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -265,13 +266,13 @@ class QuoteCheckTests(unittest.TestCase):
         self.assertEqual(log, ["example: requirement 'Be accredited by the Joint Commission.' dropped, "
                                "quote not found on a fetched page"])
 
-    def test_requirements_checked_is_dropped_when_any_requirement_was_dropped(self):
+    def test_requirements_checked_is_false_when_any_requirement_was_dropped(self):
         found = {"label": "Hold a license.", "quote": "Applicants must hold a current state behavioral health license."}
         lost = {"label": "Be accredited.", "quote": "Applicants must be accredited by the Joint Commission."}
         row = dict(self.row, requirements=[found, lost], requirements_checked=True)
         verified = ai_pass.ground_details(row, None, [self.page], [])
-        self.assertNotIn("requirements_checked", row)
-        self.assertNotIn("requirements_checked", verified)
+        self.assertIs(row["requirements_checked"], False)
+        self.assertIn("requirements_checked", verified)
 
         row = dict(self.row, requirements=[found], requirements_checked=True)
         verified = ai_pass.ground_details(row, None, [self.page], [])
@@ -283,10 +284,12 @@ class QuoteCheckTests(unittest.TestCase):
         ai_pass.ground_details(row, None, [self.page], [])
         self.assertEqual((row["requirements"], row["requirements_checked"]), ([], True))
 
-        # A checked mark without the list it vouches for is not kept.
+        # A checked mark without the list it vouches for is stored as False.
         row = dict(self.row, requirements_checked=True)
-        ai_pass.ground_details(row, None, [self.page], [])
-        self.assertNotIn("requirements_checked", row)
+        verified = ai_pass.ground_details(row, None, [self.page], [])
+        self.assertIs(row["requirements_checked"], False)
+        self.assertNotIn("requirements", row)
+        self.assertEqual(verified, {"requirements_checked"})
 
     def test_completeness_mark_is_true_only_when_model_sent_true(self):
         # A verified applicant list always carries the mark; it is True only on the model's own true.
@@ -316,8 +319,8 @@ class QuoteCheckTests(unittest.TestCase):
         verified = ai_pass.ground_details(row, None, [self.page], log)
         self.assertEqual([m["date"] for m in row["milestones"]], ["2027-02-01"])
         self.assertEqual(row["milestones"][0]["source_url"], SOURCE)
-        self.assertNotIn("milestones_checked", row)
-        self.assertEqual(verified, {"milestones"})
+        self.assertIs(row["milestones_checked"], False)
+        self.assertEqual(verified, {"milestones", "milestones_checked"})
         self.assertEqual(log, ["example: milestone 'Letter of intent' dropped, date 2027-02-03 not found on a "
                                "fetched page",
                                "example: milestone 'Letter of intent' dropped, date 'Feb 1' is not YYYY-MM-DD"])
@@ -428,8 +431,9 @@ class QuoteCheckTests(unittest.TestCase):
                 row = self.detail_row()
                 log = []
                 verified = ai_pass.ground_details(row, None, texts, log)
-                self.assertEqual(row, self.row)
-                self.assertEqual(verified, set())
+                # The two checked marks were sent and not earned, so they are stored as False.
+                self.assertEqual(row, dict(self.row, requirements_checked=False, milestones_checked=False))
+                self.assertEqual(verified, {"requirements_checked", "milestones_checked"})
                 self.assertEqual(len(log), 1)
                 self.assertIn("no page text was fetched", log[0])
         # The same row with the page keeps every detail.
@@ -453,10 +457,10 @@ class QuoteCheckTests(unittest.TestCase):
         log = []
         ai_pass.ground_details(row, None, [self.page], log)
         self.assertNotIn("requirements", row)
-        self.assertNotIn("requirements_checked", row)
+        self.assertIs(row["requirements_checked"], False)
         self.assertNotIn("service_areas", row)
         self.assertEqual([m["label"] for m in row["milestones"]], ["Letter of intent"])
-        self.assertNotIn("milestones_checked", row)
+        self.assertIs(row["milestones_checked"], False)
         self.assertEqual(row["applicant_types"], ["nonprofit", "government", "tribal"])
         self.assertTrue(row["timing_verified"])
         self.assertEqual(len(log), 3)   # requirements, one milestone item, service_areas
@@ -493,6 +497,59 @@ class QuoteCheckTests(unittest.TestCase):
                 row = src["rows"][0]
                 self.assertEqual(row["applicant_types"], ["nonprofit"])
                 self.assertIs(row["applicant_types_complete"], False)
+
+    def test_update_cannot_keep_an_old_true_requirement_or_step_mark(self):
+        lost = {"requirements": {"label": "Be accredited.",
+                                 "quote": "Applicants must be accredited by the Joint Commission."},
+                "milestones": {"label": "Site visit", "date": "2027-02-01",
+                               "quote": "A site visit is required by February 1, 2027."}}
+        for key, checked in (("requirements", "requirements_checked"), ("milestones", "milestones_checked")):
+            good = self.detail_row()[key]
+            cases = {"an item's quote is not on the page": {key: good + [lost[key]], checked: True},
+                     "the model did not send true": {key: good},
+                     "the mark sent without its list": {checked: True}}
+            for label, sent in cases.items():
+                with self.subTest(mark=checked, case=label):
+                    src = {"rows": [self.detail_row()]}
+                    self.assertIs(src["rows"][0][checked], True)
+                    patch = {"grant_id": "example", **copy.deepcopy(sent)}
+                    result = ai_pass.apply_verdicts(src, [verdict("update", patch)], set(), {SOURCE}, [self.page],
+                                                    TODAY, [])
+                    self.assertEqual(result["updated"], ["example"])
+                    self.assertIs(src["rows"][0][checked], False)
+
+    def test_item_source_url_is_kept_only_when_it_is_a_checked_address(self):
+        other, unfetched, farm = ("https://example.org/other-page", "https://example.org/unfetched",
+                                  "https://www.grantfinder.com/example")
+
+        def requirement(n, url):
+            return {"id": f"r{n}", "label": f"Requirement {n}", "source_url": url,
+                    "quote": "Applicants must hold a current state behavioral health license."}
+
+        row = dict(self.row, requirements=[requirement(1, other), requirement(2, unfetched), requirement(3, farm)])
+        ai_pass.ground_details(row, None, [self.page], [], urls={SOURCE, other + "/", farm})
+        self.assertEqual([r["source_url"] for r in row["requirements"]], [other, SOURCE, SOURCE])
+
+        # Without urls, any address the model sends is kept, as before.
+        row = dict(self.row, requirements=[requirement(1, unfetched)])
+        ai_pass.ground_details(row, None, [self.page], [])
+        self.assertEqual(row["requirements"][0]["source_url"], unfetched)
+
+        # apply_verdicts passes the addresses fetched in this check and the allowed ones.
+        src = {"rows": [tracked_row()]}
+        patch = {"grant_id": "example", "requirements": [requirement(1, other), requirement(2, unfetched)]}
+        result = ai_pass.apply_verdicts(src, [verdict("update", patch)], {other}, {SOURCE}, [self.page], TODAY, [])
+        self.assertEqual(result["updated"], ["example"])
+        self.assertEqual([r["source_url"] for r in src["rows"][0]["requirements"]], [other, SOURCE])
+
+    def test_each_page_is_keyed_once_per_check(self):
+        pages = [self.page, CURLY_PAGE]
+        row = self.detail_row()
+        with mock.patch.object(ai_pass, "quote_key", wraps=ai_pass.quote_key) as key:
+            ai_pass.ground_details(row, None, pages, [])
+        keyed = [c.args[0] for c in key.call_args_list if c.args and c.args[0] in pages]
+        self.assertEqual(sorted(keyed), sorted(pages))
+        self.assertEqual(row, dict(self.detail_row(), timing_verified=True))
 
 
 if __name__ == "__main__":

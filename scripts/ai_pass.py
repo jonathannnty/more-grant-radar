@@ -275,12 +275,17 @@ def quote_on_page(quote, pages):
     """True if the quote is on one of the pages (fetched page texts, each kept apart). A quote may
     skip words with ... or the ellipsis character; every piece must then be on the same page.
     False when the quote has fewer than QUOTE_MIN letters and digits."""
+    return _quote_on_keyed(quote, map(quote_key, pages))
+
+
+def _quote_on_keyed(quote, keyed_pages):
+    """quote_on_page for pages already put through quote_key, so a check keys each page once."""
     if not isinstance(quote, str):
         return False
     parts = [p for p in (quote_key(s) for s in re.split(r"\.{3,}|\u2026", quote)) if p]
     if sum(len(p) for p in parts) < QUOTE_MIN:
         return False
-    return any(all(p in page for p in parts) for page in map(quote_key, pages))
+    return any(all(p in page for p in parts) for page in keyed_pages)
 
 
 def _iso_date(v):
@@ -304,18 +309,22 @@ def _time_on_day(v, day):
         return False
 
 
-def ground_details(row, cur, texts, log):
+def ground_details(row, cur, texts, log, urls=None):
     """Remove from `row` every who-can-apply detail whose quote is not on a page fetched in this
     check, and every detail sent in the wrong shape; the rest of the row is untouched. `row` is
     what the verdict proposes (for an update, the patch); `cur` is the tracked row, if any.
-    Returns the names of the details left in `row`, all of them verified here."""
+    `urls`, when given, are the addresses an item's source_url may name (fetched in this check,
+    or allowed); any other is replaced by the row's source_url.
+    Returns the names of the details left in `row`, all of them verified here. The checked marks of
+    the requirement and step lists are always among them when the list or its mark was sent:
+    True only when earned in this check, else False."""
     gid = row.get("grant_id") or "new"
     applicant = ("applicant_types", "applicant_types_complete", "applicant_types_quote")
     area = ("service_areas", "service_area_label", "service_area_quote")
     status = ("application_status", "status_quote", "opens_on")
     deadline_time = ("deadline_time_label", "deadline_at")
-    sent = applicant + area + ("requirements", "requirements_checked", "milestones", "milestones_checked") \
-        + status + deadline_time
+    lists = (("requirements", "requirements_checked"), ("milestones", "milestones_checked"))
+    sent = applicant + area + tuple(k for pair in lists for k in pair) + status + deadline_time
     not_found = "quote not found on a fetched page"
 
     for k in CODE_OWNED + ("applicant_types_incomplete",):   # written by code only, or retired
@@ -333,13 +342,31 @@ def ground_details(row, cur, texts, log):
 
     pages = [t for t in texts if isinstance(t, str) and t]
     if not pages:
-        gone = [k for k in sent if k in row]
+        # Nothing can be earned: a list or mark that was sent leaves its mark stored as False.
+        marks = {checked for key, checked in lists if key in row or checked in row}
+        gone = [k for k in sent if k in row and k not in marks]
         for k in gone:
             row.pop(k)
+        for checked in marks:
+            row[checked] = False
         if gone:
             log.append(f"{gid}: {len(gone)} details dropped, no page text was fetched")
-        return set()
+        return marks
     blob = _flat(" ".join(pages))
+    keyed = [quote_key(p) for p in pages]   # each page put in comparable form once per check
+
+    def found(quote):
+        return _quote_on_keyed(quote, keyed)
+
+    def item_url(u):
+        fallback = row.get("source_url") or (cur or {}).get("source_url")
+        if not (isinstance(u, str) and u):
+            return fallback
+        if urls is None:
+            return u
+        listed = any(isinstance(x, str) and u.rstrip("/") == x.rstrip("/") for x in urls)
+        return u if listed and not any(p in domain(u) for p in POISONED) else fallback
+
     verified = set()
 
     if any(k in row for k in applicant):
@@ -353,7 +380,7 @@ def ground_details(row, cur, texts, log):
             drop(applicant, "applicant_types is not a list")
         elif not types:
             drop(applicant, "no applicant type is one of the five")
-        elif not quote_on_page(row.get("applicant_types_quote"), pages):
+        elif not found(row.get("applicant_types_quote")):
             drop(applicant, not_found)
         else:
             row["applicant_types"] = types
@@ -376,7 +403,7 @@ def ground_details(row, cur, texts, log):
             drop(area, "service_areas is not a list")
         elif not areas:
             drop(area, "no service area in the US, ST or ST:place form")
-        elif not quote_on_page(row.get("service_area_quote"), pages):
+        elif not found(row.get("service_area_quote")):
             drop(area, not_found)
         else:
             row["service_areas"] = areas
@@ -385,14 +412,19 @@ def ground_details(row, cur, texts, log):
             verified.update(k for k in area if k in row)
 
     def ground_items(key, checked, what, problem):
-        """Keep the items of row[key] that have a label and no problem; checked stays only on
-        the model's own true with nothing dropped (pages exist, or we would have returned)."""
+        """Keep the items of row[key] that have a label and no problem. The checked mark is stored
+        True only on the model's own true with nothing dropped (pages exist, or we would have
+        returned), and False otherwise, so an update cannot keep an old True beside a new list."""
+        earned = row.get(checked) is True
+        row[checked] = False
+        verified.add(checked)
         if key not in row:
-            drop((checked,), f"sent without {key}")
+            if earned:
+                log.append(f"{gid}: {checked} stored as false, sent without {key}")
             return
         items = row[key]
         if not isinstance(items, list):
-            drop((key, checked), f"{key} is not a list")
+            drop((key,), f"{key} is not a list")
             return
         kept = []
         for i, item in enumerate(items, 1):
@@ -407,22 +439,21 @@ def ground_details(row, cur, texts, log):
             item = dict(item)
             if not (isinstance(item.get("id"), str) and item["id"].strip()):
                 item["id"] = re.sub(r"[^a-z0-9]+", "-", label.lower()).strip("-")[:60].strip("-") or f"{what}-{i}"
-            if not (isinstance(item.get("source_url"), str) and item["source_url"]):
-                item["source_url"] = row.get("source_url") or (cur or {}).get("source_url")
+            url = item_url(item.get("source_url"))
+            if isinstance(item.get("source_url"), str) and item["source_url"] and url != item["source_url"]:
+                log.append(f"{gid}: source_url of {what} {label[:60]!r} replaced, not a page checked in this run")
+            item["source_url"] = url
             kept.append(item)
         row[key] = kept
+        row[checked] = earned and len(kept) == len(items)
         verified.add(key)
-        if row.get(checked) is True and len(kept) == len(items):
-            verified.add(checked)
-        else:
-            row.pop(checked, None)
 
     def requirement_problem(item):
-        return None if quote_on_page(item.get("quote"), pages) else not_found
+        return None if found(item.get("quote")) else not_found
 
     def milestone_problem(item):
         day = item.get("date")
-        if not quote_on_page(item.get("quote"), pages):
+        if not found(item.get("quote")):
             return not_found
         if not _iso_date(day):
             return f"date {str(day)[:20]!r} is not YYYY-MM-DD"
@@ -447,7 +478,7 @@ def ground_details(row, cur, texts, log):
     if any(k in row for k in status):
         if row.get("application_status") not in APP_STATUS:
             drop(status, "application_status is not one of " + ", ".join(APP_STATUS))
-        elif not quote_on_page(row.get("status_quote"), pages):
+        elif not found(row.get("status_quote")):
             drop(status, not_found)
         else:
             row["timing_verified"] = True
@@ -467,7 +498,7 @@ def ground_details(row, cur, texts, log):
         label = row.get("deadline_time_label")
         if not deadline:
             drop(deadline_time, "the row has no deadline")
-        elif not quote_on_page(evidence.get("deadline_quote"), pages):
+        elif not found(evidence.get("deadline_quote")):
             drop(deadline_time, "deadline quote not found on a fetched page")
         else:
             if "deadline_time_label" in row and not (isinstance(label, str) and label.strip()):
@@ -593,7 +624,7 @@ def apply_verdicts(src, verdicts, fetched, allowed, texts, today, log):
             cur = cur_by_id.get(row.get("grant_id"))
             if not grounded(row, cur, texts, log):
                 continue
-            ground_details(row, cur, texts, log)
+            ground_details(row, cur, texts, log, urls=fetched | allowed)
         if d == "add" and row:
             existed = row.get("grant_id") in {r["grant_id"] for r in src["rows"]}
             gid = apply_row(src, row, today, fetched, allowed, log)
