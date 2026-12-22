@@ -101,6 +101,7 @@ PROMPT = (ROOT / "agent" / "ai_pass_prompt.md").read_text(encoding="utf-8")
 MODEL = os.environ.get("AI_PASS_MODEL", "claude-sonnet-5-5")
 SWEEP_MODEL = os.environ.get("AI_PASS_SWEEP_MODEL", "claude-opus-5-5")
 SWEEP_RESERVE = float(os.environ.get("AI_PASS_SWEEP_RESERVE_USD", "4"))
+RECHECK_RESERVE = 1.5   # dollars above the sweep reserve that leads leave for the re-checks
 PRICES = {"claude-sonnet-5-5": (2.0, 10.0), "claude-opus-5-5": (4.0, 20.0)}
 PRICE_SEARCH = 10.0 / 1000
 MAX_TURNS = 24
@@ -1156,7 +1157,7 @@ def main():
 
     # 1. leads
     for l in todo_leads:
-        if budget.left <= SWEEP_RESERVE:  # keep money for the state sweep
+        if budget.left <= SWEEP_RESERVE + RECHECK_RESERVE:  # keep money for the re-checks and the state sweep
             break
         hint = ("\nNOTE: grants.gov detail pages need JavaScript and usually fail to fetch. The LEAD below already "
                 "holds the official grants.gov API record (deadline, ceiling, applicant types, synopsis); you may "

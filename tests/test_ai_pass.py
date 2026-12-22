@@ -1932,6 +1932,39 @@ class RecheckTriedTests(unittest.TestCase):
             with self.subTest(line=line):
                 self.assertIn(line, printed)
 
+    def test_leads_leave_money_for_the_rechecks(self):
+        self.assertEqual((ai_pass.SWEEP_RESERVE, ai_pass.RECHECK_RESERVE), (4.0, 1.5))
+        rows = [tracked_row(grant_id=f"due-{n}", path="Direct", last_verified="2026-11-24", next_check="2026-12-01")
+                for n in range(3)]
+        leads = [{"key": f"lead-{n}", "title": "A lead", "status": "new", "url": f"https://example.org/{n}"}
+                 for n in range(6)]
+        calls = []
+
+        def converse(client, budget, task, model=ai_pass.MODEL, **kwargs):
+            # Every conversation costs $1, counted by the budget class: 0.5M input tokens at Sonnet's $2/M.
+            budget.add(SimpleNamespace(input_tokens=500_000, output_tokens=0), "claude-sonnet-5-5")
+            calls.append(("lead" if "LEAD:" in task else "sweep" if "Discovery sweep" in task else "recheck",
+                          round(budget.left, 2)))
+            return [], set(), []
+
+        with tempfile.TemporaryDirectory() as tmp:
+            grants, leads_file = Path(tmp) / "grants.json", Path(tmp) / "leads.json"
+            grants.write_text(json.dumps({"rows": rows}), encoding="utf-8")
+            leads_file.write_text(json.dumps({"leads": leads}), encoding="utf-8")
+            with mock.patch.object(ai_pass, "GRANTS", grants), mock.patch.object(ai_pass, "LEADS", leads_file), \
+                    mock.patch.object(ai_pass, "FLAGS", Path(tmp) / "row_flags.json"), \
+                    mock.patch.object(ai_pass, "converse", side_effect=converse), \
+                    mock.patch.object(ai_pass.runlog, "record"), \
+                    mock.patch.dict(sys.modules, {"anthropic": fake_anthropic()}), \
+                    mock.patch.dict(os.environ, {"ANTHROPIC_API_KEY": "placeholder, never sent"}), \
+                    mock.patch.object(sys, "argv", ["ai_pass.py", "--today", "2026-12-23", "--max-usd", "8"]), \
+                    contextlib.redirect_stdout(io.StringIO()):
+                ai_pass.main()
+
+        # Leads stop once $5.50 or less is left; re-checks go on to $4; the sweep spends the rest.
+        self.assertEqual(calls, [("lead", 7.0), ("lead", 6.0), ("lead", 5.0), ("recheck", 4.0),
+                                 ("sweep", 3.0), ("sweep", 2.0), ("sweep", 1.0), ("sweep", 0.0)])
+
     def test_a_failed_recheck_stamp_is_saved_before_the_run_goes_on(self):
         # The only re-check fails, then the run is stopped in the sweep before anything else is saved:
         # the stamp must already be in the file. (The stop is a BaseException, which the backstop in main()
