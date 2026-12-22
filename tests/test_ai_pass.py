@@ -430,6 +430,60 @@ class QuoteCheckTests(unittest.TestCase):
                 ai_pass.ground_details(row, cur, texts, [])
                 self.assertNotIn("deadline_time_label", row)
 
+    def test_the_time_in_a_label_is_read_in_the_forms_funders_write(self):
+        for label, expected in (("5PM", (17, 0)), ("5 p.m.", (17, 0)), ("5:00 PM", (17, 0)),
+                                ("11:59 p.m.", (23, 59)), ("17:00", (17, 0)), ("noon", (12, 0)),
+                                ("5PM CST", (17, 0)), ("by 4:30 p.m. Eastern", (16, 30)), ("12 a.m.", (0, 0)),
+                                ("12:30 PM", (12, 30)), ("9 AM PT", (9, 0)), ("Noon Central Time", (12, 0)),
+                                ("close of business", None), ("midnight", None), ("between 8 a.m. and 5 p.m.", None),
+                                ("25:00", None), ("13 PM", None), ("", None), (None, None), (5, None)):
+            with self.subTest(label=label):
+                self.assertEqual(ai_pass.label_time(label), expected)
+
+    def test_a_deadline_time_must_be_in_the_deadline_quote(self):
+        page = ("PROPOSALS ARE DUE NO LATER THAN 01/04/27 BY 5PM CST. Proposals must be received by January 4, "
+                "2027 to be considered. Proposals are due January 4, 2027 by close of business Central Time.")
+
+        def ground(quote, **sent):
+            cur = tracked_row(deadline="2027-01-04", evidence={"deadline_quote": quote})
+            patch = {"grant_id": "example", **sent}
+            log = []
+            verified = ai_pass.ground_details(patch, cur, [page], log)
+            return patch, verified, log
+
+        # An invented time, not in a quote that has none: neither field is stored, and the log says why.
+        patch, verified, log = ground("Proposals must be received by January 4, 2027 to be considered",
+                                      deadline_time_label="11:59 PM Mountain Time",
+                                      deadline_at="2027-01-04T23:59:00-07:00")
+        self.assertEqual((patch, verified), ({"grant_id": "example"}, set()))
+        self.assertEqual(log, ["example: deadline_time_label dropped, it is not in the deadline quote",
+                               "example: deadline_at dropped, no deadline_time_label kept beside it"])
+
+        # The control: the label is in the quote and deadline_at is that time on the deadline day.
+        quote = "PROPOSALS ARE DUE NO LATER THAN 01/04/27 BY 5PM CST"
+        patch, verified, log = ground(quote, deadline_time_label="5PM CST", deadline_at="2027-01-04T17:00:00-06:00")
+        self.assertEqual(patch, {"grant_id": "example", "deadline_time_label": "5PM CST",
+                                 "deadline_at": "2027-01-04T17:00:00-06:00"})
+        self.assertEqual((verified, log), ({"deadline_time_label", "deadline_at"}, []))
+
+        # A deadline_at at another time than the label's is dropped; the label stays.
+        patch, verified, log = ground(quote, deadline_time_label="5PM CST", deadline_at="2027-01-04T23:59:00-06:00")
+        self.assertEqual((patch, verified), ({"grant_id": "example", "deadline_time_label": "5PM CST"},
+                                             {"deadline_time_label"}))
+        self.assertEqual(log, ["example: deadline_at dropped, its time is not the 5PM CST of the label"])
+
+        # A label whose time cannot be read keeps its place; deadline_at goes.
+        patch, verified, log = ground("Proposals are due January 4, 2027 by close of business Central Time",
+                                      deadline_time_label="close of business Central Time",
+                                      deadline_at="2027-01-04T17:00:00-06:00")
+        self.assertEqual(patch, {"grant_id": "example", "deadline_time_label": "close of business Central Time"})
+        self.assertEqual(log, ["example: deadline_at dropped, the time in 'close of business Central Time' "
+                               "cannot be read"])
+
+        # deadline_at sent alone has no label beside it.
+        patch, verified, log = ground(quote, deadline_at="2027-01-04T17:00:00-06:00")
+        self.assertEqual((patch, verified), ({"grant_id": "example"}, set()))
+
     def test_no_fetched_text_drops_every_detail(self):
         for texts in ([], ["", None], ()):
             with self.subTest(texts=texts):
@@ -728,7 +782,7 @@ class StaleDetailTests(unittest.TestCase):
     def test_bare_update_refreshes_last_verified_but_not_details_checked(self):
         for label, patch, texts in (
                 ("a deadline wording", {"grant_id": "example",
-                                        "evidence": {"deadline_quote": "Applications are due March 15, 2027"}},
+                                        "evidence": {"deadline_quote": "due March 15, 2027 at 5:00 PM ET"}},
                  [MARKDOWN_PAGE]),
                 ("a re-read with nothing new", {"grant_id": "example"}, [])):
             with self.subTest(label):
@@ -738,6 +792,33 @@ class StaleDetailTests(unittest.TestCase):
                 self.assertEqual(row["next_check"], "2026-12-29")
                 self.assertKept(row, [k for k in ai_pass.DATE_DETAILS + ai_pass.APPLICANT_DETAILS
                                       if k in checked_row()])
+
+    def test_a_reworded_deadline_quote_keeps_the_time_only_while_it_holds_the_label(self):
+        cur = checked_row()
+        self.assertEqual(cur["deadline_time_label"], "5:00 PM ET")
+        kept = {"grant_id": "example", "evidence": {"deadline_quote": "due March 15, 2027 at 5:00 PM ET"}}
+        row = self.update(kept)
+        self.assertEqual((row["deadline_time_label"], row["deadline_at"]), ("5:00 PM ET", "2027-03-15T17:00:00-04:00"))
+        self.assertEqual(row["details_checked_on"], "2026-12-10")
+
+        src = {"rows": [checked_row()]}
+        log = []
+        reworded = {"grant_id": "example", "evidence": {"deadline_quote": "Applications are due March 15, 2027"}}
+        result = ai_pass.apply_verdicts(src, [verdict("update", reworded)], set(), {SOURCE}, [MARKDOWN_PAGE], TODAY,
+                                        log)
+        self.assertEqual(result["updated"], ["example"], log)
+        row = src["rows"][0]
+        self.assertGone(row, ("deadline_time_label", "deadline_at"))
+        self.assertEqual(row["evidence"]["deadline_quote"], "Applications are due March 15, 2027")
+        self.assertKept(row, [k for k in ai_pass.DATE_DETAILS + ai_pass.APPLICANT_DETAILS
+                              if k in checked_row() and k not in ("deadline_time_label", "deadline_at")])
+        self.assertEqual(log, ["example: deadline_time_label, deadline_at removed, the label is not in the new "
+                               "deadline quote"])
+
+        # The same rewording with the time re-supplied from the new quote keeps what was supplied.
+        row = self.update({**reworded, "evidence": {"deadline_quote": "Applications are due March 15, 2027 at 5:00 PM"},
+                           "deadline_time_label": "5:00 PM", "deadline_at": "2027-03-15T17:00:00-04:00"})
+        self.assertEqual((row["deadline_time_label"], row["deadline_at"]), ("5:00 PM", "2027-03-15T17:00:00-04:00"))
 
     def test_hand_typed_details_are_removed_by_first_check_that_does_not_replace_them(self):
         hand_typed = dict(application_status="open", milestones=[{"label": "Letter of intent", "date": "2027-02-01"}],
@@ -944,7 +1025,13 @@ class RecheckOrderTests(unittest.TestCase):
                       ("service areas without their quote", {"service_areas": ["PA"]}),
                       ("a service-area label without its quote", {"service_area_label": "Pennsylvania"}),
                       ("a time of day without a deadline quote", {"deadline": "2027-03-15",
-                                                                 "deadline_at": "2027-03-15T17:00:00-04:00"}))
+                                                                 "deadline_at": "2027-03-15T17:00:00-04:00"}),
+                      ("a time label not in the deadline quote", {
+                          "deadline": "2027-03-15", "evidence": {"deadline_quote": "Applications are due March 15, 2027."},
+                          "deadline_time_label": "11:59 PM ET"}),
+                      ("a deadline_at that is not the label's time", {
+                          "deadline": "2027-03-15", "evidence": {"deadline_quote": DEADLINE_QUOTE},
+                          "deadline_time_label": "5:00 PM ET", "deadline_at": "2027-03-15T23:59:00-04:00"}))
         for label, details in hand_typed:
             with self.subTest(label):
                 row = tracked_row(path="Direct", last_verified="2026-10-01", next_check="2026-10-08", **details)

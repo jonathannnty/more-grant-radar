@@ -335,6 +335,46 @@ def _time_on_day(v, day):
         return False
 
 
+_TIME_12H = re.compile(r"\b(\d{1,2})(?::([0-5]\d))?\s*([ap])\.?\s*m(?![a-z])\.?")
+_TIME_24H = re.compile(r"\b([01]?\d|2[0-3]):([0-5]\d)\b")
+
+
+def label_time(label):
+    """The (hour, minute) a deadline time label names, on a 24-hour clock: 5PM, 5 p.m., 5:00 PM, 11:59 p.m.,
+    17:00 or noon. None when the label is not text, names no time, or names more than one."""
+    if not isinstance(label, str):
+        return None
+    t = label.lower()
+    times = set()
+    for h, m, half in _TIME_12H.findall(t):
+        if not 1 <= int(h) <= 12:
+            return None
+        times.add((int(h) % 12 + (12 if half == "p" else 0), int(m or 0)))
+    t = _TIME_12H.sub(" ", t)
+    times.update((int(h), int(m)) for h, m in _TIME_24H.findall(t))
+    if re.search(r"\bnoon\b", t):
+        times.add((12, 0))
+    return times.pop() if len(times) == 1 else None
+
+
+def label_in_quote(label, quote):
+    """True when the time label is text that is inside the quote, compared as quote_key compares quotes."""
+    key = quote_key(label) if isinstance(label, str) else ""
+    return bool(key) and isinstance(quote, str) and key in quote_key(quote)
+
+
+def at_is_label_time(at, label):
+    """True when the date-time `at` is at the hour and minute its label names."""
+    t = label_time(label)
+    if t is None or not isinstance(at, str):
+        return False
+    try:
+        stamp = datetime.fromisoformat(at)
+    except ValueError:
+        return False
+    return (stamp.hour, stamp.minute) == t
+
+
 def ground_details(row, cur, texts, log, urls=None):
     """Remove from `row` every who-can-apply detail whose quote is not on a page fetched in this
     check, and every detail sent in the wrong shape; the rest of the row is untouched. `row` is
@@ -520,16 +560,28 @@ def ground_details(row, cur, texts, log, urls=None):
         for ev in ((cur or {}).get("evidence"), row.get("evidence")):
             if isinstance(ev, dict):
                 evidence.update(ev)
+        quote = evidence.get("deadline_quote")
         label = row.get("deadline_time_label")
         if not deadline:
             drop(deadline_time, "the row has no deadline")
-        elif not found(evidence.get("deadline_quote")):
+        elif not found(quote):
             drop(deadline_time, "deadline quote not found on a fetched page")
         else:
+            # The label must be in the deadline quote, and deadline_at must be the label's time on the deadline day.
             if "deadline_time_label" in row and not (isinstance(label, str) and label.strip()):
                 drop(("deadline_time_label",), "deadline_time_label is not text")
-            if "deadline_at" in row and not _time_on_day(row["deadline_at"], deadline):
-                drop(("deadline_at",), f"not a time with offset on the deadline {deadline}")
+            elif "deadline_time_label" in row and not label_in_quote(label, quote):
+                drop(("deadline_time_label",), "it is not in the deadline quote")
+            if "deadline_at" in row:
+                at = row["deadline_at"]
+                if "deadline_time_label" not in row:
+                    drop(("deadline_at",), "no deadline_time_label kept beside it")
+                elif not _time_on_day(at, deadline):
+                    drop(("deadline_at",), f"not a time with offset on the deadline {deadline}")
+                elif label_time(label) is None:
+                    drop(("deadline_at",), f"the time in {label[:40]!r} cannot be read")
+                elif not at_is_label_time(at, label):
+                    drop(("deadline_at",), f"its time is not the {label[:40]} of the label")
             verified.update(k for k in deadline_time if k in row)
     return verified
 
@@ -644,6 +696,27 @@ def clear_stale_details(merged, cur, supplied):
         merged.pop("details_checked_on", None)
 
 
+def _deadline_quote(row):
+    ev = row.get("evidence")
+    return ev.get("deadline_quote") if isinstance(ev, dict) else None
+
+
+def clear_unquoted_deadline_time(merged, cur, supplied, log):
+    """After a merge onto the tracked row `cur`: when the check stored a new evidence.deadline_quote and did not
+    supply the time fields, the stored deadline_time_label and deadline_at are removed if the label is no
+    longer inside the new quote. A rewording that still holds the label keeps them."""
+    new = _deadline_quote(merged)
+    if new == _deadline_quote(cur) or {"deadline_time_label", "deadline_at"} & supplied:
+        return
+    if label_in_quote(merged.get("deadline_time_label"), new):
+        return
+    gone = [k for k in ("deadline_time_label", "deadline_at") if k in merged]
+    for k in gone:
+        del merged[k]
+    if gone:
+        log.append(f"{merged.get('grant_id')}: {', '.join(gone)} removed, the label is not in the new deadline quote")
+
+
 def apply_row(src, row, today, fetched, allowed_urls, log, supplied=None):
     """Validate and add (or merge) a verified row. Returns grant_id or None. `supplied` names the
     fields this check supplied and verified (default: every non-null field of `row`)."""
@@ -676,6 +749,7 @@ def apply_row(src, row, today, fetched, allowed_urls, log, supplied=None):
                 continue
             merged[k] = v
         clear_stale_details(merged, cur, supplied)
+        clear_unquoted_deadline_time(merged, cur, supplied, log)
         row = merged
     if supplied & set(DATE_DETAILS + APPLICANT_DETAILS):   # the check writes details: the retired mark goes
         row.pop("applicant_types_incomplete", None)
@@ -836,13 +910,16 @@ def provider_open(row, today):
 
 def _has_own_quote(row, key):
     """True when the detail `key` carries a quote of its own that a check verified it by: a quote on
-    every item of a list, the deadline quote for the time of day, the service-area quote."""
+    every item of a list, the deadline quote for the time of day (holding the label, with deadline_at at the
+    label's time, as ground_details keeps them), the service-area quote."""
     v = row.get(key)
     if key in ("milestones", "requirements"):
         return isinstance(v, list) and all(isinstance(i, dict) and i.get("quote") for i in v)
     if key in ("deadline_at", "deadline_time_label"):
-        ev = row.get("evidence")
-        return isinstance(ev, dict) and bool(ev.get("deadline_quote"))
+        label = row.get("deadline_time_label")
+        if not label_in_quote(label, _deadline_quote(row)):
+            return False
+        return key == "deadline_time_label" or at_is_label_time(row.get("deadline_at"), label)
     if key in ("service_areas", "service_area_label", "service_area_quote"):
         return bool(row.get("service_area_quote"))
     return False
