@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//MORE Grant Radar//EN
+BEGIN:VEVENT
+UID:mi-saginaw-county-opioid-settlement-q2-2027-due-20270130@more-grant-radar
+DTSTAMP:20261221T120000Z
+DTSTART;VALUE=DATE:20270130
+SUMMARY:[Grant Radar] Saginaw County Opioid Settlement Funds - Quarter 2 2027 window (quarterly\, rolling) — due
+DESCRIPTION:Saginaw County grants its opioid settlement money in four quarterly windows to organizations\, for-profits included\, that address opioid prevention\, harm reduction\, treatment and recovery\; the Quarter 2 window opens January 1\, 2027 with a Letter of Intent due January 30. Its approved uses list "Treat Opioid Use Disorder (OUD)" and "Training"\, and current grantees include a train-the-trainer program and a MAT-focused workforce development project\, so MORE training fits as a line-item in a Saginaw County provider's proposal.\n\nPath: Line-item · Priority 3.0\nhttps://surveygizmolibrary.s3.amazonaws.com/library/699684/CountyOpioidSettlementRFP_UPDATED10_14_26.pdf
+URL:https://surveygizmolibrary.s3.amazonaws.com/library/699684/CountyOpioidSettlementRFP_UPDATED10_14_26.pdf
+BEGIN:VALARM
+TRIGGER:-P14D
+ACTION:DISPLAY
+DESCRIPTION:[Grant Radar] Saginaw County Opioid Settlement Funds - Quarter 2 2027 window (quarterly\, rolling) — due
+END:VALARM
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:[Grant Radar] Saginaw County Opioid Settlement Funds - Quarter 2 2027 window (quarterly\, rolling) — due
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//MORE Grant Radar//EN
+BEGIN:VEVENT
+UID:nc-forsyth-opioid-settlement-2027-due-20270215@more-grant-radar
+DTSTAMP:20261221T120000Z
+DTSTART;VALUE=DATE:20270215
+SUMMARY:[Grant Radar] Forsyth County Opioid Settlement and Behavioral Health funding applications (FY28: open January 15 to February 15\, 2027) — due
+DESCRIPTION:Forsyth County runs a yearly request for proposals for its opioid settlement money and has elected Option B\, which allows a broad range of prevention\, treatment\, recovery and harm reduction strategies. MORE training fits the listed Exhibit B strategy 'Support workforce development for addiction professionals serving individuals with OUD and co-occurring SUD/MH conditions' and the Exhibit A strategy 'Evidence-based addiction treatment'.\n\nPath: Line-item · Priority 3.0\nhttps://www.forsyth.cc/opioid_settlement.aspx
+URL:https://www.forsyth.cc/opioid_settlement.aspx
+BEGIN:VALARM
+TRIGGER:-P14D
+ACTION:DISPLAY
+DESCRIPTION:[Grant Radar] Forsyth County Opioid Settlement and Behavioral Health funding applications (FY28: open January 15 to February 15\, 2027) — due
+END:VALARM
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:[Grant Radar] Forsyth County Opioid Settlement and Behavioral Health funding applications (FY28: open January 15 to February 15\, 2027) — due
+END:VALARM
+END:VEVENT
+END:VCALENDAR

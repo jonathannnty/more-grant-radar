@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//MORE Grant Radar//EN
+BEGIN:VEVENT
+UID:il-rcca-otpp-3-2027-due-20270115@more-grant-radar
+DTSTAMP:20261221T120000Z
+DTSTART;VALUE=DATE:20270115
+SUMMARY:[Grant Radar] Opioid Treatment Program Partnerships (OTPP-3) NOFO — due
+DESCRIPTION:State opioid settlement money for opioid treatment programs (OTPs) that open a new OTP\, a new satellite location at a medical partner's site\, or a new medical partnership in the West Chicago\, Peoria\, Champaign or Metro East IDPH regions. The budget rules list 'Training and Education' (training and professional development for program staff) as an allowable cost category\, so an applying OTP can budget MORE training for its staff.\n\nPath: Line-item · Priority 18.4\nhttps://ilrcca.com/nofo-content/nofo-otpp-3/
+URL:https://ilrcca.com/nofo-content/nofo-otpp-3/
+BEGIN:VALARM
+TRIGGER:-P14D
+ACTION:DISPLAY
+DESCRIPTION:[Grant Radar] Opioid Treatment Program Partnerships (OTPP-3) NOFO — due
+END:VALARM
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:[Grant Radar] Opioid Treatment Program Partnerships (OTPP-3) NOFO — due
+END:VALARM
+END:VEVENT
+END:VCALENDAR
