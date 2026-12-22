@@ -71,6 +71,14 @@ class AiPassTests(unittest.TestCase):
 
         ai_pass.TODAY_ISO[0] = self.saved_today
 
+    def test_the_fixture_row_is_what_its_docstring_says(self):
+        import generate
+
+        row = tracked_row()
+        self.assertEqual(generate.validate(row, TODAY), [])
+        ai_pass.smoke(row, TODAY)   # raises if the site build would crash on it
+        self.assertEqual(row, tracked_row())   # neither changes the row
+
     def test_apply_verdicts_refuses_changed_deadline_not_on_page(self):
         from ai_pass import apply_verdicts
 
