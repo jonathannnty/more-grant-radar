@@ -129,3 +129,21 @@ test("provider title drops a working note wherever it sits at the end of the nam
   assert.equal(short("McHenry County Mental Health Board NOFA - Opioid Settlement Funds (FY28 cycle, not yet announced)"),
     "McHenry County Mental Health Board NOFA - Opioid Settlement Funds");
 });
+
+// One trailing part can hide another, so the cuts run again until the name stops changing. Each entry: name,
+// short title, full title. As above, the short title leaves the round's year to the full title.
+const stackedNotes = [
+  ["Example County Opioid Settlement Grants (FY27) (next RFP)",
+    "Example County Opioid Settlement Grants", "Example County Opioid Settlement Grants (FY27)"],
+  ["Example County Opioid Settlement Grants (unverified) (planned)",
+    "Example County Opioid Settlement Grants", "Example County Opioid Settlement Grants"],
+  ["Example County Opioid Settlement Grants (next RFP) – watch",
+    "Example County Opioid Settlement Grants", "Example County Opioid Settlement Grants"],
+  ["Example County Opioid Settlement Grants (FY28 cycle, not yet announced) – watch",
+    "Example County Opioid Settlement Grants", "Example County Opioid Settlement Grants (FY28 cycle)"],
+];
+for (const [name, short, full] of stackedNotes) {
+  test(`stacked working notes all go, from the short and the full title: ${name}`, () => {
+    assert.deepEqual([dashboard.providerGrantTitle({ name }), dashboard.providerGrantDetails({ name }).fullTitle], [short, full]);
+  });
+}

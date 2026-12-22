@@ -69,6 +69,15 @@ function trailingCut(tail, bracket, noteBracket) {
   return name => name.replace(part, "").replace(whole, "").replace(note, "");
 }
 
+// One trailing part can hide another ("(FY27) (next RFP)", "(next RFP) – watch"), so a title's cuts run again
+// until the name stops changing. Every cut only takes text away, so this ends.
+function untilSettled(cut) {
+  return function settle(name) {
+    const cutName = cut(name);
+    return cutName === name ? name : settle(cutName);
+  };
+}
+
 // The team's working notes in a grant's name: neither title shows them.
 const nextRound = String.raw`next (?:[\w-]+ )?(?:cycle|round)\b`;
 const workingNote = `${nextRound}|not yet (?:announced|scheduled)|unverified`;
@@ -82,9 +91,11 @@ const watchPart = /\s+[—–-]\s+(?:(?!\s[—–-]\s).)*\bwatch\s*$/i;
 const cutRoundDetails = trailingCut(String.raw`${nextRound}|cycle\s+\d|FY\d{2,4}\b|\d{4}\s+launch\b`,
   String.raw`rolling|${workingNote}|FY\d{2,4}`, noteBracket);
 
-function withoutWorkingNotes(name) {
-  return cutWorkingNotes(name).replace(noteLaterInBracket, ")").replace(watchPart, "");
-}
+const withoutWorkingNotes = untilSettled(name => cutWorkingNotes(name).replace(noteLaterInBracket, ")").replace(watchPart, ""));
+// The short title's own cuts settle together with the working-note cuts: "(FY28 cycle, not yet announced) – watch"
+// shows its round's year only once the watch and the note have gone.
+const withoutRoundDetails = untilSettled(name => withoutWorkingNotes(
+  cutRoundDetails(name).replace(/\s+Funding (?:Opportunity|Application)\s*$/i, "")));
 
 function providerFullTitle(name) {
   return withoutWorkingNotes(name).replace(/\s*\(([^()]*)\)/g, (group, content) => {
@@ -107,7 +118,7 @@ export function providerGrantDetails({ grant_id: id, name, program = "" }) {
 export function providerGrantTitle(grant) {
   const { grant_id: id, name } = grant;
   if (Object.hasOwn(providerTitles, id)) return providerTitles[id];
-  return providerFullTitle(cutRoundDetails(name).replace(/\s+Funding (?:Opportunity|Application)\s*$/i, ""));
+  return providerFullTitle(withoutRoundDetails(name));
 }
 
 function providerIcon(name) {
