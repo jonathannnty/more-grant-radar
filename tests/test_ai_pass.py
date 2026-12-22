@@ -2023,6 +2023,39 @@ class RecheckTriedTests(unittest.TestCase):
         self.assertEqual(calls, [("lead", 7.0), ("lead", 6.0), ("lead", 5.0), ("recheck", 4.0),
                                  ("sweep", 3.0), ("sweep", 2.0), ("sweep", 1.0), ("sweep", 0.0)])
 
+    def test_the_data_files_are_written_with_unix_line_endings(self):
+        rows = [tracked_row(grant_id="due", path="Direct", last_verified="2026-11-24", next_check="2026-12-01")]
+        lead = {"key": "lead-1", "title": "A lead", "status": "new", "url": "https://example.org/lead"}
+        for stop in (False, True):   # the final write, and the checkpoint a stopped run leaves
+            with self.subTest(stopped_in_the_sweep=stop):
+                def converse(client, budget, task, model=ai_pass.MODEL, **kwargs):
+                    if stop and "Discovery sweep" in task:
+                        raise RunStopped("stopped")
+                    return [verdict("reject", {}, reason="Not for providers.")], set(), []
+
+                with tempfile.TemporaryDirectory() as tmp:
+                    grants, leads_file = Path(tmp) / "grants.json", Path(tmp) / "leads.json"
+                    grants.write_bytes(json.dumps({"rows": rows}).encode("utf-8"))
+                    leads_file.write_bytes(json.dumps({"leads": [lead]}).encode("utf-8"))
+                    with mock.patch.object(ai_pass, "GRANTS", grants), \
+                            mock.patch.object(ai_pass, "LEADS", leads_file), \
+                            mock.patch.object(ai_pass, "FLAGS", Path(tmp) / "row_flags.json"), \
+                            mock.patch.object(ai_pass, "converse", side_effect=converse), \
+                            mock.patch.object(ai_pass.runlog, "record"), \
+                            mock.patch.dict(sys.modules, {"anthropic": fake_anthropic()}), \
+                            mock.patch.dict(os.environ, {"ANTHROPIC_API_KEY": "placeholder, never sent"}), \
+                            mock.patch.object(sys, "argv", ["ai_pass.py", "--today", "2026-12-23"]), \
+                            contextlib.redirect_stdout(io.StringIO()):
+                        try:
+                            ai_pass.main()
+                        except RunStopped:
+                            self.assertTrue(stop)
+                    for path in (grants, leads_file):
+                        data = path.read_bytes()
+                        self.assertGreater(data.count(b"\n"), 5, path.name)   # rewritten, indented
+                        self.assertNotIn(b"\r", data, path.name)
+                    self.assertEqual(json.loads(leads_file.read_bytes())["leads"][0]["ai_checked"], "2026-12-23")
+
     def test_a_failed_recheck_stamp_is_saved_before_the_run_goes_on(self):
         # The only re-check fails, then the run is stopped in the sweep before anything else is saved:
         # the stamp must already be in the file. (The stop is a BaseException, which the backstop in main()

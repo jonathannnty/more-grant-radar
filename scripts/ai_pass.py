@@ -1157,8 +1157,8 @@ def main():
     tracked = sorted(r["grant_id"] for r in src["rows"])
 
     def checkpoint():
-        GRANTS.write_text(json.dumps(src, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
-        LEADS.write_text(json.dumps(leads_doc, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+        GRANTS.write_text(json.dumps(src, indent=1, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
+        LEADS.write_text(json.dumps(leads_doc, indent=1, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
 
     def handle(verdicts, fetched, allowed, lead=None, texts=(), recheck=None):
         nonlocal rejected, watched
@@ -1247,8 +1247,8 @@ def main():
             log.append(f"sweep {code}: unexpected {type(e).__name__}: {str(e)[:120]}")
             checkpoint()
 
-    GRANTS.write_text(json.dumps(src, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
-    LEADS.write_text(json.dumps(leads_doc, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    GRANTS.write_text(json.dumps(src, indent=1, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
+    LEADS.write_text(json.dumps(leads_doc, indent=1, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
     note = f"{MODEL} + {SWEEP_MODEL} sweep · ${budget.spent:.2f} spent · swept {','.join(sweep)}"
     if log:
         note += " · " + " | ".join(log[:6])
