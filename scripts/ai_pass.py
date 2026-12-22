@@ -43,15 +43,16 @@ import accelerators  # noqa: E402
 STR_FIELDS = ("name", "funder", "program", "channel", "state", "path", "forprofit_direct", "category",
               "heart", "eligibility", "nofo_url", "source_url", "portal", "accounts_needed",
               "match_required", "page_limit", "attachments", "scoring_map", "kit_type", "notes",
-              "provider_summary", "applicant_types_quote", "service_area_label", "service_area_quote",
-              "status_quote", "deadline_time_label")
+              "applicant_types_quote", "service_area_quote", "status_quote")
 NUM_FIELDS = ("accessible_usd", "pool_usd", "effort_hrs")
 
 
 def normalize(row):
     """Coerce model output to the shapes the site code expects (strings, numbers). The detail lists
     (applicant_types, service_areas, requirements, milestones) are left as sent: ground_details
-    checks their shape and drops one that is not a list."""
+    checks their shape and drops one that is not a list. So are provider_summary, service_area_label
+    and deadline_time_label, which reach the finder: a value that is not text is dropped by
+    clean_provider_summary or ground_details, not turned into text."""
     for k in STR_FIELDS:
         v = row.get(k)
         if isinstance(v, list):
@@ -573,7 +574,8 @@ def clean_provider_summary(text, row):
 def settle_provider_summary(row, cur, log):
     """After the merge of a check onto the tracked row `cur` (None for a new row): a row without a sentence
     takes the one sent if it passes clean_provider_summary; a row with one keeps it unless the check changed
-    its eligibility, deadline or name and sent a new sentence that passes."""
+    its eligibility, deadline or name and sent a new sentence that passes. A row whose path is not one of
+    PROVIDER_PATHS is not listed on the finder: it takes no new sentence and keeps any it has."""
     old = (cur or {}).get("provider_summary")
     new = row.get("provider_summary")
     if new == old:
@@ -583,6 +585,10 @@ def settle_provider_summary(row, cur, log):
     else:
         row.pop("provider_summary", None)
     if new is None:
+        return
+    if row.get("path") not in PROVIDER_PATHS:
+        log.append(f"{row.get('grant_id')}: provider_summary dropped, the path {row.get('path')!r} "
+                   "is not listed on the finder")
         return
     clean = clean_provider_summary(new, row)
     if clean is None:
@@ -885,8 +891,12 @@ def recheck_task(row, today, flags):
     """The task text of one re-check conversation. The row goes last, after "ROW:"."""
     why = ("the page watcher saw new dates: " + ", ".join(flags[row["grant_id"]]["added_dates"])
            if flag_is_fresh(row, flags) else "scheduled re-verification")
-    summary = ("This row has no provider_summary: write one (see the brief)." if not row.get("provider_summary")
-               else "Send provider_summary only if you change its eligibility, deadline or name.")
+    if row.get("path") not in PROVIDER_PATHS:
+        summary = "This grant is not listed on the finder: do not send provider_summary."
+    elif not row.get("provider_summary"):
+        summary = "This row has no provider_summary: write one (see the brief)."
+    else:
+        summary = "Send provider_summary only if you change its eligibility, deadline or name."
     return (f"Today is {today}. Re-verify this tracked row ({why}). Fetch its page. If its cycle closed, look for "
             f"the NEXT cycle on the funder's own site and `update` the row to describe it (or `watch` with "
             f"cycle_watch). Always `update` with grant_id, evidence and the who-can-apply details from the brief, "

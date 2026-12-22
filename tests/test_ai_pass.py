@@ -1210,18 +1210,99 @@ class ProviderSummaryTests(unittest.TestCase):
         self.assertNotIn("provider_summary", src["rows"][2])
         self.assertEqual(log, ["bad-grant: provider_summary rejected by the sentence rules, the row has none"])
 
+    def test_a_grant_the_finder_does_not_list_takes_no_provider_summary(self):
+        dropped = "provider_summary dropped, the path 'Direct' is not listed on the finder"
+        # An add for a Direct row that sends a sentence stores none.
+        new = tracked_row(grant_id="direct-grant", path="Direct", provider_summary=NEW_SUMMARY)
+        new.pop("last_verified")
+        src = {"rows": [tracked_row()]}
+        log = []
+        result = ai_pass.apply_verdicts(src, [verdict("add", new)], set(), {SOURCE}, [MARKDOWN_PAGE], TODAY, log)
+        self.assertEqual(result["added"], ["direct-grant"])
+        self.assertNotIn("provider_summary", src["rows"][1])
+        self.assertEqual(log, [f"direct-grant: {dropped}"])
+        # An update for a tracked Direct row stores none either.
+        stored, log = self.update({"grant_id": "example", "provider_summary": NEW_SUMMARY}, tracked_row(path="Direct"))
+        self.assertNotIn("provider_summary", stored)
+        self.assertEqual(log, [f"example: {dropped}"])
+        # An update that moves a row from Line-item to Direct leaves the old sentence as it was, even one
+        # that also changes the name and sends a new sentence.
+        cur = tracked_row(provider_summary=OLD_SUMMARY)
+        stored, log = self.update({"grant_id": "example", "path": "Direct"}, copy.deepcopy(cur))
+        self.assertEqual((stored["path"], stored["provider_summary"]), ("Direct", OLD_SUMMARY))
+        self.assertEqual(log, [])
+        stored, log = self.update({"grant_id": "example", "path": "Direct", "name": "Example grant, 2027 round",
+                                   "provider_summary": NEW_SUMMARY}, copy.deepcopy(cur))
+        self.assertEqual((stored["path"], stored["provider_summary"]), ("Direct", OLD_SUMMARY))
+        self.assertEqual(log, [f"example: {dropped}"])
+        # Every finder route still takes one.
+        for path in ai_pass.PROVIDER_PATHS:
+            with self.subTest(path=path):
+                stored, _ = self.update({"grant_id": "example", "provider_summary": NEW_SUMMARY},
+                                        tracked_row(path=path))
+                self.assertEqual(stored["provider_summary"], NEW_SUMMARY)
+
+
+class NotTextTests(unittest.TestCase):
+    """A label or sentence sent as a number, a true/false, an object or a list is dropped, not made text."""
+
+    def setUp(self):
+        self.saved_today = ai_pass.TODAY_ISO[0]
+        ai_pass.TODAY_ISO[0] = TODAY.isoformat()
+
+    def tearDown(self):
+        ai_pass.TODAY_ISO[0] = self.saved_today
+
+    def update(self, patch, cur):
+        src = {"rows": [cur]}
+        log = []
+        result = ai_pass.apply_verdicts(src, [verdict("update", patch)], set(), {SOURCE}, [MARKDOWN_PAGE], TODAY, log)
+        self.assertEqual(result["updated"], [cur["grant_id"]], log)
+        return src["rows"][0]
+
+    def deadline_label(self, value):
+        cur = tracked_row(deadline="2027-03-15", evidence={"deadline_quote": DEADLINE_QUOTE})
+        return self.update({"grant_id": "example", "deadline_time_label": value}, cur)
+
+    def area_label(self, value):
+        return self.update({"grant_id": "example", "service_areas": ["PA:bucks-county"], "service_area_label": value,
+                            "service_area_quote": "federally recognized Tribes located in Bucks County"},
+                           tracked_row())
+
+    def test_a_label_that_is_not_text_is_not_stored(self):
+        for value in (5, True, {"a": "b"}):
+            with self.subTest(field="deadline_time_label", value=value):
+                self.assertNotIn("deadline_time_label", self.deadline_label(value))
+            with self.subTest(field="service_area_label", value=value):
+                stored = self.area_label(value)
+                self.assertEqual(stored["service_areas"], ["PA:bucks-county"])
+                self.assertNotIn("service_area_label", stored)
+        # Text is stored as sent.
+        self.assertEqual(self.deadline_label("5:00 PM ET")["deadline_time_label"], "5:00 PM ET")
+        self.assertEqual(self.area_label("Bucks County, Pennsylvania")["service_area_label"],
+                         "Bucks County, Pennsylvania")
+
+    def test_a_provider_summary_sent_as_a_list_is_not_stored(self):
+        stored = self.update({"grant_id": "example", "provider_summary": ["a", "b"]}, tracked_row())
+        self.assertNotIn("provider_summary", stored)
+        self.assertEqual(ai_pass.normalize({"provider_summary": ["a", "b"]}), {"provider_summary": ["a", "b"]})
+
 
 class BriefTests(unittest.TestCase):
     """The brief (agent/ai_pass_prompt.md) and the re-check task text ask for what the code keeps."""
 
     def test_every_detail_ground_details_keeps_is_named_in_the_brief(self):
+        # The fields: every detail of the groups clear_stale_details uses, less those code writes and the
+        # retired mark.
+        fields = {k for _, keys, _ in ai_pass.DETAIL_GROUPS for k in keys}
+        fields -= set(ai_pass.CODE_OWNED) | {"applicant_types_incomplete"}
+        # The keys of a requirement and a milestone, as ground_details keeps them.
         row = checked_row()
         row["milestones"][0]["due_at"] = "2027-02-01T17:00:00-05:00"
-        verified = ai_pass.ground_details(row, None, [MARKDOWN_PAGE], [])
+        ai_pass.ground_details(row, None, [MARKDOWN_PAGE], [])
         item_keys = {k for key in ("requirements", "milestones") for item in row[key] for k in item}
         self.assertIn("due_at", item_keys)
-        names = (verified - set(ai_pass.CODE_OWNED)) | item_keys | {"provider_summary"}
-        self.assertEqual(len(names), 24)
+        names = fields | item_keys | {"provider_summary"}
         for name in sorted(names):
             with self.subTest(name=name):
                 self.assertRegex(ai_pass.PROMPT, rf"(?<!\w){name}(?!\w)")
@@ -1240,6 +1321,21 @@ class BriefTests(unittest.TestCase):
         self.assertIn("only if you change its eligibility, deadline or name", task)
         flags = {"example": {"date": "2026-12-20", "added_dates": ["March 15, 2027"]}}
         self.assertIn("the page watcher saw new dates: March 15, 2027", ai_pass.recheck_task(row, TODAY, flags))
+
+    def test_recheck_task_asks_for_the_sentence_only_on_finder_routes(self):
+        not_listed = "This grant is not listed on the finder: do not send provider_summary."
+        row = tracked_row(next_check="2026-12-01", path="Direct")
+        for case in (row, dict(row, provider_summary=OLD_SUMMARY)):
+            with self.subTest(has_summary="provider_summary" in case):
+                task = ai_pass.recheck_task(case, TODAY, {})
+                self.assertIn(not_listed, task)
+                self.assertNotIn("write one", task)
+                self.assertNotIn("only if you change", task)
+        for path in ai_pass.PROVIDER_PATHS:
+            with self.subTest(path=path):
+                task = ai_pass.recheck_task(dict(row, path=path), TODAY, {})
+                self.assertIn("This row has no provider_summary: write one (see the brief).", task)
+                self.assertNotIn(not_listed, task)
 
 
 class FakeAPIError(Exception):

@@ -79,8 +79,9 @@ quote is not found. A missing detail is better than a guessed one: leave out wha
   not announced) | `closed`. opens_on (YYYY-MM-DD) when announced. status_quote.
 - deadline_time_label (the cut-off time and zone as written) and deadline_at (ISO time with offset):
   only when evidence.deadline_quote contains them.
-- provider_summary: send it only when the row has none, or when your verdict changes its eligibility,
-  deadline or name. One or two sentences, at most 300 characters, written to the applicant ("you", "your
+- provider_summary: only for grants on a Line-item, Sub or Direct/Sub route. Send it only when the row
+  has none, or when your verdict changes its eligibility, deadline or name. One or two sentences, at
+  most 300 characters, written to the applicant ("you", "your
   organization", "a treatment provider"; never "we", "our", "us"): what the funder pays for, then how an
   applicant could include MORE clinician training (a staff-training budget line, the evidence-based
   treatment delivered, or a MORE training provider named as partner). No fact or figure that is not on
