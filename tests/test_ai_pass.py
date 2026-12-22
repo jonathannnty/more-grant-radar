@@ -556,6 +556,11 @@ class QuoteCheckTests(unittest.TestCase):
         self.assertEqual(sorted(keyed), sorted(pages))
         self.assertEqual(row, dict(self.detail_row(), timing_verified=True))
 
+    def test_normalize_keeps_detail_lists_as_lists(self):
+        row = ai_pass.normalize(dict(self.row, applicant_types=["nonprofit"], service_areas=["US"]))
+        self.assertEqual(row["applicant_types"], ["nonprofit"])
+        self.assertEqual(row["service_areas"], ["US"])
+
 
 APPLICANT_QUOTE = "Eligible applicants are non-profit organizations, units of local government"
 STATUS_QUOTE = "Applications are being accepted now."
@@ -1094,6 +1099,147 @@ class RecheckOrderTests(unittest.TestCase):
                     with mock.patch.object(generate, "read_json", return_value=runs):
                         health = {h["phase"]: h for h in generate.build_health(TODAY)}
                     self.assertIs(health["ai_pass"]["ok"], ok)
+
+
+OLD_SUMMARY = ("Pays for addiction treatment staff training. A treatment provider could include MORE clinician "
+               "training as a staff-training cost in its budget.")
+NEW_SUMMARY = ("Funds training for clinicians who treat opioid use disorder. Your organization could name MORE "
+               "clinician training as the evidence-based practice it adopts.")
+
+
+class ProviderSummaryTests(unittest.TestCase):
+    """provider_summary: the one sentence the finder shows under "How MORE fits"."""
+
+    def setUp(self):
+        self.saved_today = ai_pass.TODAY_ISO[0]
+        ai_pass.TODAY_ISO[0] = TODAY.isoformat()
+        self.row = tracked_row(accessible_usd=250000)
+
+    def tearDown(self):
+        ai_pass.TODAY_ISO[0] = self.saved_today
+
+    def assertRejected(self, sentences, row=None):
+        for sentence in sentences:
+            with self.subTest(sentence=sentence):
+                self.assertIsNone(ai_pass.clean_provider_summary(sentence, row or self.row))
+
+    def update(self, patch, cur):
+        src = {"rows": [cur]}
+        log = []
+        result = ai_pass.apply_verdicts(src, [verdict("update", patch)], set(), {SOURCE}, [MARKDOWN_PAGE], TODAY, log)
+        self.assertEqual(result["updated"], [cur["grant_id"]], log)
+        return src["rows"][0], log
+
+    def test_provider_summary_with_dollar_amount_or_first_person_is_rejected(self):
+        self.assertRejected([
+            "Awards of up to $75,000 pay for clinician training, which could include MORE.",
+            "We could deliver MORE clinician training under this award.",
+            "Our MORE training could be named as the evidence-based practice.",
+            "A provider could name us as its MORE training partner.",
+        ])
+        # A figure copied from the row is allowed, and "US" is a place, not "us".
+        sentence = "Awards of up to $250,000 across the US could include MORE clinician training as a staff cost."
+        self.assertEqual(ai_pass.clean_provider_summary(sentence, self.row), sentence)
+
+    def test_provider_summary_naming_the_company_or_a_partner_is_rejected(self):
+        self.assertRejected([
+            "More Therapy could provide the training.",
+            "A clinic could budget MORE THERAPY training as a line item.",
+            "Funds research that Dr. Garland could lead with MORE.",
+            "A study at UCSD could train clinicians in MORE.",
+            "Researchers at the University of Utah or U. Utah could deliver MORE.",
+            "A long shot, but a provider could budget MORE clinician training.",
+            "Adds to the pipeline: a provider could budget MORE clinician training.",
+            "A provider could use the line-item kit to budget MORE clinician training.",
+            "The likelihood is low, but a provider could budget MORE clinician training.",
+            "A volume play: a provider could budget MORE clinician training.",
+            "Unverified, but a provider could budget MORE clinician training.",
+            "Funds treatment \u2014 a provider could budget MORE clinician training.",
+        ])
+        self.assertEqual(ai_pass.clean_provider_summary(OLD_SUMMARY, self.row), OLD_SUMMARY)
+
+    def test_provider_summary_with_a_figure_not_on_the_row_is_rejected(self):
+        self.assertRejected(["Awards of up to 50,000 could pay for MORE clinician training.",
+                             "Funds 3 years of clinician training, which could include MORE."])
+        self.assertEqual(ai_pass.clean_provider_summary("  Awards of up to 250,000 could pay for MORE clinician "
+                                                        "training.  ", self.row),
+                         "Awards of up to 250,000 could pay for MORE clinician training.")
+        # Empty, too long, or not text.
+        self.assertRejected(["", "   ", "A" * 301, None, ["Funds clinician training."]])
+        self.assertEqual(len(ai_pass.clean_provider_summary("A" * 300, self.row)), 300)
+        # A sentence never vouches for its own figures: the row's old sentence does not count.
+        self.assertRejected(["Awards of up to 50,000 could pay for MORE clinician training."],
+                            row=dict(self.row, provider_summary="Awards of up to 50,000."))
+
+    def test_existing_provider_summary_is_kept_when_row_did_not_change(self):
+        cur = tracked_row(provider_summary=OLD_SUMMARY, eligibility="Nonprofit providers")
+        stored, log = self.update({"grant_id": "example", "provider_summary": NEW_SUMMARY}, copy.deepcopy(cur))
+        self.assertEqual(stored["provider_summary"], OLD_SUMMARY)
+        self.assertEqual(log, [])
+        # A check that changes eligibility, the deadline or the name takes a new sentence that passes.
+        changes = {"eligibility": {"eligibility": "Nonprofit and for-profit providers"},
+                   "deadline": {"deadline": "2027-03-15", "evidence": {"deadline_quote": DEADLINE_QUOTE}},
+                   "name": {"name": "Example grant, 2027 round"}}
+        for label, change in changes.items():
+            with self.subTest(changed=label):
+                stored, _ = self.update({"grant_id": "example", "provider_summary": NEW_SUMMARY, **change},
+                                        copy.deepcopy(cur))
+                self.assertEqual(stored["provider_summary"], NEW_SUMMARY)
+        # ... but never one that fails the rules, and an update without a sentence keeps the old one.
+        stored, log = self.update({"grant_id": "example", "name": "Example grant, 2027 round",
+                                   "provider_summary": "More Therapy could provide the training."}, copy.deepcopy(cur))
+        self.assertEqual(stored["provider_summary"], OLD_SUMMARY)
+        self.assertEqual(log, ["example: provider_summary rejected by the sentence rules, kept the previous one"])
+        stored, _ = self.update({"grant_id": "example", "name": "Example grant, 2027 round"}, copy.deepcopy(cur))
+        self.assertEqual(stored["provider_summary"], OLD_SUMMARY)
+
+    def test_a_new_row_takes_its_first_provider_summary(self):
+        new = tracked_row(grant_id="new-grant", provider_summary=f"  {NEW_SUMMARY} ")
+        new.pop("last_verified")
+        src = {"rows": [tracked_row()]}
+        result = ai_pass.apply_verdicts(src, [verdict("add", new)], set(), {SOURCE}, [MARKDOWN_PAGE], TODAY, [])
+        self.assertEqual(result["added"], ["new-grant"])
+        self.assertEqual(src["rows"][1]["provider_summary"], NEW_SUMMARY)
+        # A tracked row without one takes the first that passes, from any check.
+        stored, _ = self.update({"grant_id": "example", "provider_summary": NEW_SUMMARY}, tracked_row())
+        self.assertEqual(stored["provider_summary"], NEW_SUMMARY)
+        # One that fails leaves the row without a sentence.
+        bad = dict(new, grant_id="bad-grant", provider_summary="We could deliver MORE clinician training here.")
+        log = []
+        ai_pass.apply_verdicts(src, [verdict("add", bad)], set(), {SOURCE}, [MARKDOWN_PAGE], TODAY, log)
+        self.assertNotIn("provider_summary", src["rows"][2])
+        self.assertEqual(log, ["bad-grant: provider_summary rejected by the sentence rules, the row has none"])
+
+
+class BriefTests(unittest.TestCase):
+    """The brief (agent/ai_pass_prompt.md) and the re-check task text ask for what the code keeps."""
+
+    def test_every_detail_ground_details_keeps_is_named_in_the_brief(self):
+        row = checked_row()
+        row["milestones"][0]["due_at"] = "2027-02-01T17:00:00-05:00"
+        verified = ai_pass.ground_details(row, None, [MARKDOWN_PAGE], [])
+        item_keys = {k for key in ("requirements", "milestones") for item in row[key] for k in item}
+        self.assertIn("due_at", item_keys)
+        names = (verified - set(ai_pass.CODE_OWNED)) | item_keys | {"provider_summary"}
+        self.assertEqual(len(names), 24)
+        for name in sorted(names):
+            with self.subTest(name=name):
+                self.assertRegex(ai_pass.PROMPT, rf"(?<!\w){name}(?!\w)")
+        for value in ai_pass.ORG_TYPES + ai_pass.APP_STATUS + ai_pass.MILESTONE_KINDS:
+            with self.subTest(value=value):
+                self.assertIn(f"`{value}`", ai_pass.PROMPT)
+
+    def test_recheck_task_asks_for_the_details_and_the_sentence_only_when_the_row_needs_one(self):
+        row = tracked_row(next_check="2026-12-01")
+        task = ai_pass.recheck_task(row, TODAY, {})
+        self.assertIn("who-can-apply details", task)
+        self.assertIn("This row has no provider_summary", task)
+        self.assertEqual(json.loads(task.split("ROW:\n", 1)[1]), row)
+        task = ai_pass.recheck_task(dict(row, provider_summary=OLD_SUMMARY), TODAY, {})
+        self.assertNotIn("This row has no provider_summary", task)
+        self.assertIn("only if you change its eligibility, deadline or name", task)
+        flags = {"example": {"date": "2026-12-20", "added_dates": ["March 15, 2027"]}}
+        self.assertIn("the page watcher saw new dates: March 15, 2027", ai_pass.recheck_task(row, TODAY, flags))
 
 
 class FakeAPIError(Exception):

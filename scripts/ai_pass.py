@@ -42,12 +42,16 @@ import accelerators  # noqa: E402
 
 STR_FIELDS = ("name", "funder", "program", "channel", "state", "path", "forprofit_direct", "category",
               "heart", "eligibility", "nofo_url", "source_url", "portal", "accounts_needed",
-              "match_required", "page_limit", "attachments", "scoring_map", "kit_type", "notes")
+              "match_required", "page_limit", "attachments", "scoring_map", "kit_type", "notes",
+              "provider_summary", "applicant_types_quote", "service_area_label", "service_area_quote",
+              "status_quote", "deadline_time_label")
 NUM_FIELDS = ("accessible_usd", "pool_usd", "effort_hrs")
 
 
 def normalize(row):
-    """Coerce model output to the shapes the site code expects (strings, numbers)."""
+    """Coerce model output to the shapes the site code expects (strings, numbers). The detail lists
+    (applicant_types, service_areas, requirements, milestones) are left as sent: ground_details
+    checks their shape and drops one that is not a list."""
     for k in STR_FIELDS:
         v = row.get(k)
         if isinstance(v, list):
@@ -525,6 +529,69 @@ def ground_details(row, cur, texts, log, urls=None):
     return verified
 
 
+# provider_summary is the one sentence the finder shows under "How MORE fits". These are the rules the
+# sentences already on the finder were held to (apply_provider_summaries.py in the support notes of
+# plan 3); keep the two in step.
+SUMMARY_MAX = 300
+SUMMARY_FORBIDDEN = (
+    re.compile(r"(?i)more therapy|long shot|volume play|unverified|likelihood|pipeline|\bkit\b"),  # internal words
+    re.compile(r"\b(?:[Ww]e|[Oo]ur|us)\b"),                                  # first person ("US" is a place)
+    re.compile(r"Garland|UCSD|University of Utah|U\. Utah"),                 # a person or partner
+    re.compile("\u2014"),                                                     # em dash
+)
+SUMMARY_TRIGGERS = ("eligibility", "deadline", "name")   # a check that changes one may replace the sentence
+
+
+def _figures(value):
+    """Every run of digits in a row's values, nested ones included, commas removed. Keys are not values."""
+    if isinstance(value, dict):
+        return set().union(*map(_figures, value.values()))
+    if isinstance(value, list):
+        return set().union(*map(_figures, value))
+    if isinstance(value, bool) or value is None:
+        return set()
+    return set(re.findall(r"\d+", str(value).replace(",", "")))
+
+
+def clean_provider_summary(text, row):
+    """The trimmed sentence, or None when it is empty or longer than SUMMARY_MAX, names a figure that is
+    not a whole run of digits in the row's own values (its old provider_summary does not count), or
+    matches one of SUMMARY_FORBIDDEN."""
+    if not isinstance(text, str):
+        return None
+    t = text.strip()
+    if not t or len(t) > SUMMARY_MAX:
+        return None
+    own = _figures({k: v for k, v in row.items() if k != "provider_summary"})
+    if any(run not in own for run in re.findall(r"\d+", t.replace(",", ""))):
+        return None
+    if any(p.search(t) for p in SUMMARY_FORBIDDEN):
+        return None
+    return t
+
+
+def settle_provider_summary(row, cur, log):
+    """After the merge of a check onto the tracked row `cur` (None for a new row): a row without a sentence
+    takes the one sent if it passes clean_provider_summary; a row with one keeps it unless the check changed
+    its eligibility, deadline or name and sent a new sentence that passes."""
+    old = (cur or {}).get("provider_summary")
+    new = row.get("provider_summary")
+    if new == old:
+        return
+    if old:
+        row["provider_summary"] = old
+    else:
+        row.pop("provider_summary", None)
+    if new is None:
+        return
+    clean = clean_provider_summary(new, row)
+    if clean is None:
+        log.append(f"{row.get('grant_id')}: provider_summary rejected by the sentence rules, "
+                   + ("kept the previous one" if old else "the row has none"))
+    elif not old or any(row.get(k) != cur.get(k) for k in SUMMARY_TRIGGERS):
+        row["provider_summary"] = clean
+
+
 TODAY_ISO = [date.today().isoformat()]
 
 
@@ -603,6 +670,7 @@ def apply_row(src, row, today, fetched, allowed_urls, log, supplied=None):
     if supplied & set(DATE_DETAILS + APPLICANT_DETAILS):   # the check writes details: the retired mark goes
         row.pop("applicant_types_incomplete", None)
     row = normalize(row)
+    settle_provider_summary(row, cur, log)
     row.setdefault("aliases", [])
     row.setdefault("kit_url", None)
     row["last_verified"] = today.isoformat()
@@ -813,6 +881,19 @@ def recheck_order(rows, flags, today, limit):
     return [r for _, r in sorted(due, key=lambda x: x[0])][:limit]
 
 
+def recheck_task(row, today, flags):
+    """The task text of one re-check conversation. The row goes last, after "ROW:"."""
+    why = ("the page watcher saw new dates: " + ", ".join(flags[row["grant_id"]]["added_dates"])
+           if flag_is_fresh(row, flags) else "scheduled re-verification")
+    summary = ("This row has no provider_summary: write one (see the brief)." if not row.get("provider_summary")
+               else "Send provider_summary only if you change its eligibility, deadline or name.")
+    return (f"Today is {today}. Re-verify this tracked row ({why}). Fetch its page. If its cycle closed, look for "
+            f"the NEXT cycle on the funder's own site and `update` the row to describe it (or `watch` with "
+            f"cycle_watch). Always `update` with grant_id, evidence and the who-can-apply details from the brief, "
+            f"each with its quote, even if nothing else changed. {summary}\n\n"
+            f"ROW:\n{json.dumps(row, ensure_ascii=False, indent=1)}")
+
+
 def detail_coverage(rows, today):
     """For the run stamp: rows open to providers, and how many of them had their details checked
     0 to DETAIL_FRESH_DAYS days before today."""
@@ -922,14 +1003,8 @@ def main():
     for r in rechecks:
         if budget.left <= SWEEP_RESERVE:  # keep money for the state sweep
             break
-        why = ("the page watcher saw new dates: " + ", ".join(flags[r["grant_id"]]["added_dates"])
-               if flag_is_fresh(r, flags) else "scheduled re-verification")
-        task = (f"Today is {today}. Re-verify this tracked row ({why}). If its cycle closed, look for the NEXT "
-                f"cycle on the funder's own site and `update` the row to describe it (or `watch` with cycle_watch). "
-                f"If nothing changed, `update` with only grant_id and evidence (that refreshes last_verified).\n\n"
-                f"ROW:\n{json.dumps(r, ensure_ascii=False, indent=1)}")
         try:
-            verdicts, fetched, texts = converse(client, budget, task)
+            verdicts, fetched, texts = converse(client, budget, recheck_task(r, today, flags))
             handle(verdicts, fetched, {r.get("source_url"), r.get("nofo_url")} - {None}, texts=texts,
                    recheck=r["grant_id"])
         except anthropic.APIError as e:

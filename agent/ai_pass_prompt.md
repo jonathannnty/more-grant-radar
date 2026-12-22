@@ -37,7 +37,7 @@ Call the `submit_verdict` tool once per opportunity you reach a conclusion on (m
 discovery sweep). `decision` is one of:
 - `add`: a verified new row. `row_json` is a JSON object matching the row schema below.
 - `update`: corrections for an existing row. `row_json` is a JSON object of only the changed fields,
-  plus `grant_id` and `evidence`.
+  plus `grant_id`, `evidence` and, on a re-check, the who-can-apply details below.
 - `watch`: real and relevant but not yet verifiable (e.g. next cycle not announced). `row_json` may be a
   full row with `deadline: null` and `cycle_watch` set to when to look again, or `{}`.
 - `reject`: not a fit, closed, duplicate, or unverifiable. `row_json` is `{}`; say why in `reason`.
@@ -55,7 +55,38 @@ nofo_url · source_url (the funder page you fetched) · portal · accounts_neede
 page_limit · attachments · scoring_map (strings or null) · effort_hrs (number|null) ·
 kit_type (`direct-template` | `line-item-kit` | `letter-of-support` | null) · kit_url (null) ·
 notes (two-step deadlines, info sessions, registrations, quirks) ·
-evidence {deadline_quote, amount_quote, eligibility_quote, fetched: [urls]}
+evidence {deadline_quote, amount_quote, eligibility_quote, fetched: [urls]} · the who-can-apply details below
+
+## Who can apply (on every `add`, and on every re-check `update`)
+Providers read these fields to see whether a grant could pay for their training. Every quote must be one
+passage of 6 to 60 words copied word for word from a page you fetched in this conversation (`...` may skip
+words on the same page). Code searches the fetched pages for each quote and throws away any detail whose
+quote is not found. A missing detail is better than a guessed one: leave out what the page does not say.
+- applicant_types: which of `nonprofit` | `for-profit` | `government` | `tribal` | `higher-education` may
+  apply. applicant_types_complete: true only when the page lists who may apply and that list is complete
+  and all mapped; else false. applicant_types_quote.
+- service_areas: [`US`, a 2-letter state, or `ST:kebab-place` such as `PA:bucks-county`].
+  service_area_label (the plain name). service_area_quote.
+- requirements: conditions beyond the applicant type (licence, certification, Medicaid enrolment, county
+  of operation, years in operation, match): [{id (kebab-case), label (one plain sentence), quote,
+  source_url}]. requirements_checked: true once you read the page for such conditions;
+  `requirements: []` with true means you looked and found none.
+- milestones: steps with their own date before the deadline: [{id, kind (`letter-of-intent` |
+  `registration` | `pre-application` | `conference` | `portal-access` | `other`), label, required
+  (true|false), date (YYYY-MM-DD), due_at (ISO time with offset, only if the page gives time and zone),
+  quote, source_url}]. milestones_checked: as for requirements.
+- application_status: `open` (accepting now) | `announced` (opening date published) | `watch` (next round
+  not announced) | `closed`. opens_on (YYYY-MM-DD) when announced. status_quote.
+- deadline_time_label (the cut-off time and zone as written) and deadline_at (ISO time with offset):
+  only when evidence.deadline_quote contains them.
+- provider_summary: send it only when the row has none, or when your verdict changes its eligibility,
+  deadline or name. One or two sentences, at most 300 characters, written to the applicant ("you", "your
+  organization", "a treatment provider"; never "we", "our", "us"): what the funder pays for, then how an
+  applicant could include MORE clinician training (a staff-training budget line, the evidence-based
+  treatment delivered, or a MORE training provider named as partner). No fact or figure that is not on
+  the row; leave dates and amounts out. Use "could" or "may" for anything the funder does not state.
+  Never "More Therapy" or its plans or chances, Garland, UCSD, University of Utah, or internal words
+  (likelihood, pipeline, kit, long shot, unverified). If the round is not open, do not imply it is. No em dash.
 
 Likelihood: 5 = for-profit-direct + addiction/MAT core + open now · 4 = direct-eligible, strong fit,
 competitive or opening soon · 3 = line-item/sub with a partner identified or reachable · 2 = sub path,
