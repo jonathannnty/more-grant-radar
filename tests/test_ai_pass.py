@@ -844,6 +844,70 @@ class RecheckOrderTests(unittest.TestCase):
             (0, "hand-typed"), (0, "quoted-applicant-bare-steps"), (1, "flag-fresh"), (2, "open-by-status"),
             (2, "open-by-deadline"), (3, "old-direct"), (3, "newer-direct"), (3, "checked-direct")])
 
+    def test_details_a_check_verified_by_their_own_quotes_do_not_put_a_row_in_tier_0(self):
+        checked = checked_row()
+        cases = (("steps with their quotes", {"milestones": checked["milestones"], "milestones_checked": True}),
+                 ("a time of day by the deadline quote", {"deadline_time_label": "5:00 PM ET",
+                                                          "deadline_at": "2027-03-15T17:00:00-04:00"}),
+                 ("requirements with their quotes", {"requirements": checked["requirements"],
+                                                     "requirements_checked": True}),
+                 ("service areas by their quote", {k: checked[k] for k in ("service_areas", "service_area_label",
+                                                                           "service_area_quote")}))
+        next_week = TODAY + ai_pass.timedelta(days=ai_pass.RECHECK_DAYS)
+        for label, sent in cases:
+            with self.subTest(label):
+                # A successful check that verifies these details but neither group quote.
+                src = {"rows": [tracked_row(path="Direct", deadline="2027-03-15",
+                                            evidence={"deadline_quote": DEADLINE_QUOTE})]}
+                log = []
+                result = ai_pass.apply_verdicts(src, [verdict("update", {"grant_id": "example", **sent})], set(),
+                                                {SOURCE}, [MARKDOWN_PAGE], TODAY, log)
+                self.assertEqual(result["updated"], ["example"], log)
+                row = src["rows"][0]
+                self.assertEqual({k: row.get(k) for k in sent}, sent)
+                self.assertNotIn("status_quote", row)
+                self.assertNotIn("applicant_types_quote", row)
+                self.assertNotIn("recheck_tried", row)
+                # Next week it is due again, in its normal tier, behind a fresh page-change flag.
+                self.assertIs(ai_pass.is_due(row, next_week, {}), True)
+                self.assertEqual(ai_pass.recheck_tier(row, next_week, {}), 3)
+                flagged = tracked_row(grant_id="flagged", path="Direct", last_verified="2026-12-24",
+                                      next_check="2026-12-31")
+                flags = {"flagged": {"date": "2026-12-26", "added_dates": ["march 1, 2027"], "url": SOURCE}}
+                self.assertEqual(self.ids(ai_pass.recheck_order([row, flagged], flags, next_week, 10)),
+                                 ["flagged", "example"])
+
+    def test_hand_typed_details_get_the_head_start_once(self):
+        hand_typed = (("applicant types", {"applicant_types": ["nonprofit"]}),
+                      ("the retired incomplete mark", {"applicant_types_incomplete": True}),
+                      ("a status", {"application_status": "open"}),
+                      ("steps without quotes", {"milestones": [{"label": "Letter of intent", "date": "2027-02-01"}]}),
+                      ("requirements without quotes", {"requirements": [{"label": "Hold a license."}]}),
+                      ("service areas without their quote", {"service_areas": ["PA"]}),
+                      ("a service-area label without its quote", {"service_area_label": "Pennsylvania"}),
+                      ("a time of day without a deadline quote", {"deadline": "2027-03-15",
+                                                                 "deadline_at": "2027-03-15T17:00:00-04:00"}))
+        for label, details in hand_typed:
+            with self.subTest(label):
+                row = tracked_row(path="Direct", last_verified="2026-10-01", next_check="2026-10-08", **details)
+                self.assertEqual(ai_pass.recheck_tier(row, RECHECK_DAY, {}), 0)
+                # A check that was refused or rejected ends the head start: the row is in its normal tier.
+                self.assertEqual(ai_pass.recheck_tier(dict(row, recheck_tried="2026-12-16"), RECHECK_DAY, {}), 3)
+        # Marks alone, without a list, are not details typed by hand.
+        for mark in ("milestones_checked", "requirements_checked"):
+            with self.subTest(mark=mark):
+                row = tracked_row(path="Direct", next_check="2026-10-08", **{mark: False})
+                self.assertEqual(ai_pass.recheck_tier(row, RECHECK_DAY, {}), 3)
+
+        # A check that goes through removes the hand-typed details it did not replace: the head start is over.
+        src = {"rows": [tracked_row(path="Direct", applicant_types=["nonprofit"],
+                                    milestones=[{"label": "Letter of intent", "date": "2027-02-01"}])]}
+        log = []
+        result = ai_pass.apply_verdicts(src, [verdict("update", {"grant_id": "example"})], set(), {SOURCE},
+                                        [MARKDOWN_PAGE], TODAY, log)
+        self.assertEqual(result["updated"], ["example"], log)
+        self.assertEqual(ai_pass.recheck_tier(src["rows"][0], TODAY + ai_pass.timedelta(days=7), {}), 3)
+
     def test_flag_older_than_last_verified_does_not_count(self):
         row = dict(self.row, path="Direct", last_verified="2026-12-16", next_check="2027-01-06")
         for flag_day, fresh in (("2026-12-14", False), ("2026-12-16", False), ("2026-12-17", True)):

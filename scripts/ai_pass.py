@@ -732,14 +732,36 @@ def provider_open(row, today):
     return row.get("application_status") == "open" or bool(dl and date.fromisoformat(dl) >= today)
 
 
+def _has_own_quote(row, key):
+    """True when the detail `key` carries a quote of its own that a check verified it by: a quote on
+    every item of a list, the deadline quote for the time of day, the service-area quote."""
+    v = row.get(key)
+    if key in ("milestones", "requirements"):
+        return isinstance(v, list) and all(isinstance(i, dict) and i.get("quote") for i in v)
+    if key in ("deadline_at", "deadline_time_label"):
+        ev = row.get("evidence")
+        return isinstance(ev, dict) and bool(ev.get("deadline_quote"))
+    if key in ("service_areas", "service_area_label", "service_area_quote"):
+        return bool(row.get("service_area_quote"))
+    return False
+
+
 def carries_unquoted_details(row):
-    """True when a group's details sit on the row without the quote that shows they were checked
-    against a page (typed by hand): the next check replaces or removes them."""
-    return any(any(row.get(k) is not None for k in keys) and not row.get(quote) for _, keys, quote in DETAIL_GROUPS)
+    """True for a row whose details were typed by hand and never checked against a page: a group
+    without its quote holds a detail that has no quote of its own either (a checked mark alone does
+    not count), and no check has stamped details_checked_on or recheck_tried. The first check that
+    goes through replaces or removes such details (clear_stale_details), and one that is refused or
+    rejected stamps recheck_tried, so a row has this head start once."""
+    if row.get("details_checked_on") or row.get("recheck_tried"):
+        return False
+    marks = ("milestones_checked", "requirements_checked")
+    return any(not row.get(quote) and any(row.get(k) is not None and k not in marks and not _has_own_quote(row, k)
+                                          for k in keys)
+               for _, keys, quote in DETAIL_GROUPS)
 
 
 def recheck_tier(row, today, flags):
-    """0 = carries details without their quotes; 1 = fresh page-change flag; 2 = open to providers,
+    """0 = carries hand-typed details never checked or tried; 1 = fresh page-change flag; 2 = open to providers,
     or a deadline within DUE_SOON_DAYS on any route; 3 = the rest."""
     if carries_unquoted_details(row):
         return 0
