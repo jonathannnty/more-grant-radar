@@ -1529,8 +1529,70 @@ class BriefTests(unittest.TestCase):
                 self.assertNotIn(not_listed, task)
 
 
+class BadVerdictTests(unittest.TestCase):
+    """Nothing the model sends can stop the pass: a verdict in a shape the code cannot use is refused or
+    skipped, and the next verdict of the same conversation still goes through."""
+
+    def setUp(self):
+        self.saved_today = ai_pass.TODAY_ISO[0]
+        ai_pass.TODAY_ISO[0] = TODAY.isoformat()
+
+    def tearDown(self):
+        ai_pass.TODAY_ISO[0] = self.saved_today
+
+    def test_the_four_reproduced_crash_shapes_are_refused_not_raised(self):
+        good = {"grant_id": "example", "heart": "Training money for addiction clinicians"}
+        cases = (("a timestamp as the deadline", {"grant_id": "example", "deadline": "2027-01-04T17:00",
+                                                  "evidence": {"deadline_quote": DEADLINE_QUOTE}},
+                  "refused example: deadline '2027-01-04T17:00' is not YYYY-MM-DD"),
+                 ("TBD as the deadline", {"grant_id": "example", "deadline": "TBD",
+                                          "evidence": {"deadline_quote": DEADLINE_QUOTE}},
+                  "refused example: deadline 'TBD' is not YYYY-MM-DD"),
+                 ("evidence as a string", {"grant_id": "example", "evidence": "x"},
+                  "refused example: evidence is not an object"),
+                 ("grant_id as a list", {"grant_id": ["example"], "heart": "Training money"},
+                  "refused: grant_id ['example'] is not text"))
+        for label, bad, refusal in cases:
+            with self.subTest(label):
+                src = {"rows": [tracked_row()]}
+                log = []
+                result = ai_pass.apply_verdicts(src, [verdict("update", bad), verdict("update", good)], set(),
+                                                {SOURCE}, [MARKDOWN_PAGE], TODAY, log, recheck="example")
+                self.assertEqual(log, [refusal])
+                self.assertEqual(result["updated"], ["example"])
+                self.assertEqual(src["rows"][0]["heart"], "Training money for addiction clinicians")
+                self.assertNotIn("recheck_tried", src["rows"][0])
+        # The same shapes in an add are refused too.
+        for label, bad, refusal in cases:
+            with self.subTest(add=label):
+                log = []
+                result = ai_pass.apply_verdicts({"rows": [tracked_row()]}, [verdict("add", dict(tracked_row(), **bad))],
+                                                set(), {SOURCE}, [MARKDOWN_PAGE], TODAY, log)
+                self.assertEqual((result["added"], result["updated"], log), ([], [], [refusal]))
+
+    def test_a_verdict_that_raises_is_skipped_and_the_next_one_applied(self):
+        src = {"rows": [tracked_row(), tracked_row(grant_id="other")]}
+        log = []
+        verdicts = [verdict("update", {"grant_id": "example", "likelihood": "inf"}),
+                    {"decision": "update", "subject": "row_json not text", "reason": "", "row_json": 5},
+                    verdict("update", {"grant_id": "other", "heart": "Training money for addiction clinicians"})]
+        result = ai_pass.apply_verdicts(src, verdicts, set(), {SOURCE}, [MARKDOWN_PAGE], TODAY, log, recheck="example")
+        self.assertEqual((result["updated"], result["rejected"]), (["other"], 2))
+        self.assertEqual(log, ["example: verdict skipped (OverflowError: cannot convert float infinity to integer)",
+                               "row_json not text: verdict skipped (TypeError: the JSON object must be str, bytes "
+                               "or bytearray, not int)"])
+        self.assertEqual(src["rows"][1]["heart"], "Training money for addiction clinicians")
+        # The re-checked row was not refreshed, so it is stamped as tried.
+        self.assertEqual(src["rows"][0]["recheck_tried"], "2026-12-22")
+        self.assertEqual(src["rows"][0]["likelihood"], 2)
+
+
 class FakeAPIError(Exception):
     """Stands in for anthropic.APIError."""
+
+
+class RunStopped(BaseException):
+    """Stands in for the job being stopped (as KeyboardInterrupt or SystemExit would): not an Exception."""
 
 
 def fake_anthropic():
@@ -1664,14 +1726,70 @@ class RecheckTriedTests(unittest.TestCase):
         })
         self.assertEqual(record.call_args.kwargs["errors"], 1)
 
+    def test_an_unexpected_error_in_any_conversation_is_counted_and_the_pass_goes_on(self):
+        # The backstop in main(): a conversation that raises something other than an API error (here from
+        # converse) is logged and counted as an error; the lead or re-checked row is stamped and saved, and
+        # the rest of the pass still runs.
+        rows = [tracked_row(grant_id=gid, path="Direct", last_verified="2026-11-24", next_check="2026-12-01")
+                for gid in ("crashes", "answered")]
+        leads = [{"key": "lead-crashes", "title": "A lead", "status": "new", "url": "https://example.org/a"},
+                 {"key": "lead-ok", "title": "Another lead", "status": "new", "url": "https://example.org/b"}]
+        sweeps = []
+
+        def converse(client, budget, task, model=ai_pass.MODEL):
+            if "LEAD:" in task:
+                if "lead-crashes" in task:
+                    raise KeyError("content")
+                return [verdict("reject", {}, reason="Not for providers.")], set(), []
+            if "Discovery sweep" in task:
+                sweeps.append(task)
+                if len(sweeps) == 1:
+                    raise TypeError("'NoneType' object is not iterable")
+                return [], set(), []
+            gid = json.loads(task.split("ROW:\n", 1)[1])["grant_id"]
+            if gid == "crashes":
+                raise ValueError("bad block")
+            return [verdict("update", {"grant_id": gid})], set(), []
+
+        with tempfile.TemporaryDirectory() as tmp:
+            grants, leads_file = Path(tmp) / "grants.json", Path(tmp) / "leads.json"
+            grants.write_text(json.dumps({"rows": rows}), encoding="utf-8")
+            leads_file.write_text(json.dumps({"leads": leads}), encoding="utf-8")
+            with mock.patch.object(ai_pass, "GRANTS", grants), mock.patch.object(ai_pass, "LEADS", leads_file), \
+                    mock.patch.object(ai_pass, "FLAGS", Path(tmp) / "row_flags.json"), \
+                    mock.patch.object(ai_pass, "converse", side_effect=converse), \
+                    mock.patch.object(ai_pass.runlog, "record") as record, \
+                    mock.patch.dict(sys.modules, {"anthropic": fake_anthropic()}), \
+                    mock.patch.dict(os.environ, {"ANTHROPIC_API_KEY": "placeholder, never sent"}), \
+                    mock.patch.object(sys, "argv", ["ai_pass.py", "--today", "2026-12-23", "--max-usd", "8"]), \
+                    contextlib.redirect_stdout(io.StringIO()) as out:
+                ai_pass.main()
+            stored = {r["grant_id"]: r for r in json.loads(grants.read_text(encoding="utf-8"))["rows"]}
+            stored_leads = {l["key"]: l for l in json.loads(leads_file.read_text(encoding="utf-8"))["leads"]}
+
+        self.assertEqual(len(sweeps), ai_pass.STATES_PER_WEEK)   # the sweep went on after its first state failed
+        self.assertEqual({gid: (r.get("recheck_tried"), r["last_verified"]) for gid, r in stored.items()},
+                         {"crashes": ("2026-12-23", "2026-11-24"), "answered": (None, "2026-12-23")})
+        self.assertEqual({k: (l.get("ai_checked"), l["status"]) for k, l in stored_leads.items()},
+                         {"lead-crashes": ("2026-12-23", "new"), "lead-ok": ("2026-12-23", "rejected")})
+        self.assertEqual(record.call_args.args[:2], ("ai_pass", "partial"))
+        self.assertEqual(record.call_args.kwargs["errors"], 3)
+        printed = out.getvalue()
+        for line in ("lead lead-crashes: unexpected KeyError: 'content'",
+                     "recheck crashes: unexpected ValueError: bad block",
+                     "unexpected TypeError: 'NoneType' object is not iterable"):
+            with self.subTest(line=line):
+                self.assertIn(line, printed)
+
     def test_a_failed_recheck_stamp_is_saved_before_the_run_goes_on(self):
-        # The only re-check fails, then the run crashes in the sweep before anything else is saved:
-        # the stamp must already be in the file.
+        # The only re-check fails, then the run is stopped in the sweep before anything else is saved:
+        # the stamp must already be in the file. (The stop is a BaseException, which the backstop in main()
+        # does not catch, as a killed job would be.)
         rows = [tracked_row(grant_id="errors", path="Direct", last_verified="2026-11-24", next_check="2026-12-01")]
 
         def converse(client, budget, task, model=ai_pass.MODEL):
             if "Discovery sweep" in task:
-                raise RuntimeError("the run crashed")
+                raise RunStopped("the run crashed")
             raise FakeAPIError("overloaded")
 
         with tempfile.TemporaryDirectory() as tmp:
@@ -1686,7 +1804,7 @@ class RecheckTriedTests(unittest.TestCase):
                     mock.patch.dict(os.environ, {"ANTHROPIC_API_KEY": "placeholder, never sent"}), \
                     mock.patch.object(sys, "argv", ["ai_pass.py", "--today", "2026-12-23", "--max-usd", "8"]), \
                     contextlib.redirect_stdout(io.StringIO()):
-                with self.assertRaisesRegex(RuntimeError, "the run crashed"):
+                with self.assertRaisesRegex(RunStopped, "the run crashed"):
                     ai_pass.main()
             stored = json.loads(grants.read_text(encoding="utf-8"))["rows"]
 

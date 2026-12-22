@@ -670,13 +670,16 @@ TODAY_ISO = [date.today().isoformat()]
 def grounded(row, cur, texts, log):
     """Every deadline the model sets must appear on a page it fetched; unconfirmed dollar
     figures are cleared rather than shipped. Returns False to refuse the verdict."""
-    blob = _flat(" ".join(texts))
     gid = row.get("grant_id") or "new"
+    dl = row.get("deadline")
+    if dl and not _iso_date(dl):
+        log.append(f"refused {gid}: deadline {str(dl)[:40]!r} is not YYYY-MM-DD")
+        return False
+    blob = _flat(" ".join(texts))
     cw = row.get("cycle_watch")
     if cw and isinstance(cw, str) and cw[:10] < TODAY_ISO[0]:
         log.append(f"{gid}: cycle_watch {cw} is in the past, cleared")
         row["cycle_watch"] = None
-    dl = row.get("deadline")
     if dl and dl != (cur or {}).get("deadline"):
         if not blob or not date_on_page(dl, blob):
             log.append(f"refused {gid}: deadline {dl} not found on any fetched page")
@@ -817,6 +820,19 @@ def parse_row(v, log):
         return {}
 
 
+def well_formed(row, log):
+    """False (with a log line) for a row whose grant_id is not text or whose evidence is not an object:
+    both are used as a key or a mapping before anything else checks them."""
+    gid = row.get("grant_id")
+    if gid is not None and not isinstance(gid, str):
+        log.append(f"refused: grant_id {gid!r:.60} is not text")
+        return False
+    if row.get("evidence") is not None and not isinstance(row["evidence"], dict):
+        log.append(f"refused {gid or 'new'}: evidence is not an object")
+        return False
+    return True
+
+
 def apply_verdicts(src, verdicts, fetched, allowed, texts, today, log, recheck=None):
     """Ground and apply the verdicts of one conversation to src. No file or network access.
     Returns {"added": [ids], "updated": [ids], "rejected": int, "watched": int,
@@ -824,44 +840,53 @@ def apply_verdicts(src, verdicts, fetched, allowed, texts, today, log, recheck=N
     `recheck` is the grant_id of the tracked row this conversation re-checked (None for a lead or the
     sweep). If no verdict refreshed that row (none was about it, or it was refused or rejected), it is
     stamped recheck_tried = today, so the next week's order puts it behind rows not yet tried. No other
-    row is ever stamped."""
+    row is ever stamped.
+    A verdict that raises while it is handled (a shape nothing else caught) is logged, counted as rejected
+    and skipped; the next verdict of the conversation is still handled."""
     added, updated, rejected, watched = [], [], 0, 0
     outcome = None
     cur_by_id = {r["grant_id"]: r for r in src["rows"]}
 
     for v in verdicts:
-        row = parse_row(v, log)
-        d = v.get("decision")
-        verified = set()
-        if row and d in ("add", "update", "watch"):
-            row = normalize(row)
-            cur = cur_by_id.get(row.get("grant_id"))
-            if not grounded(row, cur, texts, log):
-                continue
-            verified = ground_details(row, cur, texts, log, urls=fetched | allowed)
-        if d == "add" and row:
-            existed = row.get("grant_id") in {r["grant_id"] for r in src["rows"]}
-            gid = apply_row(src, row, today, fetched, allowed, log)
-            if gid:
-                (updated if existed else added).append(gid)
-                outcome = ("promoted", f"verified as {gid}")
-        elif d == "update" and row:
-            gid = apply_update(src, row, today, fetched, allowed, log, verified=verified)
-            if gid:
-                updated.append(gid)
-                outcome = outcome or ("promoted", f"merged into {gid}")
-        elif d == "watch":
-            watched += 1
-            if row.get("grant_id") and row.get("source_url"):
-                row.setdefault("deadline", None)
+        try:
+            row = parse_row(v, log)
+            d = v.get("decision")
+            verified = set()
+            if row and d in ("add", "update", "watch"):
+                row = normalize(row)
+                if not well_formed(row, log):
+                    continue
+                cur = cur_by_id.get(row.get("grant_id"))
+                if not grounded(row, cur, texts, log):
+                    continue
+                verified = ground_details(row, cur, texts, log, urls=fetched | allowed)
+            if d == "add" and row:
+                existed = row.get("grant_id") in {r["grant_id"] for r in src["rows"]}
                 gid = apply_row(src, row, today, fetched, allowed, log)
                 if gid:
-                    added.append(gid)
-                    outcome = outcome or ("promoted", f"watching as {gid}")  # don't also list it as a lead
-            outcome = outcome or ("watch", v.get("reason", "")[:200])
-        elif d == "reject":
+                    (updated if existed else added).append(gid)
+                    outcome = ("promoted", f"verified as {gid}")
+            elif d == "update" and row:
+                gid = apply_update(src, row, today, fetched, allowed, log, verified=verified)
+                if gid:
+                    updated.append(gid)
+                    outcome = outcome or ("promoted", f"merged into {gid}")
+            elif d == "watch":
+                watched += 1
+                if row.get("grant_id") and row.get("source_url"):
+                    row.setdefault("deadline", None)
+                    gid = apply_row(src, row, today, fetched, allowed, log)
+                    if gid:
+                        added.append(gid)
+                        outcome = outcome or ("promoted", f"watching as {gid}")  # don't also list it as a lead
+                outcome = outcome or ("watch", v.get("reason", "")[:200])
+            elif d == "reject":
+                rejected += 1
+                outcome = outcome or ("rejected", v.get("reason", "")[:200])
+        except Exception as e:   # never BaseException: a stopped job must still stop
+            subject = v.get("subject") if isinstance(v, dict) else None
+            log.append(f"{str(subject)[:60]}: verdict skipped ({type(e).__name__}: {str(e)[:120]})")
             rejected += 1
-            outcome = outcome or ("rejected", v.get("reason", "")[:200])
     if recheck in cur_by_id and recheck not in added + updated:
         cur_by_id[recheck]["recheck_tried"] = today.isoformat()
     return {"added": added, "updated": updated, "rejected": rejected, "watched": watched, "outcome": outcome}
@@ -1101,6 +1126,11 @@ def main():
         except anthropic.APIError as e:
             errors += 1
             log.append(f"lead {l['key']}: {type(e).__name__}: {str(e)[:120]}")
+        except Exception as e:   # backstop: a fault of ours must not end the pass (it would run again daily)
+            errors += 1
+            log.append(f"lead {l['key']}: unexpected {type(e).__name__}: {str(e)[:120]}")
+            l["ai_checked"] = today.isoformat()   # so the same lead cannot stop the pass again
+            checkpoint()
 
     # 2. re-checks
     for r in rechecks:
@@ -1114,6 +1144,11 @@ def main():
             errors += 1
             log.append(f"recheck {r['grant_id']}: {type(e).__name__}: {str(e)[:120]}")
             r["recheck_tried"] = today.isoformat()   # r is the row in src, so a row that fails every week moves back
+            checkpoint()
+        except Exception as e:   # backstop, as for leads
+            errors += 1
+            log.append(f"recheck {r['grant_id']}: unexpected {type(e).__name__}: {str(e)[:120]}")
+            r["recheck_tried"] = today.isoformat()
             checkpoint()
 
     # 3. discovery sweep
@@ -1135,6 +1170,10 @@ def main():
         except anthropic.APIError as e:
             errors += 1
             log.append(f"sweep {code}: {type(e).__name__}: {str(e)[:120]}")
+        except Exception as e:   # backstop, as for leads
+            errors += 1
+            log.append(f"sweep {code}: unexpected {type(e).__name__}: {str(e)[:120]}")
+            checkpoint()
 
     GRANTS.write_text(json.dumps(src, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     LEADS.write_text(json.dumps(leads_doc, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
