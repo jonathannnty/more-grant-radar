@@ -392,10 +392,13 @@ _TIME_24H = re.compile(r"\b([01]?\d|2[0-3]):([0-5]\d)\b")
 
 def label_time(label):
     """The (hour, minute) a deadline time label names, on a 24-hour clock: 5PM, 5 p.m., 5:00 PM, 11:59 p.m.,
-    17:00 or noon. None when the label is not text, names no time, or names more than one."""
+    17:00 or noon. None when the label is not text, names no time, or names more than one. A label that says
+    midnight is None too: "12:00 midnight" is not noon, and which day a midnight closes is not read here."""
     if not isinstance(label, str):
         return None
     t = label.lower()
+    if re.search(r"\bmidnight\b", t):
+        return None
     times = set()
     for h, m, half in _TIME_12H.findall(t):
         if not 1 <= int(h) <= 12:
@@ -779,17 +782,25 @@ def _deadline_quote(row):
 def clear_unquoted_deadline_time(merged, cur, supplied, log):
     """After a merge onto the tracked row `cur`: when the check stored a new evidence.deadline_quote and did not
     supply the time fields, the stored deadline_time_label and deadline_at are removed if the label is no
-    longer inside the new quote. A rewording that still holds the label keeps them."""
+    longer inside the new quote. A rewording that still holds the label keeps them.
+    Then, on the merged row: a deadline_at this check did not supply is removed unless the merged label is
+    inside the merged deadline quote and deadline_at is at the label's hour and minute. The finder shows the
+    label but closes the grant at deadline_at, so a new label must not keep an old time. Each removal is logged."""
     new = _deadline_quote(merged)
-    if new == _deadline_quote(cur) or {"deadline_time_label", "deadline_at"} & supplied:
+    gid = merged.get("grant_id")
+    if (new != _deadline_quote(cur) and not {"deadline_time_label", "deadline_at"} & supplied
+            and not label_in_quote(merged.get("deadline_time_label"), new)):
+        gone = [k for k in ("deadline_time_label", "deadline_at") if k in merged]
+        for k in gone:
+            del merged[k]
+        if gone:
+            log.append(f"{gid}: {', '.join(gone)} removed, the label is not in the new deadline quote")
         return
-    if label_in_quote(merged.get("deadline_time_label"), new):
-        return
-    gone = [k for k in ("deadline_time_label", "deadline_at") if k in merged]
-    for k in gone:
-        del merged[k]
-    if gone:
-        log.append(f"{merged.get('grant_id')}: {', '.join(gone)} removed, the label is not in the new deadline quote")
+    at, label = merged.get("deadline_at"), merged.get("deadline_time_label")
+    if at is not None and "deadline_at" not in supplied and not (label_in_quote(label, new)
+                                                                   and at_is_label_time(at, label)):
+        del merged["deadline_at"]
+        log.append(f"{gid}: deadline_at removed, it is not the time of the label in the deadline quote")
 
 
 def apply_row(src, row, today, fetched, allowed_urls, log, supplied=None):

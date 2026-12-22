@@ -500,7 +500,8 @@ class QuoteCheckTests(unittest.TestCase):
                                 ("11:59 p.m.", (23, 59)), ("17:00", (17, 0)), ("noon", (12, 0)),
                                 ("5PM CST", (17, 0)), ("by 4:30 p.m. Eastern", (16, 30)), ("12 a.m.", (0, 0)),
                                 ("12:30 PM", (12, 30)), ("9 AM PT", (9, 0)), ("Noon Central Time", (12, 0)),
-                                ("close of business", None), ("midnight", None), ("between 8 a.m. and 5 p.m.", None),
+                                ("close of business", None), ("midnight", None), ("12:00 midnight", None),
+                                ("between 8 a.m. and 5 p.m.", None),
                                 ("25:00", None), ("13 PM", None), ("", None), (None, None), (5, None)):
             with self.subTest(label=label):
                 self.assertEqual(ai_pass.label_time(label), expected)
@@ -904,6 +905,45 @@ class StaleDetailTests(unittest.TestCase):
         row = self.update({**reworded, "evidence": {"deadline_quote": "Applications are due March 15, 2027 at 5:00 PM"},
                            "deadline_time_label": "5:00 PM", "deadline_at": "2027-03-15T17:00:00-04:00"})
         self.assertEqual((row["deadline_time_label"], row["deadline_at"]), ("5:00 PM", "2027-03-15T17:00:00-04:00"))
+
+    def test_a_stored_deadline_at_stays_only_while_it_is_the_time_of_the_merged_label(self):
+        def update(patch, cur=None, texts=(MARKDOWN_PAGE,)):
+            src = {"rows": [cur if cur is not None else checked_row()]}
+            log = []
+            result = ai_pass.apply_verdicts(src, [verdict("update", patch)], set(), {SOURCE}, list(texts), TODAY, log)
+            self.assertEqual(result["updated"], ["example"], log)
+            return src["rows"][0], log
+
+        removed = ["example: deadline_at removed, it is not the time of the label in the deadline quote"]
+        # The reproduced case: a new quote and label at 11:59 PM, no deadline_at; the stored 17:00 goes.
+        late = "Applications are due March 15, 2027 at 11:59 PM"
+        row, log = update({"grant_id": "example", "evidence": {"deadline_quote": late},
+                           "deadline_time_label": "11:59 PM"}, texts=[late + "."])
+        self.assertEqual(row["deadline_time_label"], "11:59 PM")
+        self.assertEqual(row["evidence"]["deadline_quote"], late)
+        self.assertNotIn("deadline_at", row)
+        self.assertEqual(log, removed)
+
+        # The quote unchanged and only the label changed to another time in it: the stored 17:00 goes too.
+        two_times = "Applications are due March 15, 2027 at 5:00 PM ET; late files are taken until 11:59 PM ET"
+        cur = {**checked_row(), "evidence": {"deadline_quote": two_times}}
+        row, log = update({"grant_id": "example", "deadline_time_label": "11:59 PM ET"}, cur=cur, texts=[two_times])
+        self.assertEqual(row["deadline_time_label"], "11:59 PM ET")
+        self.assertNotIn("deadline_at", row)
+        self.assertEqual(log, removed)
+
+        # A label re-supplied at the same time keeps the stored deadline_at.
+        row, log = update({"grant_id": "example", "deadline_time_label": "5:00 p.m. ET"})
+        self.assertEqual((row["deadline_time_label"], row["deadline_at"]),
+                         ("5:00 p.m. ET", "2027-03-15T17:00:00-04:00"))
+        self.assertEqual(log, [])
+
+        # A new label sent with its matching deadline_at keeps both.
+        row, log = update({"grant_id": "example", "evidence": {"deadline_quote": late},
+                           "deadline_time_label": "11:59 PM", "deadline_at": "2027-03-15T23:59:00-04:00"},
+                          texts=[late + "."])
+        self.assertEqual((row["deadline_time_label"], row["deadline_at"]), ("11:59 PM", "2027-03-15T23:59:00-04:00"))
+        self.assertEqual(log, [])
 
     def test_hand_typed_details_are_removed_by_first_check_that_does_not_replace_them(self):
         hand_typed = dict(application_status="open", milestones=[{"label": "Letter of intent", "date": "2027-02-01"}],
