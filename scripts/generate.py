@@ -240,6 +240,7 @@ JOBS = [
     ("nofo_watch", "Tracked pages · deadline changes", 2),
     ("promote_leads", "New-lead intake", 2),
     ("ai_pass", "AI verification + state sweep · weekly", 8),
+    ("daily_recheck", "Customer page re-read · daily", 2),
     ("winners", "Funded-cohort feed · monthly", 32),
     ("notify", "Email alerts", 2),
     ("check_site", "Site check before publishing", 2),

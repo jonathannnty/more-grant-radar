@@ -140,8 +140,24 @@ The daily job builds the site through `scripts/build_site.sh`. When `generate.py
 the script puts the previously published pages, calendars, `radar.csv`, `archive.csv` and `setup.gs` back, so nothing
 half-built is published. The run then ends red, even if a later build in the same run passes.
 
-A file named `agent/AI_PASS_OFF` switches the weekly AI check off: while it is in the repository, the daily job
-skips `scripts/ai_pass.py`. Delete the file to switch the check back on.
+## The two paid checks
+
+Both read grants on the funders' own pages through the Anthropic API, and stamp what they did and what it cost in
+`data/runs.json`.
+
+- **Weekly:** `scripts/ai_pass.py` verifies new leads, re-checks ten rows and looks for new grants in five states. It
+  spends at most `AI_PASS_MAX_USD` a run (default 8).
+- **Daily:** `scripts/daily_recheck.py` re-reads a 21st of the customer page. Grants with a sign go first: a changed
+  page (`data/row_flags.json`), a dead link (`data/dead_links.json`), a look-again date or deadline that has passed.
+  Then come the ones read longest ago. It spends at most `DAILY_RECHECK_MAX_USD` a day (default 1), and pauses when
+  both checks together have spent `AI_MONTH_MAX_USD` in 30 days (default 65). It does not run on the weekly check's
+  day.
+
+The three limits are repository variables (Settings > Secrets and variables > Actions > Variables). To see what the
+daily check would read today, without spending anything: `python scripts/daily_recheck.py --dry-run`.
+
+A file named `agent/AI_PASS_OFF` switches both checks off while it is in the repository. Delete it to switch them
+back on.
 
 ## Subcontract / post-award tracking
 
