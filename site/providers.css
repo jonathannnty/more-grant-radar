@@ -54,7 +54,7 @@
 .header-link { padding-inline: 0; }
 .header-link .octicon { width: 0.875rem; height: 0.875rem; }
 body { color: var(--muted); font-size: var(--type-body); line-height: 1.5; }
-:is(h1, h2, h3, h4, dt, legend, summary) { color: var(--ink); }
+:is(h1, h2, h3, h4, h5, dt, legend, summary) { color: var(--ink); }
 a { color: var(--accent-text); }
 .intro { padding-block: var(--section-gap); gap: var(--space-4); }
 h1 { max-width: none; font-size: var(--type-page); font-weight: 800; line-height: 1.12; letter-spacing: -0.02em; }
@@ -132,6 +132,16 @@ h1 { max-width: none; font-size: var(--type-page); font-weight: 800; line-height
 .rating { display: grid; gap: var(--space-1); }
 .rating h4 { margin-bottom: 0; }
 .funder-quote { margin: 0; border-inline-start: var(--selection-rule) solid var(--line); padding-inline-start: var(--space-3); color: var(--muted); overflow-wrap: break-word; text-wrap: pretty; }
+.application-language { display: grid; gap: var(--space-3); }
+.application-language h4, .application-language ul { margin: 0; }
+.application-language li + li { margin-block-start: var(--space-1); }
+.passage { display: grid; gap: var(--space-1); padding: var(--space-4); border: 1px solid var(--line); border-radius: var(--radius-control); }
+.passage h5 { margin: 0; font-size: var(--type-body); line-height: 1.25; }
+.detail-body .passage-hint { font-size: var(--type-meta); }
+.detail-body .passage-text { margin-block: var(--space-1); color: var(--ink); }
+.passage-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); }
+/* The applicant's blanks, [N] and [ORGANIZATION]: hard to paste without noticing. */
+.application-language mark { padding-inline: 0.2em; border-radius: 0.2em; background: oklch(92% 0.085 85); color: var(--ink); font-weight: 600; }
 .kit-reference { font-size: var(--type-meta); }
 .kit-reference code { font: inherit; font-weight: 600; overflow-wrap: anywhere; }
 /* Keep the full target size without stretching the line it sits on. */
@@ -164,7 +174,7 @@ h1 { max-width: none; font-size: var(--type-page); font-weight: 800; line-height
   .detail-panel { border-radius: 0 0 var(--radius) var(--radius); }
   /* The header pins from its badge row down (badges, deadline and actions); the back link, title and funder line scroll away. */
   .detail-head { border-start-end-radius: 0; inset-block-start: calc(-1 * var(--detail-stick-offset, 0px)); }
-  .detail-body :is(a, input, summary, fieldset, :target) { scroll-margin-block-start: calc(var(--detail-header-height, 12rem) - var(--detail-stick-offset, 0px) + 0.5rem); }
+  .detail-body :is(a, button, input, summary, fieldset, :target) { scroll-margin-block-start: calc(var(--detail-header-height, 12rem) - var(--detail-stick-offset, 0px) + 0.5rem); }
   .back-results { align-items: center; gap: var(--space-2); margin-block-end: var(--space-3); padding-inline: 0; }
   .grant-list { overscroll-behavior: auto; }
 }

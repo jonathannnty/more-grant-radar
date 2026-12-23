@@ -13,6 +13,10 @@ Reads only docs/: the three pages, their embedded data and docs/assets/.
   5. the original Radar still carries owner and status
   6. the finder has no noindex instruction; the other two pages have one
   7. the finder loads no script from another site
+  8. the finder carries its Exhibit E wording, and neither that wording nor the page's fixed text says
+     "approved" or "pre-approved" in any form. The grants' own summaries are not read for this: the
+     settlement calls its list "approved uses", and a check that stopped the site over a funder's words
+     would stop every update
 
 Usage: python scripts/check_site.py [--docs DIR] [--no-record]
 Exit 0: every check passed.  Exit 1: one "FAIL <page>: <reason>" line per failed check.
@@ -48,6 +52,8 @@ FEED = re.compile(r'const TEAM_FEED_URL = "([^"]*)"')
 EXTERNAL = re.compile(r"^(?:[a-z][a-z0-9+.-]*:|//|#)", re.IGNORECASE)
 SCRIPT_SOURCE = re.compile(r"""<script\b[^>]*?\ssrc\s*=\s*["']?([^"'\s>]+)""", re.IGNORECASE)
 OTHER_SITE = re.compile(r"^(?:https?:)?//", re.IGNORECASE)
+# Exhibit E lists kinds of uses, not vendors or products, so the finder never calls MORE approved.
+APPROVED = re.compile(r"[\w-]*approv\w*", re.IGNORECASE)
 FINDER_ITEM_FIELDS = {"requirements": REQUIREMENT_FIELDS, "milestones": MILESTONE_FIELDS}
 
 
@@ -73,6 +79,14 @@ def keys_found(value, names, found=None):
         for item in value:
             keys_found(item, names, found)
     return found
+
+
+def strings(value):
+    if isinstance(value, dict):
+        value = list(value.values())
+    if isinstance(value, list):
+        return [text for item in value for text in strings(item)]
+    return [value] if isinstance(value, str) else []
 
 
 def dicts(value):
@@ -159,6 +173,11 @@ def check(docs):
         # The projection and the page's own filter keep other routes out; this is the check on both.
         routes = {str(row.get("path")) for row in dicts(data[FINDER].get("rows"))} - set(FINDER_PATHS)
         failures.extend(f"{FINDER}: row has route {route}" for route in sorted(routes))
+        language = strings(data[FINDER].get("language"))
+        if not language:
+            failures.append(f"{FINDER}: application language is missing")
+        for label, text in (("application language", " ".join(language)), ("page", INLINE_SCRIPT.sub("", html[FINDER]))):
+            failures.extend(f"{FINDER}: {label} says {word}" for word in sorted(set(APPROVED.findall(text))))
     # The whole page, not the static markup: INLINE_SCRIPT would strip `<script src = "...">`.
     # The finder's only inline block is its data, which escapes every "<".
     for source in sorted(set(SCRIPT_SOURCE.findall(html.get(FINDER, "")))):

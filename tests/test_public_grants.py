@@ -343,6 +343,12 @@ class PublicGrantTests(unittest.TestCase):
             self.assertEqual({name: row.get(name) for name in HELD_BACK}, HELD_BACK)
             self.assertNotIn("portal_url", row)
 
+    def test_only_the_finder_carries_the_application_wording(self):
+        wording = json.loads((ROOT / "site/exhibit_e_language.json").read_text(encoding="utf-8"))
+        self.assertEqual(dashboard_data(self.page("providers/index.html"))["language"], wording)
+        self.assertNotIn("language", dashboard_data(self.page("team/index.html")))
+        self.assertNotIn(wording["heading"], self.page("index.html"))
+
     def test_original_radar_keeps_owner_status_feed_and_kit_link(self):
         html = self.page("index.html")
         payload, _ = json.JSONDecoder().raw_decode(html.split("const RADAR = ", 1)[1])
@@ -459,6 +465,42 @@ class PublicGrantTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assertIn("check_site: ok", result.stdout)
 
+    def test_check_refuses_approved_in_the_finders_own_wording(self):
+        good = self.page("providers/index.html")
+        wording = "an allowable use under Exhibit E"
+        self.assertIn(wording, good)
+        damage = {
+            "application language says approved": good.replace(wording, "an approved use under Exhibit E", 1),
+            "application language says Pre-Approved": good.replace(wording, "a Pre-Approved use under Exhibit E", 1),
+            "application language says preapproved": good.replace(wording, "preapproved under Exhibit E", 1),
+            "page says approved": good.replace("</main>", "<p>MORE is approved under Exhibit E.</p></main>", 1),
+        }
+        for message, html in damage.items():
+            with self.subTest(message=message):
+                self.assertNotEqual(html, good)
+                result = self.check_finder(html)
+                self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+                self.assertEqual([line for line in result.stdout.splitlines() if line.startswith("FAIL ")],
+                                 ["FAIL providers/index.html: " + message])
+
+    def test_check_fails_when_the_application_wording_is_missing(self):
+        good = self.page("providers/index.html")
+        html = good.replace('"language": {', '"languages": {', 1)
+        self.assertNotEqual(html, good)
+        result = self.check_finder(html)
+        self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+        self.assertIn("FAIL providers/index.html: application language is missing", result.stdout)
+
+    def test_check_lets_a_grants_summary_name_the_settlements_approved_uses(self):
+        # The automatic checks write these summaries, and "approved uses" is the settlement's own term.
+        # Refusing it here would stop the whole site from updating.
+        good = self.page("providers/index.html")
+        html = good.replace('"grant_id": "public-example"',
+                            '"grant_id": "public-example", "provider_summary": "The approved uses include training."', 1)
+        self.assertNotEqual(html, good)
+        result = self.check_finder(html)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
     def test_forbidden_key_fails_once(self):
         good = self.page("providers/index.html")
         damage = {
@@ -505,6 +547,16 @@ class PublicGrantTests(unittest.TestCase):
                                     cwd=root, capture_output=True, text=True, encoding="utf-8", check=False)
             self.assertNotEqual(result.returncode, 0)
             self.assertIn("missing site asset(s): dashboard.html", result.stdout + result.stderr)
+
+    def test_missing_application_wording_stops_the_build(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            build_site(root)
+            (root / "site/exhibit_e_language.json").unlink()
+            result = subprocess.run([sys.executable, "-B", "scripts/generate.py", "--today", "2026-12-09"],
+                                    cwd=root, capture_output=True, text=True, encoding="utf-8", check=False)
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn("missing site asset(s): exhibit_e_language.json", result.stdout + result.stderr)
 
     def test_a_fault_in_the_team_rating_leaves_the_internal_page_its_row_details(self):
         healthy = radar_rows(self.page("index.html"))

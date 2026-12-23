@@ -126,6 +126,12 @@ Two rails stay intact:
 - `docs/providers/` is the grant finder, for healthcare organizations and open to the public. It lists only the
   Line-item, Sub and Direct/Sub grants, and only the fields `scripts/public_grants.py` allows it.
 
+On grants from opioid settlement money (channel Settlement-state or Settlement-county), the finder shows Exhibit E
+wording for applicants to paste. Its only copy is `site/exhibit_e_language.json`: change it there, never in
+`data/grants.json`. Keep the blanks `[N]` and `[ORGANIZATION]`. Never write "approved" or "pre-approved": Exhibit E
+lists kinds of uses, not vendors or products, and `scripts/check_site.py` fails the build on those words. A test also
+refuses any figure that is not on its list of confirmed ones (`tests/test_exhibit_e_language.py`).
+
 Run both test suites before pushing:
 
 ```

@@ -1,0 +1,29 @@
+{
+  "heading": "Language for your application",
+  "intro": "Paste these into an opioid settlement application to include MORE clinician training.",
+  "guidance": [
+    "Match the schedule and section letters to the list your state adopted: some states changed Exhibit E or use only part of it.",
+    "Replace [N] with the number of clinicians to train and [ORGANIZATION] with your organization’s name.",
+    "If you reword them, say “allowable use under Exhibit E” or “aligns with Exhibit E.” Exhibit E lists kinds of uses, not vendors or products."
+  ],
+  "passages": [
+    {
+      "id": "alignment",
+      "label": "Alignment statement",
+      "hint": "Goes near the top of the application.",
+      "text": "This project is an allowable opioid remediation use under Exhibit E of the National Opioid Settlement, aligning with Schedule A Core Strategy E (expansion of recovery services, including co-occurring SUD and mental health conditions) and Schedule B, Sections A (Treat OUD), F (support for non-opioid pain treatment alternatives) and K (Training)."
+    },
+    {
+      "id": "narrative",
+      "label": "Short narrative",
+      "hint": "Goes in the project description.",
+      "text": "Mindfulness-Oriented Recovery Enhancement (MORE) is an evidence-based, 8-session behavioral treatment for opioid use disorder and co-occurring chronic pain, trauma and negative emotional states. MORE has been evaluated in randomized controlled trials backed by federal research funding. Results include reductions in relapse, craving and treatment dropout. MORE works alongside medications for opioid use disorder. It gives clinicians a non-opioid treatment for pain, an allowable use under Exhibit E, Schedule B, Section F. Funds will train and certify [N] clinicians at [ORGANIZATION] to deliver MORE (Schedule B, Section K), extending evidence-based recovery services to people with co-occurring conditions (Schedule A, Core Strategy E). Standardized outcome measures will support the jurisdiction's evaluation and reporting obligations (Schedule B, Section L)."
+    },
+    {
+      "id": "budget",
+      "label": "Budget line",
+      "hint": "Goes in the budget justification.",
+      "text": "MORE clinician certification and training — Exhibit E, Schedule B, Section K (Training) and Section A (Treat OUD). Evidence-based workforce training to expand treatment capacity for OUD and co-occurring SUD/MH conditions."
+    }
+  ]
+}
