@@ -155,7 +155,7 @@ def build_alert(new_urgent, today):
 
 
 def build_health_alert(bad):
-    lines = [f"{h['label']}: " + (f"skipped ({h['note']})" if h["status"] == "skipped" else
+    lines = [f"{h['label']}: " + (f"{h['status']} ({h['why']})" if h["why"] else
                                   f"last ran {h['last'][:10]}" if h["last"] else "never ran") for h in bad]
     intro = ("One or more radar jobs stopped or failed. The site may be missing new opportunities until this is fixed. "
              "Check the Actions tab of the more-grant-radar repository on GitHub.")

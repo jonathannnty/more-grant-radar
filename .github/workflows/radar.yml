@@ -32,6 +32,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v5
+        with:
+          ref: ${{ github.ref_name }}   # the newest commit: a run that waited for another must not start from an older one
 
       - name: Set up Python
         uses: actions/setup-python@v6
@@ -107,6 +109,23 @@ jobs:
             git rm -q --ignore-unmatch agent/RUN_AI_PASS_NOW
           else
             echo "AI pass not due yet: it runs weekly."
+          fi
+
+      # 3b. Re-read a few grants of the customer page every day, those with a sign first (page changed, link
+      # dead, date passed). The script decides whether it is due: once in 14 hours, and not when the weekly check
+      # has just run. Limits (repository variables): DAILY_RECHECK_MAX_USD a day, and AI_MONTH_MAX_USD in any 30
+      # days for both paid checks together. At that limit only this step pauses.
+      - name: Daily re-read of the customer page
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          DAILY_RECHECK_MAX_USD: ${{ vars.DAILY_RECHECK_MAX_USD || '1' }}
+          AI_MONTH_MAX_USD: ${{ vars.AI_MONTH_MAX_USD || '65' }}
+        run: |
+          if [ -f agent/AI_PASS_OFF ]; then
+            echo "The AI checks are switched off (agent/AI_PASS_OFF present)."
+          else
+            timeout 30m python scripts/daily_recheck.py --today "$(date -u +%F)" \
+              || python scripts/runlog.py daily_recheck error --note "crashed, or ran over 30 minutes"
           fi
 
       # 4. Email (before the rebuild, so the site shows this run's email status): deadline alerts + problem alerts daily, digest after each weekly AI pass. Off until RESEND_API_KEY and RADAR_EMAIL_TO secrets exist.
