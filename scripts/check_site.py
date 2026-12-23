@@ -91,7 +91,8 @@ def strings(value):
 
 def language_is_whole(language):
     """Whether the finder can show its application wording. Its script reads every one of these parts, so with
-    one missing a settlement grant's details do not open, or a copy button copies nothing."""
+    one missing a settlement grant's details do not open, or a copy button copies nothing. A copy button finds
+    its passage by id, so with an id used twice it copies the wrong one."""
     def filled(value):
         return isinstance(value, str) and bool(value.strip())
 
@@ -101,7 +102,8 @@ def language_is_whole(language):
     return (isinstance(language, dict) and filled(language.get("heading")) and filled(language.get("intro"))
             and filled_list(language.get("guidance"), filled)
             and filled_list(language.get("passages"), lambda passage: isinstance(passage, dict) and all(
-                filled(passage.get(name)) for name in ("id", "label", "hint", "text"))))
+                filled(passage.get(name)) for name in ("id", "label", "hint", "text")))
+            and len({passage["id"] for passage in language["passages"]}) == len(language["passages"]))
 
 
 def dicts(value):

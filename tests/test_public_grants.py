@@ -514,6 +514,7 @@ class PublicGrantTests(unittest.TestCase):
             "empty passages": {**wording, "passages": []},
             "a passage without its label": {**wording, "passages": [{**first, "label": None}, *others]},
             "a passage without its text": {**wording, "passages": [*others, {**first, "text": " "}]},
+            "two passages with one id": {**wording, "passages": [first, {**others[0], "id": first["id"]}, *others[1:]]},
             "a list in place of the wording": [wording],
         }
         for name, language in damage.items():

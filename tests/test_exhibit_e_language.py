@@ -60,18 +60,23 @@ class ExhibitELanguageTests(unittest.TestCase):
         self.assertRegex(first, r"(?i)\bsome states changed Exhibit E\b")
 
     def test_the_first_point_says_what_exhibit_e_is_and_that_a_states_list_can_have_another_name(self):
-        # New York's list is Schedule C, South Dakota's and Idaho's Exhibit A. The passages name Exhibit E,
-        # so an applicant there who changed only the letters would still cite the wrong document.
+        # New York's list is Schedule C of its own sharing agreement, South Dakota's and Idaho's an Exhibit A.
+        # The passages say "Exhibit E of the National Opioid Settlement", so an applicant there who changed only
+        # the letters, or only the letters and the name, would still cite the wrong document.
         first = self.language["guidance"][0]
         self.assertRegex(first, r"^Exhibit E is the national opioid settlements’ list")
         self.assertIn("a list with another name", first)
-        self.assertRegex(first, r"change the list’s name and the schedule and section letters")
+        self.assertRegex(first, r"change the list’s name, the agreement it belongs to \(“National Opioid Settlement”\) "
+                                r"and the schedule and section letters to match")
+        self.assertIn("under Exhibit E of the National Opioid Settlement", self.passages["alignment"]["text"])
         self.assertIn("the funder’s notice", first)
 
     def test_applicants_to_a_fund_with_other_money_are_told_to_take_exhibit_e_out(self):
         # Two listed funds are paid from elsewhere: a state fee on opioid makers, and a city's own cases.
+        # "Schedule B, Section K" is a part of Exhibit E, so it has to go as well.
         self.assertRegex(self.language["guidance"][1],
-                         r"not national opioid settlement money, take out .*Exhibit E and the National Opioid Settlement")
+                         r"not national opioid settlement money, take out Exhibit E, the National Opioid Settlement "
+                         r"and every schedule and section reference")
 
     def test_the_organization_blank_is_where_the_clinicians_work_not_the_applicant(self):
         # A county that applies for its treatment providers does not employ the clinicians.
