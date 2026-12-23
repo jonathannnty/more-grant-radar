@@ -15,21 +15,24 @@ FILE = ROOT / "site/exhibit_e_language.json"
 # could move to another claim. MORE is spelled out in the first one: the passage goes in a box of its own.
 EVIDENCE = [
     "Mindfulness-Oriented Recovery Enhancement (MORE) has been tested in at least 16 published randomized controlled "
-    "trials, covering addiction, chronic pain and other conditions (as of December 2026).",
+    "trials, covering addiction, chronic pain and other conditions (as of December 2026). MORE's developer, Dr. Eric "
+    "Garland, is an author of each trial described here.",
     "MORE has been studied in clinical trials funded by the National Institutes of Health and the Department of "
     "Defense.",
     "In a randomized trial of 154 people receiving methadone for opioid use disorder who also had chronic pain, 51% "
     "of those who received MORE as well as usual care used an illicit drug (marijuana included) within 16 weeks, "
     "against 57% with usual care alone, and 13% left methadone treatment, against 22%. After adjustment for factors "
     "chosen in advance, such as recent drug use, the risk of drug use was 42% lower with MORE and the risk of "
-    "leaving treatment was 59% lower. Without that adjustment, neither difference was statistically significant "
-    "(Cooperman et al., 2024, JAMA Psychiatry).",
+    "leaving treatment was 59% lower. Without that adjustment, neither difference was statistically significant. "
+    "Research clinicians led the MORE sessions; the authors say it is still unknown how well MORE works when a clinic's "
+    "own clinicians deliver it (Cooperman et al., 2024, JAMA Psychiatry).",
     "In a randomized trial of 250 people with chronic pain who were misusing their prescribed opioids, 45% of the "
     "MORE participants assessed nine months after treatment (36 of 80) were no longer misusing them, compared with "
-    "24% (19 of 78) in supportive group therapy (Garland et al., 2022, JAMA Internal Medicine). Another randomized "
-    "trial, funded by the Department of Defense, found that MORE reduced pain and opioid dose more than supportive "
-    "group therapy did in past and present military personnel prescribed opioids for chronic pain, but found no "
-    "overall difference in opioid misuse (Garland et al., 2024, American Journal of Psychiatry).",
+    "24% (19 of 78) in supportive group therapy; the other 92 had left the study by then (Garland et al., 2022, JAMA "
+    "Internal Medicine). Another randomized trial, funded by the Department of Defense, found that MORE reduced pain and "
+    "opioid dose more than supportive group therapy did in past and present military personnel prescribed opioids for "
+    "chronic pain, but found no overall difference in opioid misuse (Garland et al., 2024, American Journal of "
+    "Psychiatry).",
     "In a secondary analysis of the trial by Garland et al. (2022, JAMA Internal Medicine), in people with chronic "
     "pain who were misusing their prescribed opioids, PTSD symptoms improved more with MORE than with supportive "
     "group therapy over nine months (Parisi et al., 2023, Nature Mental Health). A trial in past and present "
@@ -144,26 +147,37 @@ class ExhibitELanguageTests(unittest.TestCase):
         self.assertEqual(self.passages["alignment"]["text"].count("This project"), 1)
 
     def test_the_evidence_is_the_confirmed_paragraphs_and_nothing_else(self):
-        # An applicant can keep the ones that fit and drop the others, but not a part of one.
+        # An applicant can keep the ones that fit and drop the others, but not a part of one. The first stays: it says
+        # what MORE stands for, and that its developer is an author of the trials.
         self.assertEqual(self.passages["evidence"]["text"].split("\n\n"), EVIDENCE)
-        self.assertEqual(self.passages["evidence"]["hint"], "Goes where the funder asks for evidence. "
-                         "Use the paragraphs that fit your project, each one whole and word for word.")
+        self.assertEqual(self.passages["evidence"]["hint"], "Goes where the funder asks for evidence. Keep the first "
+                         "paragraph and add the ones that fit your project, each one whole and word for word.")
 
     def test_the_narrative_gives_its_results_with_what_limits_them(self):
-        # It can be pasted without the evidence passage. Its drug use and dropout results come from one trial, of
-        # people taking methadone, and are statistically significant only after that trial's adjustment.
+        # It can be pasted without the evidence passage. Its craving result comes from the two trials of people
+        # prescribed opioids for chronic pain: in the methadone trial, craving fell about equally in both groups. Its
+        # drug use and dropout results come from the methadone trial alone, where everyone also had chronic pain, and
+        # are statistically significant only after that trial's adjustment.
         text = self.passages["narrative"]["text"]
-        self.assertIn(" Results include less craving. In a trial of people taking methadone, fewer people used drugs "
-                      "and fewer left treatment with MORE, but the differences were statistically significant only "
+        self.assertIn(" In people prescribed opioids for chronic pain, craving fell more with MORE than with supportive "
+                      "group therapy. In a trial of people taking methadone who also had chronic pain, fewer people used "
+                      "drugs and fewer left treatment with MORE, but the differences were statistically significant only "
                       "after adjustment for factors chosen in advance. MORE works alongside ", text)
         self.assertNotIn("relapse", text)
 
     def test_each_result_is_shown_with_what_limits_it(self):
         # A funder can look all of these up, and a paragraph can be pasted alone, so the limit has to be in it.
-        # The methadone trial's differences depend on the adjustment. The military trial is later than the 2022 one,
-        # with the same comparison, and did not repeat its results for opioid misuse and PTSD.
-        _, _, methadone, misuse, ptsd, review = self.passages["evidence"]["text"].split("\n\n")
+        # The methadone trial's differences depend on the adjustment, and its sessions were not led by the clinics' own
+        # staff, which is what the grant would pay to train. More than a third of the people in the 2022 trial had left
+        # by nine months. The military trial is later than that one, with the same comparison, and did not repeat its
+        # results for opioid misuse and PTSD.
+        trials, _, methadone, misuse, ptsd, review = self.passages["evidence"]["text"].split("\n\n")
+        self.assertIn("MORE's developer, Dr. Eric Garland, is an author of each trial", trials)
+        self.assertIn("receiving methadone for opioid use disorder who also had chronic pain", methadone)
         self.assertIn("Without that adjustment, neither difference was statistically significant", methadone)
+        self.assertIn("Research clinicians led the MORE sessions", methadone)
+        self.assertIn("still unknown how well MORE works when a clinic's own clinicians deliver it", methadone)
+        self.assertIn("the other 92 had left the study by then", misuse)
         self.assertIn("no overall difference in opioid misuse", misuse)
         self.assertIn("found no such difference", ptsd)
         self.assertIn("the evidence is limited by methodological concerns", review)
