@@ -350,9 +350,9 @@ DESCRIPTION:[Grant Radar] NCCIH — Mind and Body Interventions via Emotional We
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:hrsa-rcorp-overdose-response-fy27-due-20270310@more-grant-radar
+UID:hrsa-rcorp-overdose-response-fy27-due-20270430@more-grant-radar
 DTSTAMP:20261223T120000Z
-DTSTART;VALUE=DATE:20270310
+DTSTART;VALUE=DATE:20270430
 SUMMARY:[Grant Radar] Rural Communities Opioid Response Program - Overdose Response (FY27) — due
 DESCRIPTION:One-year HRSA grants of up to $300K to meet urgent overdose and SUD needs in HRSA-designated rural areas. For-profits can apply directly\, and the last cycle listed clinical training (certification\, CEU/CME) as an allowable activity. More Therapy could apply itself with a MORE training and implementation package for rural OUD providers\, or a rural clinic or health system could apply and budget MORE training.\n\nPath: Direct/Sub · Priority 21.9\nhttps://simpler.grants.gov/opportunity/6e9b19d6-ad0b-423f-830e-97341e72b6da
 URL:https://simpler.grants.gov/opportunity/6e9b19d6-ad0b-423f-830e-97341e72b6da
@@ -566,21 +566,21 @@ DESCRIPTION:[Grant Radar] Improving Linkage to Care for People with Opioid Use D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:hrsa-rcorp-csd-fy27-due-20270406@more-grant-radar
+UID:hrsa-rcorp-csd-fy27-due-20270528@more-grant-radar
 DTSTAMP:20261223T120000Z
-DTSTART;VALUE=DATE:20270406
-SUMMARY:[Grant Radar] Rural Communities Opioid Response Program - Community Systems Development (FY2027) — due
-DESCRIPTION:New RCORP line that pays for formalized rural networks to expand regional behavioral-health systems of care through coordinated\, evidence-based SUD prevention\, treatment and recovery services. MORE is an evidence-based SUD/OUD treatment with chronic-pain overlap that network clinicians can be trained in. The most realistic role is training vendor for a rural network applicant\, since only 6 awards are expected and the program is built around networks.\n\nPath: Sub · Priority 11.4\nhttps://simpler.grants.gov/opportunity/02b2d236-f596-4aca-874d-b8e364156ddc
+DTSTART;VALUE=DATE:20270528
+SUMMARY:[Grant Radar] Rural Communities Opioid Response Program - Behavioral Health Network Advancement (FY2027) — due
+DESCRIPTION:RCORP line\, formerly called Community Systems Development\, that helps rural networks provide coordinated\, lasting services for SUD and related behavioral health needs. MORE is an evidence-based SUD/OUD treatment with chronic-pain overlap that network clinicians can be trained in. The most realistic role is training vendor for a rural network applicant\, since only 6 awards are expected and the program is built around networks.\n\nPath: Sub · Priority 11.4\nhttps://simpler.grants.gov/opportunity/02b2d236-f596-4aca-874d-b8e364156ddc
 URL:https://simpler.grants.gov/opportunity/02b2d236-f596-4aca-874d-b8e364156ddc
 BEGIN:VALARM
 TRIGGER:-P14D
 ACTION:DISPLAY
-DESCRIPTION:[Grant Radar] Rural Communities Opioid Response Program - Community Systems Development (FY2027) — due
+DESCRIPTION:[Grant Radar] Rural Communities Opioid Response Program - Behavioral Health Network Advancement (FY2027) — due
 END:VALARM
 BEGIN:VALARM
 TRIGGER:-P3D
 ACTION:DISPLAY
-DESCRIPTION:[Grant Radar] Rural Communities Opioid Response Program - Community Systems Development (FY2027) — due
+DESCRIPTION:[Grant Radar] Rural Communities Opioid Response Program - Behavioral Health Network Advancement (FY2027) — due
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -588,8 +588,8 @@ UID:md-orf-2027-moor-watch-20270115@more-grant-radar
 DTSTAMP:20261223T120000Z
 DTSTART;VALUE=DATE:20270115
 SUMMARY:[Grant Radar] Maryland Opioid Restitution Fund Grant Program (MOOR NOFA) — next cycle TBD — cycle watch
-DESCRIPTION:Maryland settlement money\, up to $1M per 2-year project\, for evidence-based treatment and staff training. MORE can be a named training/subcontract line in a nonprofit partner's application. The 2027 round closed\; watch the award list for funded partners and for the next NOFA.\n\nPath: Line-item · Priority 10.0\nhttps://stopoverdose.maryland.gov/wp-content/uploads/sites/34/2026/08/MOOR-2027-ORF-NOFA-Revised-v2.pdf
-URL:https://stopoverdose.maryland.gov/wp-content/uploads/sites/34/2026/08/MOOR-2027-ORF-NOFA-Revised-v2.pdf
+DESCRIPTION:Maryland settlement money\, up to $1M per 2-year project\, for evidence-based treatment and staff training. MORE can be a named training/subcontract line in a nonprofit partner's application. The 2027 round closed\; watch the award list for funded partners and for the next NOFA.\n\nPath: Line-item · Priority 10.0\nhttps://stopoverdose.maryland.gov/grants/opioid-restitution-fund-grant-program
+URL:https://stopoverdose.maryland.gov/grants/opioid-restitution-fund-grant-program
 BEGIN:VALARM
 TRIGGER:-P14D
 ACTION:DISPLAY
@@ -674,21 +674,21 @@ DESCRIPTION:[Grant Radar] KYOAAC Opioid Abatement Grants: Treatment & Recovery (
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:oh-sos-passthrough-watch-watch-20261115@more-grant-radar
+UID:oh-sos-passthrough-watch-watch-20270121@more-grant-radar
 DTSTAMP:20261223T120000Z
-DTSTART;VALUE=DATE:20261115
-SUMMARY:[Grant Radar] Ohio SOS 4.0 (SOR pass-through) — Year 3 RFA watch — cycle watch
-DESCRIPTION:Ohio's ~$100M/yr SOR pass-through explicitly funds 'expanding evidence-based practices' and names for-profit licensed community BH providers as eligible applicants — MORE training fits as the EBP line item in provider and ADAMH board applications when Year-3 RFAs post (~fall).\n\nPath: Line-item · Priority 3.0\nhttps://dbh.ohio.gov/supporting-providers/apply-for-funding/funding-opportunities/20-rfi-109-sos-4-0-grant
-URL:https://dbh.ohio.gov/supporting-providers/apply-for-funding/funding-opportunities/20-rfi-109-sos-4-0-grant
+DTSTART;VALUE=DATE:20270121
+SUMMARY:[Grant Radar] Ohio State Opioid and Stimulant Response (SOS 4.0) — Year 3 RFA watch — cycle watch
+DESCRIPTION:Ohio's ~$100M/yr SOR pass-through explicitly funds 'expanding evidence-based practices' and names for-profit licensed community BH providers as eligible applicants — MORE training fits as the EBP line item in provider and ADAMH board applications when Year-3 RFAs post (~fall).\n\nPath: Line-item · Priority 3.0\nhttps://dbh.ohio.gov/know-our-programs-and-services/state-opioid-and-stimulant-response/funding-opportunities
+URL:https://dbh.ohio.gov/know-our-programs-and-services/state-opioid-and-stimulant-response/funding-opportunities
 BEGIN:VALARM
 TRIGGER:-P14D
 ACTION:DISPLAY
-DESCRIPTION:[Grant Radar] Ohio SOS 4.0 (SOR pass-through) — Year 3 RFA watch — cycle watch
+DESCRIPTION:[Grant Radar] Ohio State Opioid and Stimulant Response (SOS 4.0) — Year 3 RFA watch — cycle watch
 END:VALARM
 BEGIN:VALARM
 TRIGGER:-P3D
 ACTION:DISPLAY
-DESCRIPTION:[Grant Radar] Ohio SOS 4.0 (SOR pass-through) — Year 3 RFA watch — cycle watch
+DESCRIPTION:[Grant Radar] Ohio State Opioid and Stimulant Response (SOS 4.0) — Year 3 RFA watch — cycle watch
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -1250,24 +1250,6 @@ DESCRIPTION:[Grant Radar] City of Fairmont Opioid Settlement Funds Grant — cyc
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:wv-moundsville-opioid-settlement-watch-20261115@more-grant-radar
-DTSTAMP:20261223T120000Z
-DTSTART;VALUE=DATE:20261115
-SUMMARY:[Grant Radar] Moundsville Opioid Settlement Grant Program — cycle watch
-DESCRIPTION:Small city Purdue settlement pot\, with some of it passed to entities that meet approved core strategies. A partner treatment provider could include MORE training if the city allows it.\n\nPath: Line-item · Priority 2.0\nhttps://www.cityofmoundsville.com/news/opioid-settlement-grant-application/2119
-URL:https://www.cityofmoundsville.com/news/opioid-settlement-grant-application/2119
-BEGIN:VALARM
-TRIGGER:-P14D
-ACTION:DISPLAY
-DESCRIPTION:[Grant Radar] Moundsville Opioid Settlement Grant Program — cycle watch
-END:VALARM
-BEGIN:VALARM
-TRIGGER:-P3D
-ACTION:DISPLAY
-DESCRIPTION:[Grant Radar] Moundsville Opioid Settlement Grant Program — cycle watch
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:mo-greene-county-osp-watch-20270601@more-grant-radar
 DTSTAMP:20261223T120000Z
 DTSTART;VALUE=DATE:20270601
@@ -1448,21 +1430,21 @@ DESCRIPTION:[Grant Radar] City of Baton Rouge / Parish of East Baton Rouge – L
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:or-osptr-opioid-settlement-community-grant-watch-20261116@more-grant-radar
+UID:or-osptr-opioid-settlement-community-grant-watch-20270121@more-grant-radar
 DTSTAMP:20261223T120000Z
-DTSTART;VALUE=DATE:20261116
-SUMMARY:[Grant Radar] Opioid Settlement Community Grant (Request for Grant Proposals) — cycle watch
-DESCRIPTION:OHA has opened a community grant RFGP that uses state opioid settlement funds. The OSPTR Board already pays for treatment expansion and training/TA (for example\, MOUD-in-jails TA)\, so MORE clinician training could fit as a line item in a provider's application\, or as a direct application if for-profits are eligible.\n\nPath: Line-item · Priority 2.0\nhttps://oregonbuys.gov/bso/external/bidDetail.sda?docId=S-44300-00017937&external=true&parentUrl=close
-URL:https://oregonbuys.gov/bso/external/bidDetail.sda?docId=S-44300-00017937&external=true&parentUrl=close
+DTSTART;VALUE=DATE:20270121
+SUMMARY:[Grant Radar] Oregon Opioid Settlement Community Grants — cycle watch
+DESCRIPTION:OHA's community grants use state opioid settlement funds. The latest round (RFGP 6312) closed on 2026-12-17\; as first posted\, one of its five categories was Treatment. The OSPTR Board also pays for training/TA (for example\, MOUD-in-jails TA)\, so MORE clinician training could fit as a line item in a provider's application to the next round\, or as a direct application if for-profits are eligible.\n\nPath: Line-item · Priority 2.0\nhttps://www.oregon.gov/oha/ph/preventionwellness/substanceuse/opioids/pages/settlement-funds.aspx
+URL:https://www.oregon.gov/oha/ph/preventionwellness/substanceuse/opioids/pages/settlement-funds.aspx
 BEGIN:VALARM
 TRIGGER:-P14D
 ACTION:DISPLAY
-DESCRIPTION:[Grant Radar] Opioid Settlement Community Grant (Request for Grant Proposals) — cycle watch
+DESCRIPTION:[Grant Radar] Oregon Opioid Settlement Community Grants — cycle watch
 END:VALARM
 BEGIN:VALARM
 TRIGGER:-P3D
 ACTION:DISPLAY
-DESCRIPTION:[Grant Radar] Opioid Settlement Community Grant (Request for Grant Proposals) — cycle watch
+DESCRIPTION:[Grant Radar] Oregon Opioid Settlement Community Grants — cycle watch
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -2226,8 +2208,8 @@ UID:ga-cacj-accountability-court-operating-fy28-due-20270225@more-grant-radar
 DTSTAMP:20261223T120000Z
 DTSTART;VALUE=DATE:20270225
 SUMMARY:[Grant Radar] FY28 Accountability Court Operating Grant — due
-DESCRIPTION:State-funded operating grants for Georgia's drug\, mental health\, veterans\, DUI\, family and juvenile treatment courts\; only the courts (local entities) apply. CACJ requires every funded court to use evidence-based treatment modalities and lists "the use of evidenced-based treatment" as a review factor\, so a court could budget MORE training for its treatment providers\, subject to CACJ's curriculum-approval process and the FY27 bar on out-of-state training.\n\nPath: Line-item · Priority 2.0\nhttps://cacj.georgia.gov/document/document/fy27-accountability-court-solicitation-packetfinalpdf/download
-URL:https://cacj.georgia.gov/document/document/fy27-accountability-court-solicitation-packetfinalpdf/download
+DESCRIPTION:State-funded operating grants for Georgia's drug\, mental health\, veterans\, DUI\, family and juvenile treatment courts\; only the courts (local entities) apply. CACJ requires every funded court to use evidence-based treatment modalities and lists "the use of evidenced-based treatment" as a review factor\, so a court could budget MORE training for its treatment providers\, subject to CACJ's curriculum-approval process and the FY27 bar on out-of-state training.\n\nPath: Line-item · Priority 2.0\nhttps://cacj.georgia.gov/events/2027-01-25/fy28-accountability-court-operating-grant-opens
+URL:https://cacj.georgia.gov/events/2027-01-25/fy28-accountability-court-operating-grant-opens
 BEGIN:VALARM
 TRIGGER:-P14D
 ACTION:DISPLAY
@@ -2262,8 +2244,8 @@ UID:wa-stevens-county-opioid-abatement-fy2028-watch-20270715@more-grant-radar
 DTSTAMP:20261223T120000Z
 DTSTART;VALUE=DATE:20270715
 SUMMARY:[Grant Radar] Stevens County Application for Opioid Abatement Settlement Funds (next fiscal-year round) — cycle watch
-DESCRIPTION:Stevens County awards its opioid settlement funds one year at a time through an application scored by its Opioid Reviewing Task Force and decided by the county commissioners. Any One Washington MOU strategy can be funded\, and the county's list of allowable strategies includes 'Treat Opioid Use Disorder' and 'Training'\, so MORE training could be a line in a nonprofit or government treatment project.\n\nPath: Line-item · Priority 2.0\nhttps://www.netchd.org/FormCenter/Community-Health-10/Stevens-County-FY2027-Application-for-Op-147
-URL:https://www.netchd.org/FormCenter/Community-Health-10/Stevens-County-FY2027-Application-for-Op-147
+DESCRIPTION:Stevens County awards its opioid settlement funds one year at a time through an application scored by its Opioid Reviewing Task Force and decided by the county commissioners. Any One Washington MOU strategy can be funded\, and the county's list of allowable strategies includes 'Treat Opioid Use Disorder' and 'Training'\, so MORE training could be a line in a nonprofit or government treatment project.\n\nPath: Line-item · Priority 2.0\nhttps://www.stevenscountywa.gov/21498/opioid-abatement-task-force
+URL:https://www.stevenscountywa.gov/21498/opioid-abatement-task-force
 BEGIN:VALARM
 TRIGGER:-P14D
 ACTION:DISPLAY
@@ -2276,21 +2258,21 @@ DESCRIPTION:[Grant Radar] Stevens County Application for Opioid Abatement Settle
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:hrsa-rcorp-cabh-fy27-watch-20270122@more-grant-radar
+UID:hrsa-rcorp-cabh-fy27-watch-20270315@more-grant-radar
 DTSTAMP:20261223T120000Z
-DTSTART;VALUE=DATE:20270122
-SUMMARY:[Grant Radar] Rural Communities Opioid Response Program - Child and Adolescent Behavioral Health (RCORP-CABH) FY2027 — cycle watch
-DESCRIPTION:About 9 four-year consortium grants\, up to $1M each\, to set up and expand behavioral health services (MH and SUD) for rural youth aged 5-17. MORE could fit only as a training vendor to a rural consortium if the NOFO allows workforce training and adolescent SUD treatment\; MORE's evidence base is adult\, so the fit is weak.\n\nPath: Sub · Priority 1.0\nhttps://simpler.grants.gov/opportunity/579974eb-28f3-4ba0-8741-fa1a1183cd3e
+DTSTART;VALUE=DATE:20270315
+SUMMARY:[Grant Radar] Rural Communities Opioid Response Program - Child\, Adolescent\, and Family Behavioral Health (FY2027) — cycle watch
+DESCRIPTION:About 9 grants of $750K to $1M each so that rural families affected by substance use have a full range of coordinated behavioral health and support services. The forecast as updated 2026-12-03 covers the whole family and starts early in life\; the August version was for youth aged 5-17. MORE could fit only as a training vendor to a rural applicant if the NOFO allows workforce training\; MORE's evidence base is adult\, so the fit is with services for parents.\n\nPath: Sub · Priority 1.0\nhttps://simpler.grants.gov/opportunity/579974eb-28f3-4ba0-8741-fa1a1183cd3e
 URL:https://simpler.grants.gov/opportunity/579974eb-28f3-4ba0-8741-fa1a1183cd3e
 BEGIN:VALARM
 TRIGGER:-P14D
 ACTION:DISPLAY
-DESCRIPTION:[Grant Radar] Rural Communities Opioid Response Program - Child and Adolescent Behavioral Health (RCORP-CABH) FY2027 — cycle watch
+DESCRIPTION:[Grant Radar] Rural Communities Opioid Response Program - Child\, Adolescent\, and Family Behavioral Health (FY2027) — cycle watch
 END:VALARM
 BEGIN:VALARM
 TRIGGER:-P3D
 ACTION:DISPLAY
-DESCRIPTION:[Grant Radar] Rural Communities Opioid Response Program - Child and Adolescent Behavioral Health (RCORP-CABH) FY2027 — cycle watch
+DESCRIPTION:[Grant Radar] Rural Communities Opioid Response Program - Child\, Adolescent\, and Family Behavioral Health (FY2027) — cycle watch
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
