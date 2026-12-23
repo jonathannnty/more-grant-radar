@@ -52,10 +52,17 @@ def latest_by_phase(runs=None):
     return out
 
 
-DONE = ("ok", "partial")
+DONE = ("ok", "partial", "behind")   # behind: it did its reading, but the page outgrows it (daily_recheck.py)
 
 
-def _when(run):
+def worked(run):
+    """True when a run did its job: "ok", or "partial" with no more errors than answers."""
+    counts = run.get("counts") or {}
+    answers = sum(counts.get(k, 0) for k in ("added", "updated", "rejected", "watch"))
+    return run.get("status") == "ok" or run.get("status") == "partial" and counts.get("errors", 0) <= answers
+
+
+def when(run):
     """The time of a stamp, or None when it does not read as one."""
     try:
         return datetime.strptime(run["ts"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
@@ -64,8 +71,8 @@ def _when(run):
 
 
 def last_done(phase, runs=None):
-    """Timestamp of the latest completed (ok/partial) run of a phase, or None."""
-    done = [_when(r) for r in (runs if runs is not None else load())
+    """Timestamp of the latest completed (DONE) run of a phase, or None."""
+    done = [when(r) for r in (runs if runs is not None else load())
             if r.get("phase") == phase and r.get("status") in DONE]
     return max((t for t in done if t), default=None)
 
@@ -79,11 +86,11 @@ def is_due(phase, hours, now=None, runs=None):
     return (now - last).total_seconds() >= hours * 3600
 
 
-def spent_cents(days, now=None, runs=None):
-    """What the paid checks cost in the last `days` days: the cost_cents their stamps carry."""
+def spent_cents(days, now=None, runs=None, phase=None):
+    """What the paid checks (or the one named) cost in the last `days` days: the cost_cents their stamps carry."""
     since = (now or datetime.now(timezone.utc)) - timedelta(days=days)
     return sum((r.get("counts") or {}).get("cost_cents", 0) for r in (runs if runs is not None else load())
-               if _when(r) and _when(r) >= since)
+               if phase in (None, r.get("phase")) and when(r) and when(r) >= since)
 
 
 if __name__ == "__main__":

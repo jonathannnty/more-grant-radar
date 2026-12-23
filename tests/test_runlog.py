@@ -31,6 +31,7 @@ class SpentTests(unittest.TestCase):
         ]
         self.assertEqual(runlog.spent_cents(30, now=NOW, runs=runs), 504)
         self.assertEqual(runlog.spent_cents(30, now=NOW, runs=[]), 0)
+        self.assertEqual(runlog.spent_cents(30, now=NOW, runs=runs, phase="daily_recheck"), 31)
 
     def test_the_log_still_holds_a_month_when_the_radar_runs_twice_a_day(self):
         # Ten stamps a run, two runs a day: the first of 30 days is the 600th from the end.
@@ -43,6 +44,19 @@ class SpentTests(unittest.TestCase):
             with mock.patch.object(runlog, "RUNS", log):
                 runlog.record("generate")
                 self.assertEqual(runlog.spent_cents(30), 473)
+
+
+class StatusTests(unittest.TestCase):
+    def test_a_run_did_its_job_when_it_got_at_least_as_much_done_as_went_wrong(self):
+        for status, counts, worked in (("ok", {}, True), ("partial", {"updated": 1, "rejected": 1, "errors": 2}, True),
+                                       ("partial", {"updated": 1, "errors": 2}, False), ("error", {}, False),
+                                       ("skipped", {}, False), ("behind", {"updated": 6}, False)):
+            with self.subTest(status, **counts):
+                self.assertEqual(runlog.worked({"status": status, "counts": counts}), worked)
+
+    def test_a_run_that_reports_a_page_falling_behind_is_a_completed_run(self):
+        run = {**stamp("daily_recheck", "2027-01-31T11:00:00Z"), "status": "behind"}
+        self.assertFalse(runlog.is_due("daily_recheck", 14, now=NOW, runs=[run]))
 
 
 if __name__ == "__main__":

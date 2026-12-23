@@ -3,6 +3,7 @@ import contextlib
 import copy
 import io
 import json
+import logging
 import os
 import re
 import sys
@@ -1277,8 +1278,8 @@ class RecheckOrderTests(unittest.TestCase):
                          ["untried", "fails", "rejected"])
 
         # A verdict that goes through refreshes last_verified and stamps nothing.
-        ai_pass.apply_verdicts(src, [verdict("update", {"grant_id": "untried"})], set(), {SOURCE}, [], tried_on, [],
-                               recheck="untried")
+        ai_pass.apply_verdicts(src, [verdict("update", {"grant_id": "untried"})], set(), {SOURCE},
+                               ["Applications are due April 30, 2027."], tried_on, [], recheck="untried")
         self.assertNotIn("recheck_tried", src["rows"][2])
         self.assertEqual(ai_pass.last_touched(src["rows"][2]), "2026-12-16")
 
@@ -1955,12 +1956,47 @@ class RecheckTriedTests(unittest.TestCase):
                                 ("a verdict for another row", [verdict("update", {"grant_id": "other"})])):
             with self.subTest(label):
                 src = {"rows": [tracked_row(), tracked_row(grant_id="other")]}
-                result = ai_pass.apply_verdicts(src, verdicts, set(), {SOURCE}, [], TODAY, [], recheck="example")
+                result = ai_pass.apply_verdicts(src, verdicts, set(), {SOURCE}, [MARKDOWN_PAGE], TODAY, [],
+                                                recheck="example")
                 rows = {r["grant_id"]: r for r in src["rows"]}
                 self.assertEqual(rows["example"]["recheck_tried"], "2026-12-22")
                 self.assertEqual(rows["example"]["last_verified"], "2026-10-01")
                 self.assertNotIn("recheck_tried", rows["other"])
                 self.assertEqual(result["updated"], [v["subject"] for v in verdicts])
+
+    def test_a_recheck_that_opened_no_page_refreshes_nothing(self):
+        # "The page could not be fetched, so nothing was re-read", with an update that moved the check date on.
+        src = {"rows": [tracked_row()]}
+        log = []
+        result = ai_pass.apply_verdicts(src, [verdict("update", {"grant_id": "example", "notes": "Not re-read."})],
+                                        {SOURCE}, {SOURCE}, [], TODAY, log, recheck="example")
+        self.assertEqual(result["updated"], [])
+        self.assertEqual(src, {"rows": [tracked_row(recheck_tried="2026-12-22")]})
+        self.assertEqual(log, ["example: no page was opened, so nothing was checked"])
+
+    def test_a_page_opened_as_a_pdf_without_text_still_counts_as_opened(self):
+        logging.disable(logging.CRITICAL)   # the PDF library reports the broken file, which is the point here
+        self.addCleanup(logging.disable, logging.NOTSET)
+        pdf = {"type": "web_fetch_tool_result", "content": {"type": "web_fetch_result", "content": {"source": {
+            "type": "base64", "media_type": "application/pdf", "data": "bm90IGEgcGRm"}}}}   # "not a pdf"
+        self.assertEqual(ai_pass.page_texts(pdf), [""])
+        refused = {"type": "web_fetch_tool_result", "content": {"type": "web_fetch_tool_result_error",
+                                                                "error_code": "url_not_accessible"}}
+        self.assertEqual(ai_pass.page_texts(refused), [])
+
+    def test_a_new_link_is_stored_only_when_it_was_opened(self):
+        # The link visitors click. That the row cites one page it fetched is not enough: its other link does.
+        moved, unopened = "https://example.org/grant-2027", "https://example.org/never-opened"
+        for field, other in (("nofo_url", "source_url"), ("source_url", "nofo_url")):
+            for new, stored in ((moved, moved), (moved + "/", moved + "/"), (unopened, tracked_row().get(field))):
+                with self.subTest(field, new=new):
+                    src = {"rows": [tracked_row()]}
+                    log = []
+                    patch = {"grant_id": "example", other: SOURCE, field: new}
+                    result = ai_pass.apply_verdicts(src, [verdict("update", patch)], {SOURCE, moved}, {SOURCE},
+                                                    [MARKDOWN_PAGE], TODAY, log, recheck="example")
+                    self.assertEqual((result["updated"], src["rows"][0].get(field)), (["example"], stored))
+                    self.assertEqual(any("was not opened" in line for line in log), new == unopened)
 
     def test_the_recheck_loop_stamps_its_row_when_the_conversation_fails_or_says_nothing(self):
         # The seam: main() calls the module-level converse and imports anthropic; both are replaced here,
@@ -1985,8 +2021,8 @@ class RecheckTriedTests(unittest.TestCase):
             if gid == "silent":
                 return [], set(), []
             if gid == "answers-for-another":
-                return [verdict("update", {"grant_id": "bystander"})], set(), []
-            return [verdict("update", {"grant_id": gid})], set(), []
+                return [verdict("update", {"grant_id": "bystander"})], {SOURCE}, [MARKDOWN_PAGE]
+            return [verdict("update", {"grant_id": gid})], {SOURCE}, [MARKDOWN_PAGE]
 
         with tempfile.TemporaryDirectory() as tmp:
             grants, leads = Path(tmp) / "grants.json", Path(tmp) / "leads.json"
@@ -2038,7 +2074,7 @@ class RecheckTriedTests(unittest.TestCase):
             gid = json.loads(task.split("ROW:\n", 1)[1])["grant_id"]
             if gid == "crashes":
                 raise ValueError("bad block")
-            return [verdict("update", {"grant_id": gid})], set(), []
+            return [verdict("update", {"grant_id": gid})], {SOURCE}, [MARKDOWN_PAGE]
 
         with tempfile.TemporaryDirectory() as tmp:
             grants, leads_file = Path(tmp) / "grants.json", Path(tmp) / "leads.json"
@@ -2173,34 +2209,43 @@ class RecheckTriedTests(unittest.TestCase):
                         self.assertNotIn(b"\r", data, path.name)
                     self.assertEqual(json.loads(leads_file.read_bytes())["leads"][0]["ai_checked"], "2026-12-23")
 
-    def test_a_failed_recheck_stamp_is_saved_before_the_run_goes_on(self):
-        # The only re-check fails, then the run is stopped in the sweep before anything else is saved:
-        # the stamp must already be in the file. (The stop is a BaseException, which the backstop in main()
-        # does not catch, as a killed job would be.)
-        rows = [tracked_row(grant_id="errors", path="Direct", last_verified="2026-11-24", next_check="2026-12-01")]
+    def test_a_failed_recheck_is_marked_once_a_later_one_is_answered_and_an_outage_marks_none(self):
+        # First the run is stopped in the sweep, before anything else is saved: the mark must already be in the
+        # file. (The stop is a BaseException, which the backstop in main() does not catch, as a killed job
+        # would be.) Then it ends normally, and the last save must not mark the rows an outage cut off.
+        for stopped in (True, False):
+            rows = [tracked_row(grant_id=gid, path="Direct", last_verified="2026-11-24", next_check="2026-12-01")
+                    for gid in ("errors", "answered", "cut-off", "cut-off-too")]
 
-        def converse(client, budget, task, model=ai_pass.MODEL, **kwargs):
-            if "Discovery sweep" in task:
-                raise RunStopped("the run crashed")
-            raise FakeAPIError("overloaded")
+            def converse(client, budget, task, model=ai_pass.MODEL, **kwargs):
+                if "Discovery sweep" in task:
+                    if stopped:
+                        raise RunStopped("the run crashed")
+                    return [], set(), []
+                gid = json.loads(task.split("ROW:\n", 1)[1])["grant_id"]
+                if gid != "answered":
+                    raise FakeAPIError("overloaded")
+                return [verdict("update", {"grant_id": gid})], {SOURCE}, [MARKDOWN_PAGE]
 
-        with tempfile.TemporaryDirectory() as tmp:
-            grants, leads = Path(tmp) / "grants.json", Path(tmp) / "leads.json"
-            grants.write_text(json.dumps({"rows": rows}), encoding="utf-8")
-            leads.write_text(json.dumps({"leads": []}), encoding="utf-8")
-            with mock.patch.object(ai_pass, "GRANTS", grants), mock.patch.object(ai_pass, "LEADS", leads), \
-                    mock.patch.object(ai_pass, "FLAGS", Path(tmp) / "row_flags.json"), \
-                    mock.patch.object(ai_pass, "converse", side_effect=converse), \
-                    mock.patch.object(ai_pass.runlog, "record"), \
-                    mock.patch.dict(sys.modules, {"anthropic": fake_anthropic()}), \
-                    mock.patch.dict(os.environ, {"ANTHROPIC_API_KEY": "placeholder, never sent"}), \
-                    mock.patch.object(sys, "argv", ["ai_pass.py", "--today", "2026-12-23", "--max-usd", "8"]), \
-                    contextlib.redirect_stdout(io.StringIO()):
-                with self.assertRaisesRegex(RunStopped, "the run crashed"):
-                    ai_pass.main()
-            stored = json.loads(grants.read_text(encoding="utf-8"))["rows"]
-
-        self.assertEqual([(r["grant_id"], r.get("recheck_tried")) for r in stored], [("errors", "2026-12-23")])
+            with self.subTest(stopped=stopped), tempfile.TemporaryDirectory() as tmp:
+                grants, leads = Path(tmp) / "grants.json", Path(tmp) / "leads.json"
+                grants.write_text(json.dumps({"rows": rows}), encoding="utf-8")
+                leads.write_text(json.dumps({"leads": []}), encoding="utf-8")
+                with mock.patch.object(ai_pass, "GRANTS", grants), mock.patch.object(ai_pass, "LEADS", leads), \
+                        mock.patch.object(ai_pass, "FLAGS", Path(tmp) / "row_flags.json"), \
+                        mock.patch.object(ai_pass, "converse", side_effect=converse), \
+                        mock.patch.object(ai_pass.runlog, "record"), \
+                        mock.patch.dict(sys.modules, {"anthropic": fake_anthropic()}), \
+                        mock.patch.dict(os.environ, {"ANTHROPIC_API_KEY": "placeholder, never sent"}), \
+                        mock.patch.object(sys, "argv", ["ai_pass.py", "--today", "2026-12-23", "--max-usd", "8"]), \
+                        contextlib.redirect_stdout(io.StringIO()):
+                    with (self.assertRaisesRegex(RunStopped, "the run crashed") if stopped
+                          else contextlib.nullcontext()):
+                        ai_pass.main()
+                stored = json.loads(grants.read_text(encoding="utf-8"))["rows"]
+                self.assertEqual([(r["grant_id"], r.get("recheck_tried"), r["last_verified"]) for r in stored], [
+                    ("errors", "2026-12-23", "2026-11-24"), ("answered", None, "2026-12-23"),
+                    ("cut-off", None, "2026-11-24"), ("cut-off-too", None, "2026-11-24")])
 
 
 if __name__ == "__main__":

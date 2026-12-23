@@ -22,7 +22,9 @@ NEW_PAGE = "https://example.org/grant-2027"
 
 
 def http_error(code):
-    return urllib.error.HTTPError(PAGE, code, "", None, None)
+    error = urllib.error.HTTPError(PAGE, code, "", None, None)
+    error.close()   # it holds a file, which the watcher never reads
+    return error
 
 
 class WatchTests(unittest.TestCase):
@@ -33,9 +35,9 @@ class WatchTests(unittest.TestCase):
         (self.root / "data").mkdir()
         self.link(PAGE)
 
-    def link(self, url, grant_id="example"):
+    def link(self, url, grant_id="example", **fields):
         """The tracked list becomes one grant whose page is `url`."""
-        rows = [{"grant_id": grant_id, "name": "Example grant", "source_url": url}]
+        rows = [{"grant_id": grant_id, "name": "Example grant", "source_url": url, **fields}]
         (self.root / "data/grants.json").write_text(json.dumps({"rows": rows}), encoding="utf-8")
 
     def watch(self, day, answer):
@@ -117,6 +119,32 @@ class WatchTests(unittest.TestCase):
         self.watch("2027-01-05", "applications are now due february 9, 2027")
         self.assertEqual(self.read("row_flags.json"), {
             "example": {"date": "2027-01-05", "added_dates": ["february 9, 2027"], "url": PAGE}})
+
+    def test_a_flag_keeps_the_latest_dates_when_the_page_gained_more_than_it_holds(self):
+        posted = ", ".join(f"posted december {n}, 2026" for n in range(1, 9))
+        self.watch("2027-01-04", "nothing yet")
+        self.watch("2027-01-05", f"{posted}, applications are due february 9, 2027, questions by 1/20/2027")
+        self.assertEqual(self.read("row_flags.json")["example"]["added_dates"], [
+            "february 9, 2027", "1/20/2027", "december 8, 2026", "december 7, 2026", "december 6, 2026",
+            "december 5, 2026"])
+
+    def test_a_second_change_keeps_the_dates_of_the_first_until_the_grant_is_read(self):
+        first = "applications are due february 9, 2027"
+        for read, dates in ((None, ["february 9, 2027", "january 6, 2027"]), ("2027-01-05", ["january 6, 2027"])):
+            with self.subTest(read=read):
+                self.link(PAGE)
+                self.watch("2027-01-04", "nothing yet")
+                self.watch("2027-01-05", first)
+                self.link(PAGE, last_verified="2027-01-01", recheck_tried=read)
+                self.watch("2027-01-06", first + ", other news: posted january 6, 2027")
+                self.assertEqual(self.read("row_flags.json")["example"], {
+                    "date": "2027-01-06", "added_dates": dates, "url": PAGE})
+
+    def test_a_date_that_left_the_page_leaves_the_flag(self):
+        self.watch("2027-01-04", "nothing yet")
+        self.watch("2027-01-05", "applications are due february 9, 2027")
+        self.watch("2027-01-06", "applications are due march 1, 2027")
+        self.assertEqual(self.read("row_flags.json")["example"]["added_dates"], ["march 1, 2027"])
 
     def test_a_corrected_link_is_a_new_baseline_and_not_a_changed_page(self):
         self.watch("2027-01-04", "applications are due january 5, 2027")

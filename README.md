@@ -146,15 +146,21 @@ Both read grants on the funders' own pages through the Anthropic API, and stamp 
 `data/runs.json`.
 
 - **Weekly:** `scripts/ai_pass.py` verifies new leads, re-checks ten rows and looks for new grants in five states. It
-  spends at most `AI_PASS_MAX_USD` a run (default 8).
+  stops at about `AI_PASS_MAX_USD` a run (default 8).
 - **Daily:** `scripts/daily_recheck.py` re-reads a 21st of the customer page. Grants with a sign go first: a changed
-  page (`data/row_flags.json`), a dead link (`data/dead_links.json`), a look-again date or deadline that has passed.
-  Then come the ones read longest ago. It spends at most `DAILY_RECHECK_MAX_USD` a day (default 1), and pauses when
-  both checks together have spent `AI_MONTH_MAX_USD` in 30 days (default 65). It does not run on the weekly check's
-  day.
+  page (`data/row_flags.json`), a dead link (`data/dead_links.json`), a look-again date that has passed, 26 days
+  without a reading, a deadline that has passed. Then come the ones read longest ago. It stops at about
+  `DAILY_RECHECK_MAX_USD` a day (default 1), and pauses when both checks together have spent `AI_MONTH_MAX_USD` in
+  30 days (default 65). It does not run on the weekly check's day.
 
-The three limits are repository variables (Settings > Secrets and variables > Actions > Variables). To see what the
-daily check would read today, without spending anything: `python scripts/daily_recheck.py --dry-run`.
+The limits are repository variables (Settings > Secrets and variables > Actions > Variables). "About", because a
+conversation that crosses the line is finished. To see what the daily check would read today, without spending
+anything: `python scripts/daily_recheck.py --dry-run`.
+
+When more than 1 grant in 20 has gone 30 days unread, and two weeks have not made it better, the daily check reports
+"behind" in the Radar's health list and in the problem email. If the reason says that the money paid for only some of
+the day's grants, raise `DAILY_RECHECK_MAX_USD`. If not, look for grants whose sites never open for the reader: the
+notes in `data/runs.json` name them.
 
 A file named `agent/AI_PASS_OFF` switches both checks off while it is in the repository. Delete it to switch them
 back on.

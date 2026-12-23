@@ -555,7 +555,7 @@
 
   <footer>
     <p style="margin-bottom: var(--space-3);"><b>📅 Subscribe to deadlines:</b> add every deadline to your calendar as an auto-updating feed — in Google Calendar, <b>Other calendars → From URL</b>, paste <span class="mono">https://jonathannnty.github.io/more-grant-radar/deadlines.ics</span>. Each row above also has its own <b>Add to calendar</b> button.</p>
-    <b>How this stays fresh:</b> every day the radar scans grants.gov, SAM.gov, all 50 states' behavioral-health and opioid-settlement pages, and the live list of open county and city settlement grants, then republishes this page. New finds appear under “Found by the radar” the same day. Once a week an AI verification pass checks each one on the funder's own page, quotes the deadline and dollars, and promotes the real ones into the ranked list. No one has to triage anything. The banner at the top turns red if a job stops. Grant writers mark <b>status, owner, and notes in the Team sheet</b>. Priority = likelihood (1–5) × log₁₀ of accessible dollars. ● red = due within 14 days · ▲ amber = within 45.
+    <b>How this stays fresh:</b> every day the radar scans grants.gov, SAM.gov, all 50 states' behavioral-health and opioid-settlement pages, and the live list of open county and city settlement grants, then republishes this page. New finds appear under “Found by the radar” the same day. Once a week an AI verification pass checks each one on the funder's own page, quotes the deadline and dollars, and promotes the real ones into the ranked list. Every day it also re-reads a few of the customer page's grants on the funders' own pages, so that each one is checked about every three weeks. No one has to triage anything. The banner at the top turns red if a job stops. Grant writers mark <b>status, owner, and notes in the Team sheet</b>. Priority = likelihood (1–5) × log₁₀ of accessible dollars. ● red = due within 14 days · ▲ amber = within 45.
   </footer>
 </div>
 
@@ -778,7 +778,7 @@ const TEAM_FEED_URL = "__TEAM_FEED_URL__";
   const fmtTs = ts => ts ? fmtDate(ts.slice(0, 10)) + ' ' + ts.slice(0, 4) : 'never';
   $('healthGrid').innerHTML = H.map(h =>
     '<div class="hj' + (h.ok ? '' : ' bad') + '"><b>' + esc(h.label) + '</b><p>' +
-    (h.status === 'skipped' ? '⚠ skipped · ' + esc(h.note) :
+    (h.why ? '⚠ ' + h.status + ' · ' + esc(h.why) :
      h.last ? (h.ok ? '✓ ' : '⚠ overdue · ') + 'last run ' + esc(fmtTs(h.last)) +
        (Object.keys(h.counts || {}).length ? ' · ' + esc(Object.entries(h.counts).slice(0, 4).map(([k, v]) => k.replace(/_/g, ' ') + ' ' + v).join(', ')) : '')
      : 'not run yet') + '</p></div>').join('');
@@ -790,7 +790,7 @@ const TEAM_FEED_URL = "__TEAM_FEED_URL__";
     sb.classList.add('show');
   } else if (bad.length) {
     sb.innerHTML = '<b>⚠ ' + bad.length + ' radar job' + (bad.length > 1 ? 's need' : ' needs') + ' attention:</b> ' +
-      esc(bad.map(h => h.label + (h.status === 'skipped' ? ' (skipped: ' + h.note + ')' : h.last ? ' (last ran ' + fmtTs(h.last) + ')' : ' (never ran)')).join(' · ')) +
+      esc(bad.map(h => h.label + (h.why ? ' (' + h.status + ': ' + h.why + ')' : h.last ? ' (last ran ' + fmtTs(h.last) + ')' : ' (never ran)')).join(' · ')) +
       '. Details under “Coverage &amp; radar health” at the bottom.';
     sb.classList.add('show', 'warn');
   }

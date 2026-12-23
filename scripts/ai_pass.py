@@ -39,6 +39,7 @@ if sys.stdout.encoding and sys.stdout.encoding.lower() not in ("utf-8", "utf8"):
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import runlog  # noqa: E402
 from generate import validate, priority  # noqa: E402
+from nofo_watch import MONTHS, flag_date  # noqa: E402
 import accelerators  # noqa: E402
 
 STR_FIELDS = ("name", "funder", "program", "channel", "state", "path", "forprofit_direct", "category",
@@ -282,7 +283,8 @@ def converse(client, budget, task, model=MODEL, log=None, name="conversation", s
 
 
 def page_texts(d):
-    """Text of fetched pages inside a result block (HTML/markdown text, or a PDF's text)."""
+    """Text of fetched pages inside a result block (HTML/markdown text, or a PDF's text: "" when it has none,
+    so that a page counts as opened)."""
     out = []
     c = d.get("content") or {}
     if isinstance(c, dict) and c.get("type") == "web_fetch_result":
@@ -297,14 +299,10 @@ def page_texts(d):
                 rd = PdfReader(io.BytesIO(base64.b64decode(src["data"])))
                 out.append(" ".join((pg.extract_text() or "") for pg in rd.pages[:40]))
             except Exception:
-                pass
+                out.append("")
     elif isinstance(c, dict) and c.get("stdout"):
         out.append(c["stdout"])  # filtered page text the model printed via code execution
     return out
-
-
-MONTHS = ["january", "february", "march", "april", "may", "june", "july", "august", "september",
-          "october", "november", "december"]
 
 
 def _flat(t):
@@ -812,9 +810,8 @@ def apply_row(src, row, today, fetched, allowed_urls, log, supplied=None):
         if any(p in domain(u) for p in POISONED):
             log.append(f"refused {row.get('grant_id')}: {f} is an SEO-farm domain")
             return None
-    cited = [row.get("source_url"), row.get("nofo_url")]
-    ok_urls = fetched | allowed_urls
-    if not any(c and (c in ok_urls or any(c.rstrip("/") == u.rstrip("/") for u in ok_urls)) for c in cited):
+    known = {u.rstrip("/") for u in fetched | allowed_urls}
+    if not any(row.get(f) and row[f].rstrip("/") in known for f in ("source_url", "nofo_url")):
         log.append(f"refused {row.get('grant_id')}: cites no page that was actually fetched")
         return None
     ev = row.get("evidence") or {}
@@ -832,6 +829,9 @@ def apply_row(src, row, today, fetched, allowed_urls, log, supplied=None):
             if k in KEEP_HUMAN:
                 continue
             if v is None and k not in ("deadline", "cycle_watch") and cur.get(k) is not None:
+                continue
+            if k in ("source_url", "nofo_url") and v != cur.get(k) and v.rstrip("/") not in known:
+                log.append(f"{row['grant_id']}: kept its {k}, because the new one was not opened ({v[:120]})")
                 continue
             merged[k] = v
         clear_stale_details(merged, cur, supplied)
@@ -911,14 +911,18 @@ def apply_verdicts(src, verdicts, fetched, allowed, texts, today, log, recheck=N
     Returns {"added": [ids], "updated": [ids], "rejected": int, "watched": int,
     "outcome": (status, note) or None}; outcome is what a lead's status becomes.
     `recheck` is the grant_id of the tracked row this conversation re-checked (None for a lead or the
-    sweep). If no verdict refreshed that row (none was about it, or it was refused or rejected), it is
-    stamped recheck_tried = today, so the next week's order puts it behind rows not yet tried. No other
-    row is ever stamped.
+    sweep). If no verdict refreshed that row (none was about it, it was refused or rejected, or the
+    conversation opened no page, which leaves nothing to check a verdict against), it is stamped
+    recheck_tried = today, so the next week's order puts it behind rows not yet tried. No other row is ever
+    stamped.
     A verdict that raises while it is handled (a shape nothing else caught) is logged, counted as rejected
     and skipped; the next verdict of the conversation is still handled. `stats` is passed to ground_details."""
     added, updated, rejected, watched = [], [], 0, 0
     outcome = None
     cur_by_id = {r["grant_id"]: r for r in src["rows"]}
+    if recheck is not None and not texts:
+        log.append(f"{recheck}: no page was opened, so nothing was checked")
+        verdicts = []
 
     for v in verdicts:
         try:
@@ -969,28 +973,6 @@ def flag_is_fresh(row, flags):
     """A page-change flag (data/row_flags.json) counts only if it was raised after the row was last verified."""
     f = flags.get(row["grant_id"])
     return bool(f) and str(f.get("date") or "") > str(row.get("last_verified") or "")
-
-
-def flag_date(text):
-    """A date string of a flag's added_dates, as the page watcher (nofo_watch.py) writes them, read as a
-    date: M/D/YY (20YY), M/D/YYYY, "Month D, YYYY" (full month name, the comma optional) or YYYY-MM-DD,
-    any case, surrounding spaces ignored. None for anything else, or a date that does not exist."""
-    if not isinstance(text, str):
-        return None
-    t = text.strip().lower()
-    try:
-        m = re.fullmatch(r"(\d{1,2})/(\d{1,2})/(\d{2}|\d{4})", t)
-        if m:
-            month, day, year = (int(x) for x in m.groups())
-            return date(2000 + year if len(m.group(3)) == 2 else year, month, day)
-        m = re.fullmatch(r"([a-z]+)\s+(\d{1,2}),?\s+(\d{4})", t)
-        if m and m.group(1) in MONTHS:
-            return date(int(m.group(3)), MONTHS.index(m.group(1)) + 1, int(m.group(2)))
-        if re.fullmatch(r"\d{4}-\d{2}-\d{2}", t):
-            return date.fromisoformat(t)
-    except ValueError:
-        pass
-    return None
 
 
 def flag_has_upcoming_date(flag, today):
@@ -1222,24 +1204,26 @@ def main():
             checkpoint()
 
     # 2. re-checks
+    cut_off = []   # rows whose conversation failed, with none answered since: in an outage no row was read
     for r in rechecks:
         if budget.left <= SWEEP_RESERVE:  # keep money for the state sweep
             break
         try:
             verdicts, fetched, texts = converse(client, budget, recheck_task(r, today, flags), log=log,
                                                 name=f"recheck {r['grant_id']}", stats=stats)
+            for row in cut_off:   # the service answers, so those failures were the rows' own: they move back
+                row["recheck_tried"] = today.isoformat()
+            cut_off.clear()
             handle(verdicts, fetched, {r.get("source_url"), r.get("nofo_url")} - {None}, texts=texts,
                    recheck=r["grant_id"])
         except anthropic.APIError as e:
             errors += 1
             log.append(f"recheck {r['grant_id']}: {type(e).__name__}: {str(e)[:120]}")
-            r["recheck_tried"] = today.isoformat()   # r is the row in src, so a row that fails every week moves back
-            checkpoint()
+            cut_off.append(r)
         except Exception as e:   # backstop, as for leads
             errors += 1
             log.append(f"recheck {r['grant_id']}: unexpected {type(e).__name__}: {str(e)[:120]}")
-            r["recheck_tried"] = today.isoformat()
-            checkpoint()
+            cut_off.append(r)
 
     # 3. discovery sweep
     dirmap = {s["state"]: s for s in src.get("state_directory", [])}

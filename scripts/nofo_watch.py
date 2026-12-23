@@ -31,6 +31,8 @@ if sys.stdout.encoding and sys.stdout.encoding.lower() not in ("utf-8", "utf8"):
 ROOT = Path(__file__).resolve().parents[1]
 SNAP = ROOT / "data" / "nofo_snapshots.json"
 UA = "Mozilla/5.0 (MORE Grant Radar NOFO watch)"
+MONTHS = ["january", "february", "march", "april", "may", "june", "july", "august", "september",
+          "october", "november", "december"]
 
 
 def fetch(url):
@@ -56,6 +58,28 @@ def fingerprint(text):
     dates = sorted(set(re.findall(r"\b\d{1,2}/\d{1,2}/\d{2,4}\b|\b(?:january|february|march|april|may|june|july|"
                                   r"august|september|october|november|december)\s+\d{1,2},?\s+\d{4}\b", text)))
     return {"hash": hashlib.sha256(text.encode()).hexdigest()[:16], "len": len(text), "dates": dates[:40]}
+
+
+def flag_date(text):
+    """A date string of a flag's added_dates, as fingerprint() finds them, read as a date: M/D/YY (20YY),
+    M/D/YYYY, "Month D, YYYY" (full month name, the comma optional) or YYYY-MM-DD, any case, surrounding
+    spaces ignored. None for anything else, or a date that does not exist."""
+    if not isinstance(text, str):
+        return None
+    t = text.strip().lower()
+    try:
+        m = re.fullmatch(r"(\d{1,2})/(\d{1,2})/(\d{2}|\d{4})", t)
+        if m:
+            month, day, year = (int(x) for x in m.groups())
+            return date(2000 + year if len(m.group(3)) == 2 else year, month, day)
+        m = re.fullmatch(r"([a-z]+)\s+(\d{1,2}),?\s+(\d{4})", t)
+        if m and m.group(1) in MONTHS:
+            return date(int(m.group(3)), MONTHS.index(m.group(1)) + 1, int(m.group(2)))
+        if re.fullmatch(r"\d{4}-\d{2}-\d{2}", t):
+            return date.fromisoformat(t)
+    except ValueError:
+        pass
+    return None
 
 
 def write_findings(path, source, generated, findings):
@@ -111,10 +135,15 @@ def main():
         elif prev.get("hash") != fp["hash"]:
             # Only new dates on the page are a signal; byte churn from rotating
             # banners and tokens caused ~110 false alarms in v3.
-            added = sorted(set(fp["dates"]) - set(prev.get("dates", [])))
+            added = set(fp["dates"]) - set(prev.get("dates", []))
             if added:
-                changes.append(("CHANGED", gid, f"new dates on the page: {', '.join(added[:6])}", url))
-                flags[gid] = {"date": date.today().isoformat(), "added_dates": added[:6], "url": url}
+                earlier = flags.get(gid) or {}
+                if earlier and earlier["date"] > max(str(r.get(k) or "") for k in ("last_verified", "recheck_tried")):
+                    added |= set(earlier["added_dates"]) & set(fp["dates"])   # no check has looked into those yet
+                # A flag holds six: the latest, so that a pile of posting dates never hides a deadline.
+                added = sorted(added, key=lambda d: (flag_date(d) or date.min, d), reverse=True)[:6]
+                changes.append(("CHANGED", gid, f"new dates on the page: {', '.join(added)}", url))
+                flags[gid] = {"date": date.today().isoformat(), "added_dates": added, "url": url}
 
     flags_path.write_text(json.dumps(flags, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     dead_path.write_text(json.dumps(dead, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")

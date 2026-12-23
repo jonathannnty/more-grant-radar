@@ -36,6 +36,7 @@ if sys.stdout.encoding and sys.stdout.encoding.lower() not in ("utf-8", "utf8"):
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import accelerators  # noqa: E402  (feature 3c/4a/4b: eligibility, reg alerts, fit drafts, checklist)
+import runlog  # noqa: E402
 
 from public_grants import closed_grants, encode_public_payload, finder_data, team_data
 
@@ -257,17 +258,16 @@ def build_health(today):
     for phase, label, max_age in JOBS:
         r = latest.get(phase)
         if not r:
-            out.append({"phase": phase, "label": label, "last": None, "status": "never", "note": "",
+            out.append({"phase": phase, "label": label, "last": None, "status": "never", "why": "", "note": "",
                         "counts": {}, "max_age": max_age, "ok": False})
             continue
         last = r["ts"][:10]
         age = (today - date.fromisoformat(last)).days
-        c = r.get("counts") or {}
-        done = sum(c.get(k, 0) for k in ("added", "updated", "rejected", "watch"))
-        partial_ok = r.get("status") == "partial" and c.get("errors", 0) <= done
-        ok = (r.get("status") == "ok" or partial_ok) and age <= max_age
-        out.append({"phase": phase, "label": label, "last": r["ts"], "status": r.get("status"),
-                    "note": r.get("note", ""), "counts": r.get("counts", {}), "max_age": max_age, "ok": ok})
+        # What the job itself says is wrong: the first part of its note (the rest is detail).
+        why = r.get("note", "").split(" · ")[0] if r.get("status") in ("skipped", "behind") else ""
+        out.append({"phase": phase, "label": label, "last": r["ts"], "status": r.get("status"), "why": why,
+                    "note": r.get("note", ""), "counts": r.get("counts", {}), "max_age": max_age,
+                    "ok": runlog.worked(r) and age <= max_age})
     return out
 
 
@@ -402,7 +402,6 @@ def main():
                           "next_action": t.get("next_action") or "", **extras})
     stamp = datetime.now().strftime("%Y-%m-%d %H:%M")
     try:
-        import runlog
         runlog.record("generate", "ok" if not skipped else "partial",
                       note=("skipped: " + ", ".join(skipped)) if skipped else "", rows=len(site_rows),
                       skipped=len(skipped))

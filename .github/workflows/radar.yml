@@ -122,8 +122,8 @@ jobs:
           if [ -f agent/AI_PASS_OFF ]; then
             echo "The AI checks are switched off (agent/AI_PASS_OFF present)."
           else
-            python scripts/daily_recheck.py --today "$(date -u +%F)" \
-              || python scripts/runlog.py daily_recheck error --note "daily_recheck crashed"
+            timeout 30m python scripts/daily_recheck.py --today "$(date -u +%F)" \
+              || python scripts/runlog.py daily_recheck error --note "crashed, or ran over 30 minutes"
           fi
 
       # 4. Email (before the rebuild, so the site shows this run's email status): deadline alerts + problem alerts daily, digest after each weekly AI pass. Off until RESEND_API_KEY and RADAR_EMAIL_TO secrets exist.

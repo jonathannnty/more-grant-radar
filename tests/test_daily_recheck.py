@@ -18,6 +18,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import ai_pass  # noqa: E402
 import daily_recheck  # noqa: E402
 import generate  # noqa: E402
+import notify  # noqa: E402
 import runlog  # noqa: E402
 
 TODAY = date(2027, 1, 20)
@@ -48,6 +49,16 @@ def picked(rows, flags=None, dead_links=None, limit=5):
 
 
 class SignTests(unittest.TestCase):
+    def test_a_check_that_gave_nothing_does_not_answer_a_sign_it_only_waits_a_week(self):
+        for fields, flags, dead_links in (({"cycle_watch": ago(20)}, {}, {}),
+                                          ({}, {"example": flag(ago(20), "february 15, 2027")}, {}),
+                                          ({}, {"example": flag(ago(20), "january 1, 2027")}, {}),   # only past dates
+                                          ({}, {}, {"example": dead(ago(22), ago(0))})):
+            for read, tried, expected in ((24, 6, []), (24, 7, ["example"]), (7, None, [])):
+                with self.subTest(fields=fields, flags=flags, dead=dead_links, read=read, tried=tried):
+                    row = grant(last_verified=ago(read), **fields, **({"recheck_tried": ago(tried)} if tried else {}))
+                    self.assertEqual(picked([row], flags, dead_links), expected)
+
     # (sign, the grant's fields, flags, dead links, the day the sign appeared)
     CASES = (
         ("page changed, date to come", {}, {"example": flag(ago(4), "february 15, 2027")}, {}, ago(4)),
@@ -102,7 +113,7 @@ class OrderTests(unittest.TestCase):
         rows = [
             grant("unread-22-days", last_verified=ago(22)),
             grant("unread-60-days", last_verified=ago(60)),
-            grant("past-dates", last_verified=ago(30)),
+            grant("past-dates", last_verified=ago(12)),
             grant("closed", last_verified=ago(30), deadline=ago(2)),
             grant("look-again", last_verified=ago(30), cycle_watch=ago(2)),
             grant("dead-link", last_verified=ago(30)),
@@ -110,8 +121,19 @@ class OrderTests(unittest.TestCase):
         ]
         flags = {"past-dates": flag(ago(9), "october 31, 1864"), "new-round": flag(ago(1), "february 15, 2027")}
         self.assertEqual(picked(rows, flags, {"dead-link": dead(ago(8), ago(0))}, limit=9),
-                         ["new-round", "dead-link", "look-again", "closed", "past-dates", "unread-60-days",
+                         ["new-round", "dead-link", "look-again", "unread-60-days", "closed", "past-dates",
                           "unread-22-days"])
+
+    def test_a_grant_on_the_page_is_read_before_30_days_are_up_closed_ones_and_old_news_wait(self):
+        news = {"news": flag(ago(9), "october 31, 1864")}
+        for unread, order in ((25, ["closed", "news", "live"]), (26, ["live", "closed", "news"])):
+            with self.subTest(unread=unread):
+                rows = [grant("closed", last_verified=ago(90), deadline=ago(80)), grant("news", last_verified=ago(12)),
+                        grant("live", last_verified=ago(unread))]
+                self.assertEqual(picked(rows, news), order)
+        tried = grant("tried", last_verified=ago(60), recheck_tried=ago(6))   # its site did not open: back in a week
+        self.assertEqual(picked([tried]), [])
+        self.assertEqual(picked([{**tried, "recheck_tried": ago(7)}]), ["tried"])
 
     def test_the_same_sign_goes_by_the_day_it_appeared_and_then_by_place_in_the_list(self):
         rows = [grant("b", last_verified=ago(30), cycle_watch=ago(3)),
@@ -122,7 +144,6 @@ class OrderTests(unittest.TestCase):
     def test_a_grant_with_no_sign_rests_for_21_days(self):
         self.assertEqual(picked([grant(last_verified=ago(20))]), [])
         self.assertEqual(picked([grant(last_verified=ago(21))]), ["example"])
-        self.assertEqual(picked([grant(last_verified=ago(60), recheck_tried=ago(20))]), [])
 
     def test_only_grants_of_the_customer_page_are_read(self):
         signs = {"last_verified": ago(30), "cycle_watch": ago(2)}
@@ -169,7 +190,7 @@ class ReasonTests(unittest.TestCase):
         self.assertIn(f"Re-verify this tracked row ({why}).", ai_pass.recheck_task(row, TODAY, {}, why))
 
     def test_a_grant_with_no_sign_is_a_scheduled_reading(self):
-        self.assertEqual(self.reason(grant(last_verified=ago(30))), "scheduled re-verification")
+        self.assertEqual(self.reason(grant(last_verified=ago(22))), "scheduled re-verification")
 
     def test_a_link_that_is_still_dead_is_mentioned_at_the_next_scheduled_reading(self):
         row = grant(last_verified=ago(60), recheck_tried=ago(25))
@@ -208,9 +229,10 @@ class RunTests(unittest.TestCase):
 
     def daily(self, rows, answers=None, runs=(), args=(), key="placeholder, never sent", key_check=None,
               dead_links=None, cost=0.10):
-        """`answers`: per grant an exception to raise, "silent" for no verdict, the decision (default update) or
-        the fields of an update. Returns the stored grants by id, the stamps this run added, the tasks it sent and
-        what it printed; self.saved holds the grants file as it was when each reading began."""
+        """`answers`: per grant an exception to raise, "silent" for no verdict, "unopened" for an update that opened
+        no page, the decision (default update) or the fields of an update. Returns the stored grants by id, the
+        stamps this run added, the tasks it sent and what it printed; self.saved holds the grants file as it was
+        when each reading began."""
         tasks, self.saved = [], []
 
         def converse(client, budget, task, **kwargs):
@@ -222,10 +244,11 @@ class RunTests(unittest.TestCase):
             if isinstance(answer, Exception):
                 raise answer
             if answer == "silent":
-                return [], set(), []
+                return [], {PAGE}, ["the grant's page"]
+            pages = [] if answer == "unopened" else ["the grant's page"]
             fields, answer = (answer, "update") if isinstance(answer, dict) else ({}, answer)
-            return [{"decision": answer, "subject": grant_id, "reason": "canned",
-                     "row_json": json.dumps({"grant_id": grant_id, **fields})}], set(), []
+            return [{"decision": "update" if answer == "unopened" else answer, "subject": grant_id, "reason": "canned",
+                     "row_json": json.dumps({"grant_id": grant_id, **fields})}], {PAGE}, pages
 
         with tempfile.TemporaryDirectory() as tmp:
             data = Path(tmp)
@@ -259,6 +282,8 @@ class RunTests(unittest.TestCase):
         self.assertEqual(stamped["counts"], {
             "checked": 2, "added": 0, "updated": 2, "rejected": 0, "watch": 0, "errors": 0, "waiting": 0,
             "on_page": 3, "read_in_30_days": 3, "with_details": 1, "cost_cents": 20})
+        self.assertEqual(list(stamped["counts"])[:4],   # what the health list has room for: is it keeping up?
+                         ["checked", "waiting", "read_in_30_days", "on_page"])
         self.assertIn("$0.20 spent", stamped["note"])
         text = json.dumps({"rows": list(stored.values())}, indent=1, ensure_ascii=False) + "\n"
         self.assertEqual(self.raw, text.encode("utf-8"))   # the format every other writer of the file uses
@@ -294,15 +319,18 @@ class RunTests(unittest.TestCase):
         self.assertEqual(self.asked, [])
         self.assertEqual((stamped["phase"], stamped["status"], stamped["note"], stamped["counts"]),
                          ("daily_recheck", "ok", "the weekly check ran instead", {"checked": 0}))
-        self.daily([due("a")], runs=[stamp("ai_pass", 1, "error")])   # a weekly check that failed read nothing
-        self.assertEqual(self.asked, ["a"])
+        for status, counts, asked in (("error", {}, ["a"]), ("partial", {"updated": 9, "errors": 2}, []),
+                                      ("partial", {"updated": 0, "errors": 15}, ["a"])):   # an outage: it read nothing
+            with self.subTest(status, **counts):
+                self.daily([due("a")], runs=[stamp("ai_pass", 1, status, **counts)])
+                self.assertEqual(self.asked, asked)
 
     def test_the_30_day_limit_counts_every_paid_check_and_pauses_only_this_one(self):
-        spent = [stamp("ai_pass", 24 * 8, cost_cents=6000), stamp("daily_recheck", 24 * 2, cost_cents=476)]
+        spent = [stamp("ai_pass", 24 * 8, cost_cents=6000), stamp("daily_recheck", 24 * 2, cost_cents=490)]
         _, [stamped], _, _ = self.daily([due("a")], runs=spent)
         self.assertEqual(self.asked, [])
         self.assertEqual(stamped["status"], "skipped")
-        self.assertEqual(stamped["note"], "paused: $64.76 of the $65 allowed in 30 days is spent")
+        self.assertEqual(stamped["note"], "paused: $64.90 of the $65 allowed in 30 days is spent")
         self.daily([due("a")], runs=[stamp("ai_pass", 24 * 31, cost_cents=6000), *spent[1:]])   # a month later
         self.assertEqual(self.asked, ["a"])
 
@@ -312,13 +340,32 @@ class RunTests(unittest.TestCase):
                          ([], "skipped", "the daily limit of $0 pays for no reading"))
 
     def test_what_is_left_of_the_30_days_can_be_less_than_the_days_limit(self):
-        runs = [stamp("ai_pass", 24 * 8, cost_cents=6450)]   # 50 cents left: one reading at 30, not a second
-        self.daily([due("a"), due("b")], runs=runs, args=["--max-rechecks", "5"], cost=0.30)
+        runs = [stamp("ai_pass", 24 * 8, cost_cents=6450)]   # 50 cents left: one reading at 40, not a second
+        self.daily([due("a"), due("b")], runs=runs, args=["--max-rechecks", "5"], cost=0.40)
         self.assertEqual(self.asked, ["a"])
+
+    def test_a_failed_run_does_not_get_the_days_money_again(self):
+        # After an "error" the job is due again, and every merge into main starts it.
+        for hours_ago, cents, asked in ((2, 90, []), (2, 80, ["a"]), (20, 90, ["a", "b"])):
+            with self.subTest(hours_ago=hours_ago, cents=cents):
+                runs = [stamp("daily_recheck", hours_ago, "error", cost_cents=cents)]
+                _, stamps, _, _ = self.daily([due("a"), due("b")], runs=runs, args=["--max-rechecks", "5"])
+                self.assertEqual(self.asked, asked)
+                self.assertEqual(len(stamps), bool(asked))   # nothing read: the failed run's stamp stays the latest
+
+    def test_a_grant_that_uses_up_the_money_without_an_answer_goes_to_the_back(self):
+        rows = [due("hog", cycle_watch=ago(9)), due("b", cycle_watch=ago(3))]
+        for answer in ("silent", FakeAPIError("prompt is too long")):
+            with self.subTest(repr(answer)):
+                stored, [stamped], _, _ = self.daily(rows, answers={"hog": answer}, args=["--max-rechecks", "5"],
+                                                     cost=0.90)
+                self.assertEqual((self.asked, stamped["status"]), (["hog"], "error"))
+                self.daily(list(stored.values()), args=["--max-rechecks", "5"], cost=0.90)   # the next run
+                self.assertEqual(self.asked, ["b"])
 
     def test_it_stops_before_a_reading_it_could_not_pay_for_in_full(self):
         rows = [due("a"), due("b"), due("c")]
-        stored, [stamped], _, _ = self.daily(rows, args=["--max-rechecks", "5"], cost=0.40)   # $1 a day
+        stored, [stamped], _, _ = self.daily(rows, args=["--max-rechecks", "5"], cost=0.45)   # $1 a day
         self.assertEqual(self.asked, ["a", "b"])
         self.assertEqual((stamped["status"], stamped["counts"]["checked"]), ("ok", 2))
         self.assertEqual(stored["c"], rows[2])   # neither read nor marked as tried
@@ -333,29 +380,76 @@ class RunTests(unittest.TestCase):
                 self.assertEqual(stamped["status"], status)
                 self.assertIn(note, stamped["note"])
 
-    def test_when_nothing_answers_no_grant_counts_as_tried_and_every_sign_still_waits(self):
-        rows = [due("a", cycle_watch=ago(3)), due("b", cycle_watch=ago(2))]
-        for answer in (FakeAPIError("credit balance is too low"), "silent"):
-            with self.subTest(repr(answer)):
-                stored, [stamped], _, _ = self.daily(rows, answers={"a": answer, "b": answer},
-                                                     args=["--max-rechecks", "5"])
-                self.assertEqual(self.asked, ["a", "b"])
-                self.assertEqual(list(stored.values()), rows)
-                self.assertEqual(stamped["status"], "error")
+    def test_an_outage_marks_no_grant_it_cut_off_and_their_signs_still_wait(self):
+        rows = [due("a", cycle_watch=ago(3)), due("b", cycle_watch=ago(2)), due("c", cycle_watch=ago(1))]
+        down = FakeAPIError("credit balance is too low")
+        for case, answers, cut_off, status in (
+                ("from the start", {"a": down, "b": down, "c": down}, ["a", "b", "c"], "error"),
+                ("during the run", {"b": down, "c": down}, ["b", "c"], "partial")):
+            with self.subTest(case):
+                stored, [stamped], _, _ = self.daily(rows, answers=answers, args=["--max-rechecks", "5"])
+                self.assertEqual(self.asked, ["a", "b", "c"])
+                self.assertEqual([r for r in rows if stored[r["grant_id"]] == r], [stored[k] for k in cut_off])
                 self.assertEqual({k: stamped["counts"][k] for k in ("checked", "errors", "waiting")},
-                                 {"checked": 2, "errors": 2, "waiting": 2})
+                                 {"checked": 3, "errors": len(cut_off), "waiting": len(cut_off)})
+                self.assertEqual(stamped["status"], status)
+                self.assertFalse(runlog.worked(stamped))   # reported either way
 
-    def test_a_grant_that_fails_while_others_answer_is_marked_so_it_cannot_hold_up_the_line(self):
-        rows = [due("bad", cycle_watch=ago(9)), due("mute", cycle_watch=ago(8)), due("good", cycle_watch=ago(7)),
-                due("fine", cycle_watch=ago(6))]
-        stored, [stamped], _, _ = self.daily(rows, answers={"bad": ValueError("bad block"), "mute": "silent"},
-                                             args=["--max-rechecks", "5"])
+    def test_a_grant_that_fails_while_the_service_answers_is_marked_so_it_cannot_hold_up_the_line(self):
+        rows = [due(name, cycle_watch=ago(9 - n))
+                for n, name in enumerate(("breaks", "mute", "unopened", "refused", "good"))]
+        answers = {"breaks": ValueError("bad block"), "mute": "silent", "unopened": "unopened",
+                   "refused": {"deadline": ago(-60), "evidence": {"deadline_quote": "Due in 60 days."}}}
+        stored, [stamped], _, _ = self.daily(rows, answers=answers, args=["--max-rechecks", "5"])
         self.assertEqual({k: (r["last_verified"], r.get("recheck_tried")) for k, r in stored.items()},
-                         {"bad": (ago(30), ago(0)), "mute": (ago(30), ago(0)), "good": (ago(0), None),
-                          "fine": (ago(0), None)})
+                         {**{k: (ago(30), ago(0)) for k in answers}, "good": (ago(0), None)})
         self.assertEqual((stamped["status"], stamped["counts"]["errors"], stamped["counts"]["updated"]),
-                         ("partial", 2, 2))
-        self.assertIn("recheck bad: ValueError: bad block", stamped["note"])
+                         ("partial", 4, 1))
+        for reason in ("recheck breaks: ValueError: bad block", "mute: no verdict", "unopened: no page was opened",
+                       f"refused refused: deadline {ago(-60)} not found on any fetched page"):
+            self.assertIn(reason, stamped["note"])
+
+    def test_a_run_without_one_usable_answer_is_an_error_even_when_the_service_answers(self):
+        refused = {"deadline": ago(-60), "evidence": {"deadline_quote": "Due in 60 days."}}
+        for answer in ("silent", "unopened", refused):
+            with self.subTest(answer):
+                stored, [stamped], _, _ = self.daily([due("a"), due("b")], answers={"a": answer, "b": answer},
+                                                     args=["--max-rechecks", "5"])
+                self.assertEqual((stamped["status"], stamped["counts"]["errors"]), ("error", 2))
+                self.assertEqual([r["recheck_tried"] for r in stored.values()], [ago(0), ago(0)])   # others get a turn
+
+    def test_a_page_that_stays_unread_is_reported_but_not_while_it_catches_up(self):
+        # 20 grants; the unread ones were last read 40 days ago and tried yesterday, so nothing is due today.
+        for unread, days_ago, unread_then, status in ((2, 15, 2, "behind"), (2, 15, 1, "behind"), (2, 15, 3, "ok"),
+                                                      (1, 15, 1, "ok"), (2, 13, 2, "ok")):
+            with self.subTest(unread=unread, days_ago=days_ago, unread_then=unread_then):
+                rows = [grant(str(n), **({"last_verified": ago(40), "recheck_tried": ago(1)} if n < unread else {}))
+                        for n in range(20)]
+                runs = [stamp("daily_recheck", 24 * days_ago, on_page=20, read_in_30_days=20 - unread_then),
+                        stamp("daily_recheck", 24 * 7, checked=0)]   # the weekly check's day carries no such count
+                _, [stamped], _, _ = self.daily(rows, runs=runs)
+                self.assertEqual(stamped["status"], status)
+                if status == "behind":
+                    self.assertTrue(stamped["note"].startswith("2 of 20 grants have gone 30 days unread"))
+
+    def test_a_page_that_stays_unread_for_lack_of_money_says_so(self):
+        rows = [due(str(n), last_verified=ago(40)) for n in range(20)]
+        runs = [stamp("daily_recheck", 24 * 15, on_page=20, read_in_30_days=2)]
+        for answers, unread in (({}, 18), ({"0": "silent"}, 19)):   # one failed reading does not hide it
+            with self.subTest(answers):
+                _, [stamped], _, _ = self.daily(rows, answers=answers, runs=runs, args=["--max-rechecks", "9"],
+                                                cost=0.45)
+                self.assertEqual((stamped["status"], stamped["note"].split(" \u00b7 ")[0]), ("behind",
+                                 f"{unread} of 20 grants have gone 30 days unread; the money paid for 2 of today's 9"))
+        down = {str(n): FakeAPIError("overloaded") for n in range(20)}   # more money would not help: an error it stays
+        _, [stamped], _, _ = self.daily(rows, answers=down, runs=runs, args=["--max-rechecks", "9"], cost=0)
+        self.assertEqual(stamped["status"], "error")
+
+    def test_a_row_the_page_cannot_show_is_left_out_and_stops_nothing(self):
+        broken = due("broken", deadline="TBD")
+        stored, [stamped], _, _ = self.daily([broken, due("a")], args=["--max-rechecks", "5"])
+        self.assertEqual((self.asked, stored["broken"]), (["a"], broken))
+        self.assertEqual((stamped["status"], stamped["counts"]["on_page"]), ("ok", 1))
 
     def test_a_rejected_reading_is_an_answer(self):
         stored, [stamped], _, _ = self.daily([due("a")], answers={"a": "reject"})
@@ -389,6 +483,15 @@ class HealthTests(unittest.TestCase):
         self.assertFalse(self.health("partial", 0, checked=6, updated=2, errors=4)["ok"])
         self.assertTrue(self.health("partial", 0, checked=6, updated=5, errors=1)["ok"])
 
+    def test_a_page_that_stays_unread_is_reported_with_its_reason(self):
+        run = {"phase": "daily_recheck", "ts": f"{ago(0)}T17:00:00Z", "status": "behind", "counts": {"checked": 6},
+               "note": "9 of 126 grants have gone 30 days unread \u00b7 the model \u00b7 $0.62 spent"}
+        with mock.patch.object(generate, "read_json", return_value=[run]):
+            health = {h["phase"]: h for h in generate.build_health(TODAY)}["daily_recheck"]
+        self.assertFalse(health["ok"])
+        *_, text = notify.build_health_alert([health])
+        self.assertIn("Customer page re-read \u00b7 daily: behind (9 of 126 grants have gone 30 days unread)\n", text + "\n")
+
 
 class WorkflowStepTests(unittest.TestCase):
     """The step in .github/workflows/radar.yml that runs the script."""
@@ -404,8 +507,8 @@ class WorkflowStepTests(unittest.TestCase):
                      "DAILY_RECHECK_MAX_USD: ${{ vars.DAILY_RECHECK_MAX_USD || '1' }}",
                      "AI_MONTH_MAX_USD: ${{ vars.AI_MONTH_MAX_USD || '65' }}",
                      "if [ -f agent/AI_PASS_OFF ]; then",
-                     'python scripts/daily_recheck.py --today "$(date -u +%F)"',
-                     '|| python scripts/runlog.py daily_recheck error --note "daily_recheck crashed"'):
+                     'timeout 30m python scripts/daily_recheck.py --today "$(date -u +%F)"',
+                     '|| python scripts/runlog.py daily_recheck error --note "crashed, or ran over 30 minutes"'):
             with self.subTest(part):
                 self.assertIn(part, step)
 
