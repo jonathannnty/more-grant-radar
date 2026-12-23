@@ -15,23 +15,25 @@ import outreach_wave  # noqa: E402
 TRIALS = (
     "MORE has been tested in at least 16 published randomized controlled trials, covering addiction, chronic pain "
     "and other conditions (as of December 2026). Some were funded by the National Institutes of Health or the "
-    "Department of Defense."
+    "Department of Defense. MORE's developer, Dr. Eric Garland, is an author of each trial described here."
 )
 MISUSE = (
     "In a randomized trial of 250 people with chronic pain who were misusing their prescribed opioids, 45% of the "
     "MORE participants assessed nine months after treatment (36 of 80) were no longer misusing them, compared with "
-    "24% (19 of 78) in supportive group therapy (Garland et al., 2022, JAMA Internal Medicine). Another randomized "
-    "trial, funded by the Department of Defense, found that MORE reduced pain and opioid dose more than supportive "
-    "group therapy did in past and present military personnel prescribed opioids for chronic pain, but found no "
-    "overall difference in opioid misuse (Garland et al., 2024, American Journal of Psychiatry)."
+    "24% (19 of 78) in supportive group therapy; the other 92 had left the study by then (Garland et al., 2022, JAMA "
+    "Internal Medicine). Another randomized trial, funded by the Department of Defense, found that MORE reduced pain and "
+    "opioid dose more than supportive group therapy did in past and present military personnel prescribed opioids for "
+    "chronic pain, but found no overall difference in opioid misuse (Garland et al., 2024, American Journal of "
+    "Psychiatry)."
 )
 METHADONE = (
     "In a randomized trial of 154 people receiving methadone for opioid use disorder who also had chronic pain, 51% "
     "of those who received MORE as well as usual care used an illicit drug (marijuana included) within 16 weeks, "
     "against 57% with usual care alone, and 13% left methadone treatment, against 22%. After adjustment for factors "
     "chosen in advance, such as recent drug use, the risk of drug use was 42% lower with MORE and the risk of "
-    "leaving treatment was 59% lower. Without that adjustment, neither difference was statistically significant "
-    "(Cooperman et al., 2024, JAMA Psychiatry)."
+    "leaving treatment was 59% lower. Without that adjustment, neither difference was statistically significant. "
+    "Research clinicians led the MORE sessions; the authors say it is still unknown how well MORE works when a clinic's "
+    "own clinicians deliver it (Cooperman et al., 2024, JAMA Psychiatry)."
 )
 FINDER_WORDING = ROOT / "site" / "exhibit_e_language.json"
 
@@ -48,7 +50,7 @@ EMAIL = """Hi Sam,
 
 I'm reaching out from More Therapy about Example County settlement grant (due 2027-01-15). Example Clinic looks like a strong fit for this funding.
 
-We train clinicians in MORE (Mindfulness-Oriented Recovery Enhancement), an evidence-based therapy for chronic pain and prescription opioid misuse, also studied alongside methadone treatment. In a randomized trial of 250 people with chronic pain who were misusing their prescribed opioids, 45% of those assessed nine months after MORE (36 of 80) were no longer misusing them, compared with 24% (19 of 78) after supportive group therapy (Garland et al., 2022, JAMA Internal Medicine). A later trial in military personnel and veterans prescribed opioids for chronic pain found less pain and lower opioid doses with MORE than with that therapy, but no overall difference in misuse (Garland et al., 2024, American Journal of Psychiatry).
+We train clinicians in MORE (Mindfulness-Oriented Recovery Enhancement), an evidence-based therapy for chronic pain and prescription opioid misuse, also studied alongside methadone treatment. In a randomized trial of 250 people with chronic pain who were misusing their prescribed opioids, 45% of those assessed nine months after MORE (36 of 80) were no longer misusing them, compared with 24% (19 of 78) after supportive group therapy; the other 92 had left the study by then (Garland et al., 2022, JAMA Internal Medicine). A later trial in military personnel and veterans prescribed opioids for chronic pain found less pain and lower opioid doses with MORE than with that therapy, but no overall difference in misuse (Garland et al., 2024, American Journal of Psychiatry). MORE's developer, Dr. Eric Garland, is an author of both.
 
 We are a neutral third-party training partner: we upskill your existing counselors and we do not compete for your award.
 
@@ -102,7 +104,8 @@ class EvidenceTests(unittest.TestCase):
         for fact in ("In a randomized trial of 250 people with chronic pain who were misusing their prescribed opioids, 45% of",
                      "assessed nine months after",
                      "(36 of 80) were no longer misusing them, compared with 24% (19 of 78)",
-                     "supportive group therapy (Garland et al., 2022, JAMA Internal Medicine)",
+                     "supportive group therapy; the other 92 had left the study by then (Garland et al., 2022, JAMA "
+                     "Internal Medicine)",
                      "military personnel", "prescribed opioids for chronic pain", "no overall difference in",
                      "misuse (Garland et al., 2024, American Journal of Psychiatry)"):
             with self.subTest(fact):
@@ -133,8 +136,9 @@ class EvidenceTests(unittest.TestCase):
         finder = next(p["text"] for p in passages if p["id"] == "evidence").split("\n\n")
         self.assertIn(MISUSE, finder)
         self.assertIn(METHADONE, finder)
-        # The finder spells MORE out here.
+        # The finder spells MORE out here, and names the funders in a paragraph of its own.
         self.assertIn(TRIALS.partition(". ")[0].removeprefix("MORE"), finder[0])
+        self.assertIn(TRIALS.partition("Department of Defense. ")[2], finder[0])
 
 
 if __name__ == "__main__":

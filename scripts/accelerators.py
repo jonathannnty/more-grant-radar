@@ -17,16 +17,16 @@ MORE_EVIDENCE = {
     "trials": (
         "MORE has been tested in at least 16 published randomized controlled trials, covering addiction, chronic "
         "pain and other conditions (as of December 2026). Some were funded by the National Institutes of Health or "
-        "the Department of Defense."
+        "the Department of Defense. MORE's developer, Dr. Eric Garland, is an author of each trial described here."
     ),
     "misuse": (
         "In a randomized trial of 250 people with chronic pain who were misusing their prescribed opioids, 45% of "
         "the MORE participants assessed nine months after treatment (36 of 80) were no longer misusing them, "
-        "compared with 24% (19 of 78) in supportive group therapy (Garland et al., 2022, JAMA Internal Medicine). "
-        "Another randomized trial, funded by the Department of Defense, found that MORE reduced pain and opioid dose "
-        "more than supportive group therapy did in past and present military personnel prescribed opioids for "
-        "chronic pain, but found no overall difference in opioid misuse (Garland et al., 2024, American Journal of "
-        "Psychiatry)."
+        "compared with 24% (19 of 78) in supportive group therapy; the other 92 had left the study by then (Garland "
+        "et al., 2022, JAMA Internal Medicine). Another randomized trial, funded by the Department of Defense, found "
+        "that MORE reduced pain and opioid dose more than supportive group therapy did in past and present military "
+        "personnel prescribed opioids for chronic pain, but found no overall difference in opioid misuse (Garland et "
+        "al., 2024, American Journal of Psychiatry)."
     ),
     "methadone": (
         "In a randomized trial of 154 people receiving methadone for opioid use disorder who also had chronic pain, "
@@ -34,7 +34,8 @@ MORE_EVIDENCE = {
         "weeks, against 57% with usual care alone, and 13% left methadone treatment, against 22%. After adjustment "
         "for factors chosen in advance, such as recent drug use, the risk of drug use was 42% lower with MORE and "
         "the risk of leaving treatment was 59% lower. Without that adjustment, neither difference was statistically "
-        "significant (Cooperman et al., 2024, JAMA Psychiatry)."
+        "significant. Research clinicians led the MORE sessions; the authors say it is still unknown how well MORE "
+        "works when a clinic's own clinicians deliver it (Cooperman et al., 2024, JAMA Psychiatry)."
     ),
 }
 
