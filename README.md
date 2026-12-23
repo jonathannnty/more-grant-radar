@@ -128,13 +128,15 @@ Two rails stay intact:
   Line-item, Sub and Direct/Sub grants, and only the fields `scripts/public_grants.py` allows it.
 
 On grants from opioid settlement money (channel Settlement-state or Settlement-county), the finder shows Exhibit E
-wording for applicants to paste. Its only copy is `site/exhibit_e_language.json`: change it there, never in
+wording for applicants to paste. A fund paid for by a fee on opioid makers is not settlement money: it has the channel
+State-fund and does not show it. The wording's only copy is `site/exhibit_e_language.json`: change it there, never in
 `data/grants.json`. Keep the blanks `[N]` and `[ORGANIZATION]`. Never write "approved" or "pre-approved": Exhibit E
 lists kinds of uses, not vendors or products, and `scripts/check_site.py` fails the build on those words in the wording
 file, the page and the scripts that write it. It does not read the grants' summaries, because funders call their own
-lists "approved uses". A test also refuses any number in digits that is not on its list of confirmed figures
-(`tests/test_exhibit_e_language.py`). It checks the number, not the claim, and it misses figures written as words, so
-read for those.
+lists "approved uses". A test (`tests/test_exhibit_e_language.py`) also holds the evidence passage, word for word, to
+the text that was checked against the papers, and refuses any other digit in the wording, apart from "8-session" and
+"F.4". To change a figure, check the sentence against its paper, have it confirmed, and change it in both places. The
+test misses figures written as words, so read for those.
 
 Run both test suites before pushing:
 

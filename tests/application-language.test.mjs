@@ -14,7 +14,7 @@ test("the wording shows on state and county settlement grants and on no other ch
   for (const channel of ["Settlement-state", "Settlement-county"]) {
     assert.match(dashboard.applicationLanguageHTML({ channel }, language), /<h4[^>]*>Language for your application<\/h4>/, channel);
   }
-  for (const channel of ["Federal-discretionary", "Fed-state-passthrough", "Workforce", "Foundation", "Settlement", "", undefined]) {
+  for (const channel of ["Federal-discretionary", "Fed-state-passthrough", "State-fund", "Workforce", "Foundation", "Settlement", "", undefined]) {
     assert.equal(dashboard.applicationLanguageHTML({ channel }, language), "", String(channel));
   }
 });
@@ -31,6 +31,15 @@ test("each passage is shown word for word, under a button that names it and a st
   }
   const buttons = html.match(/<button type="button" class="button" data-copy-passage="[^"]+">[^<]+<\/button>\s*<span class="copy-feedback" role="status"><\/span>/g);
   assert.equal(buttons.length, language.passages.length);
+});
+
+test("the evidence keeps its paragraphs apart, on the page and in what is copied", () => {
+  const paragraphs = language.passages.find(passage => passage.id === "evidence").text.split("\n\n");
+  const html = passageHTML(dashboard.applicationLanguageHTML(settlement, language), "evidence");
+  assert.deepEqual(html.split("\n\n").map(shownText), paragraphs);
+  // A browser shows a line break in the text as a space unless the style says otherwise.
+  const css = readFileSync(new URL("../site/providers.css", import.meta.url), "utf8");
+  assert.match(css, /\.passage-text \{[^}]*white-space: pre-line;/);
 });
 
 test("the applicant's blanks stay in the text and are marked", () => {
