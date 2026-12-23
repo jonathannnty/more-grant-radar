@@ -92,12 +92,14 @@ class ExhibitELanguageTests(unittest.TestCase):
     def test_applicants_to_a_fund_with_other_money_are_told_to_take_exhibit_e_out(self):
         # Two listed funds are paid from elsewhere: a state fee on opioid makers, and a city's own cases.
         # A third is mostly West Virginia's own settlements. The city's and West Virginia's notices name a list to use
-        # instead. The state fee has no notice, and without a list nothing can be called allowable: the alignment
-        # statement has nothing left to say, and "Schedule B, Section K" is a part of Exhibit E.
+        # instead; elsewhere the funder may name one only when asked. The state fee has no notice, and without a list
+        # nothing can be called allowable: the alignment statement has nothing left to say, and "Schedule B, Section K"
+        # is a part of Exhibit E.
         self.assertEqual(self.language["guidance"][4],
                          "If the fund is not national opioid settlement money, take out Exhibit E and the National Opioid "
-                         "Settlement, and use the list the notice names. If it names none, leave out the alignment "
-                         "statement, every schedule and section reference, and the words “an allowable use.”")
+                         "Settlement, and use the list the funder names for that fund. If the funder names none, leave out "
+                         "the alignment statement, every schedule and section reference, and the words “an allowable use "
+                         "under.”")
         self.assertEqual(self.passages["alignment"]["label"], "Alignment statement")
         self.assertIn(", an allowable use under Exhibit E", self.passages["narrative"]["text"])
 
