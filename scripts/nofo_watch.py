@@ -7,6 +7,10 @@ Amendments and deadline extensions happen (Alabama R4, Allegheny OSF both ran
 amended RFPs) — this catches them between full re-verifications. Flags for a
 human to verify; it never edits a verified field.
 
+It also keeps data/dead_links.json: the pages that are gone, from the first day
+of the failure to the latest. daily_recheck.py reads it, with the flags, to pick
+the grants to read again.
+
 Run from a machine with network (Claude Code on Ty's box).
 Usage: python scripts/nofo_watch.py [--update]   # --update writes the new baseline
 """
@@ -14,7 +18,9 @@ import argparse
 import hashlib
 import json
 import re
+import socket
 import sys
+import urllib.error
 import urllib.request
 from datetime import date
 from pathlib import Path
@@ -35,6 +41,14 @@ def fetch(url):
     text = re.sub(r"<[^>]+>", " ", text)
     text = re.sub(r"\s+", " ", text).strip().lower()
     return text
+
+
+def gone(error):
+    """Why the page is gone for a visitor too ("HTTP 404"), or None for a page that only refused this script,
+    was too slow or had a fault of its own."""
+    if isinstance(error, urllib.error.HTTPError):
+        return f"HTTP {error.code}" if error.code in (404, 410) else None
+    return "no such site" if isinstance(getattr(error, "reason", None), socket.gaierror) else None
 
 
 def fingerprint(text):
@@ -69,6 +83,10 @@ def main():
     live_ids = {r["grant_id"] for r in rows}
     flags = {k: v for k, v in flags.items() if k in live_ids
              and (date.today() - date.fromisoformat(v["date"])).days <= 21}
+    dead_path = ROOT / "data" / "dead_links.json"
+    dead = json.loads(dead_path.read_text(encoding="utf-8")) if dead_path.exists() else {}
+    links = {r["grant_id"]: r.get("nofo_url") or r.get("source_url") for r in rows}
+    dead = {k: v for k, v in dead.items() if links.get(k) == v["url"]}  # a corrected link starts its own record
 
     for r in rows:
         url = r.get("nofo_url") or r.get("source_url")
@@ -80,11 +98,16 @@ def main():
         except Exception as e:
             changes.append(("UNREACHABLE", gid, f"{type(e).__name__}: {str(e)[:60]}", url))
             new[gid] = old.get(gid, {})  # keep prior baseline
+            why, today = gone(e), date.today().isoformat()
+            if why:
+                dead[gid] = {"url": url, "error": why, "since": dead.get(gid, {}).get("since", today), "last": today}
             continue
+        dead.pop(gid, None)
         new[gid] = {**fp, "url": url}
         prev = old.get(gid)
-        if not prev:
-            changes.append(("NEW", gid, "no prior snapshot — baseline set", url))
+        # A corrected link is another page: its dates are not news against the old page's.
+        if not prev or prev.get("url", url) != url:
+            changes.append(("NEW", gid, "no prior snapshot of this page — baseline set", url))
         elif prev.get("hash") != fp["hash"]:
             # Only new dates on the page are a signal; byte churn from rotating
             # banners and tokens caused ~110 false alarms in v3.
@@ -94,11 +117,12 @@ def main():
                 flags[gid] = {"date": date.today().isoformat(), "added_dates": added[:6], "url": url}
 
     flags_path.write_text(json.dumps(flags, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    dead_path.write_text(json.dumps(dead, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     import runlog
     runlog.record("nofo_watch", "ok", checked=len(new),
                   changed=sum(1 for c in changes if c[0] == "CHANGED"),
-                  unreachable=sum(1 for c in changes if c[0] == "UNREACHABLE"))
+                  unreachable=sum(1 for c in changes if c[0] == "UNREACHABLE"), dead_links=len(dead))
     print(f"NOFO watch — {date.today()} · {len(new)} pages checked\n" + "=" * 70)
     order = {"CHANGED": 0, "UNREACHABLE": 1, "NEW": 2}
     for kind, gid, detail, url in sorted(changes, key=lambda c: order[c[0]]):
