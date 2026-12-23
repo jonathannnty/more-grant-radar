@@ -20,11 +20,11 @@ TRIALS = (
 MISUSE = (
     "In a randomized trial of 250 people with chronic pain who were misusing their prescribed opioids, 45% of the "
     "MORE participants assessed nine months after treatment (36 of 80) were no longer misusing them, compared with "
-    "24% (19 of 78) in supportive group therapy; the other 92 had left the study by then (Garland et al., 2022, JAMA "
-    "Internal Medicine). Another randomized trial, funded by the Department of Defense, found that MORE reduced pain and "
-    "opioid dose more than supportive group therapy did in past and present military personnel prescribed opioids for "
+    "24% (19 of 78) in supportive group therapy; the other 92 were not assessed at nine months (Garland et al., 2022, "
+    "JAMA Internal Medicine). Another randomized trial, funded by the Department of Defense, found that MORE reduced pain "
+    "and opioid dose more than supportive group therapy did in past and present military personnel prescribed opioids for "
     "chronic pain, but found no overall difference in opioid misuse (Garland et al., 2024, American Journal of "
-    "Psychiatry)."
+    "Psychiatry). In both trials, therapists trained by Dr. Garland led the sessions."
 )
 METHADONE = (
     "In a randomized trial of 154 people receiving methadone for opioid use disorder who also had chronic pain, 51% "
@@ -50,7 +50,7 @@ EMAIL = """Hi Sam,
 
 I'm reaching out from More Therapy about Example County settlement grant (due 2027-01-15). Example Clinic looks like a strong fit for this funding.
 
-We train clinicians in MORE (Mindfulness-Oriented Recovery Enhancement), an evidence-based therapy for chronic pain and prescription opioid misuse, also studied alongside methadone treatment. In a randomized trial of 250 people with chronic pain who were misusing their prescribed opioids, 45% of those assessed nine months after MORE (36 of 80) were no longer misusing them, compared with 24% (19 of 78) after supportive group therapy; the other 92 had left the study by then (Garland et al., 2022, JAMA Internal Medicine). A later trial in military personnel and veterans prescribed opioids for chronic pain found less pain and lower opioid doses with MORE than with that therapy, but no overall difference in misuse (Garland et al., 2024, American Journal of Psychiatry). MORE's developer, Dr. Eric Garland, is an author of both.
+We train clinicians in MORE (Mindfulness-Oriented Recovery Enhancement), an evidence-based therapy for chronic pain and prescription opioid misuse, also studied alongside methadone treatment. In a randomized trial of 250 people with chronic pain who were misusing their prescribed opioids, 45% of those assessed nine months after MORE (36 of 80) were no longer misusing them, compared with 24% (19 of 78) after supportive group therapy; the other 92 were not assessed at nine months (Garland et al., 2022, JAMA Internal Medicine). A later trial in military personnel and veterans prescribed opioids for chronic pain found less pain and lower opioid doses with MORE than with that therapy, but no overall difference in misuse (Garland et al., 2024, American Journal of Psychiatry). MORE's developer, Dr. Eric Garland, is an author of both and trained the therapists who led the sessions.
 
 We are a neutral third-party training partner: we upskill your existing counselors and we do not compete for your award.
 
@@ -104,7 +104,7 @@ class EvidenceTests(unittest.TestCase):
         for fact in ("In a randomized trial of 250 people with chronic pain who were misusing their prescribed opioids, 45% of",
                      "assessed nine months after",
                      "(36 of 80) were no longer misusing them, compared with 24% (19 of 78)",
-                     "supportive group therapy; the other 92 had left the study by then (Garland et al., 2022, JAMA "
+                     "supportive group therapy; the other 92 were not assessed at nine months (Garland et al., 2022, JAMA "
                      "Internal Medicine)",
                      "military personnel", "prescribed opioids for chronic pain", "no overall difference in",
                      "misuse (Garland et al., 2024, American Journal of Psychiatry)"):

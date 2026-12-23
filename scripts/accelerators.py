@@ -22,11 +22,12 @@ MORE_EVIDENCE = {
     "misuse": (
         "In a randomized trial of 250 people with chronic pain who were misusing their prescribed opioids, 45% of "
         "the MORE participants assessed nine months after treatment (36 of 80) were no longer misusing them, "
-        "compared with 24% (19 of 78) in supportive group therapy; the other 92 had left the study by then (Garland "
-        "et al., 2022, JAMA Internal Medicine). Another randomized trial, funded by the Department of Defense, found "
-        "that MORE reduced pain and opioid dose more than supportive group therapy did in past and present military "
-        "personnel prescribed opioids for chronic pain, but found no overall difference in opioid misuse (Garland et "
-        "al., 2024, American Journal of Psychiatry)."
+        "compared with 24% (19 of 78) in supportive group therapy; the other 92 were not assessed at nine months "
+        "(Garland et al., 2022, JAMA Internal Medicine). Another randomized trial, funded by the Department of "
+        "Defense, found that MORE reduced pain and opioid dose more than supportive group therapy did in past and "
+        "present military personnel prescribed opioids for chronic pain, but found no overall difference in opioid "
+        "misuse (Garland et al., 2024, American Journal of Psychiatry). In both trials, therapists trained by Dr. "
+        "Garland led the sessions."
     ),
     "methadone": (
         "In a randomized trial of 154 people receiving methadone for opioid use disorder who also had chronic pain, "
