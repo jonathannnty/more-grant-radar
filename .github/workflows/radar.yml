@@ -32,6 +32,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v5
+        with:
+          ref: ${{ github.ref_name }}   # the newest commit: a run that waited for another must not start from an older one
 
       - name: Set up Python
         uses: actions/setup-python@v6

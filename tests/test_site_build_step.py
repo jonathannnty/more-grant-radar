@@ -105,6 +105,12 @@ def git(repo, *args):
 class WorkflowStepTests(unittest.TestCase):
     """Reads the workflow's text only: needs no bash, so it runs everywhere."""
 
+    def test_a_run_starts_from_the_newest_commit_of_its_branch(self):
+        # Runs wait for each other. By default one that waited starts from the commit that triggered it, which is
+        # older than what the run before it pushed, and its own push is refused.
+        checkout = WORKFLOW.read_text(encoding="utf-8").split("- name: Checkout\n", 1)[1].split("- name: ", 1)[0]
+        self.assertRegex(checkout, r"\n +with:\n +ref: \$\{\{ github\.ref_name \}\}\s")
+
     def test_both_generator_steps_call_the_one_script(self):
         lines = WORKFLOW.read_text(encoding="utf-8").splitlines()
         for name in GENERATOR_STEPS:
