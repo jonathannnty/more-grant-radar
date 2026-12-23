@@ -46,7 +46,9 @@ After your last `submit_verdict`, end your turn with a one-line summary.
 ## Row schema (data/grants.json)
 grant_id (kebab-case, unique) · aliases [solicitation numbers] · name · funder · program ·
 channel (`Federal-discretionary` | `Settlement-state` | `Settlement-county` | `Fed-state-passthrough` |
-`Workforce` | `Foundation`) · state (2-letter or `US`) · path (`Direct` | `Sub` | `Line-item` | `Direct/Sub`) ·
+`State-fund` | `Workforce` | `Foundation`; `State-fund` is opioid money from a state's own source, not from a
+settlement, such as a fee on opioid makers, even when a settlement commission gives it out) · state (2-letter or `US`) ·
+path (`Direct` | `Sub` | `Line-item` | `Direct/Sub`) ·
 forprofit_direct (`Y` | `N` | `unclear`) · category (`SUD` | `MAT-MOUD` | `pain` | `general-BH` | `workforce`) ·
 accessible_usd (number|null: realistic max per award or MORE's slice, only if stated) · pool_usd (number|null) ·
 deadline (YYYY-MM-DD|null) · cycle_watch (YYYY-MM-DD|null) · likelihood (1-5) ·

@@ -4501,7 +4501,7 @@
    "name": "Delaware Opioid Impact Fee Fund (OIFF) Grant Program — 2027 launch",
    "funder": "Delaware Prescription Opioid Settlement Distribution Commission (DOSC), DHSS",
    "program": "Opioid Impact Fee Fund (16 Del. C. § 4803B), funded by annual manufacturer fees",
-   "channel": "Settlement-state",
+   "channel": "State-fund",
    "state": "DE",
    "path": "Line-item",
    "forprofit_direct": "unclear",

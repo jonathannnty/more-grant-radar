@@ -154,7 +154,7 @@ def watch_list(src, extra):
     for r in src["rows"]:
         if r.get("state") not in (None, "", "US") and r.get("source_url"):
             pages.append({"url": r["source_url"], "state": r["state"], "who": r.get("funder", ""),
-                          "settlement": "Settlement" in (r.get("channel") or "")})
+                          "settlement": (r.get("channel") or "").startswith(("Settlement", "State-fund"))})
     pages += extra
     seen, out = set(), []
     for p in pages:
