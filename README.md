@@ -132,8 +132,9 @@ wording for applicants to paste. Its only copy is `site/exhibit_e_language.json`
 `data/grants.json`. Keep the blanks `[N]` and `[ORGANIZATION]`. Never write "approved" or "pre-approved": Exhibit E
 lists kinds of uses, not vendors or products, and `scripts/check_site.py` fails the build on those words in the wording
 file, the page and the scripts that write it. It does not read the grants' summaries, because funders call their own
-lists "approved uses". A test also refuses any figure that is not on its list of confirmed ones
-(`tests/test_exhibit_e_language.py`).
+lists "approved uses". A test also refuses any number in digits that is not on its list of confirmed figures
+(`tests/test_exhibit_e_language.py`). It checks the number, not the claim, and it misses figures written as words, so
+read for those.
 
 Run both test suites before pushing:
 
