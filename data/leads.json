@@ -243,9 +243,10 @@
    "eligibility_text": "",
    "synopsis": "",
    "aln": [],
-   "status": "new",
-   "status_note": "",
-   "fit_terms": []
+   "status": "rejected",
+   "status_note": "Duplicate of tracked mn-freeborn-county-opioid-rfp. The fetched county application form is the same rolling quarterly opioid RFP, with no new deadline or amount. The lead's \"new funding link\" page (co",
+   "fit_terms": [],
+   "ai_checked": "2026-12-23"
   },
   {
    "key": "states:https://www.freeborncountymn.gov/DocumentCenter/View/10817/FREEBORN-COUNTY-RFP-INFORMATIONAL-PACKET",
@@ -268,9 +269,10 @@
    "eligibility_text": "",
    "synopsis": "",
    "aln": [],
-   "status": "new",
-   "status_note": "",
-   "fit_terms": []
+   "status": "rejected",
+   "status_note": "Duplicate of tracked row mn-freeborn-county-opioid-rfp (Freeborn County MN opioid settlement RFP). The packet fetched only as an undecoded DOCX blob, so no dates, amounts or eligibility could be verif",
+   "fit_terms": [],
+   "ai_checked": "2026-12-23"
   },
   {
    "key": "grants_gov:TI-27-008",
@@ -308,8 +310,8 @@
    "aln": [
     "93.490"
    ],
-   "status": "new",
-   "status_note": "",
+   "status": "promoted",
+   "status_note": "watching as samhsa-mat-pdoa-ti-27-008",
    "funder_number": "TI-27-008",
    "fit_terms": [
     "opioid",
@@ -318,7 +320,8 @@
     "medication",
     "moud",
     "recovery"
-   ]
+   ],
+   "ai_checked": "2026-12-23"
   },
   {
    "key": "grants_gov:TI-27-007",
@@ -345,8 +348,8 @@
    "aln": [
     "93.490"
    ],
-   "status": "new",
-   "status_note": "",
+   "status": "promoted",
+   "status_note": "watching as samhsa-corc-ti-27-007",
    "funder_number": "TI-27-007",
    "fit_terms": [
     "opioid",
@@ -354,7 +357,8 @@
     "medication",
     "recovery",
     "evidence-based"
-   ]
+   ],
+   "ai_checked": "2026-12-23"
   },
   {
    "key": "grants_gov:TI-27-010",
@@ -393,15 +397,16 @@
    "aln": [
     "93.490"
    ],
-   "status": "new",
-   "status_note": "",
+   "status": "promoted",
+   "status_note": "watching as samhsa-ti-27-010-treatment-drug-courts",
    "funder_number": "TI-27-010",
    "fit_terms": [
     "substance use",
     "drug court",
     "recovery",
     "evidence-based"
-   ]
+   ],
+   "ai_checked": "2026-12-23"
   },
   {
    "key": "grants_gov:TI-27-012",
@@ -439,14 +444,15 @@
    "aln": [
     "93.490"
    ],
-   "status": "new",
-   "status_note": "",
+   "status": "rejected",
+   "status_note": "Forecast only (est. posting 2027-02-15, no due date or ceiling). Eligibility is limited to nonprofit, government, tribal and higher-ed entities, so for-profit More Therapy can't apply directly. The pr",
    "funder_number": "TI-27-012",
    "fit_terms": [
     "opioid",
     "overdose",
     "medication"
-   ]
+   ],
+   "ai_checked": "2026-12-23"
   },
   {
    "key": "states:https://www.iowagrants.gov/fileDownload.do?filename=1761857784986_A.+RFP++BHTHPTR26093+Opioid+Settlement+Funding++.pdf",
@@ -469,11 +475,12 @@
    "eligibility_text": "",
    "synopsis": "",
    "aln": [],
-   "status": "new",
-   "status_note": "",
+   "status": "rejected",
+   "status_note": "Unverifiable: web_fetch failed (invalid_tool_input) on both the iowagrants.gov PDF and the storefront opportunity page, so deadline, amount and eligibility are unconfirmed. The file timestamp suggests",
    "fit_terms": [
     "opioid"
-   ]
+   ],
+   "ai_checked": "2026-12-23"
   },
   {
    "key": "states:https://www.iowagrants.gov/fileDownload.do?filename=1761858703921_C.+RFP++BHTHPTR26093+Opioid+Settlement+Funding+Draft+Contract..pdf",
@@ -496,11 +503,12 @@
    "eligibility_text": "",
    "synopsis": "",
    "aln": [],
-   "status": "new",
-   "status_note": "",
+   "status": "rejected",
+   "status_note": "closed 2025-12-02. The IowaGrants page for RFP BHTHPTR26093 shows Status Closed, with a final application deadline of Dec 2, 2025 4:00 PM. The listing is non-recurring and it is archived. The lead URL",
    "fit_terms": [
     "opioid"
-   ]
+   ],
+   "ai_checked": "2026-12-23"
   },
   {
    "key": "states:https://www.iowagrants.gov/fileDownload.do?filename=1761857819334_D.+RFP++BHTHPTR26093+Opioid+Settlement+Funding+Draft+Application+Score+Tool+.pdf",
@@ -523,11 +531,12 @@
    "eligibility_text": "",
    "synopsis": "",
    "aln": [],
-   "status": "new",
-   "status_note": "",
+   "status": "rejected",
+   "status_note": "closed 2025-12-02. The IowaGrants page (fetched) shows RFP BHTHPTR26093 as Closed, recurring: No, with awards announced 12/23/2025. The lead is a draft score tool for that closed round. The next cycle",
    "fit_terms": [
     "opioid"
-   ]
+   ],
+   "ai_checked": "2026-12-23"
   },
   {
    "key": "states:https://www.iowagrants.gov/fileDownload.do?filename=1762978670282_F.+RFP+Amendment+1+OSF.pdf",
@@ -550,9 +559,10 @@
    "eligibility_text": "",
    "synopsis": "",
    "aln": [],
-   "status": "new",
-   "status_note": "",
-   "fit_terms": []
+   "status": "rejected",
+   "status_note": "Unverifiable. web_fetch rejected both the amendment PDF and the iowagrants.gov storefront link as invalid input, so I read no primary page. The lead has no deadline or amount, and the amendment's file",
+   "fit_terms": [],
+   "ai_checked": "2026-12-23"
   },
   {
    "key": "states:https://broomecountyny.gov/sites/default/files/dept/boac/pdfs/2026/2026%20OSF%20RFP.pdf",
@@ -575,11 +585,12 @@
    "eligibility_text": "",
    "synopsis": "",
    "aln": [],
-   "status": "new",
-   "status_note": "",
+   "status": "rejected",
+   "status_note": "Duplicate of tracked ny-broome-opioid-settlement-rfp-next. web_fetch failed (invalid_tool_input) on both the 2026 RFP PDF and the BOAC settlement page, so I could not verify any deadline or amount. Th",
    "fit_terms": [
     "opioid"
-   ]
+   ],
+   "ai_checked": "2026-12-23"
   },
   {
    "key": "states:https://broomecountyny.gov/sites/default/files/dept/boac/pdfs/2026/2026%20OSF%20RFP%20Rubric.pdf",
@@ -602,11 +613,12 @@
    "eligibility_text": "",
    "synopsis": "",
    "aln": [],
-   "status": "new",
-   "status_note": "",
+   "status": "rejected",
+   "status_note": "Duplicate of tracked ny-broome-opioid-settlement-rfp-next. The rubric PDF is only the scoring sheet for the January 2026 Round 3 RFP, which is past. The county OSF page (fetched 2026-12-23) announces ",
    "fit_terms": [
     "opioid"
-   ]
+   ],
+   "ai_checked": "2026-12-23"
   },
   {
    "key": "states:https://sefbhn.org/wp-content/uploads/2026/09/FAQ-2026-Indian-River-Opioid-Abatement-RFA.pdf",
@@ -629,11 +641,12 @@
    "eligibility_text": "",
    "synopsis": "",
    "aln": [],
-   "status": "new",
-   "status_note": "",
+   "status": "rejected",
+   "status_note": "Closed. The SEFBHN Indian River FY26/27 RFA page, fetched 2026-12-23, now lists awards to five organizations. The lead is only the FAQ PDF for that closed cycle, and it duplicates the tracked row fl-s",
    "fit_terms": [
     "opioid"
-   ]
+   ],
+   "ai_checked": "2026-12-23"
   },
   {
    "key": "states:https://www.stevenscountywa.gov/21452/rfp-2026-new-vehiclevessel-licensing-subagent",
@@ -656,9 +669,10 @@
    "eligibility_text": "",
    "synopsis": "",
    "aln": [],
-   "status": "new",
-   "status_note": "",
-   "fit_terms": []
+   "status": "rejected",
+   "status_note": "The page would not load (url_not_allowed), so I could not verify it. Its title is a vehicle/vessel licensing subagent RFP, which has nothing to do with MORE. The only opioid link is a pointer to the S",
+   "fit_terms": [],
+   "ai_checked": "2026-12-23"
   },
   {
    "key": "states:https://sefbhn.org/rfa2526/",

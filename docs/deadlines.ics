@@ -138,8 +138,8 @@ UID:nih-heal-impowr-rm1-due-20270126@more-grant-radar
 DTSTAMP:20261223T120000Z
 DTSTART;VALUE=DATE:20270126
 SUMMARY:[Grant Radar] NIH HEAL IMPOWR Research Centers — chronic pain + OUD (RFA-DA-28-011) — due
-DESCRIPTION:Health-systems implementation of integrative interventions for co-occurring chronic pain + OUD — MORE's exact dyad and evidence space\, and clinician training is a core implementation strategy this NOFO funds. Team with Garland/U. Utah.\n\nPath: Direct/Sub · Priority 23.8\nhttps://www.grants.gov/search-results-detail/360048
-URL:https://www.grants.gov/search-results-detail/360048
+DESCRIPTION:Health-systems implementation of integrative interventions for co-occurring chronic pain + OUD — MORE's exact dyad and evidence space\, and clinician training is a core implementation strategy this NOFO funds. Team with Garland/U. Utah.\n\nPath: Direct/Sub · Priority 23.8\nhttps://files.simpler.grants.gov/opportunities/bdea7396-f052-4c3f-89a5-4677d3f2339a/attachments/9882ad30-7e78-443f-a4fc-3daab723c87d/RFA-DA-28-011-Full-Announcement.html
+URL:https://files.simpler.grants.gov/opportunities/bdea7396-f052-4c3f-89a5-4677d3f2339a/attachments/9882ad30-7e78-443f-a4fc-3daab723c87d/RFA-DA-28-011-Full-Announcement.html
 BEGIN:VALARM
 TRIGGER:-P14D
 ACTION:DISPLAY
@@ -260,6 +260,42 @@ DESCRIPTION:[Grant Radar] Champaign County Mental Health Board PY2028 funding re
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:nc-mecklenburg-opioid-settlement-rfp-fy28-29-due-20270201@more-grant-radar
+DTSTAMP:20261223T120000Z
+DTSTART;VALUE=DATE:20270201
+SUMMARY:[Grant Radar] Mecklenburg County Opioid Settlement RFP FY2028-2029 — due
+DESCRIPTION:Charlotte-area opioid settlement RFP for FY28-FY29 covering six Exhibit A priorities\, including evidence-based addiction treatment (ASAM-aligned care and MAT for OUD and co-occurring conditions) and reentry. A treatment or reentry provider could put MORE clinician training in its budget as part of its evidence-based care model.\n\nPath: Line-item · Priority 2.0\nhttps://mecknc.widen.net/s/bb2hzc2kqx/hlt_rfp_opioid_prevention_and_support-services_fy2027_final
+URL:https://mecknc.widen.net/s/bb2hzc2kqx/hlt_rfp_opioid_prevention_and_support-services_fy2027_final
+BEGIN:VALARM
+TRIGGER:-P14D
+ACTION:DISPLAY
+DESCRIPTION:[Grant Radar] Mecklenburg County Opioid Settlement RFP FY2028-2029 — due
+END:VALARM
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:[Grant Radar] Mecklenburg County Opioid Settlement RFP FY2028-2029 — due
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:nc-wake-county-opioid-settlement-rfp-2027-due-20270204@more-grant-radar
+DTSTAMP:20261223T120000Z
+DTSTART;VALUE=DATE:20270204
+SUMMARY:[Grant Radar] Wake County Opioid Settlement Funding RFP (contracts FY28-FY30) — due
+DESCRIPTION:Wake County is putting more than $1M of opioid settlement money into multi-year contracts (July 2027 to June 2030) for programs that treat OUD and reduce overdose deaths. A funded treatment provider could budget MORE clinician training as an evidence-based-treatment line.\n\nPath: Line-item · Priority 3.0\nhttps://wake.bonfirehub.com/opportunities/266678
+URL:https://wake.bonfirehub.com/opportunities/266678
+BEGIN:VALARM
+TRIGGER:-P14D
+ACTION:DISPLAY
+DESCRIPTION:[Grant Radar] Wake County Opioid Settlement Funding RFP (contracts FY28-FY30) — due
+END:VALARM
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:[Grant Radar] Wake County Opioid Settlement Funding RFP (contracts FY28-FY30) — due
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:nih-dissemination-implementation-par-25-144-due-20270205@more-grant-radar
 DTSTAMP:20261223T120000Z
 DTSTART;VALUE=DATE:20270205
@@ -275,6 +311,24 @@ BEGIN:VALARM
 TRIGGER:-P3D
 ACTION:DISPLAY
 DESCRIPTION:[Grant Radar] NIH Dissemination & Implementation Research in Health (R01\, PAR-25-144) — due
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:wi-dhs-osf-moud-provider-training-due-20270205@more-grant-radar
+DTSTAMP:20261223T120000Z
+DTSTART;VALUE=DATE:20270205
+SUMMARY:[Grant Radar] WI DHS Medications for Opioid Use Disorder Services Implementation and Expansion (opioid settlement RFA) — due
+DESCRIPTION:Open RFA: up to four awards\, up to $1M total\, for MOUD education and implementation at Wisconsin FQHCs\, RHCs and CHCs. At least 20% of each award must go to training primary care providers\, and MORE could be the evidence-based behavioral and pain training line in a health center's budget or as a named subcontractor.\n\nPath: Line-item · Priority 18.0\nhttps://www.dhs.wisconsin.gov/contracts/medications-opioid-use-disorder-services-implementation-and-expansion.htm
+URL:https://www.dhs.wisconsin.gov/contracts/medications-opioid-use-disorder-services-implementation-and-expansion.htm
+BEGIN:VALARM
+TRIGGER:-P14D
+ACTION:DISPLAY
+DESCRIPTION:[Grant Radar] WI DHS Medications for Opioid Use Disorder Services Implementation and Expansion (opioid settlement RFA) — due
+END:VALARM
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:[Grant Radar] WI DHS Medications for Opioid Use Disorder Services Implementation and Expansion (opioid settlement RFA) — due
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -1124,6 +1178,24 @@ DESCRIPTION:[Grant Radar] Clark County Opioid Funds RFP (next cycle) — cycle w
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:samhsa-ti-27-010-treatment-drug-courts-watch-20270215@more-grant-radar
+DTSTAMP:20261223T120000Z
+DTSTART;VALUE=DATE:20270215
+SUMMARY:[Grant Radar] Grants to Expand SUD Treatment Capacity in Adult and Family Treatment Drug Courts — cycle watch
+DESCRIPTION:SAMHSA forecast to fund evidence-based SUD treatment in existing drug courts. Grantee courts and nonprofits could budget MORE clinician training as an EBP cost.\n\nPath: Line-item · Priority 3.0\nhttps://www.grants.gov/search-results-detail/364454
+URL:https://www.grants.gov/search-results-detail/364454
+BEGIN:VALARM
+TRIGGER:-P14D
+ACTION:DISPLAY
+DESCRIPTION:[Grant Radar] Grants to Expand SUD Treatment Capacity in Adult and Family Treatment Drug Courts — cycle watch
+END:VALARM
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:[Grant Radar] Grants to Expand SUD Treatment Capacity in Adult and Family Treatment Drug Courts — cycle watch
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:samhsa-ed-alt-ti-27-005-watch-20261215@more-grant-radar
 DTSTAMP:20261223T120000Z
 DTSTART;VALUE=DATE:20261215
@@ -1301,24 +1373,6 @@ BEGIN:VALARM
 TRIGGER:-P3D
 ACTION:DISPLAY
 DESCRIPTION:[Grant Radar] MOOR Competitive Grant Program (FY2028) — cycle watch
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:wi-dhs-osf-moud-provider-training-watch-20270115@more-grant-radar
-DTSTAMP:20261223T120000Z
-DTSTART;VALUE=DATE:20270115
-SUMMARY:[Grant Radar] WI DHS Opioid Settlement – Medications for Opioid Use Disorder Training for Providers — cycle watch
-DESCRIPTION:$1M in WI state opioid settlement money is set aside for MOUD training for primary care providers at community health centers and FQHCs. MORE could join as the evidence-based behavioral and chronic-pain part of MOUD care\, as a sub or training vendor once DHS names the vehicle.\n\nPath: Sub · Priority 2.0\nhttps://www.dhs.wisconsin.gov/opioids/settlement-funds.htm
-URL:https://www.dhs.wisconsin.gov/opioids/settlement-funds.htm
-BEGIN:VALARM
-TRIGGER:-P14D
-ACTION:DISPLAY
-DESCRIPTION:[Grant Radar] WI DHS Opioid Settlement – Medications for Opioid Use Disorder Training for Providers — cycle watch
-END:VALARM
-BEGIN:VALARM
-TRIGGER:-P3D
-ACTION:DISPLAY
-DESCRIPTION:[Grant Radar] WI DHS Opioid Settlement – Medications for Opioid Use Disorder Training for Providers — cycle watch
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -2258,6 +2312,42 @@ DESCRIPTION:[Grant Radar] Stevens County Application for Opioid Abatement Settle
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:samhsa-mat-pdoa-ti-27-008-watch-20270215@more-grant-radar
+DTSTAMP:20261223T120000Z
+DTSTART;VALUE=DATE:20270215
+SUMMARY:[Grant Radar] Medication-Assisted Treatment - Prescription Drug and Opioid Addiction (MAT-PDOA) — cycle watch
+DESCRIPTION:Forecast SAMHSA program to expand MOUD access for OUD. A funded nonprofit\, government or tribal grantee could name MORE training for its clinicians\, but for-profits cannot apply directly.\n\nPath: Sub · Priority 2.0\nhttps://www.grants.gov/search-results-detail/364449
+URL:https://www.grants.gov/search-results-detail/364449
+BEGIN:VALARM
+TRIGGER:-P14D
+ACTION:DISPLAY
+DESCRIPTION:[Grant Radar] Medication-Assisted Treatment - Prescription Drug and Opioid Addiction (MAT-PDOA) — cycle watch
+END:VALARM
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:[Grant Radar] Medication-Assisted Treatment - Prescription Drug and Opioid Addiction (MAT-PDOA) — cycle watch
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:samhsa-corc-ti-27-007-watch-20270215@more-grant-radar
+DTSTAMP:20261223T120000Z
+DTSTART;VALUE=DATE:20270215
+SUMMARY:[Grant Radar] Comprehensive Opioid Recovery Centers (CORC) — cycle watch
+DESCRIPTION:Forecast SAMHSA grants for nonprofit centers delivering a full continuum of evidence-based OUD/SUD treatment and recovery. Funded centers could budget MORE clinician training as an evidence-based practice.\n\nPath: Line-item · Priority 2.0\nhttps://www.grants.gov/search-results-detail/364448
+URL:https://www.grants.gov/search-results-detail/364448
+BEGIN:VALARM
+TRIGGER:-P14D
+ACTION:DISPLAY
+DESCRIPTION:[Grant Radar] Comprehensive Opioid Recovery Centers (CORC) — cycle watch
+END:VALARM
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:[Grant Radar] Comprehensive Opioid Recovery Centers (CORC) — cycle watch
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:hrsa-rcorp-cabh-fy27-watch-20270315@more-grant-radar
 DTSTAMP:20261223T120000Z
 DTSTART;VALUE=DATE:20270315
@@ -2417,6 +2507,24 @@ BEGIN:VALARM
 TRIGGER:-P3D
 ACTION:DISPLAY
 DESCRIPTION:[Grant Radar] Delaware Opioid Impact Fee Fund (OIFF) Grant Program — 2027 launch — cycle watch
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:mi-mdhhs-opioid-healing-recovery-fund-gfo-watch-watch-20270115@more-grant-radar
+DTSTAMP:20261223T120000Z
+DTSTART;VALUE=DATE:20270115
+SUMMARY:[Grant Radar] MDHHS Opioid Healing and Recovery Fund competitive grant funding opportunities (next round) — cycle watch
+DESCRIPTION:Michigan's state share of opioid settlement money funds competitive MDHHS grants for treatment\, recovery and prevention providers. If a future round funds treatment or recovery services\, MORE clinician training could go in a grantee's budget as a staff-training line.\n\nPath: Line-item · Priority 1.0\nhttps://www.michigan.gov/opioids/opioidsettlements/settlement-spending
+URL:https://www.michigan.gov/opioids/opioidsettlements/settlement-spending
+BEGIN:VALARM
+TRIGGER:-P14D
+ACTION:DISPLAY
+DESCRIPTION:[Grant Radar] MDHHS Opioid Healing and Recovery Fund competitive grant funding opportunities (next round) — cycle watch
+END:VALARM
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:[Grant Radar] MDHHS Opioid Healing and Recovery Fund competitive grant funding opportunities (next round) — cycle watch
 END:VALARM
 END:VEVENT
 END:VCALENDAR

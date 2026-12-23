@@ -3269,5 +3269,128 @@
   "counts": {
    "errors": 0
   }
+ },
+ {
+  "phase": "generate",
+  "ts": "2026-12-23T17:39:48Z",
+  "status": "ok",
+  "note": "",
+  "counts": {
+   "rows": 141,
+   "skipped": 0
+  }
+ },
+ {
+  "phase": "check_site",
+  "ts": "2026-12-23T17:39:48Z",
+  "status": "ok",
+  "note": "",
+  "counts": {
+   "errors": 0
+  }
+ },
+ {
+  "phase": "scan_grants_gov",
+  "ts": "2026-12-23T17:39:52Z",
+  "status": "ok",
+  "note": "",
+  "counts": {
+   "queries": 23,
+   "unknown": 26
+  }
+ },
+ {
+  "phase": "scan_sam",
+  "ts": "2026-12-23T17:39:52Z",
+  "status": "ok",
+  "note": "",
+  "counts": {
+   "relevant": 0
+  }
+ },
+ {
+  "phase": "scan_states",
+  "ts": "2026-12-23T17:40:32Z",
+  "status": "ok",
+  "note": "190/221 pages read · tracker list updated 2026-08-02",
+  "counts": {
+   "pages": 221,
+   "read": 190,
+   "unreachable": 31,
+   "new_links": 0,
+   "tracker_open": 18
+  }
+ },
+ {
+  "phase": "nofo_watch",
+  "ts": "2026-12-23T17:41:56Z",
+  "status": "ok",
+  "note": "",
+  "counts": {
+   "checked": 154,
+   "changed": 1,
+   "unreachable": 8,
+   "dead_links": 2
+  }
+ },
+ {
+  "phase": "promote_leads",
+  "ts": "2026-12-23T17:41:56Z",
+  "status": "ok",
+  "note": "",
+  "counts": {
+   "added": 0,
+   "active": 22,
+   "expired": 0
+  }
+ },
+ {
+  "phase": "ai_pass",
+  "ts": "2026-12-23T17:55:39Z",
+  "status": "ok",
+  "note": "claude-sonnet-5-5 + claude-opus-5-5 sweep · $5.33 spent · swept OH,IL,MI,NC,GA · samhsa-mat-pdoa-ti-27-008: application_status dropped, quote not found on a fetched page | samhsa-corc-ti-27-007: application_status dropped, quote not found on a fetched page | samhsa-ti-27-010-treatment-drug-courts: application_status dropped, quote not found on a fetched page | in-evansville-opioid-settlement-fund-2027: applicant_types, applicant_types_complete, applicant_types_quote dropped, no applicant type is one of the five | pa-27-100: application_status, status_quote dropped, quote not found on a fetched page | nih-dissemination-implementation-par-25-144: deadline_time_label dropped, it is not in the deadline quote",
+  "counts": {
+   "added": 6,
+   "updated": 10,
+   "rejected": 12,
+   "watch": 5,
+   "errors": 0,
+   "swept": 5,
+   "provider_open": 28,
+   "provider_detailed": 8,
+   "details_kept": 148,
+   "details_dropped": 14,
+   "cut_off": 0,
+   "cost_cents": 533
+  }
+ },
+ {
+  "phase": "notify",
+  "ts": "2026-12-23T17:55:40Z",
+  "status": "ok",
+  "note": "",
+  "counts": {
+   "sent": 1,
+   "recipients": 2
+  }
+ },
+ {
+  "phase": "generate",
+  "ts": "2026-12-23T17:55:40Z",
+  "status": "ok",
+  "note": "",
+  "counts": {
+   "rows": 147,
+   "skipped": 0
+  }
+ },
+ {
+  "phase": "check_site",
+  "ts": "2026-12-23T17:55:40Z",
+  "status": "ok",
+  "note": "",
+  "counts": {
+   "errors": 0
+  }
  }
 ]

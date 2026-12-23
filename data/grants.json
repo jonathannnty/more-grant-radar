@@ -82,20 +82,41 @@
    "effort_hrs": 120,
    "kit_type": "direct-template",
    "kit_url": "https://docs.google.com/document/d/1nYvlnmWmL0Pmzax3coSLEcJoaJ8hNSCaUN1UWbDcE3Q/edit",
-   "last_verified": "2026-12-10",
-   "next_check": "2026-12-17",
+   "last_verified": "2026-12-23",
+   "next_check": "2026-12-30",
    "found_date": "2026-08-01",
-   "notes": "Next standard due dates 2027-01-05 and 2027-04-05 (announcement expires after Apr 5, 2027 per grants.gov close date). Dr. Garland owns. SBIR requires SAM/UEI, eRA Commons and SBA company registration well ahead.",
+   "notes": "Listing open; grants.gov close date Apr 5, 2027 (archive Jun 4, 2027). Next standard due dates Jan 5, 2027 and Apr 5, 2027 (Jan 5 taken from earlier NOFO fetch; NOFO attachment would not load 2026-12-23, so re-confirm). Jan 5 is ~13 days out: SAM/UEI, eRA Commons, SBA registry must already be active. Dr. Garland owns.",
    "evidence": {
-    "deadline_quote": "Closing: April 5, 2027 (simpler.grants.gov, fetched 2026-12-09; posted May 28, 2026, archive date June 4, 2027, version 2); standard due dates Jan 5, 2027 and Apr 5, 2027 per earlier NOFO fetch",
+    "deadline_quote": "Closing: April 5, 2027",
     "fetched": [
      "https://simpler.grants.gov/opportunity/d1ba49e5-3684-4420-849a-ab2330ec493e",
      "https://www.grants.gov/search-results-detail/359671"
     ],
     "amount_quote": null,
-    "eligibility_quote": null
+    "eligibility_quote": "Only United States small business concerns (SBCs), as defined by the Small Business Administration (SBA)(sbir.gov/apply) are eligible to submit applications for this opportunity."
    },
-   "verified_by": "ai_pass"
+   "verified_by": "ai_pass",
+   "applicant_types": [
+    "for-profit"
+   ],
+   "applicant_types_complete": false,
+   "applicant_types_quote": "Only United States small business concerns (SBCs), as defined by the Small Business Administration (SBA)(sbir.gov/apply) are eligible to submit applications for this opportunity.",
+   "service_areas": [
+    "US"
+   ],
+   "service_area_label": "United States",
+   "service_area_quote": "Only United States small business concerns (SBCs), as defined by the Small Business Administration (SBA)(sbir.gov/apply) are eligible to submit applications for this opportunity.",
+   "requirements": [
+    {
+     "id": "us-small-business-concern",
+     "label": "Applicant must be a United States small business concern as defined by the SBA.",
+     "quote": "Only United States small business concerns (SBCs), as defined by the Small Business Administration (SBA)(sbir.gov/apply) are eligible to submit applications for this opportunity.",
+     "source_url": "https://simpler.grants.gov/opportunity/d1ba49e5-3684-4420-849a-ab2330ec493e"
+    }
+   ],
+   "requirements_checked": true,
+   "milestones": [],
+   "milestones_checked": false
   },
   {
    "grant_id": "tx-oafc-core-2026f",
@@ -387,8 +408,8 @@
    "heart": "Health-systems implementation of integrative interventions for co-occurring chronic pain + OUD — MORE's exact dyad and evidence space, and clinician training is a core implementation strategy this NOFO funds. Team with Garland/U. Utah.",
    "provider_summary": "This is research funding: NIH team awards on how health systems put integrative treatments for co-occurring chronic pain and opioid use disorder into practice. The funder supports clinician training as an implementation strategy, so a study could train clinicians in MORE.",
    "eligibility": "Forecast lists small businesses AND for-profit organizations as eligible.",
-   "nofo_url": "https://www.grants.gov/search-results-detail/360048",
-   "source_url": "https://www.grants.gov/search-results-detail/360048",
+   "nofo_url": "https://files.simpler.grants.gov/opportunities/bdea7396-f052-4c3f-89a5-4677d3f2339a/attachments/9882ad30-7e78-443f-a4fc-3daab723c87d/RFA-DA-28-011-Full-Announcement.html",
+   "source_url": "https://files.simpler.grants.gov/opportunities/bdea7396-f052-4c3f-89a5-4677d3f2339a/attachments/9882ad30-7e78-443f-a4fc-3daab723c87d/RFA-DA-28-011-Full-Announcement.html",
    "portal": "Grants.gov / NIH ASSIST",
    "accounts_needed": "SAM/UEI + eRA Commons + Grants.gov",
    "match_required": "No",
@@ -398,17 +419,44 @@
    "effort_hrs": 120,
    "kit_type": null,
    "kit_url": null,
-   "last_verified": "2026-12-16",
-   "next_check": "2026-12-23",
+   "last_verified": "2026-12-23",
+   "next_check": "2027-01-13",
    "found_date": "2026-08-04",
-   "notes": "POSTED (was a forecast; renumbered RFA-DA-28-011). Due 2027-01-26, 5:00 PM local; no LOI date stated; earliest start Dec 2027. Direct costs capped at $900,000/yr over 5 years; HEAL intends $12M in FY2027 for 6-8 awards. For-profits eligible; foreign orgs not. RM1 = multi-component center: realistic play is Dr. Garland/UCSD as lead or a component with an academic health-system partner. 2026-12-16 re-check: the primary page could not be fetched (tool error), so nothing was re-read; the earlier evidence stands unconfirmed.",
+   "notes": "POSTED 2026-10-06 as RFA-DA-28-011 (companion BEACON RFA-DA-28-012). Submission opens 2026-12-26; due 2027-01-26, 5:00 PM local time of applicant organization; expires 2027-01-27; earliest start Dec 2027. No LOI stated in the page read. Direct costs capped at $900,000/yr over 5 years; HEAL intends $12M in FY2027 for 6-8 awards. For-profits eligible; foreign orgs not. RM1 = multi-component center: realistic play is Dr. Garland/UCSD as lead or a component with an academic health-system partner. 2026-12-23: full NOFO re-read.",
    "evidence": {
-    "deadline_quote": "Closing: January 26, 2027",
-    "amount_quote": "Direct costs are limited to $900,000 per year over the 5-year project period. The HEAL Initiative intends to commit $12,000,000 in FY 2027 to fund six-eight awards. (carried over from the 2026-10-20 check)",
-    "eligibility_quote": "Business: For-profit organizations other than small businesses; Small businesses",
-    "fetched": []
+    "deadline_quote": "All applications are due by 5:00 PM local time of applicant organization.",
+    "amount_quote": "Direct costs are limited to $900,000 per year over the 5-year project period.",
+    "eligibility_quote": "For-Profit Organizations - Small Businesses - For-Profit Organizations (Other than Small Businesses)",
+    "fetched": [
+     "https://files.simpler.grants.gov/opportunities/bdea7396-f052-4c3f-89a5-4677d3f2339a/attachments/9882ad30-7e78-443f-a4fc-3daab723c87d/RFA-DA-28-011-Full-Announcement.html",
+     "https://www.grants.gov/search-results-detail/360048"
+    ]
    },
-   "verified_by": "ai_pass"
+   "verified_by": "ai_pass",
+   "deadline_time_label": "5:00 PM local time of applicant organization",
+   "application_status": "announced",
+   "opens_on": "2026-12-26",
+   "status_quote": "Open Date (Earliest Submission Date)  December 26, 2026",
+   "applicant_types": [
+    "nonprofit",
+    "for-profit",
+    "government",
+    "tribal",
+    "higher-education"
+   ],
+   "applicant_types_complete": false,
+   "applicant_types_quote": "Non-domestic (non-U.S.) Entities (Foreign Organizations) **are not** eligible to apply.",
+   "service_areas": [
+    "US"
+   ],
+   "service_area_label": "United States",
+   "service_area_quote": "Non-domestic (non-U.S.) Entities (Foreign Organizations) **are not** eligible to apply.",
+   "requirements": [],
+   "requirements_checked": true,
+   "milestones": [],
+   "milestones_checked": true,
+   "timing_verified": true,
+   "details_checked_on": "2026-12-23"
   },
   {
    "grant_id": "nih-heal-impowr-beacon",
@@ -443,19 +491,43 @@
    "effort_hrs": 100,
    "kit_type": null,
    "kit_url": null,
-   "last_verified": "2026-12-16",
-   "next_check": "2026-12-23",
+   "last_verified": "2026-12-23",
+   "next_check": "2027-01-13",
    "found_date": "2026-08-04",
    "notes": "POSTED 2026-10-06 (RFA-DA-28-012). Opens (earliest submission) 2026-12-26; due 2027-01-26; expires 2027-01-27. One award in FY2027 (~$2.5M total); budgets capped at $1.50M direct/yr, up to 5 years. Multi-Project (M) instructions. Earliest start Dec 2027. Companion: RFA-DA-28-011 (RM1 trials). Funds the coordination/capacity center, not the trials.",
    "evidence": {
-    "deadline_quote": "January 26, 2027 (Application Due Dates table); Open Date (Earliest Submission Date) December 26, 2026; Posted Date October 06, 2026",
+    "deadline_quote": "January 26, 2027 | Not Applicable | Not Applicable | July 2027 | August 2027 | December 2027 | All applications are due by 5:00 PM local time of applicant organization.",
     "amount_quote": "Application budgets are limited to $1.50 million direct costs per year.",
     "fetched": [
      "https://files.simpler.grants.gov/opportunities/8e1f564e-26b9-47d2-b838-486402d83eae/attachments/8b6d24ff-8c0a-4d73-b150-793a1cf70ef3/RFA-DA-28-012-Full-Announcement.html"
     ],
     "eligibility_quote": "For-Profit Organizations - Small Businesses - For-Profit Organizations (Other than Small Businesses)"
    },
-   "verified_by": "ai_pass"
+   "verified_by": "ai_pass",
+   "application_status": "announced",
+   "opens_on": "2026-12-26",
+   "status_quote": "Open Date (Earliest Submission Date)  December 26, 2026",
+   "deadline_time_label": "5:00 PM local time of applicant organization",
+   "applicant_types": [
+    "nonprofit",
+    "for-profit",
+    "government",
+    "tribal",
+    "higher-education"
+   ],
+   "applicant_types_complete": true,
+   "applicant_types_quote": "Higher Education Institutions - Includes all types ... For-Profit Organizations - Small Businesses - For-Profit Organizations (Other than Small Businesses)",
+   "service_areas": [
+    "US"
+   ],
+   "service_area_label": "United States (domestic organizations only)",
+   "service_area_quote": "Non-domestic (non-U.S.) components of U.S. Organizations **are not** eligible to apply.",
+   "requirements": [],
+   "requirements_checked": true,
+   "milestones": [],
+   "milestones_checked": true,
+   "timing_verified": true,
+   "details_checked_on": "2026-12-23"
   },
   {
    "grant_id": "samhsa-sm-26-015",
@@ -977,7 +1049,7 @@
    "forprofit_direct": "Y",
    "category": "SUD",
    "accessible_usd": 2000000,
-   "pool_usd": 12000000,
+   "pool_usd": 60000000,
    "deadline": "2027-01-12",
    "cycle_watch": "2027-02-01",
    "likelihood": 1,
@@ -994,19 +1066,73 @@
    "effort_hrs": 200,
    "kit_type": "direct-template",
    "kit_url": "https://docs.google.com/document/d/1nYvlnmWmL0Pmzax3coSLEcJoaJ8hNSCaUN1UWbDcE3Q/edit",
-   "last_verified": "2026-10-26",
-   "next_check": "2026-11-02",
+   "last_verified": "2026-12-23",
+   "next_check": "2027-01-13",
    "found_date": "2026-08-04",
-   "notes": "LOI deadline 2026-09-09 has passed; LOI status notification was 2026-10-14. Page status: Receiving Invited Applications. Full application due 2027-01-12 5pm ET (invited only). Merit review March 2027; awards ~Aug 2027; earliest start Dec 2027. Application now goes through the new PCORI Connect portal. Check whether an LOI was filed; if not, watch for the next cycle's PFA (Cycle 1 2027 not yet seen).",
+   "notes": "Re-verified 2026-12-23. Page status Receiving Invited Applications; application requires LOI acceptance and invitation. Funds available up to $60M total (pool corrected from $12M, which is the per-project direct cost cap). Cycle 1 2027 PFAs list opens 2027-01-06 but no Addressing Substance Use PFA appears yet; check again after 2027-02-01.",
    "evidence": {
-    "deadline_quote": "Application Deadline Jan. 12, 2027, 5 pm (ET)",
-    "amount_quote": "This funding announcement will accept applications with direct costs of up to $12 million dollars and of up to five years in duration.",
-    "eligibility_quote": "Receiving Invited Applications",
+    "deadline_quote": "Application Deadline Jan. 12, 2027; 5 pm (ET)",
+    "amount_quote": "Funds Available Up To $60 million Total Direct Costs Up to $12 million Maximum Project Period Up to five years",
+    "eligibility_quote": "Submit an application, upon invitation only, through PCORI Connect. Application submission requires LOI acceptance and invitation by PCORI to submit a proposal.",
     "fetched": [
-     "https://www.pcori.org/funding-opportunities/announcement/addressing-substance-use-pcori-funding-announcement-cycle-3-2026"
+     "https://www.pcori.org/funding-opportunities/announcement/addressing-substance-use-pcori-funding-announcement-cycle-3-2026",
+     "https://www.pcori.org/funding-opportunities",
+     "https://www.pcori.org/funding-opportunities/applicant-and-awardee-resources/frequently-asked-questions/who-can-apply-faqs"
     ]
    },
-   "verified_by": "ai_pass"
+   "verified_by": "ai_pass",
+   "application_status": "watch",
+   "status_quote": "Application submission requires LOI acceptance and invitation by PCORI to submit a proposal.",
+   "deadline_time_label": "5 pm (ET)",
+   "applicant_types": [
+    "nonprofit",
+    "for-profit",
+    "government",
+    "higher-education"
+   ],
+   "applicant_types_complete": false,
+   "applicant_types_quote": "Any private-sector research organization, including nonprofit and for-profit organizations; any public-sector research organizations, universities, colleges, hospitals, laboratories and healthcare systems; and units of state, local and federal governments may submit an application to PCORI.",
+   "service_areas": [
+    "US"
+   ],
+   "service_area_label": "United States",
+   "service_area_quote": "Foreign organizations and nondomestic components of organizations based in the U.S. may also apply; their application should clearly demonstrate the benefits of their research to the U.S. healthcare system and U.S. patient-centered research.",
+   "requirements": [
+    {
+     "id": "invitation-required",
+     "label": "Applicants must have had an LOI accepted and be invited by PCORI to submit a full application.",
+     "quote": "Application submission requires LOI acceptance and invitation by PCORI to submit a proposal.",
+     "source_url": "https://www.pcori.org/funding-opportunities/announcement/addressing-substance-use-pcori-funding-announcement-cycle-3-2026"
+    },
+    {
+     "id": "irs-recognized",
+     "label": "U.S. applicant organizations must be recognized by the IRS.",
+     "quote": "All U.S. applicant organizations must be recognized by the Internal Revenue Service.",
+     "source_url": "https://www.pcori.org/funding-opportunities/applicant-and-awardee-resources/frequently-asked-questions/who-can-apply-faqs"
+    },
+    {
+     "id": "substance-use-primary-outcome",
+     "label": "At least one primary outcome must focus on substance use.",
+     "quote": "At least one primary outcome must focus on substance use.",
+     "source_url": "https://www.pcori.org/funding-opportunities/announcement/addressing-substance-use-pcori-funding-announcement-cycle-3-2026"
+    }
+   ],
+   "requirements_checked": true,
+   "milestones": [
+    {
+     "id": "loi-deadline",
+     "kind": "letter-of-intent",
+     "label": "Letter of intent (deadline passed)",
+     "required": true,
+     "date": "2026-09-09",
+     "due_at": "2026-09-09T17:00-04:00",
+     "quote": "Letter of Intent (LOI) Deadline Sept. 9, 2026; 5 pm (ET)",
+     "source_url": "https://www.pcori.org/funding-opportunities/announcement/addressing-substance-use-pcori-funding-announcement-cycle-3-2026"
+    }
+   ],
+   "milestones_checked": true,
+   "timing_verified": true,
+   "details_checked_on": "2026-12-23"
   },
   {
    "grant_id": "nccih-mind-body-ewb-par-25-449",
@@ -1132,18 +1258,42 @@
    "effort_hrs": 200,
    "kit_type": "direct-template",
    "kit_url": null,
-   "last_verified": "2026-10-20",
-   "next_check": "2026-10-27",
+   "last_verified": "2026-12-23",
+   "next_check": "2027-01-13",
    "found_date": "2026-10-20",
    "notes": "Standard due dates (Feb 5 / Jun 5 / Oct 5) through Nov 2027; next new-application date Feb 5, 2027. Budget not capped (5 yr max). R21 version PAR-25-143 has the same dates.",
    "evidence": {
-    "deadline_quote": "October 05, 2026 * | November 05, 2026 * | Not Applicable | ... | February 05, 2027 * | March 05, 2027 *",
+    "deadline_quote": "February 05, 2027 *   | March 05, 2027 *                               | Not Applicable",
     "amount_quote": "Application budgets are not limited but need to reflect the actual needs of the proposed project.",
     "fetched": [
-     "https://www.grants.gov/search-results-detail/356893",
-     "http://grants.nih.gov/grants/guide/pa-files/PAR-25-144.html"
-    ]
-   }
+     "https://grants.nih.gov/grants/guide/pa-files/PAR-25-144.html",
+     "https://www.grants.gov/search-results-detail/356893"
+    ],
+    "eligibility_quote": "Non-domestic (non-U.S.) Entities (Foreign Organizations) are eligible to apply."
+   },
+   "application_status": "open",
+   "status_quote": "Open Date (Earliest Submission Date) January 05, 2025",
+   "applicant_types": [
+    "nonprofit",
+    "for-profit",
+    "government",
+    "tribal",
+    "higher-education"
+   ],
+   "applicant_types_complete": true,
+   "applicant_types_quote": "For-Profit Organizations - Small Businesses - For-Profit Organizations (Other than Small Businesses) Local Governments - State Governments - County Governments",
+   "service_areas": [
+    "US"
+   ],
+   "service_area_label": "United States (foreign organizations also eligible)",
+   "service_area_quote": "Non-domestic (non-U.S.) components of U.S. Organizations are eligible to apply.",
+   "requirements": [],
+   "requirements_checked": true,
+   "milestones": [],
+   "milestones_checked": true,
+   "timing_verified": true,
+   "details_checked_on": "2026-12-23",
+   "verified_by": "ai_pass"
   },
   {
    "grant_id": "bja-cossup-tta-fy26",
@@ -2545,47 +2695,91 @@
   {
    "grant_id": "wi-dhs-osf-moud-provider-training",
    "aliases": [],
-   "name": "WI DHS Opioid Settlement – Medications for Opioid Use Disorder Training for Providers",
+   "name": "WI DHS Medications for Opioid Use Disorder Services Implementation and Expansion (opioid settlement RFA)",
    "funder": "Wisconsin Department of Health Services",
    "program": "State-managed opioid settlement funds, SFY2026-2027 projects",
    "channel": "Settlement-state",
    "state": "WI",
-   "path": "Sub",
-   "forprofit_direct": "unclear",
+   "path": "Line-item",
+   "forprofit_direct": "N",
    "category": "MAT-MOUD",
-   "accessible_usd": null,
+   "accessible_usd": 1000000,
    "pool_usd": 1000000,
-   "deadline": null,
-   "cycle_watch": "2027-01-15",
-   "likelihood": 2,
-   "heart": "$1M in WI state opioid settlement money is set aside for MOUD training for primary care providers at community health centers and FQHCs. MORE could join as the evidence-based behavioral and chronic-pain part of MOUD care, as a sub or training vendor once DHS names the vehicle.",
-   "provider_summary": "Wisconsin has set aside opioid settlement money for training primary care providers at community and federally qualified health centers in medications for opioid use disorder. Eligibility is not yet published; MORE training could support the behavioral and chronic pain side of that care.",
-   "eligibility": "Not yet published. The page says only that the funding supports MOUD training for primary care providers in community health centers and FQHCs.",
-   "nofo_url": null,
-   "source_url": "https://www.dhs.wisconsin.gov/opioids/settlement-funds.htm",
-   "portal": "DHS solicitations list / VendorNet / Wisconsin Public Notices",
+   "deadline": "2027-02-05",
+   "cycle_watch": null,
+   "likelihood": 3,
+   "heart": "Open RFA: up to four awards, up to $1M total, for MOUD education and implementation at Wisconsin FQHCs, RHCs and CHCs. At least 20% of each award must go to training primary care providers, and MORE could be the evidence-based behavioral and pain training line in a health center's budget or as a named subcontractor.",
+   "provider_summary": "Wisconsin DHS funds FQHCs, rural health clinics and community health centers to build MOUD services, and at least 20% of an award must train primary care providers. You could budget MORE clinician training for the behavioral and chronic pain side of care.",
+   "eligibility": "Only a federally qualified health center, rural health clinic or community health center physically located in Wisconsin may apply. For-profit training vendors cannot apply directly.",
+   "nofo_url": "https://www.dhs.wisconsin.gov/contracts/medications-opioid-use-disorder-services-implementation-and-expansion.htm",
+   "source_url": "https://www.dhs.wisconsin.gov/contracts/medications-opioid-use-disorder-services-implementation-and-expansion.htm",
+   "portal": "Email submission to DHSDCTSBPTRFundingOpportunities@dhs.wisconsin.gov",
    "accounts_needed": null,
-   "match_required": null,
-   "page_limit": null,
-   "attachments": null,
-   "scoring_map": null,
+   "match_required": "None",
+   "page_limit": "10-page narrative",
+   "attachments": "IRS Form W-9; Line-Item Budget (Form F-01601-C); Documentation of current facility certification and address; Position description for each position on the project",
+   "scoring_map": "Project design 35; Capacity 20; Experience and knowledge 20; Grant priorities 15; Sustainability 5; Required documents 5",
    "effort_hrs": null,
    "kit_type": "letter-of-support",
    "kit_url": null,
-   "notes": "Status on the page as of 2026-10-26: 'No update to provide at this time.' The same SFY26-27 package also has unreleased lines for recovery coalitions ($1M) and pharmacy training ($500K). DHS says SFY2028 plans (about $11.6M expected) will be shared in 2027, informed by a public input survey that closed 2026-09-30. Watch https://www.dhs.wisconsin.gov/business/solicitations-list.htm. Could be a direct vendor procurement on VendorNet, which would open a Direct path.",
+   "notes": "Posted 2026-12-22. Written questions due 2027-01-08; answers estimated 2027-01-22; awards estimated 2027-03-19; contract 2027-03-01 to 2027-12-31. The narrative asks about subcontractors and external training experts, so a health center can name a MORE training provider. The settlement page lists the Feb 5 date under this line; the Dec 23 date is only the page's last-revised stamp.",
    "evidence": {
-    "deadline_quote": null,
-    "amount_quote": "Medications for opioid use disorder training for providers: $1,000,000",
-    "eligibility_quote": "This funding will support medications for opioid use disorder training for primary care providers in community health centers and federally qualified health centers.",
+    "deadline_quote": "Application deadline February 5, 2027, at 11:59 p.m.",
+    "amount_quote": "Award amount(s) will vary up to $1,000,000 based on the proposed budget of the project(s) of the selected applicant(s).",
+    "eligibility_quote": "Eligible applicants - A federally qualified health center (FQHC) OR - A rural health clinic (RHC) OR - A community health center (CHC)",
     "fetched": [
      "https://www.dhs.wisconsin.gov/opioids/settlement-funds.htm",
-     "https://www.dhs.wisconsin.gov/business/solicitations-list.htm"
+     "https://www.dhs.wisconsin.gov/contracts/medications-opioid-use-disorder-services-implementation-and-expansion.htm"
     ]
    },
-   "last_verified": "2026-10-26",
-   "next_check": "2026-11-02",
+   "last_verified": "2026-12-23",
+   "next_check": "2027-01-13",
    "found_date": "2026-10-26",
-   "verified_by": "ai_pass"
+   "verified_by": "ai_pass",
+   "applicant_types": [
+    "nonprofit",
+    "government"
+   ],
+   "applicant_types_complete": false,
+   "applicant_types_quote": "Eligible applicants - A federally qualified health center (FQHC) OR - A rural health clinic (RHC) OR - A community health center (CHC)",
+   "service_areas": [
+    "WI"
+   ],
+   "service_area_label": "Wisconsin",
+   "service_area_quote": "Applicants must be physically located in Wisconsin and providing services to Wisconsin residents.",
+   "requirements": [
+    {
+     "id": "fqhc-rhc-chc-status",
+     "label": "The applicant must be an FQHC, rural health clinic or community health center.",
+     "quote": "A federally qualified health center (FQHC) OR - A rural health clinic (RHC) OR - A community health center (CHC)",
+     "source_url": "https://www.dhs.wisconsin.gov/contracts/medications-opioid-use-disorder-services-implementation-and-expansion.htm"
+    },
+    {
+     "id": "twenty-percent-training",
+     "label": "At least 20 percent of the award must be used to train the organization's primary care providers.",
+     "quote": "At least 20 percent of the funding awarded must be used to educate and train the organization's primary care providers.",
+     "source_url": "https://www.dhs.wisconsin.gov/contracts/medications-opioid-use-disorder-services-implementation-and-expansion.htm"
+    }
+   ],
+   "requirements_checked": true,
+   "milestones": [
+    {
+     "id": "written-questions",
+     "kind": "other",
+     "label": "Written questions due",
+     "required": false,
+     "date": "2027-01-08",
+     "due_at": "2027-01-08T23:59-06:00",
+     "quote": "Written questions due January 8, 2027, at 11:59 p.m.",
+     "source_url": "https://www.dhs.wisconsin.gov/contracts/medications-opioid-use-disorder-services-implementation-and-expansion.htm"
+    }
+   ],
+   "milestones_checked": true,
+   "application_status": "open",
+   "status_quote": "Applications for this funding are due February 5, 2027",
+   "deadline_time_label": "11:59 p.m.",
+   "timing_verified": true,
+   "details_checked_on": "2026-12-23"
   },
   {
    "grant_id": "co-coac-infrastructure-share-r5",
@@ -4620,22 +4814,60 @@
    "effort_hrs": null,
    "kit_type": "line-item-kit",
    "kit_url": null,
-   "notes": "Schedule: LOI (non-binding) was due 11/23/2026. Offeror questions were due 11/30/2026; answers come 12/07/2026. SFTP request due 12/30/2026. Proposals due 01/04/2027 at 5pm CST. Award decision expected 02/01/2027. Contracts run 1 year ending May 31, 2028, with up to two 1-year renewals; multi-year proposals of up to 3 years are accepted. The target population is non-justice-involved. Subcontractors need the State's written prior consent, and subcontractor personnel qualifications are scored. Pick Exhibit C use A.9 (workforce development for addiction professionals) or K.1 (staff training). Contact: Kirsten Blachford, Kirsten.Blachford@state.sd.us. The FY27 flyer says this initiative gets 25% of the FY27 statewide share, against a $12,000,000 total FY27 statewide share budget.",
+   "notes": "Re-verified 2026-12-23: still under Accepting Proposals. LOI (11/23/2026) has passed but the RFP says it is not mandatory. Q&A answers were posted 12/07/2026 (Q&A confirms: SFTP request by 12/30/2026, proposals due 01/04/2027, all 5:00 PM CST; no preliminary application). Award expected 02/01/2027. Contracts run 1 year ending May 31, 2028, up to two 1-year renewals. Target population is non-justice-involved. Subcontractors need State written prior consent; subcontractor personnel qualifications are scored. Pick Exhibit C use A.9 or K.1. Contact: Kirsten Blachford, Kirsten.Blachford@state.sd.us. FY27 flyer: 25% of $12,000,000 FY27 statewide share.",
    "evidence": {
     "deadline_quote": "PROPOSALS ARE DUE NO LATER THAN 01/04/27 BY 5PM CST",
     "amount_quote": "Treatment & Recovery Continuum of Care 25% of FY27 statewide share ... $12,000,000 Total FY27 statewide share budget",
     "eligibility_quote": "Non-accredited organizations proposing to deliver evidence-based programs (EBPs) to fidelity.",
     "fetched": [
-     "https://dss.sd.gov/behavioralhealth/grantinfo.aspx",
      "https://dss.sd.gov/keyresources/rfp.aspx",
      "https://dss.sd.gov/docs/rfp/21518/21518.pdf",
-     "https://dss.sd.gov/docs/behavioralhealth/grantinfo/FY27_Opioid_Settlement_Funding_Opportunities.pdf"
+     "https://dss.sd.gov/docs/rfp/21517/Q&A.pdf"
     ]
    },
-   "last_verified": "2026-11-30",
-   "next_check": "2026-12-07",
+   "last_verified": "2026-12-23",
+   "next_check": "2027-01-13",
    "found_date": "2026-11-30",
-   "verified_by": "ai_pass"
+   "verified_by": "ai_pass",
+   "application_status": "open",
+   "status_quote": "PROPOSALS ARE DUE NO LATER THAN 01/04/27 BY 5PM CST",
+   "deadline_time_label": "5PM CST",
+   "deadline_at": "2027-01-04T17:00-06:00",
+   "applicant_types": [
+    "government",
+    "tribal"
+   ],
+   "applicant_types_complete": false,
+   "applicant_types_quote": "State, tribal, county, and local government entities",
+   "requirements": [
+    {
+     "id": "sd-medicaid-enrollment",
+     "label": "Non-governmental offerors delivering billable clinical services must be SD Medicaid providers or show documented progress toward enrollment at submission.",
+     "quote": "shall be enrolled as South Dakota Medicaid providers or demonstrate active, documented progress toward Medicaid enrollment",
+     "source_url": "https://dss.sd.gov/docs/rfp/21518/21518.pdf"
+    },
+    {
+     "id": "dss-case-by-case-eligibility",
+     "label": "The category list is not all-inclusive and DSS decides each offeror's eligibility case by case.",
+     "quote": "Eligibility determinations shall be evaluated on a case-by-case basis.",
+     "source_url": "https://dss.sd.gov/docs/rfp/21518/21518.pdf"
+    }
+   ],
+   "requirements_checked": true,
+   "milestones": [
+    {
+     "id": "sftp-folder-request",
+     "kind": "registration",
+     "label": "Request an SFTP folder from DSS to upload the proposal",
+     "required": true,
+     "date": "2026-12-30",
+     "quote": "RFP 21518: Responses posted December 7, 2026; SFTP request by December 30, 2026; proposals due January 4, 2027.",
+     "source_url": "https://dss.sd.gov/docs/rfp/21517/Q&A.pdf"
+    }
+   ],
+   "milestones_checked": true,
+   "timing_verified": true,
+   "details_checked_on": "2026-12-23"
   },
   {
    "grant_id": "sd-dss-rfp21517-justice-impacted-fy27",
@@ -5001,20 +5233,46 @@
    "effort_hrs": null,
    "kit_type": "line-item-kit",
    "kit_url": null,
-   "notes": "Questions due 2026-12-21 2:00pm via the portal (no other contact with county staff allowed). Admin/indirect capped at 10%. Contract uses the county's standard Personal Services Agreement. Insurance: $2M CGL, $2M professional E&O, $1M employer's liability, plus workers' comp. Partner needed: a Shasta-based SUD provider (no partner identified yet). Deadline is about 4 weeks away, so outreach must start immediately.",
+   "notes": "Question period closed 2026-12-21. Admin/indirect capped at 10%. Contract uses the county's standard Personal Services Agreement. Insurance: $2M CGL, $2M professional E&O, $1M employer's liability, plus workers' comp. Partner needed: a Shasta-based SUD provider (none identified). Deadline about 3 weeks away.",
    "evidence": {
-    "deadline_quote": "Response Submission Deadline: January 12, 2027, 2:00pm",
+    "deadline_quote": "Response Submission Deadline:\n\nJanuary 12, 2027, 2:00pm",
     "amount_quote": "Shasta County has allocated $1,500,000 to support the implementation of eligible services and projects.",
     "eligibility_quote": "soliciting proposals from qualified community-based organizations and other eligible entities, whose primary place of business is Shasta County",
     "fetched": [
-     "https://procurement.opengov.com/portal/shastaca/projects/327409/document?section=3097091",
      "https://procurement.opengov.com/portal/shastaca/projects/327409/document?section=all"
     ]
    },
-   "last_verified": "2026-12-16",
-   "next_check": "2026-12-23",
+   "last_verified": "2026-12-23",
+   "next_check": "2027-01-13",
    "found_date": "2026-12-16",
-   "verified_by": "ai_pass"
+   "verified_by": "ai_pass",
+   "application_status": "open",
+   "status_quote": "Response Submission Deadline:\n\nJanuary 12, 2027, 2:00pm",
+   "deadline_time_label": "2:00pm",
+   "applicant_types": [
+    "nonprofit",
+    "for-profit"
+   ],
+   "applicant_types_complete": false,
+   "applicant_types_quote": "soliciting proposals from qualified community-based organizations and other eligible entities, whose primary place of business is Shasta County, to implement projects that address opioid misuse",
+   "service_areas": [
+    "CA:shasta-county"
+   ],
+   "service_area_label": "Shasta County, CA",
+   "service_area_quote": "soliciting proposals from qualified community-based organizations and other eligible entities, whose primary place of business is Shasta County, to implement projects that address opioid misuse",
+   "requirements": [
+    {
+     "id": "shasta-primary-place-of-business",
+     "label": "Your organization's primary place of business must be in Shasta County.",
+     "quote": "Is the Respondent a local entity whose primary place of doing business is within Shasta County?",
+     "source_url": "https://procurement.opengov.com/portal/shastaca/projects/327409/document?section=all"
+    }
+   ],
+   "requirements_checked": true,
+   "milestones": [],
+   "milestones_checked": true,
+   "timing_verified": true,
+   "details_checked_on": "2026-12-23"
   },
   {
    "grant_id": "ca-contra-costa-3vcf-opioid-settlement-community-grants-2027",
@@ -5237,14 +5495,44 @@
     "amount_quote": "Up to $1,000,000 annually will be available for a contract term of five (5) years, for a maximum total contract value of $5,000,000.",
     "eligibility_quote": "A not-for-profit organization authorized to conduct business in New York State with an Active status",
     "fetched": [
-     "https://oasas.ny.gov/funding-opportunities",
      "https://oasas.ny.gov/rfp-26018"
     ]
    },
-   "last_verified": "2026-12-16",
-   "next_check": "2026-12-23",
+   "last_verified": "2026-12-23",
+   "next_check": "2027-01-13",
    "found_date": "2026-12-16",
-   "verified_by": "ai_pass"
+   "verified_by": "ai_pass",
+   "applicant_types": [
+    "nonprofit"
+   ],
+   "applicant_types_complete": true,
+   "applicant_types_quote": "Eligible Bidder(s) shall mean entities that meet all the criteria below: 1. A not-for-profit organization authorized to conduct business in New York State with an Active status;",
+   "service_areas": [
+    "NY"
+   ],
+   "service_area_label": "New York State",
+   "service_area_quote": "The New York State Office of Addiction Services and Supports (NYS OASAS) and Office of Mental Health (OMH) seek a qualified organization to develop and support a New York State First Responder Behavioral Health Center of Excellence",
+   "requirements": [
+    {
+     "id": "first-responder-project",
+     "label": "Bidder must have a first responder or public safety project in the past five years.",
+     "quote": "Have completed or currently be performing at least one (1) project within the past five (5) years involving behavioral health, wellness, peer-support, training, technical assistance, or related services for first responders or other public safety professionals",
+     "source_url": "https://oasas.ny.gov/rfp-26018"
+    },
+    {
+     "id": "multi-region-project",
+     "label": "Bidder must have a project across multiple regions, counties or jurisdictions in the past five years.",
+     "quote": "Have completed or currently be performing at least one (1) project within the past five (5) years involving coordination or delivery of services across multiple geographic regions, counties, or jurisdictions.",
+     "source_url": "https://oasas.ny.gov/rfp-26018"
+    }
+   ],
+   "requirements_checked": true,
+   "milestones": [],
+   "milestones_checked": true,
+   "application_status": "open",
+   "status_quote": "Bid Proposals Due February 5, 2027",
+   "timing_verified": true,
+   "details_checked_on": "2026-12-23"
   },
   {
    "grant_id": "ny-oasas-opioid-settlement-initiatives-watch",
@@ -6389,17 +6677,34 @@
    "evidence": {
     "deadline_quote": "Proposals must be submitted no later than midnight on December 31, 2026, to be considered.",
     "amount_quote": "The City will award $500,000 in funding for the 2027 cycle.",
-    "eligibility_quote": "Evansville Mayor Stephanie Terry is inviting community organizations and service providers to submit proposals for the City of Evansville’s 2027 Opioid Settlement Fund.",
+    "eligibility_quote": "Evansville Mayor Stephanie Terry is inviting community organizations and service providers to submit proposals for the City of Evansville's 2027 Opioid Settlement Fund.",
     "fetched": [
-     "https://www.evansville.in.gov/CivicAlerts.aspx?AID=97",
-     "https://web.archive.org/web/20261121020550/https://www.evansvillegov.org/egov/apps/document/center.egov?view=item&id=11560",
-     "https://www.in.gov/attorneygeneral/files/Approved-Opioid-Abatement-Uses.pdf"
+     "https://www.evansville.in.gov/CivicAlerts.aspx?AID=97"
     ]
    },
-   "last_verified": "2026-12-19",
-   "next_check": "2026-12-26",
+   "last_verified": "2026-12-23",
+   "next_check": "2026-12-30",
    "found_date": "2026-12-20",
-   "verified_by": "grant-radar-draft-review"
+   "verified_by": "ai_pass",
+   "application_status": "open",
+   "status_quote": "Proposals must be submitted no later than midnight on December 31, 2026, to be considered.",
+   "service_areas": [
+    "IN:evansville"
+   ],
+   "service_area_label": "Evansville, Indiana",
+   "service_area_quote": "I encourage local nonprofits, health providers and community partners to apply and take advantage of these resources to expand their impact.",
+   "requirements": [
+    {
+     "id": "align-exhibit-e",
+     "label": "Proposals must align with Exhibit E of the National Opioid Settlement Agreement.",
+     "quote": "Eligible proposals must align with the guidance outlined in Exhibit E of the National Opioid Settlement Agreement.",
+     "source_url": "https://www.evansville.in.gov/CivicAlerts.aspx?AID=97"
+    }
+   ],
+   "requirements_checked": true,
+   "milestones": [],
+   "milestones_checked": true,
+   "timing_verified": true
   },
   {
    "grant_id": "in-fort-wayne-osf-round-4-2027",
@@ -7132,6 +7437,285 @@
    "next_check": "2026-12-29",
    "found_date": "2026-12-20",
    "verified_by": "finder-page-review"
+  },
+  {
+   "grant_id": "samhsa-mat-pdoa-ti-27-008",
+   "aliases": [
+    "TI-27-008"
+   ],
+   "name": "Medication-Assisted Treatment - Prescription Drug and Opioid Addiction (MAT-PDOA)",
+   "funder": "SAMHSA",
+   "program": "MAT-PDOA",
+   "channel": "Federal-discretionary",
+   "state": "US",
+   "path": "Sub",
+   "forprofit_direct": "N",
+   "category": "MAT-MOUD",
+   "accessible_usd": null,
+   "pool_usd": null,
+   "deadline": null,
+   "cycle_watch": "2027-02-15",
+   "likelihood": 2,
+   "heart": "Forecast SAMHSA program to expand MOUD access for OUD. A funded nonprofit, government or tribal grantee could name MORE training for its clinicians, but for-profits cannot apply directly.",
+   "eligibility": "Domestic public and private non-profit entities, including faith-based organizations (per grants.gov API record; for-profits not listed).",
+   "nofo_url": null,
+   "source_url": "https://www.grants.gov/search-results-detail/364449",
+   "portal": "grants.gov",
+   "notes": "Forecast only; est. posting 2027-02-15, due date not stated. Verify the NOFO for training allowability.",
+   "evidence": {
+    "deadline_quote": null,
+    "amount_quote": null,
+    "eligibility_quote": null,
+    "fetched": [
+     "https://www.grants.gov/search-results-detail/364449"
+    ]
+   },
+   "kit_url": null,
+   "last_verified": "2026-12-23",
+   "next_check": "2026-12-30",
+   "found_date": "2026-12-23",
+   "verified_by": "ai_pass"
+  },
+  {
+   "grant_id": "samhsa-corc-ti-27-007",
+   "name": "Comprehensive Opioid Recovery Centers (CORC)",
+   "funder": "SAMHSA",
+   "channel": "Federal-discretionary",
+   "path": "Line-item",
+   "heart": "Forecast SAMHSA grants for nonprofit centers delivering a full continuum of evidence-based OUD/SUD treatment and recovery. Funded centers could budget MORE clinician training as an evidence-based practice.",
+   "likelihood": 2,
+   "source_url": "https://www.grants.gov/search-results-detail/364448",
+   "deadline": null,
+   "cycle_watch": "2027-02-15",
+   "forprofit_direct": "N",
+   "aliases": [],
+   "kit_url": null,
+   "last_verified": "2026-12-23",
+   "next_check": "2026-12-30",
+   "found_date": "2026-12-23",
+   "verified_by": "ai_pass"
+  },
+  {
+   "grant_id": "samhsa-ti-27-010-treatment-drug-courts",
+   "name": "Grants to Expand SUD Treatment Capacity in Adult and Family Treatment Drug Courts",
+   "funder": "SAMHSA",
+   "channel": "Federal-discretionary",
+   "path": "Line-item",
+   "heart": "SAMHSA forecast to fund evidence-based SUD treatment in existing drug courts. Grantee courts and nonprofits could budget MORE clinician training as an EBP cost.",
+   "likelihood": 3,
+   "source_url": "https://www.grants.gov/search-results-detail/364454",
+   "deadline": null,
+   "cycle_watch": "2027-02-15",
+   "forprofit_direct": "N",
+   "state": "US",
+   "category": "SUD",
+   "aliases": [],
+   "kit_url": null,
+   "last_verified": "2026-12-23",
+   "next_check": "2026-12-30",
+   "found_date": "2026-12-23",
+   "verified_by": "ai_pass"
+  },
+  {
+   "grant_id": "mi-mdhhs-opioid-healing-recovery-fund-gfo-watch",
+   "aliases": [],
+   "name": "MDHHS Opioid Healing and Recovery Fund competitive grant funding opportunities (next round)",
+   "funder": "Michigan Department of Health and Human Services (MDHHS)",
+   "program": "Michigan Opioid Healing and Recovery Fund (MCL 12.253) settlement GFOs via EGrAMS/SIGMA",
+   "channel": "Settlement-state",
+   "state": "MI",
+   "path": "Line-item",
+   "forprofit_direct": "unclear",
+   "category": "SUD",
+   "accessible_usd": null,
+   "pool_usd": null,
+   "deadline": null,
+   "cycle_watch": "2027-01-15",
+   "likelihood": 1,
+   "heart": "Michigan's state share of opioid settlement money funds competitive MDHHS grants for treatment, recovery and prevention providers. If a future round funds treatment or recovery services, MORE clinician training could go in a grantee's budget as a staff-training line.",
+   "eligibility": "Not stated for a future round; past rounds were posted per-GFO in EGrAMS.",
+   "nofo_url": null,
+   "source_url": "https://www.michigan.gov/opioids/opioidsettlements/settlement-spending",
+   "portal": "EGrAMS (https://egrams-mi.com/mdhhs) / SIGMA VSS",
+   "accounts_needed": "EGrAMS agency registration and user profile; SIGMA VSS vendor registration",
+   "match_required": null,
+   "page_limit": null,
+   "attachments": null,
+   "scoring_map": null,
+   "effort_hrs": null,
+   "kit_type": "line-item-kit",
+   "kit_url": null,
+   "notes": "Page last updated October 10, 2026, and it lists no open settlement GFOs. The previous Recovery Support Services GFO was announced January 5, 2026, so check again in mid-January 2027. Subscribe to the MDHHS opioid settlement GovDelivery list (topic MIDHHS_848) and the EGrAMS Grant Opportunity Notification. The tracked matching-initiative row is separate.",
+   "evidence": {
+    "deadline_quote": null,
+    "amount_quote": null,
+    "eligibility_quote": null,
+    "fetched": [
+     "https://www.michigan.gov/opioids/opioidsettlements",
+     "https://www.michigan.gov/opioids/opioidsettlements/settlement-spending",
+     "https://egrams-mi.com/mdhhs/User/home.aspx",
+     "https://egrams-mi.com/mdhhs/user/searchgrants.aspx"
+    ]
+   },
+   "service_areas": [
+    "MI"
+   ],
+   "service_area_label": "Michigan (statewide)",
+   "service_area_quote": "The opioid settlement funds that the State of Michigan receives will be directed to the Michigan Opioid Healing and Recovery Fund (MCL 12.253).",
+   "requirements": [],
+   "requirements_checked": false,
+   "milestones": [],
+   "milestones_checked": false,
+   "application_status": "watch",
+   "status_quote": "No settlement funding opportunities currently in EGrAMS",
+   "timing_verified": true,
+   "provider_summary": "Michigan uses opioid settlement funds for competitive MDHHS grants. No round is open now. If a future round funds treatment or recovery services, your organization could include evidence-based clinician training as a staff-training budget line.",
+   "last_verified": "2026-12-23",
+   "next_check": "2026-12-30",
+   "found_date": "2026-12-23",
+   "verified_by": "ai_pass"
+  },
+  {
+   "grant_id": "nc-wake-county-opioid-settlement-rfp-2027",
+   "aliases": [],
+   "name": "Wake County Opioid Settlement Funding RFP (contracts FY28-FY30)",
+   "funder": "Wake County Behavioral Health",
+   "program": "National Opioid Settlement (NC MOA) local funds",
+   "channel": "Settlement-county",
+   "state": "NC",
+   "path": "Line-item",
+   "forprofit_direct": "unclear",
+   "category": "MAT-MOUD",
+   "accessible_usd": null,
+   "pool_usd": null,
+   "deadline": "2027-02-04",
+   "cycle_watch": null,
+   "likelihood": 3,
+   "heart": "Wake County is putting more than $1M of opioid settlement money into multi-year contracts (July 2027 to June 2030) for programs that treat OUD and reduce overdose deaths. A funded treatment provider could budget MORE clinician training as an evidence-based-treatment line.",
+   "eligibility": "'Eligible organizations' per county page; eligibility requirements are in the Bonfire RFP (not fetched). Past awardees were nonprofits and treatment providers (e.g., Coastal Horizons, Healing Transitions, Morse Clinic, Raleigh CTC, The Carter Clinic).",
+   "nofo_url": "https://wake.bonfirehub.com/opportunities/266678",
+   "source_url": "https://www.wake.gov/news/wake-county-accepting-proposals-opioid-settlement-funding",
+   "portal": "Bonfire (wake.bonfirehub.com)",
+   "accounts_needed": "Bonfire vendor account",
+   "match_required": null,
+   "page_limit": null,
+   "attachments": null,
+   "scoring_map": null,
+   "effort_hrs": null,
+   "kit_type": "line-item-kit",
+   "kit_url": null,
+   "notes": "This is the first of four Wake County opioid settlement funding opportunities expected over the coming months; watch for the other three. Contracts start 2027-07-01 and could run to 2030-06-30. The Board reviews the FY28-30 funding plan in spring 2027. Bonfire RFP document not fetched (url_not_allowed); check it for eligibility, the cut-off time and any Q&A dates. Partner targets: prior awardees Coastal Horizons, Healing Transitions, Morse Clinic, Raleigh CTC, Carter Clinic.",
+   "evidence": {
+    "deadline_quote": "Applications are open now through Thursday, Feb. 4, 2027.",
+    "amount_quote": "More than $1 million in overall funding is available.",
+    "eligibility_quote": "Eligible organizations are encouraged to submit proposals for programs and services that help treat opioid use disorder, reduce overdose deaths and address the ongoing impacts of the opioid epidemic in Wake County.",
+    "fetched": [
+     "https://www.wake.gov/news/wake-county-accepting-proposals-opioid-settlement-funding",
+     "https://www.wake.gov/departments-government/behavioral-health/national-opioid-settlement"
+    ]
+   },
+   "service_areas": [
+    "NC:wake-county"
+   ],
+   "service_area_label": "Wake County, North Carolina",
+   "service_area_quote": "help treat opioid use disorder, reduce overdose deaths and address the ongoing impacts of the opioid epidemic in Wake County",
+   "requirements": [],
+   "requirements_checked": false,
+   "milestones": [],
+   "milestones_checked": false,
+   "application_status": "open",
+   "status_quote": "Wake County Behavioral Health is now accepting applications for opioid settlement funding through a competitive request for proposals (RFP) process.",
+   "timing_verified": true,
+   "provider_summary": "Wake County opioid settlement funds pay for programs that treat opioid use disorder and reduce overdose deaths in Wake County. A treatment provider could include clinician training in an evidence-based therapy such as MORE as a staff-training line in its proposal budget.",
+   "last_verified": "2026-12-23",
+   "next_check": "2026-12-30",
+   "found_date": "2026-12-23",
+   "verified_by": "ai_pass"
+  },
+  {
+   "grant_id": "nc-mecklenburg-opioid-settlement-rfp-fy28-29",
+   "aliases": [
+    "RFP 487-DL-PH004036"
+   ],
+   "name": "Mecklenburg County Opioid Settlement RFP FY2028-2029",
+   "funder": "Mecklenburg County Public Health",
+   "program": "Mecklenburg County Opioid Settlement funding (NC MOA Exhibit A strategies)",
+   "channel": "Settlement-county",
+   "state": "NC",
+   "path": "Line-item",
+   "forprofit_direct": "unclear",
+   "category": "SUD",
+   "accessible_usd": null,
+   "pool_usd": null,
+   "deadline": "2027-02-01",
+   "cycle_watch": null,
+   "likelihood": 2,
+   "heart": "Charlotte-area opioid settlement RFP for FY28-FY29 covering six Exhibit A priorities, including evidence-based addiction treatment (ASAM-aligned care and MAT for OUD and co-occurring conditions) and reentry. A treatment or reentry provider could put MORE clinician training in its budget as part of its evidence-based care model.",
+   "eligibility": "'Qualified organizations' / 'interested vendors' delivering programs in the six priority areas; funded programs must target persons with OUD or co-occurring SUD/MH conditions (NC MOA Exhibit A). The full eligibility terms are in the RFP document (not fetched).",
+   "nofo_url": "https://mecknc.widen.net/s/bb2hzc2kqx/hlt_rfp_opioid_prevention_and_support-services_fy2027_final",
+   "source_url": "https://health.mecknc.gov/service/opioid-settlement-request-proposal",
+   "portal": "MeckProcure (mecknc-vss.hostams.com, Advantage4)",
+   "accounts_needed": "MeckProcure vendor registration",
+   "match_required": null,
+   "page_limit": null,
+   "attachments": null,
+   "scoring_map": null,
+   "effort_hrs": null,
+   "kit_type": "line-item-kit",
+   "kit_url": null,
+   "notes": "Solicitation issued 2026-12-16 and the pre-proposal conference was 2026-12-22 (both past). Vendor questions due 2027-01-04 before 2:00pm; county answers posted 2027-01-11; optional vendor registration and submittal training on 2027-01-13 or 2027-01-27 at 2:00pm. Submit online via MeckProcure. A news-aggregator figure of $5.91M is NOT verified on a primary page. The RFP document (widen.net) did not load; check it for award size and eligibility.",
+   "evidence": {
+    "deadline_quote": "Proposals will be accepted through Feb. 1, 2027.",
+    "amount_quote": null,
+    "eligibility_quote": "Through a transparent and competitive Request for Proposals (RFP) process, we will be seeking qualified organizations to deliver impactful, community-centered programs across the continuum of care.",
+    "fetched": [
+     "https://health.mecknc.gov/service/opioid-settlement-request-proposal",
+     "https://news.mecknc.gov/news/fight-opioid-epidemic-funding-available-prevention-and-support-partners-0"
+    ]
+   },
+   "service_areas": [
+    "NC:mecklenburg-county"
+   ],
+   "service_area_label": "Mecklenburg County, North Carolina",
+   "service_area_quote": "Mecklenburg County Public Health is seeking partners to help address the opioid crisis.",
+   "requirements": [
+    {
+     "id": "target-oud-population",
+     "label": "Funded programs must serve people with opioid use disorder or co-occurring substance use and mental health conditions.",
+     "quote": "Funded programs must target persons with OUD or co-occurring SUD/mental health conditions",
+     "source_url": "https://health.mecknc.gov/service/opioid-settlement-request-proposal"
+    }
+   ],
+   "requirements_checked": true,
+   "milestones": [
+    {
+     "id": "vendor-questions-due",
+     "kind": "other",
+     "label": "Vendor questions due by email to the procurement team",
+     "required": false,
+     "date": "2027-01-04",
+     "quote": "1/4/2027 Before 2:00pm ... Vendor Questions Due.",
+     "source_url": "https://health.mecknc.gov/service/opioid-settlement-request-proposal"
+    },
+    {
+     "id": "vendor-registration-training",
+     "kind": "registration",
+     "label": "Vendor registration and submittal training (choose Jan 13 or Jan 27)",
+     "required": false,
+     "date": "2027-01-13",
+     "quote": "1/13/2027 or 1/27/2027 at 2:00pm ... Vendor Registration and Submittial Training.",
+     "source_url": "https://health.mecknc.gov/service/opioid-settlement-request-proposal"
+    }
+   ],
+   "milestones_checked": true,
+   "application_status": "open",
+   "status_quote": "A request for proposal application is now open for high-impact opioid abatement strategies through Mecklenburg County Opioid Settlement funding.",
+   "timing_verified": true,
+   "provider_summary": "Mecklenburg County opioid settlement funds pay for evidence-based addiction treatment, recovery support and reentry programs for people with OUD. A treatment provider could budget clinician training in an evidence-based therapy such as MORE as part of its proposal.",
+   "last_verified": "2026-12-23",
+   "next_check": "2026-12-30",
+   "found_date": "2026-12-23",
+   "verified_by": "ai_pass"
   }
  ],
  "coverage": [

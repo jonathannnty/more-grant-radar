@@ -94,8 +94,8 @@
   "url": "https://www.grants.gov/search-results-detail/360366"
  },
  "samhsa-sm-26-015": {
-  "hash": "18d6a4f99a4900cd",
-  "len": 59955,
+  "hash": "97738b40dbd6084f",
+  "len": 59956,
   "dates": [],
   "url": "https://www.samhsa.gov/grants/grant-announcements/sm-26-015"
  },
@@ -281,8 +281,8 @@
   "url": "http://grants.nih.gov/grants/guide/pa-files/PAR-25-144.html"
  },
  "bja-cossup-tta-fy26": {
-  "hash": "329848f2d6103b9f",
-  "len": 3125,
+  "hash": "f27588933f6af75a",
+  "len": 2981,
   "dates": [
    "november 2, 2026",
    "november 9, 2026",
@@ -291,8 +291,8 @@
   "url": "https://bja.ojp.gov/funding/opportunities/o-bja-2026-172724"
  },
  "bja-adult-treatment-court-fy26": {
-  "hash": "33caae6f22534e40",
-  "len": 2841,
+  "hash": "3545644fe09a4d74",
+  "len": 2857,
   "dates": [
    "november 6, 2026",
    "october 30, 2026",
@@ -478,8 +478,8 @@
   "url": "https://www.statesboroga.gov/government/city_manager/opioid_reimbursement_grant.php"
  },
  "id-lewiston-opioid-response-grant": {
-  "hash": "3ae43b8441692386",
-  "len": 4996,
+  "hash": "63c7a82aeb59fefe",
+  "len": 5073,
   "dates": [],
   "url": "https://www.cityoflewiston.org/816/Opioid-Crisis-Response-Grant-Program"
  },
@@ -576,14 +576,15 @@
   "url": "https://stopoverdose.maryland.gov/grants/"
  },
  "wi-dhs-osf-moud-provider-training": {
-  "hash": "903dd5377c726c23",
-  "len": 67099,
+  "hash": "90f9589575267e5d",
+  "len": 67466,
   "dates": [
    "december 14, 2026",
-   "december 21, 2026",
+   "december 23, 2026",
    "december 29, 2023",
    "december 30, 2022",
    "december 30, 2025",
+   "february 5, 2027",
    "january 2, 2025",
    "july 1, 2022",
    "july 1, 2023",
@@ -793,8 +794,8 @@
   "url": "https://oklahoma.gov/oag/resources/grants/opioid-abatement-grant.html"
  },
  "ct-osac-funding-recommendation-watch": {
-  "hash": "63f8b9c39d5130c0",
-  "len": 12365,
+  "hash": "bcf99cde8a4817bb",
+  "len": 12386,
   "dates": [
    "09/25/2026",
    "3/3/26",
@@ -898,18 +899,17 @@
   "url": "https://www.blackhawkcounty.iowa.gov/844/Opioid-Settlement-Funds"
  },
  "nv-dhs-frn-opioid-settlement-nofo-watch": {
-  "hash": "424336712e492d1e",
-  "len": 2661,
+  "hash": "2f9d8773c6801f55",
+  "len": 2642,
   "dates": [
    "11/12/2025",
-   "december 25, 2026",
-   "october 31, 1864"
+   "december 25, 2026"
   ],
   "url": "https://www.dhs.nv.gov/Programs/frn/nofo/"
  },
  "nv-dpbh-sor-next-cycle-watch": {
-  "hash": "550241deef17960f",
-  "len": 2214,
+  "hash": "fd78dec0a513a719",
+  "len": 2205,
   "dates": [
    "01/08/2026",
    "december 25, 2026",
@@ -1124,8 +1124,8 @@
   "url": "https://deopioidsettlementfunds.org/grants/opioid-impact-fee-fund-grants"
  },
  "de-dsamh-sor-tap-tier-b-c-next-watch": {
-  "hash": "a9356e80e03985d4",
-  "len": 26449,
+  "hash": "fb054655d88295ea",
+  "len": 26444,
   "dates": [
    "june 3, 2026",
    "may 20, 2026",
@@ -1312,8 +1312,8 @@
   "url": "https://ilrcca.com/nofo-content/nofo-otpp-3/"
  },
  "il-madison-mcmhb-system-development-fy27": {
-  "hash": "f6a18a3061007b83",
-  "len": 57941,
+  "hash": "9104e2c141c3a08c",
+  "len": 59677,
   "dates": [],
   "url": "https://www.grantinterface.com/Form/Preview/QuestionList?urlKey=MCMHB&form=1906570&opportunity=421716"
  },
@@ -1390,8 +1390,8 @@
   "url": "https://www.clinton-county.org/DocumentCenter/View/10056"
  },
  "mi-kalamazoo-kzcf-opioid-substance-use-grant-2027": {
-  "hash": "4f64e9a069bd3748",
-  "len": 66609,
+  "hash": "daf8a26c4e59e9e2",
+  "len": 66610,
   "dates": [
    "august 12, 2026",
    "march 1, 2026"
@@ -1437,8 +1437,8 @@
   "url": "https://www.ncdps.gov/about-dps/boards-and-commissions/governors-crime-commission/grant-information/gcc-request-applications"
  },
  "nc-forsyth-opioid-settlement-2027": {
-  "hash": "113e2877f82a5351",
-  "len": 5089,
+  "hash": "b4d18bbc807fa60c",
+  "len": 5121,
   "dates": [
    "april 1, 2027",
    "february 15, 2027",
@@ -1460,8 +1460,8 @@
   "url": "https://mcdowellnc.gov/opioid-settlement-funds/McDowell_County_Opioid_Funding_Request_FY27.pdf"
  },
  "in-evansville-opioid-settlement-fund-2027": {
-  "hash": "c4897ad110a916b2",
-  "len": 5195,
+  "hash": "fd6b1a48ce09c96b",
+  "len": 5202,
   "dates": [
    "december 16, 2026",
    "december 22, 2026",
@@ -1469,7 +1469,6 @@
    "november 04, 2026",
    "november 4, 2026",
    "october 17, 2025",
-   "october 31, 2025",
    "september 19, 2025"
   ],
   "url": "https://www.evansville.in.gov/CivicAlerts.aspx?AID=97"
