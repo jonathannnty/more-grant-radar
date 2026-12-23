@@ -18,6 +18,8 @@ KIT = "https://example.org/private-kit"
 OWNER_SENTINELS = ("private-owner", "private-action", "private-contact", "private-note", "private-feed",
                    "private-coverage", "private-run-note", "private-run-count")
 PORTAL = "https://example.org/apply"
+CLOSED_ROUND_NOTICE = "https://kendrickfoundation.org/wp-content/uploads/2026/01/RFP-MCMHTF-2026_FINAL-1.pdf"
+CLOSED_ROUND_PORTAL = "https://smr.to/p107639"
 # The seven fields the finder holds back: written as the team's working notes, shown on the team page only.
 HELD_BACK = {
     "eligibility": "held-eligibility", "portal": f"Funder portal ({PORTAL}), held-portal",
@@ -183,6 +185,7 @@ class PublicGrantTests(unittest.TestCase):
              "https://www.example.org/Logon?urlkey=abc"),
             ("Neighborly (https://portal.example.org/City/Participant)", "https://portal.example.org/City/Participant"),
             ("http://example.org/first; then https://example.org/second", "http://example.org/first"),
+            ("https:///apply, then https://example.org/apply", "https://example.org/apply"),
             (PORTAL, PORTAL),
             ("Email submission to the county grants office", None),
             ("ftp://example.org/apply", None),
@@ -202,6 +205,70 @@ class PublicGrantTests(unittest.TestCase):
                     self.assertEqual(finder["portal_url"], expected)
         without = {key: value for key, value in self.row.items() if key != "portal"}
         self.assertNotIn("portal_url", finder_grant(without))
+
+    # Morgan County's notice and portal addresses belong to its closed 2026-27 round.
+    closed_round = dict(row, nofo_url=CLOSED_ROUND_NOTICE,
+                        portal=f"Prior round or published program guidance. Smarter Select (2026 link: {CLOSED_ROUND_PORTAL})")
+
+    def test_finder_drops_a_closed_rounds_notice_and_portal(self):
+        from public_grants import FINDER_PAST_ROUND_LINKS, finder_grant
+
+        self.assertEqual(FINDER_PAST_ROUND_LINKS, {CLOSED_ROUND_NOTICE, CLOSED_ROUND_PORTAL})
+        finder = finder_grant(self.closed_round)
+        self.assertNotIn("nofo_url", finder)
+        self.assertNotIn("portal_url", finder)
+        self.assertEqual(finder["source_url"], SOURCE)
+
+    def test_finder_shows_a_new_rounds_addresses(self):
+        from public_grants import finder_grant
+
+        finder = finder_grant(dict(self.closed_round, nofo_url="https://example.org/rfp-2027.pdf",
+                                   portal="Smarter Select (https://smr.to/p200000)"))
+        self.assertEqual(finder["nofo_url"], "https://example.org/rfp-2027.pdf")
+        self.assertEqual(finder["portal_url"], "https://smr.to/p200000")
+
+    def test_finder_takes_the_next_rounds_portal_address_after_the_closed_ones(self):
+        from public_grants import finder_grant
+
+        next_round = "https://smr.to/p200000"
+        for portal, expected in (
+            (f"Smarter Select (2026 link: {CLOSED_ROUND_PORTAL}; 2027 link: {next_round})", next_round),
+            (f"Smarter Select ({next_round})", next_round),
+            (f"Smarter Select ({next_round}/)", next_round + "/"),
+        ):
+            with self.subTest(portal=portal):
+                self.assertEqual(finder_grant(dict(self.closed_round, portal=portal)).get("portal_url"), expected)
+
+    def test_finder_drops_a_closed_rounds_address_with_a_trailing_slash_or_period(self):
+        from public_grants import finder_grant
+
+        for mark in ("/", "."):
+            with self.subTest(mark=mark):
+                finder = finder_grant(dict(self.closed_round, nofo_url=CLOSED_ROUND_NOTICE + mark,
+                                           portal=f"Smarter Select at {CLOSED_ROUND_PORTAL}{mark}"))
+                self.assertNotIn("nofo_url", finder)
+                self.assertNotIn("portal_url", finder)
+
+    def test_team_page_keeps_the_closed_rounds_links(self):
+        from public_grants import team_data
+
+        team = team_data([self.closed_round], date(2026, 12, 22))["rows"][0]
+        self.assertEqual(team["nofo_url"], CLOSED_ROUND_NOTICE)
+        self.assertEqual(team["portal"], self.closed_round["portal"])
+
+    def test_finder_row_carries_no_closed_round_address_and_the_team_page_keeps_them(self):
+        from public_grants import finder_grant, team_data
+
+        # The weekly check may also write the closed round's RFP, one of the row's fetched pages, into source_url.
+        for source in (CLOSED_ROUND_NOTICE, CLOSED_ROUND_PORTAL + "/"):
+            with self.subTest(source_url=source):
+                row = dict(self.closed_round, source_url=source)
+                finder = json.dumps(finder_grant(row))
+                for address in (CLOSED_ROUND_NOTICE, CLOSED_ROUND_PORTAL):
+                    self.assertNotIn(address, finder)
+                team = team_data([row], date(2026, 12, 22))["rows"][0]
+                self.assertEqual((team["nofo_url"], team["source_url"], team["portal"]),
+                                 (CLOSED_ROUND_NOTICE, source, row["portal"]))
 
     def test_finder_data_lists_only_provider_routes(self):
         from public_grants import finder_data
@@ -381,6 +448,15 @@ class PublicGrantTests(unittest.TestCase):
         result = self.check_finder(html)
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assertNotIn("missing.css", result.stdout)
+        self.assertIn("check_site: ok", result.stdout)
+
+    def test_check_accepts_a_finder_row_with_no_notice_or_source_address(self):
+        # What the finder publishes for a grant whose every link belongs to a closed round.
+        good = self.page("providers/index.html")
+        html = good.replace(f'"source_url": "{SOURCE}", ', "", 1)
+        self.assertFalse({"nofo_url", "source_url"} & set(dashboard_data(html)["rows"][0]))
+        result = self.check_finder(html)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assertIn("check_site: ok", result.stdout)
 
     def test_forbidden_key_fails_once(self):

@@ -10,7 +10,8 @@ const providerRows = rows.filter(isProviderGrant);
 
 // Working notes the team writes into a grant's name. A grant whose own published name holds one of these words
 // is named in publishedWithRefusedWord, with the reason; today there is none.
-const refused = [/unverified/i, /TBD/i, /next cycle/i, /next round/i, /\bwatch\b/i];
+const refused = [/unverified/i, /TBD/i, /next cycle/i, /next round/i, /\bwatch\b/i, /\(next\b/,
+  /not yet (?:announced|scheduled)/i, /\(planned\)/, /\bnext (?:[\w-]+ ){1,3}(?:cycle|round)\b/];
 const publishedWithRefusedWord = [];
 
 function balanced(title) {
@@ -52,12 +53,18 @@ test("no real grant's full title is empty, cut off, or carries a working note", 
   assert.deepEqual(titleFaults(row => dashboard.providerGrantDetails(row).fullTitle), []);
 });
 
-test("the hand-written title map names only grants the finder can list", () => {
+test("the hand-written title maps name only grants the finder can list", () => {
   const providerIds = new Set(providerRows.map(row => row.grant_id));
   const paths = new Map(rows.map(row => [row.grant_id, row.path]));
-  const strangers = Object.keys(dashboard.providerTitles ?? { "the map is not exported": "" })
-    .filter(id => !providerIds.has(id))
-    .map(id => `${id}: ${paths.has(id) ? "route " + paths.get(id) : "not in data/grants.json"}`);
-  assert.deepEqual(strangers, []);
-  assert.ok(Object.keys(dashboard.providerTitles).length > 0);
+  for (const map of ["providerTitles", "providerFullTitles"]) {
+    const titles = dashboard[map];
+    assert.ok(titles !== null && typeof titles === "object" && Object.getPrototypeOf(titles) === Object.prototype,
+      `${map} is not an exported plain object`);
+    const strangers = Object.keys(titles)
+      .filter(id => !providerIds.has(id))
+      .map(id => `${id}: ${paths.has(id) ? "route " + paths.get(id) : "not in data/grants.json"}`);
+    assert.deepEqual(strangers, [], map);
+  }
+  // Only providerTitles must hold an entry: providerFullTitles is empty once its last grant leaves the data.
+  assert.ok(Object.keys(dashboard.providerTitles).length > 0, "providerTitles is empty");
 });
