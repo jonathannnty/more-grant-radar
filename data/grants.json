@@ -513,7 +513,7 @@
    "aliases": [],
    "name": "Maryland Opioid Restitution Fund Grant Program (MOOR NOFA) — next cycle TBD",
    "funder": "Maryland Office of Overdose Response",
-   "program": "ORF Grant Program (settlement Exhibit E uses); 2027 cycle closed, next round not announced",
+   "program": "Opioid Restitution Fund (ORF) Grant Program",
    "channel": "Settlement-state",
    "state": "MD",
    "path": "Line-item",
@@ -527,8 +527,8 @@
    "heart": "Maryland settlement money, up to $1M per 2-year project, for evidence-based treatment and staff training. MORE can be a named training/subcontract line in a nonprofit partner's application. The 2027 round closed; watch the award list for funded partners and for the next NOFA.",
    "provider_summary": "Maryland settlement money for evidence-based treatment and staff training. The 2027 round has closed and the next has not been announced; when it opens, an eligible nonprofit could name MORE clinician training as a training or contracted cost in its application.",
    "eligibility": "Nonprofits providing non-billable services (billable-service nonprofits only for disproportionately impacted populations) + governments not receiving their own opioid settlement funding. For-profit More Therapy can only be a subcontracted training vendor.",
-   "nofo_url": "https://stopoverdose.maryland.gov/wp-content/uploads/sites/34/2026/08/MOOR-2027-ORF-NOFA-Revised-v2.pdf",
-   "source_url": "https://stopoverdose.maryland.gov/grants/",
+   "nofo_url": null,
+   "source_url": "https://stopoverdose.maryland.gov/grants/opioid-restitution-fund-grant-program",
    "portal": "Smartsheet application form",
    "accounts_needed": "Partner needs 501(c) letter, MD SDAT good standing, charity registration, 990, W-9; no SAM/Grants.gov",
    "match_required": "None stated",
@@ -538,20 +538,19 @@
    "effort_hrs": 15,
    "kit_type": "line-item-kit",
    "kit_url": "https://docs.google.com/document/d/1nYvlnmWmL0Pmzax3coSLEcJoaJ8hNSCaUN1UWbDcE3Q/edit",
-   "last_verified": "2026-12-16",
-   "next_check": "2026-12-23",
+   "last_verified": "2026-12-22",
+   "next_check": "2026-12-29",
    "found_date": "2026-08-04",
-   "notes": "2027 cycle: NOFA issued 2026-07-15, revised 2026-07-23 and 2026-08-11 (v2); closed 2026-09-15 4:59:59 pm ET; award decision 2026-11-29 (tentative); period 2027-01-01→2028-12-31. Previous competitive round was FY2025–26 ($12.4M, 28 programs), so rounds look biennial, not annual. Next NOFA not announced. On 2027-01-15: pull the award list and pitch MORE training to funded nonprofits; re-check /grants/ and /orf/ for a new round. Separate MOOR Buprenorphine Training Grant (counties, paramedics only, $10k) is not a MORE fit.",
+   "notes": "2027 cycle: NOFA issued 2026-07-15, revised 2026-07-23 and 2026-08-11 (v2); closed 2026-09-15 4:59:59 pm ET; award decision 2026-11-29 (tentative); period 2027-01-01→2028-12-31. Previous competitive round was FY2025–26 ($12.4M, 28 programs), so rounds look biennial, not annual. Next NOFA not announced. On 2027-01-15: pull the award list and pitch MORE training to funded nonprofits; re-check the program page for a new round. Separate MOOR Buprenorphine Training Grant (counties, paramedics only, $10k) is not a MORE fit. The closed 2027 round's NOFA is now at https://stopoverdose.maryland.gov/media/10 (the site was rebuilt; the old addresses are dead).",
    "evidence": {
-    "deadline_quote": "Note: The submission deadline has passed, and we are no longer accepting applications for this funding opportunity.",
+    "deadline_quote": "Application Deadline: September 15, 2026",
     "amount_quote": "eligible organizations will be able to apply for up to $1,000,000 to support efforts to address the harms of the opioid and overdose crisis.",
     "eligibility_quote": "Non-profits are eligible to apply if they provide non-billable services. Non-profits providing billable services are only eligible if they are proposing a project to serve disproportionately impacted populations as outlined in the NOFA. Governments that are not receiving their own opioid settlement funding are also eligible to apply.",
     "fetched": [
-     "https://stopoverdose.maryland.gov/grants/",
-     "https://stopoverdose.maryland.gov/orf/"
+     "https://stopoverdose.maryland.gov/grants/opioid-restitution-fund-grant-program"
     ]
    },
-   "verified_by": "ai_pass"
+   "verified_by": "finder-page-review"
   },
   {
    "grant_id": "al-admh-settlement-r4",
@@ -812,7 +811,7 @@
     "RFA 109",
     "SOS 4.0"
    ],
-   "name": "Ohio SOS 4.0 (SOR pass-through) — Year 3 RFA watch",
+   "name": "Ohio State Opioid and Stimulant Response (SOS 4.0) — Year 3 RFA watch",
    "funder": "Ohio Dept. of Behavioral Health (DBH, ex-OhioMHAS)",
    "program": "SAMHSA State Opioid Response pass-through (award H79TI087745, ~$101M/yr)",
    "channel": "Fed-state-passthrough",
@@ -823,13 +822,13 @@
    "accessible_usd": null,
    "pool_usd": null,
    "deadline": null,
-   "cycle_watch": "2026-11-15",
+   "cycle_watch": "2027-01-21",
    "likelihood": 3,
    "heart": "Ohio's ~$100M/yr SOR pass-through explicitly funds 'expanding evidence-based practices' and names for-profit licensed community BH providers as eligible applicants — MORE training fits as the EBP line item in provider and ADAMH board applications when Year-3 RFAs post (~fall).",
    "provider_summary": "Ohio passes on federal opioid response money to pay for expanding evidence-based practices; licensed community behavioral health providers, for-profits included, and ADAMH boards can apply. When the next round opens, an applicant could budget MORE clinician training as an evidence-based practice.",
    "eligibility": "Applicants must be Ohio licensed/certified community BH providers or ADAMH boards with 2+ yrs service delivery — a training vendor cannot apply direct; line-item via provider partners.",
-   "nofo_url": "https://dbh.ohio.gov/supporting-providers/apply-for-funding/funding-opportunities/20-rfi-109-sos-4-0-grant",
-   "source_url": "https://dbh.ohio.gov/supporting-providers/apply-for-funding",
+   "nofo_url": null,
+   "source_url": "https://dbh.ohio.gov/know-our-programs-and-services/state-opioid-and-stimulant-response/funding-opportunities",
    "portal": "DBH funding-opportunities carousel",
    "accounts_needed": "None for More Therapy (partner applies)",
    "match_required": null,
@@ -839,21 +838,23 @@
    "effort_hrs": 10,
    "kit_type": "line-item-kit",
    "kit_url": "https://docs.google.com/document/d/1nYvlnmWmL0Pmzax3coSLEcJoaJ8hNSCaUN1UWbDcE3Q/edit",
-   "last_verified": "2026-10-26",
-   "next_check": "2026-11-02",
+   "last_verified": "2026-12-22",
+   "next_check": "2026-12-29",
    "found_date": "2026-08-04",
-   "notes": "RFAs #109/#110 closed Jun–Jul 2026 (SOS 4.0 Year 2 period ends 9/29/2026). FY2026 continuation issued 7/13/2026, project period through 9/29/2027. As of the 10/02/2026 BH Bulletin, no Year-3 umbrella SOS RFA has posted; the only other SOS-linked RFAs seen were narrow (Project AMP, WISE, RFA #118 prevention). Re-check the DBH Funding Opportunities page and bulletins in mid-Nov. Direct page fetch failed this run.",
+   "notes": "RFAs #109/#110 closed Jun–Jul 2026 (SOS 4.0 Year 2 period ends 9/29/2026). FY2026 continuation issued 7/13/2026, project period through 9/29/2027. As of the 10/02/2026 BH Bulletin, no Year-3 umbrella SOS RFA has posted; the only other SOS-linked RFAs seen were narrow (Project AMP, WISE, RFA #118 prevention). Checked 2026-12-22: DBH's SOS funding page lists no opportunity. 2027-01-21 is our own look-again date, not the funder's.",
    "evidence": {
     "deadline_quote": null,
     "amount_quote": null,
     "eligibility_quote": "soliciting applications from eligible Ohio Alcohol, Drug Addiction, and Mental Health (ADAMH) Board, non-profit, and for-profit community organizations (RFA 109, BH Bulletin 06.12.2026)",
     "fetched": [
+     "https://dbh.ohio.gov/know-our-programs-and-services/state-opioid-and-stimulant-response/funding-opportunities",
      "https://dbh.ohio.gov/about-us/media-center/behavioral-health-bulletin/bh-bulletin-2026.06.12",
      "https://dbh.ohio.gov/about-us/media-center/behavioral-health-bulletin/bh-bulletin-2026.10.02",
      "https://dbh.ohio.gov/about-us/media-center/behavioral-health-bulletin/bh-bulletin-2026.07.10"
-    ]
+    ],
+    "status_quote": "If no opportunities appear, please check back."
    },
-   "verified_by": "ai_pass"
+   "verified_by": "finder-page-review"
   },
   {
    "grant_id": "ca-hcai-wet-obj1",
@@ -1308,9 +1309,9 @@
    "aliases": [
     "HRSA-27-042"
    ],
-   "name": "Rural Communities Opioid Response Program - Community Systems Development (FY2027)",
+   "name": "Rural Communities Opioid Response Program - Behavioral Health Network Advancement (FY2027)",
    "funder": "HRSA Federal Office of Rural Health Policy",
-   "program": "RCORP - Community Systems Development",
+   "program": "RCORP - Behavioral Health Network Advancement (RCORP-BHNAP)",
    "channel": "Federal-discretionary",
    "state": "US",
    "path": "Sub",
@@ -1318,12 +1319,12 @@
    "category": "SUD",
    "accessible_usd": 500000,
    "pool_usd": 3000000,
-   "deadline": "2027-04-06",
-   "cycle_watch": "2027-02-05",
+   "deadline": "2027-05-28",
+   "cycle_watch": "2027-03-29",
    "likelihood": 2,
-   "heart": "New RCORP line that pays for formalized rural networks to expand regional behavioral-health systems of care through coordinated, evidence-based SUD prevention, treatment and recovery services. MORE is an evidence-based SUD/OUD treatment with chronic-pain overlap that network clinicians can be trained in. The most realistic role is training vendor for a rural network applicant, since only 6 awards are expected and the program is built around networks.",
-   "provider_summary": "Pays for formal rural networks to expand regional behavioral health care through coordinated, evidence-based substance use prevention, treatment and recovery services. A network applying could name a MORE training provider in its application to train network clinicians in MORE.",
-   "eligibility": "Domestic public or private, non-profit or for-profit entities (listed as Unrestricted, and includes small businesses and other for-profits). Services may only support HRSA-designated rural counties and rural census tracts.",
+   "heart": "RCORP line, formerly called Community Systems Development, that helps rural networks provide coordinated, lasting services for SUD and related behavioral health needs. MORE is an evidence-based SUD/OUD treatment with chronic-pain overlap that network clinicians can be trained in. The most realistic role is training vendor for a rural network applicant, since only 6 awards are expected and the program is built around networks.",
+   "provider_summary": "Helps rural networks provide coordinated, lasting services for substance use and related behavioral health needs. A network applying could name a MORE training provider in its application to train network clinicians in MORE.",
+   "eligibility": "Governments, tribes, nonprofits, schools, colleges, small businesses and other for-profits (also listed as Unrestricted). Services may only support HRSA-designated rural counties and rural census tracts.",
    "nofo_url": null,
    "source_url": "https://simpler.grants.gov/opportunity/02b2d236-f596-4aca-874d-b8e364156ddc",
    "portal": "Grants.gov",
@@ -1335,21 +1336,20 @@
    "effort_hrs": null,
    "kit_type": "line-item-kit",
    "kit_url": null,
-   "notes": "FORECAST ONLY (version 3, forecast posted 2026-08-14, last updated 2026-08-21). No NOFO documents yet. All dates are HRSA estimates: post 2027-02-05, due 2027-04-06, award 2027-08-01, project start 2027-09-01, archive 2027-05-06. Re-verify the deadline, eligibility and network requirements when the NOFO posts. Contact: Lynlee Tanner Stapleton, ruralopioidresponse@hrsa.gov, 301-443-5764. Next step: approach FY26 RCORP-Planning/Impact grantees or rural networks as lead applicants, with MORE training as a budget line. The grants.gov detail page (363601) needs JavaScript and did not render, so I used the Simpler.Grants.gov mirror of the same record. Check for overlap with the existing hrsa-rcorp-fy27 row.",
+   "notes": "FORECAST ONLY (version 5, last updated 2026-12-03; HRSA-27-042). HRSA renamed it from RCORP - Community Systems Development and moved the dates (it was post 2027-02-05, due 2027-04-06). No NOFO documents yet. All dates are HRSA estimates: post 2027-03-29, due 2027-05-28, award 2027-08-01, project start 2027-09-01, archive 2027-06-27. Awards run from $300,000 to $500,000. Re-verify the deadline, eligibility and network requirements when the NOFO posts. Contact: Lynlee Tanner Stapleton, ruralopioidresponse@hrsa.gov, 301-443-5764. Next step: approach FY26 RCORP-Planning/Impact grantees or rural networks as lead applicants, with MORE training as a budget line.",
    "evidence": {
-    "deadline_quote": "Forecasted ... Estimated Post Date: February 5, 2027 ... Estimated Application Due Date: April 6, 2027",
-    "amount_quote": "$3,000,000 Program Funding; 6 Expected awards; $500,000 Award Maximum",
-    "eligibility_quote": "You can apply if you are a domestic public or private, non-profit or for-profit entity.",
+    "deadline_quote": "Forecasted post date: March 29, 2027 ... Forecasted application due date: May 28, 2027",
+    "amount_quote": "Expected project funding: $3,000,000 ... Expected awards: 6 ... Award max. $500,000",
+    "eligibility_quote": "RCORP-BHNAP services and activities may only support HRSA-designated rural counties and rural census tracts.",
     "fetched": [
      "https://simpler.grants.gov/opportunity/02b2d236-f596-4aca-874d-b8e364156ddc",
-     "https://www.grants.gov/search-results-detail/363601",
      "https://www.hrsa.gov/rural-health/opioid-response"
     ]
    },
-   "last_verified": "2026-10-20",
-   "next_check": "2026-10-27",
+   "last_verified": "2026-12-22",
+   "next_check": "2026-12-29",
    "found_date": "2026-10-20",
-   "verified_by": "ai_pass"
+   "verified_by": "finder-page-review"
   },
   {
    "grant_id": "nida-pilot-feasibility-r34-par-28-093",
@@ -1514,8 +1514,8 @@
    "category": "SUD",
    "accessible_usd": 300000,
    "pool_usd": 10500000,
-   "deadline": "2027-03-10",
-   "cycle_watch": "2027-01-11",
+   "deadline": "2027-04-30",
+   "cycle_watch": "2027-03-01",
    "likelihood": 4,
    "heart": "One-year HRSA grants of up to $300K to meet urgent overdose and SUD needs in HRSA-designated rural areas. For-profits can apply directly, and the last cycle listed clinical training (certification, CEU/CME) as an allowable activity. More Therapy could apply itself with a MORE training and implementation package for rural OUD providers, or a rural clinic or health system could apply and budget MORE training.",
    "provider_summary": "One-year HRSA grants to meet urgent overdose and substance use needs in HRSA-designated rural areas. The last cycle listed clinical training as an allowable activity, so a rural clinic or health system could budget MORE clinician training in its application.",
@@ -1531,11 +1531,11 @@
    "effort_hrs": null,
    "kit_type": "direct-template",
    "kit_url": null,
-   "notes": "FORECAST ONLY: the dates are HRSA's estimates and the NOFO is not posted yet. Estimated award date is Aug 1, 2027 and estimated start is Sep 1, 2027 (FY25 had one 12-month period of performance). In FY25, an application was screened out if it included activities that were not on the allowable-activity list, or if it had no Tier 1/Tier 2 activity. One application per organization. Every county in the target area must pass the Rural Health Grants Eligibility Analyzer, so pick a rural service area and line up local delivery partners before January. Awardees join a quarterly learning collaborative. Contact: ruralopioidresponse@hrsa.gov. When the NOFO posts, check that 'Clinical training and support' is still allowable.",
+   "notes": "FORECAST ONLY (version 3, last updated 2026-12-01): the dates are HRSA's estimates and the NOFO is not posted yet. HRSA moved them from post 2027-01-11 and due 2027-03-10 to post 2027-03-01 and due 2027-04-30. Estimated award date is Aug 1, 2027 and estimated start is Sep 1, 2027 (FY25 had one 12-month period of performance). In FY25, an application was screened out if it included activities that were not on the allowable-activity list, or if it had no Tier 1/Tier 2 activity. One application per organization. Every county in the target area must pass the Rural Health Grants Eligibility Analyzer, so pick a rural service area and line up local delivery partners before the NOFO posts. Awardees join a quarterly learning collaborative. Contact: ruralopioidresponse@hrsa.gov. When the NOFO posts, check that 'Clinical training and support' is still allowable.",
    "evidence": {
-    "deadline_quote": "Forecasted  Estimated Post Date: January 11, 2027  Estimated Application Due Date: March 10, 2027",
-    "amount_quote": "$10,500,000 Program Funding 35 Expected awards ... $300,000 Award Maximum",
-    "eligibility_quote": "You can apply if you are a domestic public or private, non-profit or for-profit entity.",
+    "deadline_quote": "Forecasted post date: March 1, 2027 ... Forecasted application due date: April 30, 2027",
+    "amount_quote": "Expected project funding: $10,500,000 ... Expected awards: 35 ... Award max. $300,000",
+    "eligibility_quote": "RCORP-Overdose Response services and activities may only support HRSA-designated rural counties and rural census tracts.",
     "fetched": [
      "https://simpler.grants.gov/opportunity/6e9b19d6-ad0b-423f-830e-97341e72b6da",
      "https://www.grants.gov/search-results-detail/363686",
@@ -1544,19 +1544,19 @@
      "https://simpler.grants.gov/opportunity/3b792629-5aa2-467a-b653-94c02386b934"
     ]
    },
-   "last_verified": "2026-10-21",
-   "next_check": "2026-10-28",
+   "last_verified": "2026-12-22",
+   "next_check": "2026-12-29",
    "found_date": "2026-10-21",
-   "verified_by": "ai_pass"
+   "verified_by": "finder-page-review"
   },
   {
    "grant_id": "hrsa-rcorp-cabh-fy27",
    "aliases": [
     "HRSA-27-043"
    ],
-   "name": "Rural Communities Opioid Response Program - Child and Adolescent Behavioral Health (RCORP-CABH) FY2027",
+   "name": "Rural Communities Opioid Response Program - Child, Adolescent, and Family Behavioral Health (FY2027)",
    "funder": "HRSA Federal Office of Rural Health Policy",
-   "program": "RCORP-CABH (ALN 93.690)",
+   "program": "RCORP - Child, Adolescent, and Family Behavioral Health (ALN 93.690)",
    "channel": "Federal-discretionary",
    "state": "US",
    "path": "Sub",
@@ -1565,10 +1565,10 @@
    "accessible_usd": null,
    "pool_usd": 9000000,
    "deadline": null,
-   "cycle_watch": "2027-01-22",
+   "cycle_watch": "2027-03-15",
    "likelihood": 1,
-   "heart": "About 9 four-year consortium grants, up to $1M each, to set up and expand behavioral health services (MH and SUD) for rural youth aged 5-17. MORE could fit only as a training vendor to a rural consortium if the NOFO allows workforce training and adolescent SUD treatment; MORE's evidence base is adult, so the fit is weak.",
-   "provider_summary": "Consortium grants to set up and expand mental health and substance use services for rural youth aged 5-17. MORE's evidence base is in adults, so MORE training could support a consortium's work if the funding notice allows workforce training and adolescent substance use treatment.",
+   "heart": "About 9 grants of $750K to $1M each so that rural families affected by substance use have a full range of coordinated behavioral health and support services. The forecast as updated 2026-12-03 covers the whole family and starts early in life; the August version was for youth aged 5-17. MORE could fit only as a training vendor to a rural applicant if the NOFO allows workforce training; MORE's evidence base is adult, so the fit is with services for parents.",
+   "provider_summary": "Funds rural areas to give families affected by substance use a full range of coordinated behavioral health and support services, starting early in life to lower children's and adolescents' long-term risk. MORE's evidence base is in adults, so MORE training could support clinicians who treat parents, if the funding notice allows workforce training.",
    "eligibility": "Domestic public or private, non-profit or for-profit entity; services may only support HRSA-designated rural counties and rural census tracts.",
    "nofo_url": null,
    "source_url": "https://simpler.grants.gov/opportunity/579974eb-28f3-4ba0-8741-fa1a1183cd3e",
@@ -1581,22 +1581,20 @@
    "effort_hrs": null,
    "kit_type": "letter-of-support",
    "kit_url": null,
-   "notes": "Forecast only (version 1, posted 2026-08-21; archive date 2027-04-22). Estimated post date 2027-01-22, estimated due date 2027-03-23, estimated award 2027-08-01, start 2027-09-01. All dates are ESTIMATES. HRSA page: consortium-based, ages 5-17, includes substance-misuse prevention. Contact: Lynlee Tanner Stapleton, ruralopioidresponse@hrsa.gov, 301-443-5764. The grants.gov detail page (363687) rendered as an empty JS shell, so the data comes from the simpler.grants.gov listing of the same opportunity.",
+   "notes": "Forecast only (version 3, last updated 2026-12-03; HRSA-27-043; archive date 2027-06-13). HRSA renamed it from Child and Adolescent Behavioral Health and moved the dates (it was post 2027-01-22, due 2027-03-23). HRSA's own program list still shows the old name. Forecast post date 2027-03-15, due 2027-05-14, award 2027-08-01, start 2027-09-01. All dates are ESTIMATES. Contact: Lynlee Tanner Stapleton, ruralopioidresponse@hrsa.gov, 301-443-5764.",
    "evidence": {
-    "deadline_quote": "Estimated Post Date: January 22, 2027 ... Estimated Application Due Date: March 23, 2027",
-    "amount_quote": "$9,000,000 Program Funding; 9 Expected awards; $1,000,000 Award Maximum",
+    "deadline_quote": "Forecasted post date: March 15, 2027 ... Forecasted application due date: May 14, 2027",
+    "amount_quote": "Expected project funding: $9,000,000 ... Expected awards: 9 ... Award max. $1,000,000",
     "eligibility_quote": "You can apply if you are a domestic public or private, non-profit or for-profit entity.",
     "fetched": [
-     "https://www.grants.gov/search-results-detail/363687",
      "https://simpler.grants.gov/opportunity/579974eb-28f3-4ba0-8741-fa1a1183cd3e",
-     "https://www.hrsa.gov/rural-health/opioid-response",
-     "https://www.hrsa.gov/rural-health/opioid-response/child-adolescent-behavioral-health"
+     "https://www.hrsa.gov/rural-health/opioid-response"
     ]
    },
-   "last_verified": "2026-10-21",
-   "next_check": "2026-10-28",
+   "last_verified": "2026-12-22",
+   "next_check": "2026-12-29",
    "found_date": "2026-10-21",
-   "verified_by": "ai_pass"
+   "verified_by": "finder-page-review"
   },
   {
    "grant_id": "samhsa-ed-alt-ti-27-005",
@@ -1985,7 +1983,7 @@
    "heart": "Rolling opioid settlement grants of up to $15,000 per nonprofit applicant. A local nonprofit treatment provider could include MORE training in its budget.",
    "provider_summary": "Rolling opioid settlement grants from the City of Statesboro for nonprofit applicants. A local nonprofit treatment provider could include MORE clinician training in its budget.",
    "likelihood": 2,
-   "source_url": "https://www.statesboroga.gov/opioid",
+   "source_url": "https://www.statesboroga.gov/government/city_manager/opioid_reimbursement_grant.php",
    "deadline": null,
    "cycle_watch": null,
    "accessible_usd": 15000,
@@ -1995,15 +1993,15 @@
     "amount_quote": "Awards of up to $15,000 per applicant will be considered",
     "eligibility_quote": "Eligible state and federally recognized nonprofit organizations, agencies, and partnerships can apply",
     "fetched": [
-     "https://www.statesboroga.gov/opioid"
+     "https://www.statesboroga.gov/government/city_manager/opioid_reimbursement_grant.php"
     ]
    },
    "aliases": [],
    "kit_url": null,
-   "last_verified": "2026-10-26",
-   "next_check": "2026-11-02",
+   "last_verified": "2026-12-22",
+   "next_check": "2026-12-29",
    "found_date": "2026-10-26",
-   "verified_by": "ai_pass"
+   "verified_by": "finder-page-review"
   },
   {
    "grant_id": "id-lewiston-opioid-response-grant",
@@ -2278,25 +2276,27 @@
    "state": "WV",
    "path": "Line-item",
    "heart": "Small city Purdue settlement pot, with some of it passed to entities that meet approved core strategies. A partner treatment provider could include MORE training if the city allows it.",
-   "provider_summary": "Passes part of the city's opioid settlement money to organizations that meet its approved core strategies. A treatment provider could include MORE clinician training in a request if the city allows that cost.",
+   "provider_summary": "Passes part of the city's opioid settlement money to organizations that meet its approved core strategies. A treatment provider could include MORE clinician training in a request if the city allows that cost. The city's notice dates from May 2025 and gives no closing date, so check that funds remain.",
    "likelihood": 2,
    "source_url": "https://www.cityofmoundsville.com/news/opioid-settlement-grant-application/2119",
    "deadline": null,
-   "cycle_watch": "2026-11-15",
+   "cycle_watch": null,
    "evidence": {
     "deadline_quote": null,
     "amount_quote": "the City of Moundsville was awarded a total of $216,053.99 in funds to date",
     "eligibility_quote": "entities that plan to meet one of the approved core strategies and approved uses",
     "fetched": [
      "https://www.cityofmoundsville.com/news/opioid-settlement-grant-application/2119"
-    ]
+    ],
+    "status_quote": "An application process has been developed, and entities may begin applying immediately."
    },
    "aliases": [],
    "kit_url": null,
-   "last_verified": "2026-10-26",
-   "next_check": "2026-11-02",
+   "last_verified": "2026-12-22",
+   "next_check": "2026-12-29",
    "found_date": "2026-10-26",
-   "verified_by": "ai_pass"
+   "verified_by": "finder-page-review",
+   "notes": "The city's notice was posted 2025-05-13 and gives no closing date. Awards are at the city's discretion and may be cut below the request. Confirm that money is left before anyone applies."
   },
   {
    "grant_id": "in-fssa-rcc-ta-rff-2026",
@@ -3010,7 +3010,7 @@
    "aliases": [
     "S-44300-00017937"
    ],
-   "name": "Opioid Settlement Community Grant (Request for Grant Proposals)",
+   "name": "Oregon Opioid Settlement Community Grants",
    "funder": "Oregon Health Authority / Opioid Settlement Prevention, Treatment and Recovery (OSPTR) Board",
    "program": "OSPTR Fund (state 45% share of Oregon opioid settlements)",
    "channel": "Settlement-state",
@@ -3021,12 +3021,12 @@
    "accessible_usd": null,
    "pool_usd": null,
    "deadline": null,
-   "cycle_watch": "2026-11-16",
+   "cycle_watch": "2027-01-21",
    "likelihood": 2,
-   "heart": "OHA has opened a community grant RFGP that uses state opioid settlement funds. The OSPTR Board already pays for treatment expansion and training/TA (for example, MOUD-in-jails TA), so MORE clinician training could fit as a line item in a provider's application, or as a direct application if for-profits are eligible.",
-   "provider_summary": "Oregon's community grants use state opioid settlement funds, and the board behind them already pays for treatment expansion and for training and technical assistance. A provider could include MORE clinician training as a staff-training cost in its application.",
+   "heart": "OHA's community grants use state opioid settlement funds. The latest round (RFGP 6312) closed on 2026-12-17; as first posted, one of its five categories was Treatment. The OSPTR Board also pays for training/TA (for example, MOUD-in-jails TA), so MORE clinician training could fit as a line item in a provider's application to the next round, or as a direct application if for-profits are eligible.",
+   "provider_summary": "Oregon's community grants use state opioid settlement funds, and the board behind them already pays for treatment expansion and for training and technical assistance. The latest round closed December 17, 2026; when the next one opens, a provider could include MORE clinician training as a staff-training cost.",
    "eligibility": null,
-   "nofo_url": "https://oregonbuys.gov/bso/external/bidDetail.sda?docId=S-44300-00017937&external=true&parentUrl=close",
+   "nofo_url": null,
    "source_url": "https://www.oregon.gov/oha/ph/preventionwellness/substanceuse/opioids/pages/settlement-funds.aspx",
    "portal": "OregonBuys",
    "accounts_needed": "OregonBuys supplier registration (likely; not verified)",
@@ -3037,21 +3037,22 @@
    "effort_hrs": null,
    "kit_type": "line-item-kit",
    "kit_url": null,
-   "notes": "The OregonBuys solicitation page could not be fetched. Open it in a browser to get the RFGP document, deadline, award size, eligibility (including for-profit status) and allowable costs, then upgrade this to add. OSPTR Board meets on the first Wednesday of each month; questions to OHA.OpioidSettlement@odhsoha.oregon.gov.",
+   "notes": "The latest round was OregonBuys S-44300-00017937, RFGP 6312: https://oregonbuys.gov/bso/external/bidDetail.sda?docId=S-44300-00017937&external=true&parentUrl=close . It was available from 2026-10-15 and closed 2026-12-17 4:00 pm; required date 2027-07-01. As first posted, its five categories were primary prevention, overdose prevention and risk reduction, treatment, recovery, and innovative research; that description gave way to portal instructions on 2026-11-02. Award size, eligibility (including for-profit status) and allowable costs are in the RFGP PDF on that page, which was not read. No next round is announced; 2027-01-21 is our own look-again date. OSPTR Board meets on the first Wednesday of each month; questions to OHA.OpioidSettlement@odhsoha.oregon.gov.",
    "evidence": {
-    "deadline_quote": null,
+    "deadline_quote": "Bid Opening Date: 12/17/2026 04:00:00 PM",
     "amount_quote": null,
     "eligibility_quote": null,
-    "status_quote": "Now Open: Request for Grant Proposals — Opioid Settlement Community Grant",
+    "status_quote": "Due date has passed. Vendors can no longer submit quotes.",
     "fetched": [
+     "https://oregonbuys.gov/bso/external/bidDetail.sda?docId=S-44300-00017937&external=true&parentUrl=close",
      "https://www.oregon.gov/oha/ph/preventionwellness/substanceuse/opioids/pages/settlement-funds.aspx",
      "https://www.oregon.gov/oha/erd/pages/opioid-settlement-board-allocated-$90-million-for-prevention-treatment-recovery-services-across-oregon-05.14.2026.aspx"
     ]
    },
-   "last_verified": "2026-11-09",
-   "next_check": "2026-11-16",
+   "last_verified": "2026-12-22",
+   "next_check": "2026-12-29",
    "found_date": "2026-11-09",
-   "verified_by": "ai_pass"
+   "verified_by": "finder-page-review"
   },
   {
    "grant_id": "ok-oag-opioid-abatement-government-2027",
@@ -6632,9 +6633,9 @@
    "cycle_watch": "2027-01-25",
    "likelihood": 2,
    "heart": "State-funded operating grants for Georgia's drug, mental health, veterans, DUI, family and juvenile treatment courts; only the courts (local entities) apply. CACJ requires every funded court to use evidence-based treatment modalities and lists \"the use of evidenced-based treatment\" as a review factor, so a court could budget MORE training for its treatment providers, subject to CACJ's curriculum-approval process and the FY27 bar on out-of-state training.",
-   "provider_summary": "State operating grants for Georgia's treatment courts; only the courts apply. Funded courts must use evidence-based treatment, so a court could budget MORE training for its treatment providers, subject to the funder's curriculum approval and the FY27 bar on out-of-state training.",
+   "provider_summary": "State operating grants for Georgia's treatment courts; only the courts apply. Funded courts must use evidence-based treatment, so a court could budget MORE training for its treatment providers, subject to the funder's curriculum approval. The FY28 rules are not out yet; last year's barred out-of-state training.",
    "eligibility": "Prior round or published program rules. FY27 packet (FY28 packet not yet posted): applicants are limited to local entities for new and existing Adult Felony Drug Court, Adult Mental Health Court, Veterans Treatment Court, DUI Court, Family Treatment Court and Juvenile Treatment Court. Applications of the same court type within one jurisdiction are reviewed together as one application.",
-   "nofo_url": "https://cacj.georgia.gov/document/document/fy27-accountability-court-solicitation-packetfinalpdf/download",
+   "nofo_url": null,
    "source_url": "https://cacj.georgia.gov/events/2027-01-25/fy28-accountability-court-operating-grant-opens",
    "portal": "Prior round or published program guidance. Online application through the link CJCC provides to each court (FY27 practice); open grants are posted at cacj.georgia.gov/resources/grants",
    "accounts_needed": "Prior round or published program guidance. None stated; the application link is sent to the court by CJCC",
@@ -6645,7 +6646,7 @@
    "effort_hrs": null,
    "kit_type": "line-item-kit",
    "kit_url": null,
-   "notes": "Dates are announced. FY27 rules govern the examples shown here. The court must confirm MORE curriculum approval, its vendor arrangement and eligible delivery format under the FY28 packet. The Radar Workforce channel is used for the training route under this public program. See the funder notice for its funding source. Checked December 19, 2026: dates unchanged.",
+   "notes": "Dates are announced. FY27 rules govern the examples shown here. The court must confirm MORE curriculum approval, its vendor arrangement and eligible delivery format under the FY28 packet. The Radar Workforce channel is used for the training route under this public program. See the funder notice for its funding source. Checked December 22, 2026: dates unchanged, no FY28 packet posted. Last year's rules are the FY27 packet: https://cacj.georgia.gov/document/document/fy27-accountability-court-solicitation-packetfinalpdf/download",
    "evidence": {
     "deadline_quote": "The CACJ FY28 Accountability Court Operating Grant opens on Monday, January 25, 2027, and is due no later than 5:00pm on Thursday, February 25, 2027.",
     "amount_quote": null,
@@ -6663,10 +6664,14 @@
      "https://cacj.georgia.gov/events/2027-01-04/fy27-emergency-grant-opens"
     ]
    },
-   "last_verified": "2026-12-19",
-   "next_check": "2026-12-26",
+   "last_verified": "2026-12-22",
+   "next_check": "2026-12-29",
    "found_date": "2026-12-20",
-   "verified_by": "grant-radar-draft-review"
+   "verified_by": "finder-page-review",
+   "application_status": "announced",
+   "opens_on": "2027-01-25",
+   "status_quote": "The CACJ FY28 Accountability Court Operating Grant opens on Monday, January 25, 2027, and is due no later than 5:00pm on Thursday, February 25, 2027.",
+   "timing_verified": true
   },
   {
    "grant_id": "ga-gocat-state-regional-2027",
@@ -6976,7 +6981,7 @@
    "heart": "Stevens County awards its opioid settlement funds one year at a time through an application scored by its Opioid Reviewing Task Force and decided by the county commissioners. Any One Washington MOU strategy can be funded, and the county's list of allowable strategies includes 'Treat Opioid Use Disorder' and 'Training', so MORE training could be a line in a nonprofit or government treatment project.",
    "provider_summary": "Awards county opioid settlement funds one year at a time to government and educational organizations and 501(c)(3) nonprofits. The county's allowable strategies include treating opioid use disorder and training, so when the next round opens a treatment project could budget MORE clinician training.",
    "eligibility": "Prior round or published program rules. Government organizations (state, county, city or township, special district, local agencies, tribal governments), educational organizations (school districts, public and private higher education), public and Indian housing authorities, and nonprofits with 501(c)(3) status. For-profit organizations are not on the list.",
-   "nofo_url": "https://www.netchd.org/FormCenter/Community-Health-10/Stevens-County-FY2027-Application-for-Op-147",
+   "nofo_url": null,
    "source_url": "https://www.stevenscountywa.gov/21498/opioid-abatement-task-force",
    "portal": "Prior round or published program guidance. Online form in the Northeast Tri County Health District Form Center, or downloaded and emailed (FY2027 round)",
    "accounts_needed": "Prior round or published program guidance. None required (a website account is optional, to save form progress)",
@@ -6987,9 +6992,9 @@
    "effort_hrs": null,
    "kit_type": "line-item-kit",
    "kit_url": null,
-   "notes": "Watch. The date is an internal recheck. Check the new notice for award amounts, eligibility and application requirements.",
+   "notes": "Watch. The date is an internal recheck. Check the new notice for award amounts, eligibility and application requirements. The last round (FY2027 emergency application) closed 2026-08-28, though its form still opens: https://www.netchd.org/FormCenter/Community-Health-10/Stevens-County-FY2027-Application-for-Op-147",
    "evidence": {
-    "deadline_quote": null,
+    "deadline_quote": "Due date for this application is August 28, 2026 by 5:00 pm PST.",
     "amount_quote": null,
     "eligibility_quote": "Nonprofits having a 501(c)(3) status with the Internal Revenue Service (IRS)",
     "fetched": [
@@ -6997,10 +7002,10 @@
      "https://www.netchd.org/FormCenter/Community-Health-10/Stevens-County-FY2027-Application-for-Op-147"
     ]
    },
-   "last_verified": "2026-12-08",
-   "next_check": "2026-12-15",
+   "last_verified": "2026-12-22",
+   "next_check": "2026-12-29",
    "found_date": "2026-12-20",
-   "verified_by": "grant-radar-draft-review"
+   "verified_by": "finder-page-review"
   }
  ],
  "coverage": [
