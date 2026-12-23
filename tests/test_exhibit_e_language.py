@@ -149,6 +149,15 @@ class ExhibitELanguageTests(unittest.TestCase):
         self.assertEqual(self.passages["evidence"]["hint"], "Goes where the funder asks for evidence. "
                          "Use the paragraphs that fit your project, each one whole and word for word.")
 
+    def test_the_narrative_gives_its_results_with_what_limits_them(self):
+        # It can be pasted without the evidence passage. Its drug use and dropout results come from one trial, of
+        # people taking methadone, and are statistically significant only after that trial's adjustment.
+        text = self.passages["narrative"]["text"]
+        self.assertIn(" Results include less craving. In a trial of people taking methadone, fewer people used drugs "
+                      "and fewer left treatment with MORE, but the differences were statistically significant only "
+                      "after adjustment for factors chosen in advance. MORE works alongside ", text)
+        self.assertNotIn("relapse", text)
+
     def test_each_result_is_shown_with_what_limits_it(self):
         # A funder can look all of these up, and a paragraph can be pasted alone, so the limit has to be in it.
         # The methadone trial's differences depend on the adjustment. The military trial is later than the 2022 one,
