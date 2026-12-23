@@ -100,10 +100,16 @@
   "url": "https://www.samhsa.gov/grants/grant-announcements/sm-26-015"
  },
  "md-orf-2027-moor": {
-  "hash": "11d7130bbd295a2f",
-  "len": 283331,
-  "dates": [],
-  "url": "https://stopoverdose.maryland.gov/wp-content/uploads/sites/34/2026/08/MOOR-2027-ORF-NOFA-Revised-v2.pdf"
+  "hash": "151bf62e5bbd8d20",
+  "len": 5143,
+  "dates": [
+   "december 31, 2028",
+   "january 1, 2027",
+   "july 15, 2026",
+   "november 29, 2026",
+   "september 15, 2026"
+  ],
+  "url": "https://stopoverdose.maryland.gov/grants/opioid-restitution-fund-grant-program"
  },
  "al-admh-settlement-r4": {
   "hash": "74d68f91518c8861",
@@ -145,10 +151,10 @@
   "url": "https://comptroller.texas.gov/programs/opioid-council/docs/grants/Amended-2026-OAFC-grant-issuance-plan.pdf"
  },
  "oh-sos-passthrough-watch": {
-  "hash": "cf87fd1906377706",
-  "len": 4355,
+  "hash": "0abff773af50c944",
+  "len": 7245,
   "dates": [],
-  "url": "https://dbh.ohio.gov/supporting-providers/apply-for-funding/funding-opportunities/20-rfi-109-sos-4-0-grant"
+  "url": "https://dbh.ohio.gov/know-our-programs-and-services/state-opioid-and-stimulant-response/funding-opportunities"
  },
  "ca-hcai-wet-obj1": {
   "hash": "0288b1aff979da11",
@@ -285,8 +291,8 @@
   "url": "https://bja.ojp.gov/funding/opportunities/o-bja-2026-172724"
  },
  "bja-adult-treatment-court-fy26": {
-  "hash": "6fab93b46f56f940",
-  "len": 2932,
+  "hash": "458d0ec4d8cc42f7",
+  "len": 2873,
   "dates": [
    "november 6, 2026",
    "october 30, 2026",
@@ -463,7 +469,14 @@
   ],
   "url": "https://www.tn.gov/oac/community.html"
  },
- "ga-statesboro-orf-rolling": {},
+ "ga-statesboro-orf-rolling": {
+  "hash": "e79dd2f8ae6ac065",
+  "len": 6594,
+  "dates": [
+   "august 18, 2025"
+  ],
+  "url": "https://www.statesboroga.gov/government/city_manager/opioid_reimbursement_grant.php"
+ },
  "id-lewiston-opioid-response-grant": {
   "hash": "3ae43b8441692386",
   "len": 4996,
@@ -754,25 +767,12 @@
   "url": "https://kyoaac.ky.gov/pdfs/FINAL%202026%20NOFO%20Treatment%20Recovery.pdf"
  },
  "or-osptr-opioid-settlement-community-grant": {
-  "hash": "2ac211b319f1753c",
-  "len": 7373,
+  "hash": "ec780b57875fce35",
+  "len": 10833,
   "dates": [
-   "07/01/2027",
-   "10/15/2026",
-   "10/16/2026",
-   "10/19/2026",
-   "10/26/2026",
-   "11/02/2026",
-   "11/10/2026",
-   "11/19/2026",
-   "11/20/2026",
-   "11/20/26",
-   "11/23/2026",
-   "12/09/2026",
-   "12/17/2026",
-   "november 16, 2026"
+   "july 21, 2021"
   ],
-  "url": "https://oregonbuys.gov/bso/external/bidDetail.sda?docId=S-44300-00017937&external=true&parentUrl=close"
+  "url": "https://www.oregon.gov/oha/ph/preventionwellness/substanceuse/opioids/pages/settlement-funds.aspx"
  },
  "ok-oag-opioid-abatement-government-2027": {
   "hash": "e56e4caad0d0679b",
@@ -898,8 +898,8 @@
   "url": "https://www.blackhawkcounty.iowa.gov/844/Opioid-Settlement-Funds"
  },
  "nv-dhs-frn-opioid-settlement-nofo-watch": {
-  "hash": "5e50af62fc8d178c",
-  "len": 2658,
+  "hash": "97f8e7350ab7390f",
+  "len": 2651,
   "dates": [
    "11/12/2025",
    "december 25, 2026"
@@ -907,8 +907,8 @@
   "url": "https://www.dhs.nv.gov/Programs/frn/nofo/"
  },
  "nv-dpbh-sor-next-cycle-watch": {
-  "hash": "fd78dec0a513a719",
-  "len": 2205,
+  "hash": "d89155bee7908f10",
+  "len": 2221,
   "dates": [
    "01/08/2026",
    "december 25, 2026",
@@ -1436,8 +1436,8 @@
   "url": "https://www.ncdps.gov/about-dps/boards-and-commissions/governors-crime-commission/grant-information/gcc-request-applications"
  },
  "nc-forsyth-opioid-settlement-2027": {
-  "hash": "48c8d826ac93475d",
-  "len": 5102,
+  "hash": "1b5934817c0bfca9",
+  "len": 5094,
   "dates": [
    "april 1, 2027",
    "february 15, 2027",
@@ -1519,10 +1519,13 @@
   "url": "https://lafayette.in.gov/DocumentCenter/View/20956"
  },
  "ga-cacj-accountability-court-operating-fy28": {
-  "hash": "ffc88b68158be57e",
-  "len": 152882,
-  "dates": [],
-  "url": "https://cacj.georgia.gov/document/document/fy27-accountability-court-solicitation-packetfinalpdf/download"
+  "hash": "941b86cde5ab01fb",
+  "len": 3176,
+  "dates": [
+   "february 25, 2027",
+   "january 25, 2027"
+  ],
+  "url": "https://cacj.georgia.gov/events/2027-01-25/fy28-accountability-court-operating-grant-opens"
  },
  "ga-gocat-state-regional-2027": {
   "hash": "1b29cad43c8b02ec",
@@ -1567,14 +1570,12 @@
   "url": "https://s18637.pcdn.co/wp-content/uploads/sites/24/2026-CC-Opioid-Fund-RFP.pdf"
  },
  "wa-stevens-county-opioid-abatement-fy2028": {
-  "hash": "2272ac6d1d2f5ae6",
-  "len": 18043,
+  "hash": "1969968e9fee37b7",
+  "len": 16324,
   "dates": [
-   "december 31, 2027",
-   "january 1, 2027",
-   "september 19, 2026",
-   "september 22, 2026"
+   "august 28, 2026",
+   "october 3, 2022"
   ],
-  "url": "https://www.netchd.org/FormCenter/Community-Health-10/Stevens-County-FY2027-Application-for-Op-147"
+  "url": "https://www.stevenscountywa.gov/21498/opioid-abatement-task-force"
  }
 }

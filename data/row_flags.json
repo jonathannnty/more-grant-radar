@@ -12,12 +12,11 @@
   "url": "https://www.oneohiofoundation.com/grants"
  },
  "or-osptr-opioid-settlement-community-grant": {
-  "date": "2026-12-10",
+  "date": "2026-12-23",
   "added_dates": [
-   "12/09/2026",
-   "november 16, 2026"
+   "july 21, 2021"
   ],
-  "url": "https://oregonbuys.gov/bso/external/bidDetail.sda?docId=S-44300-00017937&external=true&parentUrl=close"
+  "url": "https://www.oregon.gov/oha/ph/preventionwellness/substanceuse/opioids/pages/settlement-funds.aspx"
  },
  "nv-dhs-frn-opioid-settlement-nofo-watch": {
   "date": "2026-12-16",
@@ -137,5 +136,32 @@
    "december 22, 2026"
   ],
   "url": "https://www.evansville.in.gov/CivicAlerts.aspx?AID=97"
+ },
+ "md-orf-2027-moor": {
+  "date": "2026-12-23",
+  "added_dates": [
+   "december 31, 2028",
+   "january 1, 2027",
+   "july 15, 2026",
+   "november 29, 2026",
+   "september 15, 2026"
+  ],
+  "url": "https://stopoverdose.maryland.gov/grants/opioid-restitution-fund-grant-program"
+ },
+ "ga-cacj-accountability-court-operating-fy28": {
+  "date": "2026-12-23",
+  "added_dates": [
+   "february 25, 2027",
+   "january 25, 2027"
+  ],
+  "url": "https://cacj.georgia.gov/events/2027-01-25/fy28-accountability-court-operating-grant-opens"
+ },
+ "wa-stevens-county-opioid-abatement-fy2028": {
+  "date": "2026-12-23",
+  "added_dates": [
+   "august 28, 2026",
+   "october 3, 2022"
+  ],
+  "url": "https://www.stevenscountywa.gov/21498/opioid-abatement-task-force"
  }
 }
