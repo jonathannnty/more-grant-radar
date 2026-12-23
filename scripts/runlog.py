@@ -15,12 +15,12 @@ run can begin on Tuesday UTC and a day-of-week check silently skips the week.
 import argparse
 import json
 import sys
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 RUNS = ROOT / "data" / "runs.json"
-KEEP = 300
+KEEP = 600   # a month at two runs a day: spent_cents() looks back 30 days
 
 
 def load():
@@ -55,17 +55,19 @@ def latest_by_phase(runs=None):
 DONE = ("ok", "partial")
 
 
+def _when(run):
+    """The time of a stamp, or None when it does not read as one."""
+    try:
+        return datetime.strptime(run["ts"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
+    except (KeyError, ValueError):
+        return None
+
+
 def last_done(phase, runs=None):
     """Timestamp of the latest completed (ok/partial) run of a phase, or None."""
-    ts = None
-    for r in runs if runs is not None else load():
-        if r.get("phase") == phase and r.get("status") in DONE:
-            try:
-                t = datetime.strptime(r["ts"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
-            except (KeyError, ValueError):
-                continue
-            ts = t if ts is None or t > ts else ts
-    return ts
+    done = [_when(r) for r in (runs if runs is not None else load())
+            if r.get("phase") == phase and r.get("status") in DONE]
+    return max((t for t in done if t), default=None)
 
 
 def is_due(phase, hours, now=None, runs=None):
@@ -75,6 +77,13 @@ def is_due(phase, hours, now=None, runs=None):
         return True
     now = now or datetime.now(timezone.utc)
     return (now - last).total_seconds() >= hours * 3600
+
+
+def spent_cents(days, now=None, runs=None):
+    """What the paid checks cost in the last `days` days: the cost_cents their stamps carry."""
+    since = (now or datetime.now(timezone.utc)) - timedelta(days=days)
+    return sum((r.get("counts") or {}).get("cost_cents", 0) for r in (runs if runs is not None else load())
+               if _when(r) and _when(r) >= since)
 
 
 if __name__ == "__main__":

@@ -1083,10 +1083,11 @@ def recheck_order(rows, flags, today, limit):
     return [r for _, r in sorted(due, key=lambda x: x[0])][:limit]
 
 
-def recheck_task(row, today, flags):
-    """The task text of one re-check conversation. The row goes last, after "ROW:"."""
-    why = ("the page watcher saw new dates: " + ", ".join(flags[row["grant_id"]]["added_dates"])
-           if flag_is_fresh(row, flags) else "scheduled re-verification")
+def recheck_task(row, today, flags, why=None):
+    """The task text of one re-check conversation. The row goes last, after "ROW:". `why` is the reason for the
+    re-check when the caller knows it (daily_recheck.py); without one it is the page-change flag, if fresh."""
+    why = why or ("the page watcher saw new dates: " + ", ".join(flags[row["grant_id"]]["added_dates"])
+                  if flag_is_fresh(row, flags) else "scheduled re-verification")
     if row.get("path") not in PROVIDER_PATHS:
         summary = "This grant is not listed on the finder: do not send provider_summary."
     elif not row.get("provider_summary"):
@@ -1109,6 +1110,27 @@ def detail_coverage(rows, today):
         v = r.get("details_checked_on")
         return _iso_date(v) and 0 <= (today - date.fromisoformat(v)).days <= DETAIL_FRESH_DAYS
     return {"provider_open": len(open_rows), "provider_detailed": sum(1 for r in open_rows if recent(r))}
+
+
+def connect(phase, without_key, **pending):
+    """The API client for the check `phase`, or None after stamping why there is none: no key ("skipped") or a
+    refused one ("error"). `without_key` says what is left undone; `pending` goes into the stamp's counts."""
+    if not os.environ.get("ANTHROPIC_API_KEY"):
+        runlog.record(phase, "skipped", note=f"no ANTHROPIC_API_KEY secret: {without_key}", **pending)
+        print(f"{phase}: skipped (no ANTHROPIC_API_KEY)")
+        return None
+    import anthropic
+    client = anthropic.Anthropic()
+    try:  # fail fast and loudly on a bad key instead of 35 identical errors
+        client.models.retrieve(MODEL)
+    except anthropic.AuthenticationError:
+        runlog.record(phase, "error", note="ANTHROPIC_API_KEY was rejected (401 invalid x-api-key): "
+                      "re-paste the secret in GitHub Settings > Secrets > Actions", **pending)
+        print(f"{phase}: ANTHROPIC_API_KEY rejected (401)")
+        return None
+    except anthropic.APIError as e:
+        print(f"{phase}: key check inconclusive ({type(e).__name__}); continuing")
+    return client
 
 
 def main():
@@ -1143,24 +1165,11 @@ def main():
         for r in rechecks:
             print("  recheck", r["grant_id"], "| tier", recheck_tier(r, today, flags), "| last", last_touched(r))
         return
-    if not os.environ.get("ANTHROPIC_API_KEY"):
-        runlog.record("ai_pass", "skipped", note="no ANTHROPIC_API_KEY secret: leads stay unverified",
-                      pending_leads=len(todo_leads), pending_rechecks=len(rechecks))
-        print("ai_pass: skipped (no ANTHROPIC_API_KEY)")
+    client = connect("ai_pass", "leads stay unverified",
+                     pending_leads=len(todo_leads), pending_rechecks=len(rechecks))
+    if client is None:
         return
-
     import anthropic
-    client = anthropic.Anthropic()
-    try:  # fail fast and loudly on a bad key instead of 35 identical errors
-        client.models.retrieve(MODEL)
-    except anthropic.AuthenticationError:
-        runlog.record("ai_pass", "error", note="ANTHROPIC_API_KEY was rejected (401 invalid x-api-key): "
-                      "re-paste the secret in GitHub Settings > Secrets > Actions",
-                      pending_leads=len(todo_leads), pending_rechecks=len(rechecks))
-        print("ai_pass: ANTHROPIC_API_KEY rejected (401)")
-        return
-    except anthropic.APIError as e:
-        print(f"ai_pass: key check inconclusive ({type(e).__name__}); continuing")
     budget = Budget(args.max_usd)
     log, added, updated, rejected, watched, errors = [], [], [], 0, 0, 0
     stats = Counter()   # cut_off (converse), details_kept and details_dropped (ground_details), for the run stamp
@@ -1266,7 +1275,7 @@ def main():
                   added=len(set(added)), updated=len(set(updated)), rejected=rejected, watch=watched,
                   errors=errors, swept=len(sweep), **detail_coverage(src["rows"], today),
                   details_kept=stats["details_kept"], details_dropped=stats["details_dropped"],
-                  cut_off=stats["cut_off"])
+                  cut_off=stats["cut_off"], cost_cents=round(budget.spent * 100))
     print(f"ai_pass: +{len(set(added))} rows, {len(set(updated))} updated, {rejected} rejected, "
           f"{watched} watch, {errors} errors, ${budget.spent:.2f}")
     for line in log:

@@ -1405,7 +1405,7 @@ class RecheckOrderTests(unittest.TestCase):
             for extra in ({}, {"provider_open": 40, "provider_detailed": 0},
                           {"provider_open": 0, "provider_detailed": 0},
                           {"details_kept": 0, "details_dropped": 0, "cut_off": 0},
-                          {"details_kept": 30, "details_dropped": 12, "cut_off": 3}):
+                          {"details_kept": 30, "details_dropped": 12, "cut_off": 3}, {"cost_cents": 473}):
                 with self.subTest(status=status, counts=counts, extra=extra):
                     runs = [dict(base, status=status, counts={**counts, "swept": 5, **extra})]
                     with mock.patch.object(generate, "read_json", return_value=runs):
@@ -1634,6 +1634,14 @@ class BriefTests(unittest.TestCase):
         flags = {"example": {"date": "2026-12-20", "added_dates": ["March 15, 2027"]}}
         self.assertIn("the page watcher saw new dates: March 15, 2027", ai_pass.recheck_task(row, TODAY, flags))
 
+    def test_recheck_task_gives_the_reason_it_is_handed_in_place_of_its_own(self):
+        row = tracked_row()
+        flags = {"example": {"date": "2026-12-20", "added_dates": ["March 15, 2027"]}}
+        task = ai_pass.recheck_task(row, TODAY, flags, why="its link is dead")
+        self.assertIn("Re-verify this tracked row (its link is dead).", task)
+        self.assertNotIn("the page watcher saw new dates", task)
+        self.assertIn("(scheduled re-verification)", ai_pass.recheck_task(row, TODAY, {}))
+
     def test_recheck_task_asks_for_the_sentence_only_on_finder_routes(self):
         not_listed = "This grant is not listed on the finder: do not send provider_summary."
         row = tracked_row(next_check="2026-12-01", path="Direct")
@@ -1827,6 +1835,64 @@ def fake_anthropic():
     return mod
 
 
+class ConnectTests(unittest.TestCase):
+    """The key check both paid checks start with: what is stamped when there is no usable key."""
+
+    def stamps_of_the_weekly_check(self, key, anthropic):
+        row = tracked_row(path="Direct", last_verified="2026-11-24", next_check="2026-12-01")
+        lead = {"key": "lead-1", "title": "A lead", "status": "new", "url": "https://example.org/lead"}
+        with tempfile.TemporaryDirectory() as tmp:
+            grants, leads = Path(tmp) / "grants.json", Path(tmp) / "leads.json"
+            grants.write_text(json.dumps({"rows": [row]}), encoding="utf-8")
+            leads.write_text(json.dumps({"leads": [lead]}), encoding="utf-8")
+            with mock.patch.object(ai_pass, "GRANTS", grants), mock.patch.object(ai_pass, "LEADS", leads), \
+                    mock.patch.object(ai_pass, "FLAGS", Path(tmp) / "row_flags.json"), \
+                    mock.patch.object(ai_pass, "converse", side_effect=AssertionError("no conversation")), \
+                    mock.patch.object(ai_pass.runlog, "record") as record, \
+                    mock.patch.dict(sys.modules, {"anthropic": anthropic}), \
+                    mock.patch.dict(os.environ, {"ANTHROPIC_API_KEY": key}), \
+                    mock.patch.object(sys, "argv", ["ai_pass.py", "--today", "2026-12-23"]), \
+                    contextlib.redirect_stdout(io.StringIO()):
+                ai_pass.main()
+        return record.call_args_list
+
+    @staticmethod
+    def refusing(error):
+        mod = fake_anthropic()
+
+        def retrieve(model):
+            raise getattr(mod, error)("no")
+        mod.Anthropic = lambda: SimpleNamespace(models=SimpleNamespace(retrieve=retrieve))
+        return mod
+
+    def test_the_weekly_check_without_a_key_is_stamped_as_skipped(self):
+        self.assertEqual(self.stamps_of_the_weekly_check("", fake_anthropic()), [mock.call(
+            "ai_pass", "skipped", note="no ANTHROPIC_API_KEY secret: leads stay unverified",
+            pending_leads=1, pending_rechecks=1)])
+
+    def test_the_weekly_check_with_a_refused_key_is_stamped_as_an_error(self):
+        self.assertEqual(self.stamps_of_the_weekly_check("wrong", self.refusing("AuthenticationError")), [mock.call(
+            "ai_pass", "error", note="ANTHROPIC_API_KEY was rejected (401 invalid x-api-key): re-paste the secret "
+            "in GitHub Settings > Secrets > Actions", pending_leads=1, pending_rechecks=1)])
+
+    def test_another_check_gets_the_client_or_a_stamp_under_its_own_name(self):
+        def connect(key, anthropic):
+            with mock.patch.object(ai_pass.runlog, "record") as record, \
+                    mock.patch.dict(sys.modules, {"anthropic": anthropic}), \
+                    mock.patch.dict(os.environ, {"ANTHROPIC_API_KEY": key}), \
+                    contextlib.redirect_stdout(io.StringIO()):
+                return ai_pass.connect("daily_recheck", "nothing is re-read", pending=5), record.call_args_list
+        self.assertEqual(connect("", fake_anthropic()), (None, [mock.call(
+            "daily_recheck", "skipped", note="no ANTHROPIC_API_KEY secret: nothing is re-read", pending=5)]))
+        client, stamps = connect("wrong", self.refusing("AuthenticationError"))
+        self.assertIsNone(client)
+        self.assertEqual([(c.args, c.kwargs["pending"]) for c in stamps], [(("daily_recheck", "error"), 5)])
+        for anthropic in (fake_anthropic(), self.refusing("APIError")):   # an outage at the key check: go on and see
+            client, stamps = connect("placeholder, never sent", anthropic)
+            self.assertIsNotNone(client)
+            self.assertEqual(stamps, [])
+
+
 class RecheckTriedTests(unittest.TestCase):
     """recheck_tried is stamped only on the row being re-checked, when its re-check did not refresh it."""
     maxDiff = None
@@ -1959,6 +2025,7 @@ class RecheckTriedTests(unittest.TestCase):
         sweeps = []
 
         def converse(client, budget, task, model=ai_pass.MODEL, **kwargs):
+            budget.spent += 0.156   # nine conversations: two leads, two re-checks, five states
             if "LEAD:" in task:
                 if "lead-crashes" in task:
                     raise KeyError("content")
@@ -1996,6 +2063,7 @@ class RecheckTriedTests(unittest.TestCase):
                          {"lead-crashes": ("2026-12-23", "new"), "lead-ok": ("2026-12-23", "rejected")})
         self.assertEqual(record.call_args.args[:2], ("ai_pass", "partial"))
         self.assertEqual(record.call_args.kwargs["errors"], 3)
+        self.assertEqual(record.call_args.kwargs["cost_cents"], 140)   # 9 x $0.156, what the 30-day limit adds up
         printed = out.getvalue()
         for line in ("lead lead-crashes: unexpected KeyError: 'content'",
                      "recheck crashes: unexpected ValueError: bad block",
