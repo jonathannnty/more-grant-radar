@@ -38,11 +38,12 @@ test("the applicant's blanks stay in the text and are marked", () => {
   assert.deepEqual(narrative.match(/<mark[^>]*>[^<]*<\/mark>/g).map(shownText), ["[N]", "[ORGANIZATION]"]);
 });
 
-test("the guidance is shown, with the point on state lists first", () => {
+test("the guidance is shown, with the points on state lists first", () => {
   const html = dashboard.applicationLanguageHTML(settlement, language);
   const guidance = html.match(/<li>.*?<\/li>/gs).map(shownText);
   assert.deepEqual(guidance, language.guidance);
-  assert.match(guidance[0], /list your state adopted/);
+  assert.match(guidance[0], /Some states changed Exhibit E/);
+  assert.match(guidance[1], /list your state adopted/);
 });
 
 test("markup in the wording is shown, not run", () => {

@@ -55,26 +55,31 @@ class ExhibitELanguageTests(unittest.TestCase):
             self.assertNotIn("[", self.passages[name]["text"])
 
     def test_applicants_are_told_to_match_the_letters_to_their_states_list(self):
-        first = self.language["guidance"][0]
-        self.assertIn("the list your state adopted", first)
-        self.assertRegex(first, r"(?i)\bsome states changed Exhibit E\b")
+        self.assertRegex(self.language["guidance"][0], r"\bSome states changed Exhibit E\b")
+        self.assertIn("section letters to match the list your state adopted", self.language["guidance"][1])
 
     def test_the_first_point_says_what_exhibit_e_is_and_that_a_states_list_can_have_another_name(self):
         # New York's list is Schedule C of its own sharing agreement, South Dakota's and Idaho's an Exhibit A.
         # The passages say "Exhibit E of the National Opioid Settlement", so an applicant there who changed only
         # the letters, or only the letters and the name, would still cite the wrong document.
-        first = self.language["guidance"][0]
+        first, second = self.language["guidance"][:2]
         self.assertRegex(first, r"^Exhibit E is the national opioid settlements’ list")
         self.assertIn("a list with another name", first)
-        self.assertRegex(first, r"change the list’s name, the agreement it belongs to \(“National Opioid Settlement”\) "
-                                r"and the schedule and section letters to match")
+        self.assertRegex(first, r"Check the funder’s notice before you paste\.$")
+        self.assertRegex(second, r"^Change the list’s name, the agreement it belongs to \(“National Opioid Settlement”\) "
+                                 r"and the schedule and section letters to match")
         self.assertIn("under Exhibit E of the National Opioid Settlement", self.passages["alignment"]["text"])
-        self.assertIn("the funder’s notice", first)
+
+    def test_the_funders_own_list_counts_and_what_it_lacks_is_taken_out(self):
+        # A notice can name a city's or county's own list, or attach the state's under another letter. Many state
+        # lists have no core strategies, and some no section on training or pain: there is no letter to change to.
+        self.assertRegex(self.language["guidance"][1],
+                         r"or the list the notice names\. Take out any reference that list does not have\.$")
 
     def test_applicants_to_a_fund_with_other_money_are_told_to_take_exhibit_e_out(self):
         # Two listed funds are paid from elsewhere: a state fee on opioid makers, and a city's own cases.
         # "Schedule B, Section K" is a part of Exhibit E, so it has to go as well.
-        self.assertRegex(self.language["guidance"][1],
+        self.assertRegex(self.language["guidance"][2],
                          r"not national opioid settlement money, take out Exhibit E, the National Opioid Settlement "
                          r"and every schedule and section reference")
 
