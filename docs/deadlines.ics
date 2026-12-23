@@ -1178,9 +1178,9 @@ DESCRIPTION:[Grant Radar] AHCCCS State Opioid Response IV (SOR IV) subawards —
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:ma-springfield-orrf-minigrant-2026-27-watch-20261027@more-grant-radar
+UID:ma-springfield-orrf-minigrant-2026-27-watch-20270301@more-grant-radar
 DTSTAMP:20261223T120000Z
-DTSTART;VALUE=DATE:20261027
+DTSTART;VALUE=DATE:20270301
 SUMMARY:[Grant Radar] Springfield Opioid Recovery and Remediation Fund (ORRF) Mini-Grant Program\, next cycle (2026-2027) — cycle watch
 DESCRIPTION:Springfield's yearly opioid settlement mini-grants. If MORE clinician training is an allowable cost\, a local treatment or recovery provider could include it in its budget.\n\nPath: Line-item · Priority 2.0\nhttps://www.springfield-ma.gov/hhs/fileadmin/health/ORRF/Mini_Grants/Mini_Grant_RFP_-_FINAL.pdf
 URL:https://www.springfield-ma.gov/hhs/fileadmin/health/ORRF/Mini_Grants/Mini_Grant_RFP_-_FINAL.pdf
@@ -1322,9 +1322,9 @@ DESCRIPTION:[Grant Radar] WI DHS Opioid Settlement – Medications for Opioid Us
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:co-coac-infrastructure-share-r5-watch-20270115@more-grant-radar
+UID:co-coac-infrastructure-share-r5-watch-20270125@more-grant-radar
 DTSTAMP:20261223T120000Z
-DTSTART;VALUE=DATE:20270115
+DTSTART;VALUE=DATE:20270125
 SUMMARY:[Grant Radar] Colorado Opioid Abatement Council Infrastructure Share (next round\, Round 5) — cycle watch
 DESCRIPTION:A statewide competitive settlement pool for capital improvements and operational assistance for opioid-abatement infrastructure\, with rural and underserved areas prioritized. MORE fits only as a training line-item inside a ROAC's or provider's project\, for example clinician training tied to a new MOUD or outpatient site (Round 4 funded several).\n\nPath: Line-item · Priority 2.0\nhttps://coag.gov/opioids/colorado-opioid-abatement-council/
 URL:https://coag.gov/opioids/colorado-opioid-abatement-council/

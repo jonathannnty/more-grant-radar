@@ -538,19 +538,51 @@
    "effort_hrs": 15,
    "kit_type": "line-item-kit",
    "kit_url": "https://docs.google.com/document/d/1nYvlnmWmL0Pmzax3coSLEcJoaJ8hNSCaUN1UWbDcE3Q/edit",
-   "last_verified": "2026-12-22",
-   "next_check": "2026-12-29",
+   "last_verified": "2026-12-23",
+   "next_check": "2027-01-13",
    "found_date": "2026-08-04",
-   "notes": "2027 cycle: NOFA issued 2026-07-15, revised 2026-07-23 and 2026-08-11 (v2); closed 2026-09-15 4:59:59 pm ET; award decision 2026-11-29 (tentative); period 2027-01-01→2028-12-31. Previous competitive round was FY2025–26 ($12.4M, 28 programs), so rounds look biennial, not annual. Next NOFA not announced. On 2027-01-15: pull the award list and pitch MORE training to funded nonprofits; re-check the program page for a new round. Separate MOOR Buprenorphine Training Grant (counties, paramedics only, $10k) is not a MORE fit. The closed 2027 round's NOFA is now at https://stopoverdose.maryland.gov/media/10 (the site was rebuilt; the old addresses are dead).",
+   "notes": "2027 cycle: call for proposals released 2026-07-15; deadline 2026-09-15; award decision anticipated 2026-11-29 (tentative); period 2027-01-01 to 2028-12-31. Re-checked 2026-12-23: page still shows only the 2027 cycle, no 2027 award list posted, no next NOFA announced. Page now states 2025 awards as $13.5M for 28 programs (row earlier said $12.4M). Rounds look biennial. On 2027-01-15: pull the award list, pitch MORE training to funded nonprofits, re-check for a new round. NOFA PDF: https://stopoverdose.maryland.gov/media/10. Buprenorphine Training Grant is not a MORE fit.",
    "evidence": {
     "deadline_quote": "Application Deadline: September 15, 2026",
     "amount_quote": "eligible organizations will be able to apply for up to $1,000,000 to support efforts to address the harms of the opioid and overdose crisis.",
-    "eligibility_quote": "Non-profits are eligible to apply if they provide non-billable services. Non-profits providing billable services are only eligible if they are proposing a project to serve disproportionately impacted populations as outlined in the NOFA. Governments that are not receiving their own opioid settlement funding are also eligible to apply.",
+    "eligibility_quote": "Non-profits are eligible to apply if they provide non-billable services. Non-profits providing billable services are only eligible if they are proposing a project to serve disproportionately impacted populations as outlined in the NOFA.",
     "fetched": [
      "https://stopoverdose.maryland.gov/grants/opioid-restitution-fund-grant-program"
     ]
    },
-   "verified_by": "finder-page-review"
+   "verified_by": "ai_pass",
+   "application_status": "watch",
+   "status_quote": "Application Deadline: September 15, 2026",
+   "applicant_types": [
+    "nonprofit",
+    "government"
+   ],
+   "applicant_types_complete": true,
+   "applicant_types_quote": "Non-profits providing non-billable services\n- Non-profits providing billable services to disproportionately impacted populations\n- Local governments not party to Maryland’s opioid settlement",
+   "service_areas": [
+    "MD"
+   ],
+   "service_area_label": "Maryland",
+   "service_area_quote": "In 2025, Maryland announced $13.5 million in competitive grant awards from Maryland’s Opioid Restitution Fund.",
+   "requirements": [
+    {
+     "id": "nonprofit-non-billable-services",
+     "label": "Nonprofits must provide non-billable services, or billable services only for a project serving disproportionately impacted populations.",
+     "quote": "Non-profits are eligible to apply if they provide non-billable services. Non-profits providing billable services are only eligible if they are proposing a project to serve disproportionately impacted populations as outlined in the NOFA.",
+     "source_url": "https://stopoverdose.maryland.gov/grants/opioid-restitution-fund-grant-program"
+    },
+    {
+     "id": "government-no-own-settlement-funds",
+     "label": "Governments must not be receiving their own opioid settlement funding.",
+     "quote": "Governments that are not receiving their own opioid settlement funding are also eligible to apply.",
+     "source_url": "https://stopoverdose.maryland.gov/grants/opioid-restitution-fund-grant-program"
+    }
+   ],
+   "requirements_checked": true,
+   "milestones": [],
+   "milestones_checked": true,
+   "timing_verified": true,
+   "details_checked_on": "2026-12-23"
   },
   {
    "grant_id": "al-admh-settlement-r4",
@@ -1892,18 +1924,18 @@
    "channel": "Settlement-county",
    "state": "MA",
    "path": "Line-item",
-   "forprofit_direct": "unclear",
+   "forprofit_direct": "N",
    "category": "SUD",
    "accessible_usd": null,
    "pool_usd": null,
    "deadline": null,
-   "cycle_watch": "2026-10-27",
+   "cycle_watch": "2027-03-01",
    "likelihood": 2,
    "heart": "Springfield's yearly opioid settlement mini-grants. If MORE clinician training is an allowable cost, a local treatment or recovery provider could include it in its budget.",
-   "provider_summary": "Yearly opioid settlement mini-grants from the City of Springfield. If the city allows training as a cost, a local treatment or recovery provider could include MORE clinician training in its budget when the next cycle opens.",
-   "eligibility": null,
+   "provider_summary": "Springfield's opioid settlement mini-grants go to 501(c)(3) nonprofits serving the city's CDBG-eligible neighborhoods. A nonprofit treatment or recovery provider could try to include MORE clinician training under workforce development. The next round is not announced.",
+   "eligibility": "Nonprofit organizations with 501(c)(3) status serving Springfield CDBG-eligible block group neighborhoods; organizations funded under the 2024-2025 ORRF RFP are ineligible (2025-26 RFP).",
    "nofo_url": "https://www.springfield-ma.gov/hhs/fileadmin/health/ORRF/Mini_Grants/Mini_Grant_RFP_-_FINAL.pdf",
-   "source_url": "https://www.springfield-ma.gov/hhs/fileadmin/health/ORRF/Mini_Grants/Mini_Grant_RFP_-_FINAL.pdf",
+   "source_url": "https://www.springfield-ma.gov/hhs/orrf/orrf-mini-grants",
    "portal": null,
    "accounts_needed": null,
    "match_required": null,
@@ -1913,19 +1945,52 @@
    "effort_hrs": null,
    "kit_type": "line-item-kit",
    "kit_url": null,
-   "notes": "Prior cycle (2025-2026): RFP issued 2025-10-27, virtual info session 2025-11-13, applications due 2025-12-08 at 5pm, award notices 2026-01-16. The URL is for the prior cycle's RFP. Still needed: the new RFP, the eligibility text and confirmation that training/workforce costs are allowed.",
+   "notes": "Re-checked 2026-12-23: no 2026-27 RFP posted; page last updated 2026-10-02 and lists the 14 awardees from April 2026. Prior cycle (2025-26): RFP issued 2025-10-27, applications due 2025-12-08 5pm. The 2025-26 RFP names workforce development (training) as a focus area, but its allowable uses list only program operations, personnel salaries and benefits, and capped overhead, so training costs are not confirmed. Past awardees were barred from the next cycle. Check the page again for a new RFP.",
    "evidence": {
     "deadline_quote": null,
     "amount_quote": null,
-    "eligibility_quote": null,
+    "eligibility_quote": "Be a nonprofit organization with 501(c)(3) status, currently serving and committed to prioritizing residents in CDBG-Eligible Block Group neighborhoods.",
     "fetched": [
-     "https://www.springfield-ma.gov/hhs/fileadmin/health/ORRF/Mini_Grants/Mini_Grant_RFP_-_FINAL.pdf"
+     "https://www.springfield-ma.gov/hhs/orrf/orrf-mini-grants",
+     "https://www.springfield-ma.gov/hhs/fileadmin/health/ORRF/Mini_Grants/Mini_Grant_RFP_-_FINAL.pdf",
+     "https://www.springfield-ma.gov/hhs/orrf"
     ]
    },
-   "last_verified": "2026-10-21",
-   "next_check": "2026-10-28",
+   "last_verified": "2026-12-23",
+   "next_check": "2027-01-13",
    "found_date": "2026-10-21",
-   "verified_by": "ai_pass"
+   "verified_by": "ai_pass",
+   "application_status": "watch",
+   "status_quote": "In April 2026, SDHHS awarded the first year of funding to 14 local organizations.",
+   "applicant_types": [
+    "nonprofit"
+   ],
+   "applicant_types_complete": true,
+   "applicant_types_quote": "Be a nonprofit organization with 501(c)(3) status, currently serving and committed to prioritizing residents in CDBG-Eligible Block Group neighborhoods.",
+   "service_areas": [
+    "MA:springfield"
+   ],
+   "service_area_label": "Springfield, MA (CDBG-eligible neighborhoods)",
+   "service_area_quote": "Be a nonprofit organization with 501(c)(3) status, currently serving and committed to prioritizing residents in CDBG-Eligible Block Group neighborhoods.",
+   "requirements": [
+    {
+     "id": "501c3-status",
+     "label": "Applicant must be a 501(c)(3) nonprofit serving Springfield CDBG-eligible neighborhoods.",
+     "quote": "Be a nonprofit organization with 501(c)(3) status, currently serving and committed to prioritizing residents in CDBG-Eligible Block Group neighborhoods.",
+     "source_url": "https://www.springfield-ma.gov/hhs/fileadmin/health/ORRF/Mini_Grants/Mini_Grant_RFP_-_FINAL.pdf"
+    },
+    {
+     "id": "prior-awardee-excluded",
+     "label": "Organizations funded in the prior ORRF RFP could not apply in the 2025-26 cycle.",
+     "quote": "Organizations currently receiving funding from the most recent SDHHS ORRF RFP (2024–2025) are not eligible to apply for this Mini-Grant Program.",
+     "source_url": "https://www.springfield-ma.gov/hhs/fileadmin/health/ORRF/Mini_Grants/Mini_Grant_RFP_-_FINAL.pdf"
+    }
+   ],
+   "requirements_checked": true,
+   "milestones": [],
+   "milestones_checked": true,
+   "timing_verified": true,
+   "details_checked_on": "2026-12-23"
   },
   {
    "grant_id": "tn-oac-community-cycle4",
@@ -2536,7 +2601,7 @@
    "accessible_usd": null,
    "pool_usd": null,
    "deadline": null,
-   "cycle_watch": "2027-01-15",
+   "cycle_watch": "2027-01-25",
    "likelihood": 2,
    "heart": "A statewide competitive settlement pool for capital improvements and operational assistance for opioid-abatement infrastructure, with rural and underserved areas prioritized. MORE fits only as a training line-item inside a ROAC's or provider's project, for example clinician training tied to a new MOUD or outpatient site (Round 4 funded several).",
    "provider_summary": "Funds capital improvements and operational assistance for opioid abatement infrastructure, with priority for rural and underserved areas. MORE clinician training could support a funded project, for example training staff at a new outpatient site, when the next round opens.",
@@ -2552,20 +2617,37 @@
    "effort_hrs": null,
    "kit_type": "line-item-kit",
    "kit_url": null,
-   "notes": "Round 4: $11M awarded 2026-04-09 to 24 projects. No Round 5 announced as of fetch. The policy is mainly capital, so confirm that training/operational costs are allowable when the next round's RFA is posted. Best partners are Round 4 MOUD/treatment grantees (Region 15 / Park County Counseling, SE CO / Crossroads Turning Points, Mesa County ROAC). Sign up for the COAG Opioid Response Unit newsletter to get the release notice.",
+   "notes": "Re-checked 2026-12-23: no Round 5 announcement. The Jan 25, 2027 date the watcher saw is a COAC Review Committee meeting (agenda pending), not a funding opening. Round 4 closed Jan 2026, awarded Apr 2026. Check the page after that meeting and the Dept of Law funding-opportunities page. Confirm training/operational costs are allowable when the RFA posts.",
    "evidence": {
     "deadline_quote": null,
-    "amount_quote": "On April 9, 2026, the Colorado Opioid Abatement Council voted to award $11 million (Round 4; prior round, not next-cycle amount)",
+    "amount_quote": "On April 9, 2026, the Colorado Opioid Abatement Council voted to award $11 million in Round 4 Infrastructure Share funding",
     "eligibility_quote": "distributed via competitive funding opportunities to ROACs, local governments, state agencies, and their implementing organizations",
     "fetched": [
-     "https://coag.gov/opioids/colorado-opioid-abatement-council/",
-     "https://coag.gov/opioids/"
+     "https://coag.gov/opioids/colorado-opioid-abatement-council/"
     ]
    },
-   "last_verified": "2026-10-26",
-   "next_check": "2026-11-02",
+   "last_verified": "2026-12-23",
+   "next_check": "2027-01-13",
    "found_date": "2026-10-26",
-   "verified_by": "ai_pass"
+   "verified_by": "ai_pass",
+   "application_status": "watch",
+   "status_quote": "Round 4 funding opportunity materials (closed Jan. 2026; awarded April 2026)",
+   "applicant_types": [
+    "government"
+   ],
+   "applicant_types_complete": false,
+   "applicant_types_quote": "distributed via competitive funding opportunities to ROACs, local governments, state agencies, and their implementing organizations",
+   "service_areas": [
+    "CO"
+   ],
+   "service_area_label": "Colorado",
+   "service_area_quote": "strategically invested in infrastructure-related projects across Colorado to combat the opioid crisis and supplement other settlement funds received by Colorado communities",
+   "requirements": [],
+   "requirements_checked": false,
+   "milestones": [],
+   "milestones_checked": true,
+   "timing_verified": true,
+   "details_checked_on": "2026-12-23"
   },
   {
    "grant_id": "co-dol-state-share-rfa-watch",
@@ -4144,20 +4226,31 @@
    "effort_hrs": null,
    "kit_type": "line-item-kit",
    "kit_url": null,
-   "notes": "No open solicitation found on the EOHHS OSAC page. The page I fetched lists meeting decks only through January 2025, so it may be out of date. To do: check OSAC annual reports and recent meeting decks for funded programs; check BHDDH/RIDOH solicitations on Ocean State Procures; check municipal 20% shares (Providence, Warwick, Cranston, Pawtucket). Contact: OHHS.OpioidSettlement@ohhs.ri.gov. The BHDDH grant information page lists only SAMHSA block grant, Synar and PATH info, with no open RFPs.",
+   "notes": "Re-checked 2026-12-23. The April 1 and July 1, 2027 dates on the EOHHS page belong to a Medicaid work-requirements notice and are not related to opioid settlement funds. No open solicitation on the OSAC page. Meeting decks are posted through Oct 28, 2026 and the page was last updated Nov 10, 2026. Next steps: review the Oct 2026 deck and the 2025 annual report for funded programs and planned procurements, check Ocean State Procures, and contact OHHS.OpioidSettlement@ohhs.ri.gov.",
    "evidence": {
     "deadline_quote": null,
-    "amount_quote": "80% of the funds secured for abatement will be overseen by the state's Executive Office of Health and Human Services and allocated to opioid abatement programs throughout the state.",
+    "amount_quote": null,
     "eligibility_quote": "In making these allocations, the Secretary of EOHHS will be informed by recommendations of an Advisory Committee, all subject to the state appropriations process.",
     "fetched": [
-     "https://eohhs.ri.gov/Opioid-Settlement-Advisory-Committee",
-     "https://bhddh.ri.gov/mental-health/bhddh-grant-information"
+     "https://eohhs.ri.gov/Opioid-Settlement-Advisory-Committee"
     ]
    },
-   "last_verified": "2026-11-30",
-   "next_check": "2026-12-07",
+   "last_verified": "2026-12-23",
+   "next_check": "2026-12-30",
    "found_date": "2026-11-30",
-   "verified_by": "ai_pass"
+   "verified_by": "ai_pass",
+   "application_status": "watch",
+   "status_quote": "In making these allocations, the Secretary of EOHHS will be informed by recommendations of an Advisory Committee, all subject to the state appropriations process.",
+   "service_areas": [
+    "RI"
+   ],
+   "service_area_label": "Rhode Island",
+   "service_area_quote": "80% of the funds secured for abatement will be overseen by the state’s Executive Office of Health and Human Services and allocated to opioid abatement programs throughout the state.",
+   "requirements": [],
+   "requirements_checked": true,
+   "milestones": [],
+   "milestones_checked": true,
+   "timing_verified": true
   },
   {
    "grant_id": "mt-moat-region2-feb2027",
@@ -4196,14 +4289,32 @@
     "eligibility_quote": "Take the next step toward supporting opioid prevention, treatment, recovery, and community-based solutions in Montana.",
     "fetched": [
      "https://montanaopioid.org/abatement-region-2/",
-     "https://montanaopioid.org/grant-portal/",
-     "https://montanaopioid.org/abatement-regions/"
+     "https://montanaopioid.org/grant-portal/"
     ]
    },
-   "last_verified": "2026-11-30",
-   "next_check": "2026-12-07",
+   "last_verified": "2026-12-23",
+   "next_check": "2026-12-30",
    "found_date": "2026-11-30",
-   "verified_by": "ai_pass"
+   "verified_by": "ai_pass",
+   "application_status": "open",
+   "status_quote": "Apply for Opioid Settlement Funding Take the next step toward supporting opioid prevention, treatment, recovery, and community-based solutions in Montana.",
+   "service_areas": [
+    "MT"
+   ],
+   "service_area_label": "Montana (Abatement Region 2)",
+   "service_area_quote": "Each of Montana’s 14 Abatement Regions has its own governance committee, meeting schedule, and application deadlines.",
+   "requirements": [
+    {
+     "id": "region-specific-requirements",
+     "label": "Applicants must confirm the specific requirements and timelines of the region they seek funding from.",
+     "quote": "Before applying, review the information for the region from which you are seeking funding and confirm its specific requirements and timelines.",
+     "source_url": "https://montanaopioid.org/grant-portal/"
+    }
+   ],
+   "requirements_checked": true,
+   "milestones": [],
+   "milestones_checked": true,
+   "timing_verified": true
   },
   {
    "grant_id": "mt-moat-region1-watch",
@@ -6653,25 +6764,40 @@
     "eligibility_quote": "Applicants are limited to local entities for new and existing Adult Felony Drug Court, Adult Mental Health Court, Veterans Treatment Court, DUI Court, Family Treatment Court, Juvenile Treatment Court.",
     "fetched": [
      "https://cacj.georgia.gov/events/2027-01-25/fy28-accountability-court-operating-grant-opens",
-     "https://cacj.georgia.gov/organization/council-accountability-court-judges-cacj/key-dates",
-     "https://cacj.georgia.gov/resources/grants",
-     "https://cacj.georgia.gov/resources/grants/grants-application-resources",
-     "https://cacj.georgia.gov/document/document/fy27-accountability-court-solicitation-packetfinalpdf/download",
-     "https://cacj.georgia.gov/document/document/fy28-state-grant-participant-cost-memopdf/download",
-     "https://cacj.georgia.gov/document/document/rules-and-regulations/download",
-     "https://cacj.georgia.gov/treatment/evidence-based-curricula-submission-0",
-     "https://cacj.georgia.gov/treatment/treatment-fidelity-program-monitoring",
-     "https://cacj.georgia.gov/events/2027-01-04/fy27-emergency-grant-opens"
+     "https://cacj.georgia.gov/document/document/fy27-accountability-court-solicitation-packetfinalpdf/download"
     ]
    },
-   "last_verified": "2026-12-22",
-   "next_check": "2026-12-29",
+   "last_verified": "2026-12-23",
+   "next_check": "2027-01-13",
    "found_date": "2026-12-20",
-   "verified_by": "finder-page-review",
+   "verified_by": "ai_pass",
    "application_status": "announced",
    "opens_on": "2027-01-25",
    "status_quote": "The CACJ FY28 Accountability Court Operating Grant opens on Monday, January 25, 2027, and is due no later than 5:00pm on Thursday, February 25, 2027.",
-   "timing_verified": true
+   "timing_verified": true,
+   "deadline_time_label": "5:00pm",
+   "applicant_types": [
+    "government"
+   ],
+   "applicant_types_complete": false,
+   "applicant_types_quote": "Applicants are limited to local entities for new and existing Adult Felony Drug Court, Adult Mental Health Court, Veterans Treatment Court, DUI Court, Family Treatment Court, Juvenile Treatment Court.",
+   "service_areas": [
+    "GA"
+   ],
+   "service_area_label": "Georgia",
+   "service_area_quote": "seeking applications for competitive funding for qualified new and existing Accountability Courts in the State of Georgia.",
+   "requirements": [
+    {
+     "id": "cash-match-15",
+     "label": "FY27 packet required a 15% cash match; FY28 terms not yet published.",
+     "quote": "There is a 15% cash match requirement.",
+     "source_url": "https://cacj.georgia.gov/document/document/fy27-accountability-court-solicitation-packetfinalpdf/download"
+    }
+   ],
+   "requirements_checked": true,
+   "milestones": [],
+   "milestones_checked": true,
+   "details_checked_on": "2026-12-23"
   },
   {
    "grant_id": "ga-gocat-state-regional-2027",
