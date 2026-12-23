@@ -76,8 +76,14 @@ Workflow's enriched org universe:
    shows whether More Therapy can apply directly vs. sub-only, a registration
    lead-time alert (SAM.gov / eRA Commons take weeks) when a deadline is near, a
    tailored MORE-fit paragraph a writer can drop into the application, and a
-   deadline checklist. Evidence figures come from the vetted `MORE_EVIDENCE`
-   block — never invented.
+   deadline checklist. The evidence is `MORE_EVIDENCE`, checked against the
+   published papers. The finder's evidence passage has the same two paragraphs
+   of results, among others, and the partner emails give the results on opioid
+   misuse in fewer words. To change a result, check it against its paper, have
+   More Therapy confirm it, and change it everywhere it appears:
+   `scripts/accelerators.py`, `scripts/outreach_wave.py`,
+   `site/exhibit_e_language.json` and the tests that hold the words
+   (`test_evidence.py`, `test_exhibit_e_language.py`).
 
 The engine (Claude Code on Ty's machine) edits `data/grants.json` only after
 verifying a row against its primary source, then runs `generate.py` and pushes.

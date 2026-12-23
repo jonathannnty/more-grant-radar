@@ -730,7 +730,7 @@ const TEAM_FEED_URL = "__TEAM_FEED_URL__";
         detailCell('Next action', r.next_action ? esc(r.next_action) : (r.notes ? esc(r.notes) : null)) +
         detailCell('Scoring fit', r.scoring_map ? esc(r.scoring_map) : null) +
         checklistHTML(r) +
-        (r.fit_draft ? '<div class="draft" style="grid-column:1/-1"><h4>Draft opener — edit before use</h4><p>' + esc(r.fit_draft) + '</p></div>' : '') +
+        (r.fit_draft ? '<div class="draft" style="grid-column:1/-1"><h4>Draft opener — edit before use, but keep each result with its limits</h4><p>' + esc(r.fit_draft) + '</p></div>' : '') +
         '<div class="actions">' + calBtn + kit + '</div>' + verif +
       '</div></div></div>' +
     '</article>';
@@ -835,6 +835,12 @@ const TEAM_FEED_URL = "__TEAM_FEED_URL__";
 
   const rows = [...document.querySelectorAll('article.row')];
   const fPath = $('fPath'), fStatus = $('fStatus'), fOwner = $('fOwner'), fSearch = $('fSearch');
+  // The draft paragraph has the same evidence on every grant, so a word in it would find them all.
+  function searchedText(card) {
+    const draft = card.querySelector('.draft');
+    const text = card.dataset.text + ' ' + card.textContent;
+    return (draft ? text.replace(draft.textContent, '') : text).toLowerCase();
+  }
   function apply() {
     const p = fPath.value, s = fStatus.value, o = fOwner.value, q = fSearch.value.trim().toLowerCase();
     let visible = 0;
@@ -842,7 +848,7 @@ const TEAM_FEED_URL = "__TEAM_FEED_URL__";
       const okP = !p || c.dataset.path.includes(p);
       const okS = !s || c.dataset.status === s;
       const okO = !o || (o === 'Unassigned' ? !c.dataset.owner : c.dataset.owner === o);
-      const okQ = !q || (c.dataset.text + ' ' + c.textContent.toLowerCase()).includes(q);
+      const okQ = !q || searchedText(c).includes(q);
       const show = okP && okS && okO && okQ;
       c.style.display = show ? '' : 'none';
       if (show) visible++;

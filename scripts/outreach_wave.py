@@ -27,13 +27,16 @@ if sys.stdout.encoding and sys.stdout.encoding.lower() not in ("utf-8", "utf8"):
 ROOT = Path(__file__).resolve().parents[1]
 PARTNERS = ROOT / "data" / "partners" / "partners_all.csv"
 
+# The results are the ones on opioid misuse in accelerators.py, in fewer words: tests/test_evidence.py holds both.
 BODY = """Hi {first},
 
 I'm reaching out from More Therapy about {grant} ({due_clause}). {org_line}
 
-MORE (Mindfulness-Oriented Recovery Enhancement) is an evidence-based clinician-training program for opioid use disorder and co-occurring chronic pain — 16 RCTs, 2,500+ participants, $90M in NIH/DoD research, a 59% reduction in treatment dropout and a 45% reduction in opioid misuse (3x standard group therapy). We are a neutral third-party training partner: we upskill your existing counselors and we do not compete for your award.
+We train clinicians in MORE (Mindfulness-Oriented Recovery Enhancement), an evidence-based therapy for chronic pain and prescription opioid misuse, also studied alongside methadone treatment. In a randomized trial of 250 people with chronic pain who were misusing their prescribed opioids, 45% of those assessed nine months after MORE (36 of 80) were no longer misusing them, compared with 24% (19 of 78) after supportive group therapy (Garland et al., 2022, JAMA Internal Medicine). A later trial in military personnel and veterans prescribed opioids for chronic pain found less pain and lower opioid doses with MORE than with that therapy, but no overall difference in misuse (Garland et al., 2024, American Journal of Psychiatry).
 
-For this application, MORE gives you concrete evidence-based-practice and workforce-development language to cite{fit_clause}. If you're preparing a submission, we can provide a ready-to-drop line item, a letter of support, and the evidence summary — happy to send the one-page Grant Partner Guide.
+We are a neutral third-party training partner: we upskill your existing counselors and we do not compete for your award.
+
+For this application, MORE training gives you concrete evidence-based-practice and workforce-development language to cite{fit_clause}. If you're preparing a submission, we can provide a ready-to-drop line item, a letter of support, and a summary of the evidence.
 
 Would a short call this week make sense to see whether it fits your application and timeline?
 
