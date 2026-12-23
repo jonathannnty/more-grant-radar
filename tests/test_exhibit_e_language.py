@@ -28,11 +28,11 @@ EVIDENCE = [
     "own clinicians deliver it (Cooperman et al., 2024, JAMA Psychiatry).",
     "In a randomized trial of 250 people with chronic pain who were misusing their prescribed opioids, 45% of the "
     "MORE participants assessed nine months after treatment (36 of 80) were no longer misusing them, compared with "
-    "24% (19 of 78) in supportive group therapy; the other 92 had left the study by then (Garland et al., 2022, JAMA "
-    "Internal Medicine). Another randomized trial, funded by the Department of Defense, found that MORE reduced pain and "
-    "opioid dose more than supportive group therapy did in past and present military personnel prescribed opioids for "
+    "24% (19 of 78) in supportive group therapy; the other 92 were not assessed at nine months (Garland et al., 2022, "
+    "JAMA Internal Medicine). Another randomized trial, funded by the Department of Defense, found that MORE reduced pain "
+    "and opioid dose more than supportive group therapy did in past and present military personnel prescribed opioids for "
     "chronic pain, but found no overall difference in opioid misuse (Garland et al., 2024, American Journal of "
-    "Psychiatry).",
+    "Psychiatry). In both trials, therapists trained by Dr. Garland led the sessions.",
     "In a secondary analysis of the trial by Garland et al. (2022, JAMA Internal Medicine), in people with chronic "
     "pain who were misusing their prescribed opioids, PTSD symptoms improved more with MORE than with supportive "
     "group therapy over nine months (Parisi et al., 2023, Nature Mental Health). A trial in past and present "
@@ -157,27 +157,31 @@ class ExhibitELanguageTests(unittest.TestCase):
         # It can be pasted without the evidence passage. Its craving result comes from the two trials of people
         # prescribed opioids for chronic pain: in the methadone trial, craving fell about equally in both groups. Its
         # drug use and dropout results come from the methadone trial alone, where everyone also had chronic pain, and
-        # are statistically significant only after that trial's adjustment.
+        # are statistically significant only after that trial's adjustment. It lasted sixteen weeks and compared MORE
+        # added to usual care with usual care alone.
         text = self.passages["narrative"]["text"]
         self.assertIn(" In people prescribed opioids for chronic pain, craving fell more with MORE than with supportive "
-                      "group therapy. In a trial of people taking methadone who also had chronic pain, fewer people used "
-                      "drugs and fewer left treatment with MORE, but the differences were statistically significant only "
-                      "after adjustment for factors chosen in advance. MORE works alongside ", text)
+                      "group therapy. In a sixteen-week trial of people taking methadone who also had chronic pain, fewer "
+                      "people used drugs and fewer left treatment with MORE added to usual care than with usual care "
+                      "alone, but the differences were statistically significant only after adjustment for factors chosen "
+                      "in advance. MORE works alongside ", text)
         self.assertNotIn("relapse", text)
 
     def test_each_result_is_shown_with_what_limits_it(self):
         # A funder can look all of these up, and a paragraph can be pasted alone, so the limit has to be in it.
         # The methadone trial's differences depend on the adjustment, and its sessions were not led by the clinics' own
-        # staff, which is what the grant would pay to train. More than a third of the people in the 2022 trial had left
-        # by nine months. The military trial is later than that one, with the same comparison, and did not repeat its
-        # results for opioid misuse and PTSD.
+        # staff, which is what the grant would pay to train. The other two trials' therapists were trained by MORE's
+        # developer. More than a third of the people in the 2022 trial were not assessed at nine months; the paper does
+        # not say that all of them had left. The military trial is later than that one, with the same comparison, and did
+        # not repeat its results for opioid misuse and PTSD.
         trials, _, methadone, misuse, ptsd, review = self.passages["evidence"]["text"].split("\n\n")
         self.assertIn("MORE's developer, Dr. Eric Garland, is an author of each trial", trials)
         self.assertIn("receiving methadone for opioid use disorder who also had chronic pain", methadone)
         self.assertIn("Without that adjustment, neither difference was statistically significant", methadone)
         self.assertIn("Research clinicians led the MORE sessions", methadone)
         self.assertIn("still unknown how well MORE works when a clinic's own clinicians deliver it", methadone)
-        self.assertIn("the other 92 had left the study by then", misuse)
+        self.assertIn("the other 92 were not assessed at nine months", misuse)
+        self.assertIn("In both trials, therapists trained by Dr. Garland led the sessions.", misuse)
         self.assertIn("no overall difference in opioid misuse", misuse)
         self.assertIn("found no such difference", ptsd)
         self.assertIn("the evidence is limited by methodological concerns", review)
