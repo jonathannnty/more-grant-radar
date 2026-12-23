@@ -56,7 +56,7 @@ class ExhibitELanguageTests(unittest.TestCase):
 
     def test_applicants_are_told_to_match_the_letters_to_their_states_list(self):
         self.assertRegex(self.language["guidance"][0], r"\bSome states changed Exhibit E\b")
-        self.assertIn("section letters to match the list your state adopted", self.language["guidance"][1])
+        self.assertRegex(self.language["guidance"][1], r"use the list your state adopted\. Change .*section letters to match\.$")
 
     def test_the_first_point_says_what_exhibit_e_is_and_that_a_states_list_can_have_another_name(self):
         # New York's list is Schedule C of its own sharing agreement, South Dakota's and Idaho's an Exhibit A.
@@ -65,23 +65,31 @@ class ExhibitELanguageTests(unittest.TestCase):
         first, second = self.language["guidance"][:2]
         self.assertRegex(first, r"^Exhibit E is the national opioid settlements’ list")
         self.assertIn("a list with another name", first)
-        self.assertRegex(first, r"Check the funder’s notice before you paste\.$")
-        self.assertRegex(second, r"^Change the list’s name, the agreement it belongs to \(“National Opioid Settlement”\) "
+        self.assertRegex(second, r"Change the list’s name, the agreement it belongs to \(“National Opioid Settlement”\) "
                                  r"and the schedule and section letters to match")
         self.assertIn("under Exhibit E of the National Opioid Settlement", self.passages["alignment"]["text"])
 
-    def test_the_funders_own_list_counts_and_what_it_lacks_is_taken_out(self):
-        # A notice can name a city's or county's own list, or attach the state's under another letter. Many state
-        # lists have no core strategies, and some no section on training or pain: there is no letter to change to.
+    def test_the_list_the_notice_names_comes_before_the_states(self):
+        # The two can differ: in Colorado "Section L" is training on the state's list and research on the one its
+        # notices use. Delaware asks for two lists. Some notices name none.
         self.assertRegex(self.language["guidance"][1],
-                         r"or the list the notice names\. Take out any reference that list does not have\.$")
+                         r"^Use the list the funder’s notice names, or both if it names two\. "
+                         r"If it names none, use the list your state adopted\.")
+
+    def test_what_the_list_lacks_is_taken_out(self):
+        # Many state lists have no core strategies, and some no section on training or pain: there is no letter to
+        # change to, and the narrative would still call pain treatment "an allowable use".
+        self.assertEqual(self.language["guidance"][2],
+                         "Take out any reference that list does not have, and any words that call that use allowable.")
+        self.assertIn("an allowable use under Exhibit E, Schedule B, Section F", self.passages["narrative"]["text"])
 
     def test_applicants_to_a_fund_with_other_money_are_told_to_take_exhibit_e_out(self):
         # Two listed funds are paid from elsewhere: a state fee on opioid makers, and a city's own cases.
-        # "Schedule B, Section K" is a part of Exhibit E, so it has to go as well.
-        self.assertRegex(self.language["guidance"][2],
-                         r"not national opioid settlement money, take out Exhibit E, the National Opioid Settlement "
-                         r"and every schedule and section reference")
+        # "Schedule B, Section K" is a part of Exhibit E, so it has to go as well. A third is mostly West Virginia's
+        # own settlements, and its notice asks for the state's list, which keeps the letters.
+        self.assertRegex(self.language["guidance"][3],
+                         r"not national opioid settlement money, take out Exhibit E and the National Opioid Settlement\. "
+                         r"Keep schedule and section letters only if the notice names a list that has them\.$")
 
     def test_the_organization_blank_is_where_the_clinicians_work_not_the_applicant(self):
         # A county that applies for its treatment providers does not employ the clinicians.
