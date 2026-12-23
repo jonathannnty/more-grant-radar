@@ -1,10 +1,11 @@
 {
   "heading": "Language for your application",
-  "intro": "Paste these into an opioid settlement application to include MORE clinician training.",
+  "intro": "Use these in an application or funding request for opioid settlement money, to include MORE clinician training.",
   "guidance": [
-    "Match the schedule and section letters to the list your state adopted: some states changed Exhibit E or use only part of it.",
-    "Replace [N] with the number of clinicians to train and [ORGANIZATION] with your organization’s name.",
-    "If you reword them, say “allowable use under Exhibit E” or “aligns with Exhibit E.” Exhibit E lists kinds of uses, not vendors or products."
+    "Exhibit E is the national opioid settlements’ list of what the money can pay for. Some states changed Exhibit E or use a list with another name, such as New York’s Schedule C. Before you paste, check the funder’s notice, then change the list’s name and the schedule and section letters to match the list your state adopted.",
+    "If the fund is not national opioid settlement money, take out the references to Exhibit E and the National Opioid Settlement.",
+    "Replace [N] with the number of clinicians to train and [ORGANIZATION] with the organization they work for.",
+    "If your funder uses Exhibit E and you reword these, say “allowable use under Exhibit E” or “aligns with Exhibit E.” It lists kinds of uses, not vendors or products."
   ],
   "passages": [
     {

@@ -97,6 +97,15 @@ class ReportTests(unittest.TestCase):
                          "1  to watch, or with no date", "1  yes, recorded", "1  no, recorded", "1  not yet confirmed"):
             self.assertIn(expected, [re.sub(r"\s{2,}", "  ", line) for line in lines])
 
+    def test_it_says_which_grants_it_counts(self):
+        # The date only moves the calendar. The grants are the ones recorded now, so an old date does not
+        # show what the finder listed then.
+        self.assertEqual(self.report().splitlines()[0],
+                         "Public grant finder on 2026-12-09, counted from the grants recorded now")
+
+    def test_the_nonprofit_answer_does_not_read_as_open_now(self):
+        self.assertIn("\nNonprofit-eligible, whether or not the round is open\n", self.report())
+
     def test_the_groups_add_up_to_the_total(self):
         kept_after_its_deadline = row("award-follow-up", deadline="2026-12-01", award_date="2026-12-05",
                                       subcontract_path="Name MORE in the award")

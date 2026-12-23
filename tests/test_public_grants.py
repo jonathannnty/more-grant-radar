@@ -483,13 +483,55 @@ class PublicGrantTests(unittest.TestCase):
                 self.assertEqual([line for line in result.stdout.splitlines() if line.startswith("FAIL ")],
                                  ["FAIL providers/index.html: " + message])
 
+    def test_check_refuses_approved_in_the_scripts_that_write_the_finders_text(self):
+        # Most of what a visitor reads around the passages is written by these two files.
+        for name in ("dashboard.mjs", "grant-matching.mjs"):
+            with self.subTest(script=name):
+                script = self.root / "docs/assets" / name
+                good = script.read_bytes()
+                try:
+                    script.write_bytes(good + b'\nconst note = "MORE is pre-approved under Exhibit E";\n')
+                    result = self.check_finder(self.page("providers/index.html"))
+                finally:
+                    script.write_bytes(good)
+                self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+                self.assertEqual([line for line in result.stdout.splitlines() if line.startswith("FAIL ")],
+                                 [f"FAIL assets/{name}: says pre-approved"])
+
+    def test_check_refuses_application_wording_with_a_part_missing(self):
+        # The page's script needs every part: without one, a settlement grant's details do not open, or a
+        # copy button copies nothing.
+        good = self.page("providers/index.html")
+        wording = dashboard_data(good)["language"]
+        first, *others = wording["passages"]
+        damage = {
+            "no heading": {**wording, "heading": ""},
+            "no guidance": {name: value for name, value in wording.items() if name != "guidance"},
+            "empty guidance": {**wording, "guidance": []},
+            "guidance that is not text": {**wording, "guidance": [{"text": "Match the letters"}]},
+            "guidance as one sentence": {**wording, "guidance": "Match the letters"},
+            "no passages": {name: value for name, value in wording.items() if name != "passages"},
+            "empty passages": {**wording, "passages": []},
+            "a passage without its label": {**wording, "passages": [{**first, "label": None}, *others]},
+            "a passage without its text": {**wording, "passages": [*others, {**first, "text": " "}]},
+            "a list in place of the wording": [wording],
+        }
+        for name, language in damage.items():
+            with self.subTest(damage=name):
+                html = good.replace(json.dumps(wording, ensure_ascii=False), json.dumps(language, ensure_ascii=False), 1)
+                self.assertNotEqual(html, good)
+                result = self.check_finder(html)
+                self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+                self.assertEqual([line for line in result.stdout.splitlines() if line.startswith("FAIL ")],
+                                 ["FAIL providers/index.html: application language is missing or incomplete"])
+
     def test_check_fails_when_the_application_wording_is_missing(self):
         good = self.page("providers/index.html")
         html = good.replace('"language": {', '"languages": {', 1)
         self.assertNotEqual(html, good)
         result = self.check_finder(html)
         self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
-        self.assertIn("FAIL providers/index.html: application language is missing", result.stdout)
+        self.assertIn("FAIL providers/index.html: application language is missing or incomplete", result.stdout)
 
     def test_check_lets_a_grants_summary_name_the_settlements_approved_uses(self):
         # The automatic checks write these summaries, and "approved uses" is the settlement's own term.

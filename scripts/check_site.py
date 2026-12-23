@@ -13,10 +13,10 @@ Reads only docs/: the three pages, their embedded data and docs/assets/.
   5. the original Radar still carries owner and status
   6. the finder has no noindex instruction; the other two pages have one
   7. the finder loads no script from another site
-  8. the finder carries its Exhibit E wording, and neither that wording nor the page's fixed text says
-     "approved" or "pre-approved" in any form. The grants' own summaries are not read for this: the
-     settlement calls its list "approved uses", and a check that stopped the site over a funder's words
-     would stop every update
+  8. the finder carries its Exhibit E wording with every part the page needs, and neither that wording,
+     the page's fixed text nor the scripts that write the rest of it say "approved" or "pre-approved" in
+     any form. The grants' own summaries are not read for this: the settlement calls its list "approved
+     uses", and a check that stopped the site over a funder's words would stop every update
 
 Usage: python scripts/check_site.py [--docs DIR] [--no-record]
 Exit 0: every check passed.  Exit 1: one "FAIL <page>: <reason>" line per failed check.
@@ -87,6 +87,21 @@ def strings(value):
     if isinstance(value, list):
         return [text for item in value for text in strings(item)]
     return [value] if isinstance(value, str) else []
+
+
+def language_is_whole(language):
+    """Whether the finder can show its application wording. Its script reads every one of these parts, so with
+    one missing a settlement grant's details do not open, or a copy button copies nothing."""
+    def filled(value):
+        return isinstance(value, str) and bool(value.strip())
+
+    def filled_list(value, whole):
+        return isinstance(value, list) and bool(value) and all(whole(item) for item in value)
+
+    return (isinstance(language, dict) and filled(language.get("heading")) and filled(language.get("intro"))
+            and filled_list(language.get("guidance"), filled)
+            and filled_list(language.get("passages"), lambda passage: isinstance(passage, dict) and all(
+                filled(passage.get(name)) for name in ("id", "label", "hint", "text"))))
 
 
 def dicts(value):
@@ -173,10 +188,11 @@ def check(docs):
         # The projection and the page's own filter keep other routes out; this is the check on both.
         routes = {str(row.get("path")) for row in dicts(data[FINDER].get("rows"))} - set(FINDER_PATHS)
         failures.extend(f"{FINDER}: row has route {route}" for route in sorted(routes))
-        language = strings(data[FINDER].get("language"))
-        if not language:
-            failures.append(f"{FINDER}: application language is missing")
-        for label, text in (("application language", " ".join(language)), ("page", INLINE_SCRIPT.sub("", html[FINDER]))):
+        language = data[FINDER].get("language")
+        if not language_is_whole(language):
+            failures.append(f"{FINDER}: application language is missing or incomplete")
+        for label, text in (("application language", " ".join(strings(language))),
+                            ("page", INLINE_SCRIPT.sub("", html[FINDER]))):
             failures.extend(f"{FINDER}: {label} says {word}" for word in sorted(set(APPROVED.findall(text))))
     # The whole page, not the static markup: INLINE_SCRIPT would strip `<script src = "...">`.
     # The finder's only inline block is its data, which escapes every "<".
@@ -189,6 +205,8 @@ def check(docs):
     for label, text in finder_text:
         if any(address in text for address in kit_addresses):
             failures.append(f"{label}: carries a kit address")
+    for label, text in finder_text[1:]:   # the page itself is checked above, without its grants' data
+        failures.extend(f"{label}: says {word}" for word in sorted(set(APPROVED.findall(text))))
     for route in (RADAR, TEAM):
         if route in html and not NOINDEX.search(html[route]):
             failures.append(f"{route}: noindex instruction is missing")

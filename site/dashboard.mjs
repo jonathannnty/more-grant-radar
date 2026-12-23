@@ -249,7 +249,6 @@ export function applicationRequirementsHTML(row, providers) {
   return facts ? `<details><summary>Application requirements</summary><dl class="detail-facts">${facts}</dl></details>` : "";
 }
 
-// The finder's rows carry the portal's address alone (portal_url); the team page reads it out of the portal text.
 // Exhibit E wording to paste into an application, on settlement grants only. It is shown word for word from
 // site/exhibit_e_language.json; [N] and [ORGANIZATION] stay in it, marked, for the applicant to fill in.
 export function applicationLanguageHTML(row, language) {
@@ -281,6 +280,7 @@ export async function copyPassage(passage, clipboard, selection) {
   }
 }
 
+// The finder's rows carry the portal's address alone (portal_url); the team page reads it out of the portal text.
 export function portalLink(row, providers) {
   if (providers) return httpURL(row.portal_url);
   return httpURL(row.portal) || httpURL(row.portal?.match(/https?:\/\/[^\s),;]+/)?.[0]);
@@ -612,8 +612,9 @@ function initDashboard() {
     // Only the latest copy is on the clipboard, so only its message stays.
     if (copyButton) for (const message of detail.querySelectorAll(".copy-feedback")) message.textContent = "";
     if (copyButton?.dataset.copyPassage) {
-      const message = await copyPassage(get(copyButton.dataset.copyPassage), navigator.clipboard, getSelection());
-      copyButton.parentElement.querySelector(".copy-feedback").textContent = message;
+      const feedback = copyButton.parentElement.querySelector(".copy-feedback");
+      feedback.textContent = await copyPassage(get(copyButton.dataset.copyPassage), navigator.clipboard, getSelection());
+      feedback.scrollIntoView({ block: "nearest" });
       return;
     }
     const copyText = event.target.closest("[data-copy-text]");

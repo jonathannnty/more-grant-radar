@@ -130,8 +130,10 @@ Two rails stay intact:
 On grants from opioid settlement money (channel Settlement-state or Settlement-county), the finder shows Exhibit E
 wording for applicants to paste. Its only copy is `site/exhibit_e_language.json`: change it there, never in
 `data/grants.json`. Keep the blanks `[N]` and `[ORGANIZATION]`. Never write "approved" or "pre-approved": Exhibit E
-lists kinds of uses, not vendors or products, and `scripts/check_site.py` fails the build on those words. A test also
-refuses any figure that is not on its list of confirmed ones (`tests/test_exhibit_e_language.py`).
+lists kinds of uses, not vendors or products, and `scripts/check_site.py` fails the build on those words in the wording
+file, the page and the scripts that write it. It does not read the grants' summaries, because funders call their own
+lists "approved uses". A test also refuses any figure that is not on its list of confirmed ones
+(`tests/test_exhibit_e_language.py`).
 
 Run both test suites before pushing:
 

@@ -12,8 +12,8 @@ Every grant is in exactly one of these groups:
   watch or no date    any other grant without a deadline
   past its deadline   shown only when there is one: a grant kept on the page while its award is followed up
 
-Whether a nonprofit can apply comes only from applicant_types, which the weekly and daily checks record with
-the funder's own words:
+Whether a nonprofit is an eligible applicant comes only from applicant_types, which the weekly and daily checks
+record with the funder's own words. It says nothing about whether the round is open:
   yes                 the recorded types include nonprofit
   no                  they do not, and the list is recorded as complete
   not yet confirmed   everything else
@@ -60,9 +60,10 @@ def nonprofit(row):
 
 def report(rows, today, names=False):
     listed = finder_rows(rows, today)
-    lines = [f"Public grant finder on {today.isoformat()}", "", f"{len(listed):5}  grants listed"]
+    lines = [f"Public grant finder on {today.isoformat()}, counted from the grants recorded now", "",
+             f"{len(listed):5}  grants listed"]
     for title, labels, group_of in ((None, TIMING, lambda row: timing(row, today)),
-                                    ("Can a nonprofit apply?", NONPROFIT, nonprofit)):
+                                    ("Nonprofit-eligible, whether or not the round is open", NONPROFIT, nonprofit)):
         if title:
             lines += ["", title]
         for group, label in labels.items():
@@ -75,7 +76,8 @@ def report(rows, today, names=False):
 
 def main():
     ap = argparse.ArgumentParser(description="Count the grants on the public finder, only from what is recorded.")
-    ap.add_argument("--today", type=date.fromisoformat, default=date.today(), help="YYYY-MM-DD (default: today)")
+    ap.add_argument("--today", type=date.fromisoformat, default=date.today(),
+                    help="YYYY-MM-DD (default: today); another date still counts the grants recorded now")
     ap.add_argument("--list", action="store_true", help="name the grants in each group")
     args = ap.parse_args()
     rows = json.loads((ROOT / "data/grants.json").read_text(encoding="utf-8"))["rows"]

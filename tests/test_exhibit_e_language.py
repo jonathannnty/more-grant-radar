@@ -57,7 +57,31 @@ class ExhibitELanguageTests(unittest.TestCase):
     def test_applicants_are_told_to_match_the_letters_to_their_states_list(self):
         first = self.language["guidance"][0]
         self.assertIn("the list your state adopted", first)
-        self.assertIn("some states changed Exhibit E", first)
+        self.assertRegex(first, r"(?i)\bsome states changed Exhibit E\b")
+
+    def test_the_first_point_says_what_exhibit_e_is_and_that_a_states_list_can_have_another_name(self):
+        # New York's list is Schedule C, South Dakota's and Idaho's Exhibit A. The passages name Exhibit E,
+        # so an applicant there who changed only the letters would still cite the wrong document.
+        first = self.language["guidance"][0]
+        self.assertRegex(first, r"^Exhibit E is the national opioid settlements’ list")
+        self.assertIn("a list with another name", first)
+        self.assertRegex(first, r"change the list’s name and the schedule and section letters")
+        self.assertIn("the funder’s notice", first)
+
+    def test_applicants_to_a_fund_with_other_money_are_told_to_take_exhibit_e_out(self):
+        # Two listed funds are paid from elsewhere: a state fee on opioid makers, and a city's own cases.
+        self.assertRegex(self.language["guidance"][1],
+                         r"not national opioid settlement money, take out .*Exhibit E and the National Opioid Settlement")
+
+    def test_the_organization_blank_is_where_the_clinicians_work_not_the_applicant(self):
+        # A county that applies for its treatment providers does not employ the clinicians.
+        blanks = [item for item in self.language["guidance"] if "[ORGANIZATION]" in item]
+        self.assertEqual(len(blanks), 1)
+        self.assertIn("[ORGANIZATION] with the organization they work for", blanks[0])
+        self.assertNotIn("your organization", blanks[0])
+
+    def test_the_intro_fits_a_funding_request_as_well_as_an_application(self):
+        self.assertIn("an application or funding request", self.language["intro"])
 
     def test_it_carries_only_confirmed_figures(self):
         figures = {figure for passage in self.language["passages"]

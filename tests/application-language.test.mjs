@@ -76,4 +76,6 @@ test("the page builds the block and copies from it through the tested functions"
   const source = readFileSync(new URL("../site/dashboard.mjs", import.meta.url), "utf8");
   assert.match(source, /\$\{applicationLanguageHTML\(row, language\)\}/);
   assert.match(source, /await copyPassage\(/);
+  // On a phone the message can wrap to a line below the visible area, where a refusal would go unseen.
+  assert.match(source, /feedback\.scrollIntoView\(\{ block: "nearest" \}\)/);
 });
