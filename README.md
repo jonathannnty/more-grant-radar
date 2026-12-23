@@ -56,6 +56,7 @@ python scripts/scan_grants_gov.py    # what's new on Grants.gov (report only)
 python scripts/winners_feed.py       # monthly: awardees for the contact pipeline
 python scripts/nofo_watch.py --update # refresh NOFO change-detection baseline
 python scripts/learning_loop.py      # win/loss calibration report
+python scripts/finder_counts.py      # what the public finder lists today (report only; --list names the grants)
 ```
 
 ## v2: partner outreach + writing accelerators
