@@ -2163,10 +2163,9 @@ class RecordedRuleTests(unittest.TestCase):
         self.assertEqual(opened.at(refused), [])
 
     def test_a_long_pdf_is_searched_past_its_40th_page(self):
-        import pypdf
         reader = SimpleNamespace(pages=[SimpleNamespace(extract_text=lambda n=n: f"Page {n} text.") for n in range(1, 91)])
         source = {"type": "base64", "media_type": "application/pdf", "data": ""}
-        with mock.patch.object(pypdf, "PdfReader", return_value=reader):
+        with mock.patch.dict(sys.modules, {"pypdf": SimpleNamespace(PdfReader=lambda file: reader)}):   # GitHub's test job has no pypdf
             text, = ai_pass.page_texts({"content": {"type": "web_fetch_result", "url": self.RFP, "content": {"source": source}}})
         self.assertIn("Page 77 text.", text)
 
