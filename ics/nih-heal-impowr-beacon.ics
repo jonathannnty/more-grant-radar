@@ -6,8 +6,8 @@ UID:nih-heal-impowr-beacon-due-20270126@more-grant-radar
 DTSTAMP:20261224T120000Z
 DTSTART;VALUE=DATE:20270126
 SUMMARY:[Grant Radar] NIH HEAL IMPOWR BEACON Coordination Center (RFA-DA-28-012) — due
-DESCRIPTION:The single capacity-building hub for scaling evidence-based practices across the chronic pain + OUD consortium — one award\, $1.75M\, and clinician training at the EBP/implementation intersection is its core duty.\n\nPath: Direct/Sub · Priority 18.5\nhttps://www.grants.gov/search-results-detail/360366
-URL:https://www.grants.gov/search-results-detail/360366
+DESCRIPTION:The single capacity-building hub for scaling evidence-based practices across the chronic pain + OUD consortium — one award\, $1.75M. Its training is mainly for researchers\; its resources for pain and addiction providers could include MORE as a small part.\n\nPath: Direct/Sub · Priority 18.5\nhttps://files.simpler.grants.gov/opportunities/8e1f564e-26b9-47d2-b838-486402d83eae/attachments/8b6d24ff-8c0a-4d73-b150-793a1cf70ef3/RFA-DA-28-012-Full-Announcement.html
+URL:https://files.simpler.grants.gov/opportunities/8e1f564e-26b9-47d2-b838-486402d83eae/attachments/8b6d24ff-8c0a-4d73-b150-793a1cf70ef3/RFA-DA-28-012-Full-Announcement.html
 BEGIN:VALARM
 TRIGGER:-P14D
 ACTION:DISPLAY
