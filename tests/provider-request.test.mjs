@@ -34,11 +34,10 @@ test("finder code holds no kit document address", () => {
   assert.match(source, />Request the grant kit</);
 });
 
-test("providers see the funder-rules label and the team keeps its own", () => {
-  assert.equal(dashboard.fitLabels.providers.strong, "Matches the funder’s published rules");
+test("providers see what was found, never a claim about every rule, and the team keeps its own label", () => {
+  assert.equal(dashboard.fitLabels.providers.strong, "Meets the rules we found");
   assert.equal(dashboard.fitLabels.providers.confirm, "Check eligibility");
   assert.equal(dashboard.fitLabels.team.strong, "Strong match");
-  assert.equal(dashboard.eligibilityNotice, "The funder decides eligibility.");
 });
 
 test("rating shows the standing line, the quote as plain text, and the check date", () => {
@@ -46,18 +45,38 @@ test("rating shows the standing line, the quote as plain text, and the check dat
     applicant_types_quote: 'Eligible — "nonprofits" <a href="https://evil.example">click</a> & <script>alert(1)</script>',
     details_checked_on: "2026-12-01",
   }, "strong");
-  assert.match(html, /<h4>Matches the funder’s published rules<\/h4>/);
-  assert.match(html, /<p>The funder decides eligibility\.<\/p>/);
+  assert.match(html, /<h4>Meets the rules we found<\/h4>/);
+  assert.match(html, /<p>The funder’s notice may have other rules\. The funder decides eligibility\.<\/p>/);
   assert.match(html, /<blockquote class="funder-quote">Eligible — &quot;nonprofits&quot; &lt;a href=&quot;https:\/\/evil\.example&quot;&gt;click&lt;\/a&gt; &amp; &lt;script&gt;alert\(1\)&lt;\/script&gt;<\/blockquote>/);
-  assert.match(html, /Funder’s rules checked Dec 1, 2026/);
+  assert.match(html, /Who can apply: checked Dec 1, 2026/);
   assert.doesNotMatch(html, /<a |<script/);
 });
 
-test("rating without a quote or date still shows the standing line", () => {
+test("rating without a quote or date still shows a standing line, and names other rules only beside some", () => {
   const html = dashboard.providerRatingHTML({}, "confirm");
   assert.match(html, /<h4>Check eligibility<\/h4>/);
-  assert.match(html, /The funder decides eligibility\./);
-  assert.doesNotMatch(html, /blockquote|checked/);
+  assert.match(html, /<p>Read the funder’s notice for its rules\. The funder decides eligibility\.<\/p>/);
+  assert.doesNotMatch(html, /blockquote|checked|other rules/);
+  for (const row of [{ requirements: [{ id: "license", label: "Be licensed." }] }, { milestones: [{ id: "loi", label: "Letter of intent" }] },
+    { applicant_types_quote: "Nonprofits may apply." }]) assert.match(dashboard.providerRatingHTML(row, "confirm"), /may have other rules/);
+  assert.match(dashboard.providerRatingHTML({ requirements: [], milestones: [] }, "confirm"), /Read the funder’s notice/);
+});
+
+test("a rule with a tick box is not repeated under What to confirm on the finder", () => {
+  const row = { requirements: [{ id: "license", label: "Be licensed." }] };
+  const reasons = ["Confirm the grant’s service area.", "Be licensed.", "Confirm the grant’s service area."];
+  assert.deepEqual(dashboard.reasonsToShow(row, reasons, true), ["Confirm the grant’s service area.", "Check off the requirements below."]);
+  assert.deepEqual(dashboard.reasonsToShow(row, ["Be licensed."], true), ["Check off the requirements below."]);
+  assert.deepEqual(dashboard.reasonsToShow(row, [], true), [], "every box is ticked: nothing is left to say");
+  assert.deepEqual(dashboard.reasonsToShow(row, reasons, false), ["Confirm the grant’s service area.", "Be licensed."]);
+  assert.deepEqual(dashboard.reasonsToShow({}, reasons, true), ["Confirm the grant’s service area.", "Be licensed."]);
+  const page = readFileSync(new URL("../site/dashboard.mjs", import.meta.url), "utf8");
+  assert.match(page, /reasonsToShow\(row, item\.reasons, providers\)/);
+});
+
+test("a rule that binds only some applicants can be ticked by the others", () => {
+  const page = readFileSync(new URL("../site/dashboard.mjs", import.meta.url), "utf8");
+  assert.match(page, /"My organization meets these requirements, or they don’t apply to it"/);
 });
 
 test("a link to a closed grant says it closed and when", () => {
@@ -133,7 +152,7 @@ test("the check date reads as stored in every zone", () => {
   try {
     for (const zone of ["America/Los_Angeles", "UTC", "Pacific/Kiritimati"]) {
       process.env.TZ = zone;
-      assert.match(dashboard.providerRatingHTML({ details_checked_on: "2026-12-21" }, "strong", "open"), /Funder’s rules checked Dec 21, 2026/);
+      assert.match(dashboard.providerRatingHTML({ details_checked_on: "2026-12-21" }, "strong", "open"), /Who can apply: checked Dec 21, 2026/);
     }
   } finally {
     saved === undefined ? delete process.env.TZ : process.env.TZ = saved;

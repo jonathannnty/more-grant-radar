@@ -1,4 +1,4 @@
-import { evaluateOpportunity, isProviderGrant } from "./grant-matching.mjs";
+import { evaluateOpportunity, hasItems, isProviderGrant } from "./grant-matching.mjs";
 
 const stateCodes = "AL AK AZ AR CA CO CT DE DC FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY".split(" ");
 const organizations = {
@@ -17,8 +17,8 @@ const timings = {
 };
 const timingOptions = ["open", "soon", "confirm", "future", "closed"];
 const fits = { strong: "Strong match", confirm: "Check eligibility", outside: "Outside selected criteria" };
-export const fitLabels = { team: fits, providers: { ...fits, strong: "Matches the funder’s published rules" } };
-export const eligibilityNotice = "The funder decides eligibility.";
+// The rating covers the rules the checks recorded. They can miss one, so the page never says it knows them all.
+export const fitLabels = { team: fits, providers: { ...fits, strong: "Meets the rules we found" } };
 export const kitRequestBase = "https://moretherapy.com/contact";
 const timeRank = { open: 0, confirm: 1, announced: 2, watch: 3, closed: 4 };
 const dateFormat = new Intl.DateTimeFormat("en-US", { dateStyle: "medium", timeZone: "UTC" });
@@ -269,10 +269,18 @@ export function providerRatingHTML(row, fit, timing) {
   if (timing === "closed") return "";
   const quote = String(row.applicant_types_quote ?? "").trim();
   const checked = dateLabel(row.details_checked_on);
+  const someRules = quote || hasItems(row.requirements) || hasItems(row.milestones);
   return `<div class="rating"><h4>${escape(fitLabels.providers[fit] ?? "")}</h4>
-      <p>${eligibilityNotice}</p>
+      <p>${someRules ? "The funder’s notice may have other rules." : "Read the funder’s notice for its rules."} The funder decides eligibility.</p>
       ${quote ? `<blockquote class="funder-quote">${escape(quote)}</blockquote>` : ""}
-      ${checked ? `<p class="verification">Funder’s rules checked ${escape(checked)}</p>` : ""}</div>`;
+      ${checked ? `<p class="verification">Who can apply: checked ${escape(checked)}</p>` : ""}</div>`;
+}
+
+// The lines under "What to confirm". On the finder each rule has its tick box right below, so it is not listed twice.
+export function reasonsToShow(row, reasons, providers) {
+  const boxes = providers ? (row.requirements || []).map(item => item.label) : [];
+  const all = [...new Set(reasons)], shown = all.filter(reason => !boxes.includes(reason));
+  return shown.length < all.length ? [...shown, "Check off the requirements below."] : shown;
 }
 
 // How far the narrow-screen header scrolls before it sticks: the back link, title and funder line above its badge row.
@@ -397,7 +405,8 @@ function initDashboard() {
       detail.innerHTML = `<div class="empty"><h3${missing.focusable ? ' tabindex="-1" id="detail-title"' : ""}>${text(missing.title)}</h3><p>${text(missing.body)}</p></div>`;
       return;
     }
-    const { row, fit, timing, reasons, nextAction, finalDeadline } = item;
+    const { row, fit, timing, nextAction, finalDeadline } = item;
+    const reasons = reasonsToShow(row, item.reasons, providers);
     const title = grantTitle(row);
     const funder = `${text(row.funder)} · ${text(row.service_area_label || stateName(row.state))}`;
     const notice = httpURL(row.nofo_url) || httpURL(row.source_url);
@@ -413,7 +422,7 @@ function initDashboard() {
           <span>${text(entry.label)}${type === "step" && actionLabel(entry) ? " · " + text(actionLabel(entry)) : ""}</span></label>`).join("")}</fieldset>`
       : "";
     const checks = checkGroup("I have completed these prerequisites", (row.milestones || []).filter(entry => entry.required), "step", completed.get(row.grant_id) || [])
-      + checkGroup("My organization meets these requirements", row.requirements || [], "requirement", confirmed.get(row.grant_id) || []);
+      + checkGroup("My organization meets these requirements, or they don’t apply to it", row.requirements || [], "requirement", confirmed.get(row.grant_id) || []);
 
     const prerequisite = Boolean(nextAction?.required);
     const stepSource = httpURL(nextAction?.source_url);
@@ -456,7 +465,7 @@ function initDashboard() {
       ${fundingFacts ? `<dl class="detail-facts">${fundingFacts}</dl>` : ""}
       ${fullTitleBlock}
       ${section("How MORE fits", fitSentence(row, audience))}
-      ${reasons.length ? `<div><h4>What to confirm</h4><ul>${[...new Set(reasons)].map(reason => "<li>" + text(reason) + "</li>").join("")}</ul></div>` : ""}
+      ${reasons.length ? `<div><h4>What to confirm</h4><ul>${reasons.map(reason => "<li>" + text(reason) + "</li>").join("")}</ul></div>` : ""}
       ${checks}
       ${applicationRequirementsHTML(row, providers)}
       ${!providers ? section("Registration lead time", row.reg_alert) : ""}

@@ -159,16 +159,19 @@ test("an unlisted organization type is excluded only when the applicant list is 
   assert.equal(evaluate({ ...open, applicant_types_complete: false }, forProfit).fit, "confirm");
   assert.equal(evaluate({ ...open, applicant_types_complete: undefined }, forProfit).fit, "confirm");
 });
-test("the stale-check sentence takes its number of days from MATCH_MAX_AGE_DAYS", () => {
-  const result = evaluate({ ...open, details_checked_on: undefined }, provider);
-  const sentence = result.reasons.find(reason => reason.includes("published rules"));
-  assert.match(sentence, new RegExp(`in the last ${matching.MATCH_MAX_AGE_DAYS} days`));
+const unconfirmed = /may not have found all of the funder’s rules|last checked this grant/;
+test("a gap in the rules and an old check each get their own sentence", () => {
+  const sentences = grant => evaluate({ ...open, ...grant }, provider).reasons.filter(reason => unconfirmed.test(reason));
+  const gap = "We may not have found all of the funder’s rules. Confirm eligibility with the funder.";
+  const old = `We last checked this grant more than ${matching.MATCH_MAX_AGE_DAYS} days ago. Confirm eligibility with the funder.`;
+  const past = "2026-11-08", never = undefined;
+  assert.deepEqual(sentences({ details_checked_on: past }), [old]);
+  assert.deepEqual(sentences({ details_checked_on: past, requirements_checked: false }), [gap]);
+  for (const grant of [{ requirements_checked: false }, { milestones_checked: false }, { applicant_types_complete: false },
+    { applicant_types_quote: "" }, { details_checked_on: never }]) assert.deepEqual(sentences(grant), [gap], JSON.stringify(grant));
   const source = readFileSync(new URL("../site/grant-matching.mjs", import.meta.url), "utf8");
-  assert.doesNotMatch(source, /last 30 days/);
-  assert.match(source, /last \$\{MATCH_MAX_AGE_DAYS\} days/);
+  assert.doesNotMatch(source, /than 30 days/);
 });
-
-const unconfirmed = /has not confirmed all of this grant’s published rules/;
 const bare = { grant_id: "bare", state: "CT", path: "Line-item", deadline: "2027-03-01" };
 test("a grant with nothing recorded is not told its rules are unconfirmed, and is still never a match", () => {
   const result = evaluate(bare, provider);
@@ -183,9 +186,7 @@ test("a grant with a funder quote and a check 31 days old is told its rules are 
   const result = evaluate(stale, provider);
   assert.equal(result.fit, "confirm");
   assert.ok(result.missingEvidence.includes("details_checked_on"));
-  assert.deepEqual(result.reasons.filter(reason => unconfirmed.test(reason)), [
-    `More Therapy has not confirmed all of this grant’s published rules in the last ${matching.MATCH_MAX_AGE_DAYS} days. Confirm eligibility with the funder.`,
-  ]);
+  assert.equal(result.reasons.filter(reason => unconfirmed.test(reason)).length, 1);
 });
 test("any one recorded who-can-apply detail counts as some recorded details", () => {
   const recorded = matching.hasRecordedDetails;
@@ -195,7 +196,8 @@ test("any one recorded who-can-apply detail counts as some recorded details", ()
     assert.equal(recorded(nothing), false, JSON.stringify(nothing));
   }
   for (const something of [{ applicant_types: ["nonprofit"] }, { applicant_types_quote: "Eligible applicants are nonprofits." },
-    { requirements_checked: true }, { milestones_checked: true }, { details_checked_on: "2026-11-08" }]) {
+    { requirements_checked: true }, { milestones_checked: true }, { details_checked_on: "2026-11-08" },
+    { requirements: [{ id: "license", label: "Be licensed." }] }, { milestones: [{ id: "loi", label: "Letter of intent" }] }]) {
     assert.equal(recorded(something), true, JSON.stringify(something));
     const reasons = evaluate({ ...bare, ...something }, provider).reasons;
     assert.equal(reasons.filter(reason => unconfirmed.test(reason)).length, 1, JSON.stringify(something));
