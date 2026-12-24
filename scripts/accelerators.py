@@ -19,6 +19,8 @@ MORE_EVIDENCE = {
         "pain and other conditions (as of December 2026). Some were funded by the National Institutes of Health or "
         "the Department of Defense. MORE's developer, Dr. Eric Garland, is an author of each trial described here."
     ),
+    # From the papers' own conflict-of-interest statements.
+    "income": "Dr. Garland also earns income from MORE training and books.",
     "misuse": (
         "In a randomized trial of 250 people with chronic pain who were misusing their prescribed opioids, 45% of "
         "the MORE participants assessed nine months after treatment (36 of 80) were no longer misusing them, "
@@ -129,20 +131,25 @@ def direct_application_fit(row, profile):
 
 
 def fit_draft(r):
-    """A tailored first-draft evidence/EBP paragraph the writer edits, not starts blank."""
+    """A tailored first-draft evidence/EBP paragraph the writer edits, not starts blank.
+
+    More Therapy sells the training and can apply for some of these grants itself, so the paragraph must not call it
+    neutral or say that it does not compete for the award. The same goes for the partner email.
+    """
     funder = r.get("funder") or "the funder"
     sm = (r.get("scoring_map") or "").strip()
     where = ""
     if sm:
         clip = sm if len(sm) <= 220 else sm[:220].rstrip() + "…"
-        where = f" In this opportunity MORE maps directly onto the review criteria — {clip}"
+        stop = "" if clip[-1] in ".!?…" else "."
+        where = f" In this opportunity MORE maps directly onto the review criteria — {clip}{stop}"
     return (
         f"More Therapy proposes to train {funder}'s front-line behavioral-health and "
         f"substance-use clinicians in MORE (Mindfulness-Oriented Recovery Enhancement), an "
         f"evidence-based intervention for co-occurring opioid use disorder and chronic pain. "
         f"{' '.join(MORE_EVIDENCE.values())}"
-        f"{where} As a neutral third-party training partner, More Therapy strengthens this application's "
-        f"evidence-based-practice adoption and workforce-development case without competing for the award."
+        f"{where} More Therapy's training strengthens this application's evidence-based-practice "
+        f"adoption and workforce-development case."
     )
 
 

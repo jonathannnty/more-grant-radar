@@ -730,7 +730,7 @@ const TEAM_FEED_URL = "__TEAM_FEED_URL__";
         detailCell('Next action', r.next_action ? esc(r.next_action) : (r.notes ? esc(r.notes) : null)) +
         detailCell('Scoring fit', r.scoring_map ? esc(r.scoring_map) : null) +
         checklistHTML(r) +
-        (r.fit_draft ? '<div class="draft" style="grid-column:1/-1"><h4>Draft opener — edit before use, but keep each result with its limits</h4><p>' + esc(r.fit_draft) + '</p></div>' : '') +
+        (r.fit_draft ? '<div class="draft" style="grid-column:1/-1"><h4>Draft opener — edit before use, but keep each result with its limits and the sentences on Dr. Garland</h4><p>' + esc(r.fit_draft) + '</p></div>' : '') +
         '<div class="actions">' + calBtn + kit + '</div>' + verif +
       '</div></div></div>' +
     '</article>';

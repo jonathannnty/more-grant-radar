@@ -26,5 +26,5 @@ test("the search box does not read the draft paragraph, which has the same evide
 });
 
 test("the draft paragraph's heading says to keep a result's limits with it", () => {
-  assert.match(template, /<h4>Draft opener — edit before use, but keep each result with its limits<\/h4>/);
+  assert.match(template, /<h4>Draft opener — edit before use, but keep each result with its limits and the sentences on Dr\. Garland<\/h4>/);
 });
