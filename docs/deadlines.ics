@@ -602,9 +602,9 @@ DESCRIPTION:[Grant Radar] CCBHC Planning\, Development & Implementation (SM-26-0
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:cdc-ncipc-rfa-ce-27-017-watch-20261104@more-grant-radar
+UID:cdc-ncipc-rfa-ce-27-017-watch-20261231@more-grant-radar
 DTSTAMP:20261224T120000Z
-DTSTART;VALUE=DATE:20261104
+DTSTART;VALUE=DATE:20261231
 SUMMARY:[Grant Radar] Improving Linkage to Care for People with Opioid Use Disorder (U01) — cycle watch
 DESCRIPTION:CDC U01 research money to test strategies that overcome barriers to evidence-based OUD linkage-to-care in health care settings. MORE fits only if framed as an engagement/retention component that helps clinicians keep linked patients in care. Best led by Garland/UCSD with a health-system champion\, with More Therapy as the training sub.\n\nPath: Direct/Sub · Priority 11.5\nhttps://simpler.grants.gov/opportunity/04e6fd79-8789-47c8-be6f-646c0e686087
 URL:https://simpler.grants.gov/opportunity/04e6fd79-8789-47c8-be6f-646c0e686087
@@ -653,6 +653,24 @@ BEGIN:VALARM
 TRIGGER:-P3D
 ACTION:DISPLAY
 DESCRIPTION:[Grant Radar] Maryland Opioid Restitution Fund Grant Program (MOOR NOFA) — next cycle TBD — cycle watch
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:wv-fairmont-opioid-settlement-watch-20270324@more-grant-radar
+DTSTAMP:20261224T120000Z
+DTSTART;VALUE=DATE:20270324
+SUMMARY:[Grant Radar] City of Fairmont Opioid Settlement Funds Grant — cycle watch
+DESCRIPTION:City of Fairmont opioid settlement grants (up to $100\,000 direct services) for entities addressing opioid addiction in the community. A local treatment provider could include MORE training as a line item\; the page does not name training as allowable\, and no deadline is posted (applications reviewed periodically).\n\nPath: Line-item · Priority 10.0\nhttps://www.fairmontwv.gov/511/Opioid-Settlement-Funds
+URL:https://www.fairmontwv.gov/511/Opioid-Settlement-Funds
+BEGIN:VALARM
+TRIGGER:-P14D
+ACTION:DISPLAY
+DESCRIPTION:[Grant Radar] City of Fairmont Opioid Settlement Funds Grant — cycle watch
+END:VALARM
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:[Grant Radar] City of Fairmont Opioid Settlement Funds Grant — cycle watch
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -746,9 +764,9 @@ DESCRIPTION:[Grant Radar] Ohio State Opioid and Stimulant Response (SOS 4.0) —
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:ca-hcai-wet-obj1-watch-20261109@more-grant-radar
+UID:ca-hcai-wet-obj1-watch-20270201@more-grant-radar
 DTSTAMP:20261224T120000Z
-DTSTART;VALUE=DATE:20261109
+DTSTART;VALUE=DATE:20270201
 SUMMARY:[Grant Radar] CA HCAI BHSA WET Plan — workforce training vendor watch — cycle watch
 DESCRIPTION:HCAI will fund development and statewide delivery of cross-training modules for MH and SUD providers\, which closely matches MORE clinician training. No RFP verified yet.\n\nPath: Sub · Priority 3.0\nhttps://hcai.ca.gov/document/bhsa-2026-2030-wet-plan/
 URL:https://hcai.ca.gov/document/bhsa-2026-2030-wet-plan/
@@ -1232,9 +1250,9 @@ DESCRIPTION:[Grant Radar] City of Richmond Opioid Settlement Funds RFA (next cyc
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:az-ahcccs-sor-iv-passthrough-watch-20261201@more-grant-radar
+UID:az-ahcccs-sor-iv-passthrough-watch-20270601@more-grant-radar
 DTSTAMP:20261224T120000Z
-DTSTART;VALUE=DATE:20261201
+DTSTART;VALUE=DATE:20270601
 SUMMARY:[Grant Radar] AHCCCS State Opioid Response IV (SOR IV) subawards — cycle watch
 DESCRIPTION:Arizona's SOR IV federal funds pay for OUD treatment\, integrated care and recovery services across AHCCCS's provider network through 2027-09-29. Training providers in MORE\, an evidence-based OUD and chronic-pain intervention\, fits the program goal of expanding access to OUD treatment.\n\nPath: Line-item · Priority 2.0\nhttps://www.azahcccs.gov/Resources/Grants/
 URL:https://www.azahcccs.gov/Resources/Grants/
@@ -1304,24 +1322,6 @@ DESCRIPTION:[Grant Radar] Lewiston Opioid Crisis Response Grant Program — cycl
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:wv-fairmont-opioid-settlement-watch-20261130@more-grant-radar
-DTSTAMP:20261224T120000Z
-DTSTART;VALUE=DATE:20261130
-SUMMARY:[Grant Radar] City of Fairmont Opioid Settlement Funds Grant — cycle watch
-DESCRIPTION:City opioid settlement grants for organizations serving people affected by opioids. A local treatment provider could include MORE training as a line item\, but eligibility and the current cycle are unverified.\n\nPath: Line-item · Priority 2.0\nhttps://www.fairmontwv.gov/511/Opioid-Settlement-Funds
-URL:https://www.fairmontwv.gov/511/Opioid-Settlement-Funds
-BEGIN:VALARM
-TRIGGER:-P14D
-ACTION:DISPLAY
-DESCRIPTION:[Grant Radar] City of Fairmont Opioid Settlement Funds Grant — cycle watch
-END:VALARM
-BEGIN:VALARM
-TRIGGER:-P3D
-ACTION:DISPLAY
-DESCRIPTION:[Grant Radar] City of Fairmont Opioid Settlement Funds Grant — cycle watch
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:mo-greene-county-osp-watch-20270601@more-grant-radar
 DTSTAMP:20261224T120000Z
 DTSTART;VALUE=DATE:20270601
@@ -1340,21 +1340,21 @@ DESCRIPTION:[Grant Radar] Greene County Opioid Settlement Program (OSP) Funds �
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:md-baltimore-city-orf-community-r2-fy27-watch-20261027@more-grant-radar
+UID:md-baltimore-city-orf-community-r2-fy27-watch-20270901@more-grant-radar
 DTSTAMP:20261224T120000Z
-DTSTART;VALUE=DATE:20261027
-SUMMARY:[Grant Radar] Baltimore City Opioid Restitution Community Grants Round 2 (FY2027) — cycle watch
-DESCRIPTION:This is Baltimore City's own opioid settlement fund (the City did not join the global settlement)\, giving community grants to organizations that treat and support people at overdose risk. A Baltimore treatment or recovery nonprofit could put MORE clinician training into its budget\, either as its own line or with More Therapy as a subcontractor.\n\nPath: Sub · Priority 2.0\nhttps://www.baltimorecity.gov/bcmoor/news/mayors-office-of-overdose-response-and-mayors-office-of-recovery-programs-announce-applications-for-round-two-of-opioid-restitution-fund-community-grants
-URL:https://www.baltimorecity.gov/bcmoor/news/mayors-office-of-overdose-response-and-mayors-office-of-recovery-programs-announce-applications-for-round-two-of-opioid-restitution-fund-community-grants
+DTSTART;VALUE=DATE:20270901
+SUMMARY:[Grant Radar] Baltimore City Opioid Restitution Community Grants (next round after Round 2 FY27) — cycle watch
+DESCRIPTION:Baltimore City's own opioid settlement fund gives community grants to nonprofits for overdose response. Round 2 focused on community hubs\, safe spaces and peer workforce\, so MORE training fits only as an allowable budget line or sub\; the next round is not announced.\n\nPath: Sub · Priority 2.0\nhttps://www.baltimorecity.gov/morp/orf-community-grant-opportunity
+URL:https://www.baltimorecity.gov/morp/orf-community-grant-opportunity
 BEGIN:VALARM
 TRIGGER:-P14D
 ACTION:DISPLAY
-DESCRIPTION:[Grant Radar] Baltimore City Opioid Restitution Community Grants Round 2 (FY2027) — cycle watch
+DESCRIPTION:[Grant Radar] Baltimore City Opioid Restitution Community Grants (next round after Round 2 FY27) — cycle watch
 END:VALARM
 BEGIN:VALARM
 TRIGGER:-P3D
 ACTION:DISPLAY
-DESCRIPTION:[Grant Radar] Baltimore City Opioid Restitution Community Grants Round 2 (FY2027) — cycle watch
+DESCRIPTION:[Grant Radar] Baltimore City Opioid Restitution Community Grants (next round after Round 2 FY27) — cycle watch
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -2381,6 +2381,24 @@ BEGIN:VALARM
 TRIGGER:-P3D
 ACTION:DISPLAY
 DESCRIPTION:[Grant Radar] Arizona State share of opioid settlement funds (One Arizona Agreement) — cycle watch
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:in-fssa-rcc-ta-rff-2026-watch-20270201@more-grant-radar
+DTSTAMP:20261224T120000Z
+DTSTART;VALUE=DATE:20270201
+SUMMARY:[Grant Radar] Technical Assistance for Recovery Community Centers RFF — cycle watch
+DESCRIPTION:FSSA sought applications to provide technical assistance to Indiana's recovery community centers. The 2026 round has closed and no next round is announced. A MORE training vendor fit is uncertain because the centers are peer-led.\n\nPath: Direct/Sub · Priority 1.0\nhttps://www.in.gov/sba/files/opportunities.pdf
+URL:https://www.in.gov/sba/files/opportunities.pdf
+BEGIN:VALARM
+TRIGGER:-P14D
+ACTION:DISPLAY
+DESCRIPTION:[Grant Radar] Technical Assistance for Recovery Community Centers RFF — cycle watch
+END:VALARM
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:[Grant Radar] Technical Assistance for Recovery Community Centers RFF — cycle watch
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT

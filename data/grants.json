@@ -976,7 +976,7 @@
    "accessible_usd": null,
    "pool_usd": null,
    "deadline": null,
-   "cycle_watch": "2026-11-09",
+   "cycle_watch": "2027-02-01",
    "likelihood": 3,
    "heart": "HCAI will fund development and statewide delivery of cross-training modules for MH and SUD providers, which closely matches MORE clinician training. No RFP verified yet.",
    "provider_summary": "California's behavioral health workforce plan will fund development and statewide delivery of cross-training modules for mental health and substance use providers. No request for proposals has been confirmed; if one opens, an applicant delivering that training could include MORE training.",
@@ -992,11 +992,32 @@
    "effort_hrs": 10,
    "kit_type": null,
    "kit_url": null,
-   "last_verified": "2026-10-26",
-   "next_check": "2026-11-02",
+   "last_verified": "2026-12-24",
+   "next_check": "2026-12-31",
    "found_date": "2026-08-04",
-   "notes": "Statutory recurring funding: HCAI gets ≥3% of BHSA revenues (~$100M/yr est.) for workforce initiatives. Plan approved 6/19/2026. Contact: BHSAWorkforce@hcai.ca.gov. Getting MORE onto HCAI's training-program map is the near-term move.",
-   "verified_by": "ai_pass"
+   "notes": "Statutory recurring funding: HCAI gets >=3% of BHSA revenues (~$100M/yr est.) for workforce initiatives. Plan approved 6/19/2026; implementation began 7/1/2026. Re-checked 2026-12-24: HCAI page lists no Objective 1 module-development/delivery solicitation; the only vendor RFI listed is the 2023 SUD/JSIY one. Contact: BHSAWorkforce@hcai.ca.gov. Getting MORE onto HCAI's training-program map is the near-term move.",
+   "verified_by": "ai_pass",
+   "application_status": "watch",
+   "status_quote": "Official implementation of this landmark five-year behavioral health workforce framework begins July 1, 2026.",
+   "service_areas": [
+    "CA"
+   ],
+   "service_area_label": "California",
+   "service_area_quote": "The Plan identifies critical behavioral health workforce needs within California’s county behavioral health system and provides a strategic framework for allocating BHSA funds.",
+   "requirements": [],
+   "requirements_checked": true,
+   "milestones": [],
+   "milestones_checked": true,
+   "timing_verified": true,
+   "evidence": {
+    "deadline_quote": null,
+    "amount_quote": null,
+    "eligibility_quote": "The Plan identifies critical behavioral health workforce needs within California’s county behavioral health system and provides a strategic framework for allocating BHSA funds.",
+    "fetched": [
+     "https://hcai.ca.gov/workforce/financial-assistance/grants/bhp/",
+     "https://hcai.ca.gov/document/bhsa-2026-2030-wet-plan/"
+    ]
+   }
   },
   {
    "grant_id": "dod-cdmrp-prmrp",
@@ -1648,7 +1669,7 @@
    "accessible_usd": 550000,
    "pool_usd": 11250000,
    "deadline": null,
-   "cycle_watch": "2026-11-04",
+   "cycle_watch": "2026-12-31",
    "likelihood": 2,
    "heart": "CDC U01 research money to test strategies that overcome barriers to evidence-based OUD linkage-to-care in health care settings. MORE fits only if framed as an engagement/retention component that helps clinicians keep linked patients in care. Best led by Garland/UCSD with a health-system champion, with More Therapy as the training sub.",
    "provider_summary": "Forecast CDC research funding to test strategies that overcome barriers to linking people with opioid use disorder to evidence-based care in health care settings. A study could train clinicians in MORE as a way to keep linked patients engaged in care.",
@@ -1664,21 +1685,54 @@
    "effort_hrs": null,
    "kit_type": null,
    "kit_url": null,
-   "notes": "Forecast only (v3, forecast posted 2026-07-02, last updated 2026-07-18). Estimated post date 2026-10-01 passed without a NOFO. Estimated due 2026-12-01, award 2027-08-29, start 2027-09-30. 5 expected awards. Requires at least two outcome measures defined in the NOFO. Contact: Tamara N. Crawford, ncipc_erpo@cdc.gov. Check weekly. If the NOFO posts with a 2026-12-01 deadline the window is short, so line up a UCSD/health-system lead and a public-health partner now.",
+   "notes": "Forecast only (v5, last updated 2026-11-03). Forecasted post date slipped to 2026-12-01 and has passed with no NOFO as of 2026-12-23 fetch. Forecasted due date 2027-02-01 (estimate only). Award 2027-08-29, start 2027-09-30. Archive date 2027-03-03. 5 expected awards; at least two outcome measures defined in NOFO. Contact: ncipc_erpo@cdc.gov. Check weekly; line up UCSD/health-system lead and public-health partner now.",
    "evidence": {
-    "deadline_quote": "Forecasted Estimated Post Date: October 1, 2026 Estimated Application Due Date: December 1, 2026 (estimate only; NOFO not posted as of 2026-10-21)",
-    "amount_quote": "$11,250,000 Program Funding 5 Expected awards ... $550,000 Award Maximum",
-    "eligibility_quote": "Business: For-profit organizations other than small businesses; Small businesses ... Additional Eligibility Information to be included in the NOFO",
+    "deadline_quote": "Forecasted post date: December 1, 2026 - Forecasted application due date: February 1, 2027",
+    "amount_quote": "Expected project funding: $11,250,000 - Expected awards: 5 ... Award max. $550,000",
+    "eligibility_quote": "Small businesses - For-profit organizations other than small businesses",
     "fetched": [
-     "https://simpler.grants.gov/opportunity/04e6fd79-8789-47c8-be6f-646c0e686087",
-     "https://www.cdc.gov/injury-violence-prevention/programs/injury-center-nofos.html",
-     "https://www.grants.gov/search-results-detail/363058 (JS-rendered, no content returned)"
+     "https://simpler.grants.gov/opportunity/04e6fd79-8789-47c8-be6f-646c0e686087"
     ]
    },
-   "last_verified": "2026-10-21",
-   "next_check": "2026-10-28",
+   "last_verified": "2026-12-24",
+   "next_check": "2027-01-14",
    "found_date": "2026-10-21",
-   "verified_by": "ai_pass"
+   "verified_by": "ai_pass",
+   "application_status": "watch",
+   "status_quote": "Forecasted post date: December 1, 2026 - Forecasted application due date: February 1, 2027",
+   "applicant_types": [
+    "for-profit",
+    "nonprofit",
+    "government",
+    "tribal",
+    "higher-education"
+   ],
+   "applicant_types_complete": false,
+   "applicant_types_quote": "Small businesses - For-profit organizations other than small businesses",
+   "service_areas": [
+    "US"
+   ],
+   "service_area_label": "United States (nationwide)",
+   "service_area_quote": "soliciting investigator-initiated research to develop, implement, and rigorously evaluate strategies to address and overcome barriers to implementing evidence-based linkage to care services in health care settings",
+   "requirements": [
+    {
+     "id": "public-health-partnership",
+     "label": "Applicants are expected to have at least one partnership with a public health entity or bona fide agent.",
+     "quote": "Applicants are expected to have at least one partnership with a public health entity or bona fide agent to identify solutions to challenges in linkages to care.",
+     "source_url": "https://simpler.grants.gov/opportunity/04e6fd79-8789-47c8-be6f-646c0e686087"
+    },
+    {
+     "id": "local-health-care-champion",
+     "label": "Applicants must propose to collaborate with a local champion in a health care setting.",
+     "quote": "All applicants must also propose to collaborate with a local champion in a health care setting to improve linkage to care services and outcomes.",
+     "source_url": "https://simpler.grants.gov/opportunity/04e6fd79-8789-47c8-be6f-646c0e686087"
+    }
+   ],
+   "requirements_checked": true,
+   "milestones": [],
+   "milestones_checked": true,
+   "timing_verified": true,
+   "details_checked_on": "2026-12-24"
   },
   {
    "grant_id": "hrsa-rcorp-overdose-response-fy27",
@@ -1986,7 +2040,7 @@
    "accessible_usd": null,
    "pool_usd": null,
    "deadline": null,
-   "cycle_watch": "2026-12-01",
+   "cycle_watch": "2027-06-01",
    "likelihood": 2,
    "heart": "Arizona's SOR IV federal funds pay for OUD treatment, integrated care and recovery services across AHCCCS's provider network through 2027-09-29. Training providers in MORE, an evidence-based OUD and chronic-pain intervention, fits the program goal of expanding access to OUD treatment.",
    "provider_summary": "Arizona's State Opioid Response funds pay for opioid use disorder treatment, integrated care and recovery services across the AHCCCS provider network. No open solicitation has been confirmed; a provider receiving a subaward could ask whether MORE clinician training is an allowed cost.",
@@ -2002,7 +2056,7 @@
    "effort_hrs": null,
    "kit_type": "line-item-kit",
    "kit_url": null,
-   "notes": "Funding period on the AHCCCS page: 09/30/2024 – 09/29/2027. The fetched page was a stale cache (retrieved_at 2024-12-11), so re-fetch it. Also check the AHCCCS solicitations page and the Arizona Procurement Portal (app.az.gov) for SOR-funded RFPs. Watch for a SOR V (next-cycle) announcement in 2027.",
+   "notes": "Re-fetched 2026-12-24 (fresh page): SOR IV period 09/30/2024 – 09/29/2027; no solicitation listed on grants page. Check AHCCCS solicitations page and app.az.gov, and for SOR V near the end of the SOR IV period in 2027.",
    "evidence": {
     "deadline_quote": null,
     "amount_quote": null,
@@ -2012,10 +2066,22 @@
      "https://www.azahcccs.gov/Resources/Grants/"
     ]
    },
-   "last_verified": "2026-10-21",
-   "next_check": "2026-10-28",
+   "last_verified": "2026-12-24",
+   "next_check": "2026-12-31",
    "found_date": "2026-10-21",
-   "verified_by": "ai_pass"
+   "verified_by": "ai_pass",
+   "application_status": "watch",
+   "status_quote": "State Opioid Response IV (SOR IV) The overarching goal of the project is to increase access to OUD treatment, coordinated and integrated care, recovery support services and prevention activities",
+   "service_areas": [
+    "AZ"
+   ],
+   "service_area_label": "Arizona",
+   "service_area_quote": "to plan, implement, and evaluate activities that prevent and treat substance use in Arizona, including early intervention, harm reduction, recovery, and support services",
+   "requirements": [],
+   "requirements_checked": true,
+   "milestones": [],
+   "milestones_checked": true,
+   "timing_verified": true
   },
   {
    "grant_id": "az-state-opioid-settlement-watch",
@@ -2455,7 +2521,8 @@
    "last_verified": "2026-10-26",
    "next_check": "2026-11-02",
    "found_date": "2026-10-26",
-   "verified_by": "ai_pass"
+   "verified_by": "ai_pass",
+   "recheck_tried": "2026-12-24"
   },
   {
    "grant_id": "wv-fairmont-opioid-settlement",
@@ -2464,24 +2531,47 @@
    "channel": "Settlement-county",
    "state": "WV",
    "path": "Line-item",
-   "heart": "City opioid settlement grants for organizations serving people affected by opioids. A local treatment provider could include MORE training as a line item, but eligibility and the current cycle are unverified.",
+   "heart": "City of Fairmont opioid settlement grants (up to $100,000 direct services) for entities addressing opioid addiction in the community. A local treatment provider could include MORE training as a line item; the page does not name training as allowable, and no deadline is posted (applications reviewed periodically).",
    "provider_summary": "Offers city opioid settlement grants to organizations serving people affected by opioids. A local treatment provider could include MORE clinician training as a staff-training cost; check with the city on who is eligible and when it next takes applications.",
    "likelihood": 2,
    "source_url": "https://www.fairmontwv.gov/511/Opioid-Settlement-Funds",
    "deadline": null,
-   "cycle_watch": "2026-11-30",
+   "cycle_watch": "2027-03-24",
    "evidence": {
     "deadline_quote": null,
-    "amount_quote": null,
-    "eligibility_quote": null,
-    "fetched": []
+    "amount_quote": "Applications will be accepted for up to $100,000.00 for direct services and $50,000.00 for indirect service projects.",
+    "eligibility_quote": "The City's grants administrator, in collaboration with the City Attorney, has created an application process that will allow entities to apply for grants from the total sum of money awarded to the City.",
+    "fetched": [
+     "https://www.fairmontwv.gov/511/Opioid-Settlement-Funds"
+    ]
    },
    "aliases": [],
    "kit_url": null,
-   "last_verified": "2026-10-26",
-   "next_check": "2026-11-02",
+   "last_verified": "2026-12-24",
+   "next_check": "2026-12-31",
    "found_date": "2026-10-26",
-   "verified_by": "ai_pass"
+   "verified_by": "ai_pass",
+   "accessible_usd": 100000,
+   "match_required": "20% match required; waiver may be requested",
+   "service_areas": [
+    "WV:fairmont"
+   ],
+   "service_area_label": "Fairmont, West Virginia",
+   "service_area_quote": "These are to be used to address or minimize the impact of opioid addiction in our community.",
+   "requirements": [
+    {
+     "id": "match-20-percent",
+     "label": "A 20% match is required, though a waiver can be requested.",
+     "quote": "A 20% match of funds will be required for all projects; however, a waiver of match may be requested and will be evaluated on a case-by-case basis.",
+     "source_url": "https://www.fairmontwv.gov/511/Opioid-Settlement-Funds"
+    }
+   ],
+   "requirements_checked": true,
+   "milestones": [],
+   "milestones_checked": true,
+   "application_status": "open",
+   "status_quote": "Applications will be accepted for up to $100,000.00 for direct services and $50,000.00 for indirect service projects.",
+   "timing_verified": true
   },
   {
    "grant_id": "wv-moundsville-opioid-settlement",
@@ -2526,10 +2616,10 @@
    "category": "SUD",
    "accessible_usd": null,
    "pool_usd": null,
-   "deadline": "2026-11-05",
-   "cycle_watch": "2026-10-28",
+   "deadline": null,
+   "cycle_watch": "2027-02-01",
    "likelihood": 1,
-   "heart": "FSSA is asking for applications to provide technical assistance to Indiana's recovery community centers. If eligibility allows a TA or training vendor, More Therapy could offer MORE training as part of that TA, or join a lead applicant as a subcontractor. The fit is uncertain because the centers are peer-led.",
+   "heart": "FSSA sought applications to provide technical assistance to Indiana's recovery community centers. The 2026 round has closed and no next round is announced. A MORE training vendor fit is uncertain because the centers are peer-led.",
    "provider_summary": "Pays an organization to provide technical assistance to Indiana's recovery community centers, which are peer-led. Where clinician training suits that assistance, an applicant could name a MORE training provider as a partner or contractor in its application.",
    "eligibility": null,
    "nofo_url": null,
@@ -2543,22 +2633,25 @@
    "effort_hrs": null,
    "kit_type": null,
    "kit_url": null,
-   "notes": "Listed on the Indiana SBA list of AmpliFund opportunities, linked from https://www.in.gov/sba/grants/state-agency-grant-opportunities. DMHA's funding page says its grant opportunities are posted there. The RFF document was not retrieved. SBA runs applicant office hours every 2nd Tuesday, 10-11am, on Teams. Only about 10 days remain before the deadline.",
+   "notes": "2026 round closed 2026-11-05. It is absent from the SBA AmpliFund opportunities PDF fetched 2026-12-24. No extension or next cycle found. DMHA says its grant opportunities are posted on the SBA Grants Management site, and professional service solicitations on the IDOA procurement site. Recheck both.",
    "evidence": {
-    "deadline_quote": "Technical Assistance For Recovery Community Centers RFF    10/5/2026       11/5/2026",
+    "deadline_quote": null,
     "amount_quote": null,
     "eligibility_quote": null,
     "fetched": [
-     "https://www.in.gov/fssa/dmha/funding-information/",
-     "https://www.in.gov/sba/grants/state-agency-grant-opportunities",
      "https://www.in.gov/sba/files/opportunities.pdf",
-     "https://www.in.gov/recovery/settlement"
+     "https://www.in.gov/sba/grants/state-agency-grant-opportunities",
+     "https://www.in.gov/fssa/dmha/funding-information/"
     ]
    },
-   "last_verified": "2026-10-26",
-   "next_check": "2026-11-02",
+   "last_verified": "2026-12-24",
+   "next_check": "2026-12-31",
    "found_date": "2026-10-26",
-   "verified_by": "ai_pass"
+   "verified_by": "ai_pass",
+   "requirements": [],
+   "requirements_checked": false,
+   "milestones": [],
+   "milestones_checked": true
   },
   {
    "grant_id": "mo-greene-county-osp",
@@ -2607,7 +2700,7 @@
   {
    "grant_id": "md-baltimore-city-orf-community-r2-fy27",
    "aliases": [],
-   "name": "Baltimore City Opioid Restitution Community Grants Round 2 (FY2027)",
+   "name": "Baltimore City Opioid Restitution Community Grants (next round after Round 2 FY27)",
    "funder": "Baltimore City Mayor's Office of Overdose Response (BCMOOR) & Mayor's Office of Recovery Programs (MORP)",
    "program": "Baltimore City Opioid Restitution Fund (ORF) Community Grants",
    "channel": "Settlement-county",
@@ -2618,13 +2711,13 @@
    "accessible_usd": null,
    "pool_usd": null,
    "deadline": null,
-   "cycle_watch": "2026-10-27",
+   "cycle_watch": "2027-09-01",
    "likelihood": 2,
-   "heart": "This is Baltimore City's own opioid settlement fund (the City did not join the global settlement), giving community grants to organizations that treat and support people at overdose risk. A Baltimore treatment or recovery nonprofit could put MORE clinician training into its budget, either as its own line or with More Therapy as a subcontractor.",
+   "heart": "Baltimore City's own opioid settlement fund gives community grants to nonprofits for overdose response. Round 2 focused on community hubs, safe spaces and peer workforce, so MORE training fits only as an allowable budget line or sub; the next round is not announced.",
    "provider_summary": "Baltimore City's own opioid settlement fund gives community grants to organizations that treat and support people at risk of overdose. A treatment or recovery nonprofit could include MORE clinician training in its budget, or name a MORE training provider in its application, if the rules allow.",
-   "eligibility": "Not verified. Round 1 instructions (search snippet only) excluded quasi-City entities; need to confirm whether for-profits or subcontractors are allowed.",
+   "eligibility": "Round 2 guidance was written for eligible nonprofit organizations; for-profit and subcontractor rules not verified (RFP PDF could not be fetched).",
    "nofo_url": null,
-   "source_url": "https://www.baltimorecity.gov/bcmoor/news/mayors-office-of-overdose-response-and-mayors-office-of-recovery-programs-announce-applications-for-round-two-of-opioid-restitution-fund-community-grants",
+   "source_url": "https://www.baltimorecity.gov/morp/orf-community-grant-opportunity",
    "portal": null,
    "accounts_needed": null,
    "match_required": null,
@@ -2636,15 +2729,37 @@
    "kit_url": null,
    "notes": "UNVERIFIED LEAD (search snippets of baltimorecity.gov; page not fetched): RFP to post 2026-10-19; orientations 2026-10-21 10am and 2026-10-22 6pm ET; applications due Friday 2026-12-04 4:30 PM ET. There is also a separate ORF Microgrants track (up to $300,000, run by The Baltimore Civic Fund, also due 2026-12-04) for social-determinants-of-health work, which is a weak fit. Round 1 (FY26) was a $2M pool. Pages to fetch: https://www.baltimorecity.gov/morp/orf-community-grant-opportunity and https://arp.baltimorecity.gov/orf.",
    "evidence": {
-    "deadline_quote": null,
-    "amount_quote": null,
-    "eligibility_quote": null,
-    "fetched": []
+    "deadline_quote": "Applications are due by 4:30 PM Eastern Time on Friday, December 4, 2026.",
+    "amount_quote": "Up to $4 million is available for the FY27 Community Grant opportunity to support innovative ideas for developing an integrated community hub.",
+    "eligibility_quote": "It aims to assist eligible nonprofit organizations in preparing complete and compliant proposals and applications for ORF grant consideration.",
+    "fetched": [
+     "https://www.baltimorecity.gov/morp/orf-community-grant-opportunity",
+     "https://www.baltimorecity.gov/bcmoor/news/mayors-office-of-overdose-response-and-mayors-office-of-recovery-programs-announce-applications-for-round-two-of-opioid-restitution-fund-community-grants",
+     "https://arp.baltimorecity.gov/orf"
+    ]
    },
-   "last_verified": "2026-10-26",
-   "next_check": "2026-11-02",
+   "last_verified": "2026-12-24",
+   "next_check": "2027-01-14",
    "found_date": "2026-10-26",
-   "verified_by": "ai_pass"
+   "verified_by": "ai_pass",
+   "application_status": "closed",
+   "status_quote": "Applications are due by 4:30 PM Eastern Time on Friday, December 4, 2026.",
+   "applicant_types": [
+    "nonprofit"
+   ],
+   "applicant_types_complete": false,
+   "applicant_types_quote": "It aims to assist eligible nonprofit organizations in preparing complete and compliant proposals and applications for ORF grant consideration.",
+   "service_areas": [
+    "MD:baltimore-city"
+   ],
+   "service_area_label": "Baltimore City, MD",
+   "service_area_quote": "funding organizations that serve Baltimore City residents through initiatives addressing the social determinants of health",
+   "requirements": [],
+   "requirements_checked": false,
+   "milestones": [],
+   "milestones_checked": true,
+   "timing_verified": true,
+   "details_checked_on": "2026-12-24"
   },
   {
    "grant_id": "md-moor-competitive-fy28",

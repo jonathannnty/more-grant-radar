@@ -32,24 +32,6 @@
   ],
   "url": "https://www.dpbh.nv.gov/programs/bh-wellness-and-prevention-bbhwp/sor/sor4rfa/"
  },
- "hrsa-rcorp-fy27": {
-  "date": "2026-12-02",
-  "added_dates": [
-   "april 30, 2027",
-   "march 1, 2027",
-   "may 30, 2027"
-  ],
-  "url": "https://simpler.grants.gov/opportunity/6e9b19d6-ad0b-423f-830e-97341e72b6da"
- },
- "hrsa-rcorp-overdose-response-fy27": {
-  "date": "2026-12-02",
-  "added_dates": [
-   "april 30, 2027",
-   "march 1, 2027",
-   "may 30, 2027"
-  ],
-  "url": "https://simpler.grants.gov/opportunity/6e9b19d6-ad0b-423f-830e-97341e72b6da"
- },
  "wv-fairmont-opioid-settlement": {
   "date": "2026-12-03",
   "added_dates": [
@@ -164,5 +146,14 @@
    "october 3, 2022"
   ],
   "url": "https://www.stevenscountywa.gov/21498/opioid-abatement-task-force"
+ },
+ "pa-delaware-county-osf-rfp-watch": {
+  "date": "2026-12-24",
+  "added_dates": [
+   "april 22, 2026",
+   "10/1/2025",
+   "september 13, 2022"
+  ],
+  "url": "https://www.delcopa.gov/opioid-settlement"
  }
 }

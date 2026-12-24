@@ -82,10 +82,16 @@
   "url": "https://files.simpler.grants.gov/opportunities/c33f1e5e-0354-4976-adca-9aa7240778d3/attachments/d20bcf8b-9221-47b2-93d3-2351a3eac1a4/RFA-DA-27-016-Full-Announcement.html"
  },
  "nih-heal-impowr-rm1": {
-  "hash": "e0d24c18c10e0bcf",
-  "len": 1021,
-  "dates": [],
-  "url": "https://www.grants.gov/search-results-detail/360048"
+  "hash": "052c75ca65d632ea",
+  "len": 81398,
+  "dates": [
+   "december 26, 2026",
+   "january 26, 2027",
+   "january 27, 2027",
+   "october 06, 2026",
+   "october 1, 2025"
+  ],
+  "url": "https://files.simpler.grants.gov/opportunities/bdea7396-f052-4c3f-89a5-4677d3f2339a/attachments/9882ad30-7e78-443f-a4fc-3daab723c87d/RFA-DA-28-011-Full-Announcement.html"
  },
  "nih-heal-impowr-beacon": {
   "hash": "e0d24c18c10e0bcf",
@@ -94,8 +100,8 @@
   "url": "https://www.grants.gov/search-results-detail/360366"
  },
  "samhsa-sm-26-015": {
-  "hash": "97738b40dbd6084f",
-  "len": 59956,
+  "hash": "18d6a4f99a4900cd",
+  "len": 59955,
   "dates": [],
   "url": "https://www.samhsa.gov/grants/grant-announcements/sm-26-015"
  },
@@ -281,8 +287,8 @@
   "url": "http://grants.nih.gov/grants/guide/pa-files/PAR-25-144.html"
  },
  "bja-cossup-tta-fy26": {
-  "hash": "f27588933f6af75a",
-  "len": 2981,
+  "hash": "783f2f2d27f63e2b",
+  "len": 2996,
   "dates": [
    "november 2, 2026",
    "november 9, 2026",
@@ -291,8 +297,8 @@
   "url": "https://bja.ojp.gov/funding/opportunities/o-bja-2026-172724"
  },
  "bja-adult-treatment-court-fy26": {
-  "hash": "3545644fe09a4d74",
-  "len": 2857,
+  "hash": "589b20391fa46396",
+  "len": 2904,
   "dates": [
    "november 6, 2026",
    "october 30, 2026",
@@ -478,8 +484,8 @@
   "url": "https://www.statesboroga.gov/government/city_manager/opioid_reimbursement_grant.php"
  },
  "id-lewiston-opioid-response-grant": {
-  "hash": "63c7a82aeb59fefe",
-  "len": 5073,
+  "hash": "3ae43b8441692386",
+  "len": 4996,
   "dates": [],
   "url": "https://www.cityoflewiston.org/816/Opioid-Crisis-Response-Grant-Program"
  },
@@ -576,39 +582,18 @@
   "url": "https://stopoverdose.maryland.gov/grants/"
  },
  "wi-dhs-osf-moud-provider-training": {
-  "hash": "90f9589575267e5d",
-  "len": 67466,
+  "hash": "13c3dc01c9b15acd",
+  "len": 18975,
   "dates": [
-   "december 14, 2026",
-   "december 23, 2026",
-   "december 29, 2023",
-   "december 30, 2022",
-   "december 30, 2025",
+   "december 22, 2026",
+   "december 31, 2027",
    "february 5, 2027",
-   "january 2, 2025",
-   "july 1, 2022",
-   "july 1, 2023",
-   "july 1, 2024",
-   "july 1, 2025",
-   "july 1, 2026",
-   "july 10, 2026",
-   "june 28, 2024",
-   "june 30, 2023",
-   "june 30, 2024",
-   "june 30, 2025",
-   "june 30, 2026",
-   "june 30, 2027",
-   "march 29, 2023",
-   "march 29, 2024",
-   "march 31, 2025",
-   "march 31, 2026",
-   "october 25, 2026",
-   "september 29, 2023",
-   "september 30, 2024",
-   "september 30, 2025",
-   "september 30, 2026"
+   "january 22, 2027",
+   "january 8, 2027",
+   "march 1, 2027",
+   "march 19, 2027"
   ],
-  "url": "https://www.dhs.wisconsin.gov/opioids/settlement-funds.htm"
+  "url": "https://www.dhs.wisconsin.gov/contracts/medications-opioid-use-disorder-services-implementation-and-expansion.htm"
  },
  "co-coac-infrastructure-share-r5": {
   "hash": "f83d7ea20c52eebc",
@@ -794,8 +779,8 @@
   "url": "https://oklahoma.gov/oag/resources/grants/opioid-abatement-grant.html"
  },
  "ct-osac-funding-recommendation-watch": {
-  "hash": "bcf99cde8a4817bb",
-  "len": 12386,
+  "hash": "e899eb35af93408f",
+  "len": 12362,
   "dates": [
    "09/25/2026",
    "3/3/26",
@@ -899,8 +884,8 @@
   "url": "https://www.blackhawkcounty.iowa.gov/844/Opioid-Settlement-Funds"
  },
  "nv-dhs-frn-opioid-settlement-nofo-watch": {
-  "hash": "2f9d8773c6801f55",
-  "len": 2642,
+  "hash": "c00e75062e58e8d4",
+  "len": 2635,
   "dates": [
    "11/12/2025",
    "december 25, 2026"
@@ -908,8 +893,8 @@
   "url": "https://www.dhs.nv.gov/Programs/frn/nofo/"
  },
  "nv-dpbh-sor-next-cycle-watch": {
-  "hash": "fd78dec0a513a719",
-  "len": 2205,
+  "hash": "85f2a1407d068512",
+  "len": 2186,
   "dates": [
    "01/08/2026",
    "december 25, 2026",
@@ -1124,8 +1109,8 @@
   "url": "https://deopioidsettlementfunds.org/grants/opioid-impact-fee-fund-grants"
  },
  "de-dsamh-sor-tap-tier-b-c-next-watch": {
-  "hash": "fb054655d88295ea",
-  "len": 26444,
+  "hash": "96ce98c4fec35972",
+  "len": 26446,
   "dates": [
    "june 3, 2026",
    "may 20, 2026",
@@ -1270,9 +1255,13 @@
   "url": "https://oasas.ny.gov/opioid-settlement-funding-initiatives"
  },
  "pa-delaware-county-osf-rfp-watch": {
-  "hash": "e2761b190719fa8b",
-  "len": 452,
-  "dates": [],
+  "hash": "c727fc3a04535a8d",
+  "len": 9171,
+  "dates": [
+   "10/1/2025",
+   "april 22, 2026",
+   "september 13, 2022"
+  ],
   "url": "https://www.delcopa.gov/opioid-settlement"
  },
  "ny-broome-opioid-settlement-rfp-next": {
@@ -1312,8 +1301,8 @@
   "url": "https://ilrcca.com/nofo-content/nofo-otpp-3/"
  },
  "il-madison-mcmhb-system-development-fy27": {
-  "hash": "9104e2c141c3a08c",
-  "len": 59677,
+  "hash": "b906e6b872c99a47",
+  "len": 60585,
   "dates": [],
   "url": "https://www.grantinterface.com/Form/Preview/QuestionList?urlKey=MCMHB&form=1906570&opportunity=421716"
  },
@@ -1390,7 +1379,7 @@
   "url": "https://www.clinton-county.org/DocumentCenter/View/10056"
  },
  "mi-kalamazoo-kzcf-opioid-substance-use-grant-2027": {
-  "hash": "daf8a26c4e59e9e2",
+  "hash": "74ce6c46a4f1a59e",
   "len": 66610,
   "dates": [
    "august 12, 2026",
@@ -1437,8 +1426,8 @@
   "url": "https://www.ncdps.gov/about-dps/boards-and-commissions/governors-crime-commission/grant-information/gcc-request-applications"
  },
  "nc-forsyth-opioid-settlement-2027": {
-  "hash": "b4d18bbc807fa60c",
-  "len": 5121,
+  "hash": "890dd5fd149de1c9",
+  "len": 5102,
   "dates": [
    "april 1, 2027",
    "february 15, 2027",
@@ -1577,5 +1566,38 @@
    "october 3, 2022"
   ],
   "url": "https://www.stevenscountywa.gov/21498/opioid-abatement-task-force"
+ },
+ "samhsa-mat-pdoa-ti-27-008": {
+  "hash": "e0d24c18c10e0bcf",
+  "len": 1021,
+  "dates": [],
+  "url": "https://www.grants.gov/search-results-detail/364449"
+ },
+ "samhsa-corc-ti-27-007": {
+  "hash": "e0d24c18c10e0bcf",
+  "len": 1021,
+  "dates": [],
+  "url": "https://www.grants.gov/search-results-detail/364448"
+ },
+ "samhsa-ti-27-010-treatment-drug-courts": {
+  "hash": "e0d24c18c10e0bcf",
+  "len": 1021,
+  "dates": [],
+  "url": "https://www.grants.gov/search-results-detail/364454"
+ },
+ "mi-mdhhs-opioid-healing-recovery-fund-gfo-watch": {
+  "hash": "67aa01974e470aef",
+  "len": 23394,
+  "dates": [
+   "october 10, 2026"
+  ],
+  "url": "https://www.michigan.gov/opioids/opioidsettlements/settlement-spending"
+ },
+ "nc-wake-county-opioid-settlement-rfp-2027": {},
+ "nc-mecklenburg-opioid-settlement-rfp-fy28-29": {
+  "hash": "918cdb283a29b8e7",
+  "len": 1019,
+  "dates": [],
+  "url": "https://mecknc.widen.net/s/bb2hzc2kqx/hlt_rfp_opioid_prevention_and_support-services_fy2027_final"
  }
 }
