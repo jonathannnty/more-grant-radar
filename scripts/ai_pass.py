@@ -29,7 +29,7 @@ import re
 import sys
 import unicodedata
 import urllib.parse
-from collections import Counter
+from collections import Counter, namedtuple
 from datetime import date, datetime, timedelta
 from pathlib import Path
 
@@ -94,6 +94,7 @@ ROOT = Path(__file__).resolve().parents[1]
 GRANTS = ROOT / "data" / "grants.json"
 LEADS = ROOT / "data" / "leads.json"
 FLAGS = ROOT / "data" / "row_flags.json"
+DEAD = ROOT / "data" / "dead_links.json"
 PROMPT = (ROOT / "agent" / "ai_pass_prompt.md").read_text(encoding="utf-8")
 
 # Sonnet 5.5: half Opus price; every date/amount it writes is checked against the fetched page text.
@@ -127,8 +128,9 @@ SERVICE_AREA = re.compile(r"^(US|[A-Z]{2}(:[a-z0-9-]+)?)$")
 # state code could never match a visitor's state.
 STATE_CODES = frozenset("AL AK AZ AR CA CO CT DE DC FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH "
                         "NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY".split())
-CODE_OWNED = ("details_checked_on", "timing_verified", "recheck_tried")   # never taken from the model
+CODE_OWNED = ("details_checked_on", "timing_verified", "recheck_tried", "last_deadline")   # never taken from the model
 QUOTE_MIN = 20   # letters and digits a quote must have, so a few common words cannot match by chance
+DEAD_DAYS = 2    # a link is dead when its first and latest failure are this far apart, with no answer between
 # When a trigger field changes, the details of its group that the same check did not supply are removed.
 DATE_TRIGGERS = ("deadline", "nofo_url", "source_url")
 DATE_DETAILS = ("deadline_at", "deadline_time_label", "timing_verified", "milestones", "milestones_checked",
@@ -149,6 +151,7 @@ DETAILS_CHECKED_NEEDS = frozenset({"applicant_types_quote", "status_quote", "req
 PROVIDER_PATHS = ("Line-item", "Sub", "Direct/Sub")   # routes a provider like MORE can take
 DUE_SOON_DAYS = 45        # a deadline this close puts any row in the second re-check tier
 DETAIL_FRESH_DAYS = 30    # details checked this recently count as covered in the run stamp
+ROUND_DAYS = 90           # a deadline moved by up to this many days still belongs to the same round
 
 VERDICT_TOOL = {
     "name": "submit_verdict",
@@ -168,6 +171,7 @@ VERDICT_TOOL = {
         "additionalProperties": False,
     },
 }
+PDF_PAGES = 100   # the pages of a PDF whose text is searched for quotes
 SERVER_TOOLS = [
     {"type": "web_search_20260209", "name": "web_search", "max_uses": 8},
     {"type": "web_fetch_20260209", "name": "web_fetch", "max_uses": 12},
@@ -175,10 +179,9 @@ SERVER_TOOLS = [
 
 
 def domain(u):
-    try:
-        return urllib.parse.urlparse(u).netloc.lower()
-    except ValueError:
-        return ""
+    """The host in an address, also in one without https://."""
+    plain = re.sub(r"^([a-z][a-z0-9+.-]*:)?/+", "", str(u or "").strip().lower())
+    return re.split(r"[/?#]", plain)[0]
 
 
 class Budget:
@@ -220,7 +223,7 @@ def converse(client, budget, task, model=MODEL, log=None, name="conversation", s
     log = log if log is not None else []
     stats = stats if stats is not None else Counter()
     messages = [{"role": "user", "content": task}]
-    verdicts, fetched, texts = [], set(), []
+    verdicts, fetched, texts, asked = [], set(), [], {}   # asked: fetch call id -> the address it asked for
     cut_offs = 0
     for _ in range(MAX_TURNS):
         if budget.left <= 0:
@@ -242,9 +245,11 @@ def converse(client, budget, task, model=MODEL, log=None, name="conversation", s
                 u = (b.input or {}).get("url")
                 if u:
                     fetched.add(u)
+                    asked[getattr(b, "id", None)] = u
             elif b.type in ("web_fetch_tool_result", "code_execution_tool_result",
                             "bash_code_execution_tool_result"):
-                texts.extend(page_texts(b.model_dump()))
+                result = b.model_dump()
+                texts.extend(page_texts(result, asked.get(result.get("tool_use_id"))))
         messages.append({"role": "assistant", "content": resp.content})
         if resp.stop_reason == "max_tokens":
             cut_offs += 1
@@ -282,26 +287,49 @@ def converse(client, budget, task, model=MODEL, log=None, name="conversation", s
     return verdicts, fetched, texts
 
 
-def page_texts(d):
-    """Text of fetched pages inside a result block (HTML/markdown text, or a PDF's text: "" when it has none,
-    so that a page counts as opened)."""
+def address(url):
+    """A page address in the form in which two are compared: decoded, no scheme, www., fragment or closing slash.
+    "" for one without http(s)://: no page opens at it."""
+    whole = re.match(r"https?://(?:www\.)?(.*)", urllib.parse.unquote(str(url or "").split("#", 1)[0]).strip().lower())
+    return whole.group(1).rstrip("/") if whole else ""
+
+
+def as_opened(url, urls):
+    """The spelling under which this address was asked for or is on record (https before http), None if it is not
+    among `urls` in any spelling. `address` ignores letter case and encoding, a server may not."""
+    return url if url in urls else max((u for u in urls if address(u) == address(url)), default=None)
+
+
+class Page(str):
+    """The text of one fetched page. `urls`: the address asked for and the one it came from (none for text that a
+    filter printed)."""
+
+    def __new__(cls, text, urls=()):
+        page = super().__new__(cls, text)
+        page.urls = [u for u in urls if u]
+        return page
+
+
+def page_texts(d, asked=None):
+    """The pages inside a result block, as Page (HTML/markdown text, or a PDF's text: "" when it has none, so that
+    a page counts as opened). `asked` is the address the call asked for."""
     out = []
     c = d.get("content") or {}
     if isinstance(c, dict) and c.get("type") == "web_fetch_result":
-        src = (c.get("content") or {}).get("source") or {}
+        src, urls = (c.get("content") or {}).get("source") or {}, (asked, c.get("url"))
         if src.get("type") == "text":
-            out.append(src.get("data") or "")
+            out.append(Page(src.get("data") or "", urls))
         elif src.get("type") == "base64" and "pdf" in (src.get("media_type") or ""):
             try:
                 import base64
                 import io
                 from pypdf import PdfReader
                 rd = PdfReader(io.BytesIO(base64.b64decode(src["data"])))
-                out.append(" ".join((pg.extract_text() or "") for pg in rd.pages[:40]))
+                out.append(Page(" ".join((pg.extract_text() or "") for pg in rd.pages[:PDF_PAGES]), urls))
             except Exception:
-                out.append("")
+                out.append(Page("", urls))
     elif isinstance(c, dict) and c.get("stdout"):
-        out.append(c["stdout"])  # filtered page text the model printed via code execution
+        out.append(Page(c["stdout"]))  # filtered page text the model printed via code execution
     return out
 
 
@@ -353,10 +381,38 @@ def _quote_on_keyed(quote, keyed_pages):
     """quote_on_page for pages already put through quote_key, so a check keys each page once."""
     if not isinstance(quote, str):
         return False
-    parts = [p for p in (quote_key(s) for s in re.split(r"\.{3,}|\u2026", quote)) if p]
+    parts = _pieces(quote)
     if sum(len(p) for p in parts) < QUOTE_MIN:
         return False
     return any(all(p in page for p in parts) for page in keyed_pages)
+
+
+def _pieces(quote):
+    """A quote through quote_key, cut where it skips words with ... or the ellipsis character."""
+    return [p for p in map(quote_key, re.split(r"\.{3,}|\u2026", str(quote or ""))) if p]
+
+
+def _same_words(a, b):
+    """True when one quote holds all the words of the other: the same sentence, a part of it, or more around it."""
+    a, b = _pieces(a), _pieces(b)
+    return any(x and all(any(p in q for q in y) for p in x) for x, y in ((a, b), (b, a)))
+
+
+_DROPPED = re.compile(r"\b(?:no longer|delet(?:e|es|ed|ion)|removes|removed|waives|(?<!data.)waived|eliminates|"
+                      r"eliminated|rescinds|rescinded|omits|omitted|cancels|cancell?ed|repeals|repealed|withdrawn|"
+                      r"stricken|struck|replaced|superseded)\b", re.I)
+_NOT_NEEDED = re.compile(r"\b(?:not (?:be )?(?:required|needed|necessary|applicable)|"
+                         r"(?:do|does|will|shall) not (?:apply|need|require)|"
+                         r"no (?:[\w-]+ ){1,6}(?:is|are) (?:required|needed|necessary))\b", re.I)
+
+
+def says_dropped(quote, own):
+    """True when the quote has words that say something was dropped, more of them than the rule's `own` quote has.
+    "Not required" counts only in a quote of one sentence: the sentence next to a rule often says that of something
+    else ("Matching funds are not required.")."""
+    quote, own = str(quote or ""), str(own or "")
+    kinds = [_DROPPED] if re.search(r"[.!?;]\W*\s\W*\w", quote) else [_DROPPED, _NOT_NEEDED]
+    return sum(len(k.findall(quote)) for k in kinds) > sum(len(k.findall(own)) for k in kinds)
 
 
 def _iso_date(v):
@@ -438,8 +494,8 @@ def ground_details(row, cur, texts, log, urls=None, stats=None):
     """Remove from `row` every who-can-apply detail whose quote is not on a page fetched in this
     check, and every detail sent in the wrong shape; the rest of the row is untouched. `row` is
     what the verdict proposes (for an update, the patch); `cur` is the tracked row, if any.
-    `urls`, when given, are the addresses an item's source_url may name (fetched in this check,
-    or allowed); any other is replaced by the row's source_url.
+    `urls`, when given, are the addresses an item's source_url may name (asked for in this check,
+    or allowed); any other is replaced by a page its quote is on, else by the row's source_url.
     Returns the names of the details left in `row`, all of them verified here. When any page text
     was fetched, the checked marks of the requirement and step lists are always among them if the
     list or its mark was sent: True only when earned in this check, else False. With no page text
@@ -489,19 +545,21 @@ def _ground_details(row, cur, texts, log, urls):
             log.append(f"{gid}: {len(gone)} details dropped, no page text was fetched")
         return set()
     blob = _flat(" ".join(pages))
-    keyed = [quote_key(p) for p in pages]   # each page put in comparable form once per check
+    keyed = [quote_key(p) for p in pages]   # each page put in comparable form once
 
     def found(quote):
         return _quote_on_keyed(quote, keyed)
 
-    def item_url(u):
-        fallback = row.get("source_url") or (cur or {}).get("source_url")
-        if not (isinstance(u, str) and u):
-            return fallback
-        if urls is None:
-            return u
-        listed = any(isinstance(x, str) and u.rstrip("/") == x.rstrip("/") for x in urls)
-        return u if listed and not any(p in domain(u) for p in POISONED) else fallback
+    def item_url(u, quote):
+        """Where an item is filed: the address sent if the quote is on its page, else that of a page it is on. Without
+        one, the address sent if this check asked for it or may cite it, else the grant's own page."""
+        def usable(a):
+            return not any(p in domain(a) for p in POISONED)
+        sent = isinstance(u, str) and u and (u if urls is None else usable(u) and as_opened(u, urls))
+        on = [a for page, key in zip(pages, keyed) if _quote_on_keyed(quote, [key]) for a in getattr(page, "urls", ()) if usable(a)]
+        if sent and address(sent) in map(address, on):
+            return sent
+        return next(iter(on), sent or row.get("source_url") or (cur or {}).get("source_url"))
 
     verified = set()
 
@@ -548,9 +606,11 @@ def _ground_details(row, cur, texts, log, urls):
             verified.update(k for k in area if k in row)
 
     def ground_items(key, checked, what, problem):
-        """Keep the items of row[key] that have a label and no problem. The checked mark is stored
-        True only on the model's own true with nothing dropped (pages exist, or we would have
-        returned), and False otherwise, so an update cannot keep an old True beside a new list."""
+        """Keep the items of row[key] that have a label and no problem, and those sent as removed whose quote is
+        found (keep_recorded takes them off again). The checked mark is stored True only on the model's own true
+        with nothing dropped but items that are on record (keep_recorded settles those), and False otherwise, so an
+        update cannot keep an old True beside a new list."""
+        recorded = [(i.get("id"), i.get("quote")) for i in _items(cur, key)]
         earned = row.get(checked) is True
         row[checked] = False
         verified.add(checked)
@@ -562,8 +622,14 @@ def _ground_details(row, cur, texts, log, urls):
         if not isinstance(items, list):
             drop((key,), f"{key} is not a list")
             return
-        kept = []
+        kept, known = [], 0
         for i, item in enumerate(items, 1):
+            if isinstance(item, dict) and item.get("removed") is True:
+                if found(item.get("quote")):
+                    kept.append(item)
+                else:
+                    log.append(f"{gid}: {what} {str(item.get('id'))[:60]!r} not removed, {not_found}")
+                continue
             label = item.get("label") if isinstance(item, dict) else None
             if not (isinstance(label, str) and label.strip()):
                 log.append(f"{gid}: {what} {i} dropped, not an item with a label")
@@ -571,17 +637,18 @@ def _ground_details(row, cur, texts, log, urls):
             why = problem(item)
             if why:
                 log.append(f"{gid}: {what} {label[:60]!r} dropped, {why}")
+                known += (item.get("id"), item.get("quote")) in recorded
                 continue
-            item = dict(item)
+            item = {k: v for k, v in item.items() if k != "unconfirmed"}   # written by keep_recorded only
             if not (isinstance(item.get("id"), str) and item["id"].strip()):
                 item["id"] = re.sub(r"[^a-z0-9]+", "-", label.lower()).strip("-")[:60].strip("-") or f"{what}-{i}"
-            url = item_url(item.get("source_url"))
+            url = item_url(item.get("source_url"), item["quote"])
             if isinstance(item.get("source_url"), str) and item["source_url"] and url != item["source_url"]:
-                log.append(f"{gid}: source_url of {what} {label[:60]!r} replaced, not a page checked in this run")
+                log.append(f"{gid}: source_url of {what} {label[:60]!r} replaced, its words are not on that page as this check read it")
             item["source_url"] = url
             kept.append(item)
         row[key] = kept
-        row[checked] = earned and len(kept) == len(items)
+        row[checked] = earned and len(kept) + known == len(items)
         verified.add(key)
 
     def requirement_problem(item):
@@ -604,6 +671,8 @@ def _ground_details(row, cur, texts, log, urls):
     if "milestones" in row or "milestones_checked" in row:
         ground_items("milestones", "milestones_checked", "milestone", milestone_problem)
         for m in row.get("milestones", []):
+            if m.get("removed") is True:
+                continue
             if m.get("kind") not in MILESTONE_KINDS:
                 m["kind"] = "other"
             m["required"] = m.get("required") is True
@@ -612,6 +681,9 @@ def _ground_details(row, cur, texts, log, urls):
             elif not _time_on_day(m["due_at"], m["date"]):
                 m.pop("due_at")
                 log.append(f"{gid}: due_at of milestone {m['label'][:60]!r} dropped, not a time on {m['date']}")
+            if "time_label" in m and not label_in_quote(m["time_label"], m["quote"]):
+                m.pop("time_label")
+                log.append(f"{gid}: time_label of milestone {m['label'][:60]!r} dropped, it is not in the quote")
 
     if any(k in row for k in status):
         if row.get("application_status") not in APP_STATUS:
@@ -755,19 +827,366 @@ def grounded(row, cur, texts, log):
     return True
 
 
+def for_the_note(log):
+    """The lines of a run's log that go into its run note: six, those about lists that are not complete last."""
+    return " | ".join(sorted(log, key=lambda line: "_checked false, " in line)[:6])
+
+
+def one_round(a, b):
+    """True for two due dates up to ROUND_DAYS apart."""
+    return bool(_iso_date(a) and _iso_date(b)) and abs((date.fromisoformat(a) - date.fromisoformat(b)).days) <= ROUND_DAYS
+
+
+def same_round(row, cur):
+    """True while `row` is about the round the tracked row `cur` describes: the deadline stands, or moved by up to
+    ROUND_DAYS. A deadline that went (the round closed) or came (one was announced) is another round, but one that has
+    passed already starts none."""
+    old, new = cur.get("deadline"), row.get("deadline", cur.get("deadline"))
+    if old == new or _iso_date(new) and new < TODAY_ISO[0]:
+        return True
+    return one_round(old, new)
+
+
+def _items(row, key):
+    """The items on a requirement or step list of a row."""
+    items = (row or {}).get(key)
+    return [i for i in items if isinstance(i, dict)] if isinstance(items, list) else []
+
+
+def _quotes(*lists):
+    """The quotes of the items on these requirement or step lists, without the items sent as removed."""
+    return [i["quote"] for x in lists if isinstance(x, list) for i in x
+            if isinstance(i, dict) and isinstance(i.get("quote"), str) and i.get("removed") is not True]
+
+
+def _who_quotes(row):
+    """The quotes on a row about who may apply."""
+    ev = row.get("evidence")
+    return [q for q in (ev.get("eligibility_quote") if isinstance(ev, dict) else None, row.get("applicant_types_quote"),
+                        row.get("service_area_quote")) if isinstance(q, str)]
+
+
+Opened = namedtuple("Opened", "urls key flat")
+
+
+class Reading:
+    """The pages that one check opened, set against the grant: `row` is what the check sends, `cur` the tracked row.
+    `due` is the deadline of the round that the check is about, and `ended` that of the round before, which the row
+    keeps as last_deadline. `outdated` says that what is on record can be from that round. `web` is the web page the
+    grant had so far, with the address it leads to, and `old` the notices that can be last round's: the one on record
+    when a round starts, and those that its rules still wait for. There are none while no round before is on record."""
+
+    def __init__(self, row, cur, texts):
+        self.row, self.cur = row, cur or {}
+        self.due = row.get("deadline", self.cur.get("deadline"))
+        self.another = bool(cur) and not same_round(row, cur)
+        self.ended = self.another and self.cur.get("deadline") or self.cur.get("last_deadline")
+        if one_round(self.ended, self.due):   # it went for a while and came back
+            self.ended = None
+        self.outdated = self.another and bool(self.ended)
+        self.pages = [Opened([address(u) for u in getattr(t, "urls", ())], quote_key(t), _flat(t)) for t in texts]
+        self.rules = _quotes(row.get("requirements"), self.cur.get("requirements"))
+        self.web = {address(self.cur.get("source_url"))} - {""}
+        self.web |= {p.urls[-1] for p in self.pages if p.urls and p.urls[0] in self.web}
+        self.old = {address(i.get("source_url")) for i in _items(self.cur, "requirements")
+                    if self.ended and i.get("unconfirmed") == "nofo_url"}
+        if self.outdated and (self.cur.get("deadline") or not self.old):   # else the grant can have got a new one since
+            self.old.add(address(self.cur.get("nofo_url")))
+
+    def now(self, field):
+        """The grant's source_url or nofo_url after this check."""
+        return self.row.get(field) or self.cur.get(field)
+
+    def at(self, url):
+        """The pages that opened at this address, except one that led from it back to the grant's web page."""
+        here = address(url)
+        return [p for p in self.pages if here and here in p.urls and (here in self.web or p.urls[-1] not in self.web)]
+
+    def states(self, quote, pages=None):
+        return _quote_on_keyed(quote, [p.key for p in (self.pages if pages is None else pages)])
+
+    def read(self, url):
+        """The pages at this address with the words of a rule, sent or recorded. A viewer or a sign-in page has none."""
+        return [p for p in self.at(url) if any(self.states(q, [p]) for q in self.rules)]
+
+    def shows(self, page, day):
+        return _iso_date(day) and date_on_page(day, page.flat)
+
+    def timely(self, page):
+        """True for a page that shows this round's due date. Without one, for a page that does not show the last."""
+        return self.shows(page, self.due) if self.due else not self.shows(page, self.ended)
+
+    def past(self, item):
+        """True when only pages of the round before state it: those that show that due date and not this one and, for a
+        rule, also its notice as long as that shows neither. A step has a date of its own."""
+        def last(page):
+            return self.shows(page, self.ended) or not item.get("date") and self.old & set(page.urls)
+        return all(last(p) and not self.shows(p, self.due) for p in self.pages if self.states(item["quote"], [p]))
+
+    def over(self, day):
+        """True for a day of the round before: up to its due date, when that came before the due date of this round."""
+        return bool(self.ended) and str(day) <= self.ended and not (self.due and self.due <= self.ended)
+
+    def origin(self, item):
+        """The page that a rule was quoted from: "source_url" (the grant's web page), "nofo_url" (its notice) or
+        "other". One page can be both: then it counts as the notice once the grant has a notice of its own. A rule that
+        waits for a page of this round has it recorded, since those two may have changed."""
+        here, notice = address(item.get("source_url")), address(self.now("nofo_url"))
+        if item.get("unconfirmed"):
+            return item["unconfirmed"]
+        if here and here == address(self.cur.get("nofo_url")) and (
+                here not in self.web or notice not in self.web | {address(self.now("source_url"))}):
+            return "nofo_url"
+        return "source_url" if here in self.web else "other"
+
+    def speaks(self, page, origin):
+        """Whether a page can say what this round no longer asks, for a rule from `origin`. One that shows the due date
+        can. Last round's notice can still be online, so a rule of the notice needs that date. For another rule any
+        page will do that is not dated to the round before and not its notice."""
+        return self.timely(page) or (origin != "nofo_url" and not self.old & set(page.urls)
+                                     and not self.shows(page, self.ended))
+
+    def settling(self, item):
+        """The pages that show that a rule holds in this round: those that state it and speak for the round, or are its
+        notice. Code does not know every way to write a date, so a notice that the grant has got since the last round
+        needs none, unless it is dated to that round."""
+        notice, origin = self.now("nofo_url"), self.origin(item)
+        own = [] if address(notice) in self.old | self.web else [p for p in self.at(notice) if not self.shows(p, self.ended)]
+        return [p for p in self.pages if (p in own or self.speaks(p, origin)) and self.states(item["quote"], [p])]
+
+    def holds(self, item):
+        return bool(self.settling(item))
+
+    def filed(self, item, before):
+        """The address for a rule on record (`before`; `item` is the same or what the check sent for it). It stays where
+        it was, unless that page does not state it in this round and the page cited or the grant's notice does. The web
+        page can leave rules out, so it never takes the place of another page, and any page takes its place."""
+        own, cited = before.get("source_url"), item.get("source_url")
+        if not own or self.origin(before) == "source_url" or not _same_words(item["quote"], before["quote"]):
+            return cited
+        here = {u for p in self.settling({**before, "quote": item["quote"]}) for u in p.urls} - self.web
+        return next((u for u in (own, cited, self.now("nofo_url")) if address(u) in here), own)
+
+    def dropped(self, item):
+        """For a rule that does not hold: True when the page now in the place of the one it came from was read and
+        speaks for this round. The web page does not stand in for a notice, because it can leave rules out, nor does the
+        page that the address of another document now leads to. While no due date is known (the round closed), no page
+        can say what the next round drops."""
+        origin = self.origin(item)
+        url = item.get("source_url") if origin == "other" else self.now(origin)
+        return bool(self.due) and not (origin == "nofo_url" and address(url) in self.web) and any(
+            self.speaks(p, origin) for p in self.read(url) if origin != "other" or p.urls[-1] == address(url))
+
+
+LISTS = (("requirements", "requirements_checked"), ("milestones", "milestones_checked"))
+
+
+def settle_notice(row, cur, reading, known, gone, log):
+    """After ground_details: decide whether the nofo_url the check sent takes the place of the one on the tracked row.
+    A web page about a grant can leave rules out, so a notice gives way only if this check read it (in another round:
+    with its due date on it), if its link is dead (`gone`), if it was only the grant's web page, or to another document
+    than that page: in another round the one the check names, in the same round one that was read, shows the due date and
+    states every rule recorded from the notice. Otherwise the check's nofo_url is left out. `known` are the addresses
+    the check may cite."""
+    old, new = cur.get("nofo_url"), row.get("nofo_url")
+    if not new or address(new) == address(old) or any(p in domain(new) for p in POISONED):
+        return
+    recorded = [i["quote"] for i in _items(cur, "requirements") if i.get("quote")
+                and not i.get("unconfirmed") and address(i.get("source_url")) == address(old)]
+    if not as_opened(new, known):
+        why = "the new one was not opened"
+    elif (not old or address(old) in reading.web | {address(u) for u in gone}
+          or any(not reading.another or reading.timely(p) for p in reading.read(old))
+          or address(new) not in reading.web and (reading.another or any(
+              reading.timely(p) and all(reading.states(q, [p]) for q in recorded) for p in reading.read(new)))):
+        return
+    else:
+        why = "the notice there was not read"
+    del row["nofo_url"]
+    log.append(f"{row.get('grant_id')}: kept its nofo_url, because {why} ({str(new)[:120]})")
+
+
+def keep_recorded(row, cur, reading, today, log, sent=None):
+    """After ground_details: settle the lists the check sent against those on the tracked row `cur` (None for a new
+    one). A check lists only what it could open and thought of, so in the same round a rule it left out joins its list
+    again. New words replace it only under its own id or label, and under its id only once the page it came from or the
+    notice was read and no page of this check states the old ones. Otherwise both stay, each with an id of its own: a
+    number after the first one's. The same words with the same label, or under an id so numbered, are the same rule.
+    A rule goes when the check sends it as removed and either quotes words that say it was dropped or lists a new item
+    that quotes its sentence: the rule under a new id. Which rule those words drop is for the check to know.
+    In another round a rule stays if a page of that round states it (Reading.settling) and goes if the page now in its
+    place was read and does not (Reading.dropped), also when the check sent it from last round's notice. Until then it
+    waits: it stays, marked unconfirmed with the page it came from. If it still waits when the next round ends too, it
+    goes. Before a grant's first due date there was no round, so then a rule stays without the mark. This holds also
+    when the check sent no list.
+    A dated step stays if a page that shows the due date states it. In the same round it stays also if the check listed
+    none and the deadline stands, or if the check sent it with the same date or as removed without such words (`sent`:
+    the steps as sent). Any other step may have moved: it goes, and milestones_checked is False unless it was optional
+    and its day is past.
+    Another round takes only its own steps: none dated up to the due date of the round before, or stated only by pages
+    dated to that round.
+    A recorded item without a quote (typed by hand) is not carried over."""
+    sent = [i for i in sent if isinstance(i, dict)] if isinstance(sent, list) else []
+    cur, gid, day = cur or {}, row.get("grant_id"), today.isoformat()
+    moved = reading.due != cur.get("deadline")
+    for key, mark in LISTS:
+        recorded = _items(cur, key) if isinstance(cur.get(key), list) else None
+        if recorded is not None and not isinstance(row.get(key), list) and (moved if key == "milestones" else
+                reading.another or any(i.get("unconfirmed") for i in recorded)):
+            row[key] = []   # none sent, and what is on record has to be settled
+        if not isinstance(row.get(key), list):
+            continue
+        what, left = key[:-1], [i for i in recorded or [] if i.get("quote")]
+        quotes = [i["quote"] for i in left]
+        removed = [i for i in row[key] if i.get("removed") is True]
+        listed, seen = [], set()
+        for item in row[key]:   # one sent twice is listed once
+            words = tuple(quote_key(item.get(field)) for field in ("quote", "label", "date"))
+            if item.get("removed") is not True and words not in seen:
+                seen.add(words)
+                listed.append(item)
+        row[key] = listed
+        if key == "milestones":
+            for item in list(listed):
+                if reading.over(item["date"]) or reading.past(item):
+                    listed.remove(item)
+                    sent = [i for i in sent if quote_key(i.get("quote")) != quote_key(item["quote"])]   # no sign that a step moved
+                    row[mark] = False
+                    log.append(f"{gid}: {what} {item['label'][:60]!r} dropped, it is not of this round")
+
+        def same_words(a, b):
+            return quote_key(a["quote"]) == quote_key(b["quote"]) and a.get("date") == b.get("date")
+
+        def reworded(a, b):   # the same id with other words, seen where the rule or the notice stands without the old ones
+            return a.get("id") == b["id"] and (key == "milestones" or _same_words(a["quote"], b["quote"]) or
+                                               not reading.states(a["quote"]) and bool(
+                                                   reading.read(a.get("source_url")) or reading.read(reading.now("nofo_url"))))
+        free, none_listed, pairs = list(listed), not listed, []   # one listed item stands for one recorded item
+        for same in (lambda a, b: same_words(a, b) and (quote_key(a.get("label")) == quote_key(b["label"]) or
+                                                        re.fullmatch(re.escape(b["id"]) + r"-\d+", str(a.get("id")))),   # numbered below
+                     reworded,
+                     lambda a, b: quote_key(a.get("label")) == quote_key(b["label"]),
+                     lambda a, b: key == "milestones" and same_words(a, b)
+                     and [quote_key(q) for q in quotes].count(quote_key(b["quote"])) == 1):
+            for item in list(left):
+                match = next((i for i in free if same(item, i)), None)
+                if match is not None:
+                    free.remove(match)
+                    left.remove(item)
+                    pairs.append((match, item))
+                    if quote_key(item.get("label")) != quote_key(match["label"]):
+                        log.append(f"{gid}: recorded {what} {str(item.get('id'))[:60]!r} "
+                                   f"({str(item.get('label'))[:60]}) replaced by {match['label'][:60]!r}")
+        for item, before in pairs + [(i, {}) for i in free]:
+            past = reading.past(item)   # what the check sent can be from last round's page too
+            item["source_url"] = reading.filed(item, before)
+            if reading.another or before.get("unconfirmed") or past and not before:
+                waited = before.get("unconfirmed")   # one that waited for the web page can turn out to be a notice's
+                item["unconfirmed"] = waited if waited in ("nofo_url", "other") else reading.origin(item)
+                if reading.holds(item):
+                    del item["unconfirmed"]
+                elif reading.dropped(item):
+                    listed[:] = [i for i in listed if i is not item]
+                    log.append(f"{gid}: {what} {item['label'][:60]!r} dropped, the page of this round no longer states it")
+                elif not (reading.outdated or waited or past):   # no round is on record that it could be left from
+                    del item["unconfirmed"]
+            elif past:   # a rule of this round, sent in the words of the last
+                item.clear()
+                item.update(before)
+        keeps = [match for match, before in pairs if match["id"] == before.get("id")]
+        for item in left:
+            own, label = item["quote"], str(item.get("label"))[:60]
+            shown = [i["quote"] for i in removed if item.get("id") and i.get("id") == item["id"]]
+            renamed = sum(_same_words(own, q) for q in quotes) == 1 and any(_same_words(own, i["quote"]) for i in free)
+            waits, again = item.get("unconfirmed"), [i for i in sent if i.get("id") == item.get("id")]
+            settle = key == "requirements" and bool(reading.another or waits)
+            stays, why = None, ""
+            if any(renamed or says_dropped(q, own) for q in shown):
+                why = "removed, the check quoted that it was dropped"
+            elif settle and reading.holds(item):
+                stays = {k: v for k, v in item.items() if k != "unconfirmed"} | {"source_url": reading.filed(item, item)}
+                why = f"kept, a page of this round states it ({label})"
+            elif settle and reading.dropped(item):
+                why = "not carried over, the page of this round no longer states it"
+            elif key == "requirements" and not reading.outdated:
+                stays, why = item, f"kept, this check did not confirm it ({label})"
+            elif key == "requirements" and waits and str(cur.get("deadline") or day) < day:
+                why = "not carried over, no page has stated it for a whole round"
+            elif key == "requirements":
+                stays, why = dict(item, unconfirmed=reading.origin(item)), f"kept, no page of this round has settled it ({label})"
+            elif reading.over(item.get("date")):
+                why = "not carried over, this is another round"
+            elif (any(i.get("removed") is True or i.get("date") == item.get("date") for i in again)
+                  if again and not reading.another else
+                  none_listed and not moved or reading.states(own, [p for p in reading.pages if reading.timely(p)])):
+                stays, why = item, f"kept, this check did not confirm it ({label})"
+            else:
+                why = "not carried over, it may have moved"
+                if item.get("required") or str(item.get("date")) >= day:
+                    row[mark] = False
+            log.append(f"{gid}: recorded {what} {str(item.get('id'))[:60]!r} {why}")
+            if stays:
+                listed.append(dict(stays))
+                keeps.append(listed[-1])
+        taken = []   # on the finder one tick stands for one id: each item gets its own, and those on record keep theirs
+        for item in sorted(listed, key=lambda i: not any(i is k for k in keeps)):
+            name, n = item.get("id"), 2
+            while isinstance(name, str) and item["id"] in taken:
+                item["id"], n = f"{name}-{n}", n + 1
+            taken.append(item.get("id"))
+
+
+def marks_need_the_notice(row, cur, reading, log):
+    """After keep_recorded: a list counts as complete only when the grant's own notice (nofo_url) was read in this check,
+    since a web page about a grant can leave rules out: the notice opened, holds the words of an item (without any: who
+    may apply) and shows this round's due date (without one: does not show the last round's), and every item was on a page
+    this check opened, none of them waiting for one of this round. The items are the rules and, for milestones_checked,
+    also the steps, which are read from the same pages. A list that was complete before in this round needs only that its
+    notice was read. The marks are stored False otherwise. What code cannot tell is whether the page that the check names
+    as the notice is the whole notice."""
+    cur = cur or {}
+    rules = next((x for x in (row.get("requirements"), cur.get("requirements")) if isinstance(x, list)), [])
+    rules = [i for i in rules if isinstance(i, dict)]
+    for key, mark in LISTS:
+        if row.get(mark) is not True:
+            continue
+        items, before = rules if key == "requirements" else rules + row[key], cur.get(mark) is True and not reading.another
+        quotes = _quotes(items) or _who_quotes(row) + _who_quotes(cur)
+        notice = [p for p in reading.at(reading.now("nofo_url")) if any(reading.states(q, [p]) for q in quotes)]
+        if not notice:
+            why = f"its notice was not read ({str(reading.now('nofo_url') or 'none recorded')[:120]})"
+        elif not before and not any(map(reading.timely, notice)):
+            why = "its notice does not show the due date of this round"
+        elif any(i.get("unconfirmed") or not before and not reading.states(i.get("quote")) for i in items):
+            why = "a rule or step was on no page of this round that this check opened"
+        else:
+            continue
+        row[mark] = False
+        log.append(f"{row.get('grant_id')}: {mark} false, {why}")
+
+
 def clear_stale_details(merged, cur, supplied):
     """After a merge onto the tracked row `cur`: when a date trigger (deadline, nofo_url, source_url)
     changed, the date details this check did not supply are removed; when an applicant trigger
     (eligibility, state, path, nofo_url, source_url) changed, so are the applicant details it did not
-    supply. A group whose quote field is missing on `cur` (details typed by hand, never checked
-    against a page) is treated as changed. If anything was removed, details_checked_on goes too."""
+    supply. The requirements and the steps with their quotes stay, without the checked mark: when the deadline moved,
+    keep_recorded has already supplied those that do. A group whose quote field is
+    missing on `cur` keeps only details that carry their own quote: the others were typed by hand and never
+    checked against a page. If anything was removed, details_checked_on goes too."""
     removed = False
     for triggers, keys, quote in DETAIL_GROUPS:
-        if not cur.get(quote) or any(merged.get(k) != cur.get(k) for k in triggers):
-            for key in keys:
-                if key in merged and key not in supplied:
-                    del merged[key]
-                    removed = True
+        changed = any(address(merged.get(k)) != address(cur.get(k)) if k.endswith("_url")
+                      else merged.get(k) != cur.get(k) for k in triggers)
+        for key in keys:
+            if key == "requirements_checked" and not same_round(merged, cur):
+                stays = False
+            elif cur.get(quote) and not changed:
+                stays = True
+            else:
+                stays = _has_own_quote(merged, key) and (not changed or key in ("requirements", "milestones"))
+            if key in merged and key not in supplied and not stays:
+                del merged[key]
+                removed = True
     if removed:
         merged.pop("details_checked_on", None)
 
@@ -810,8 +1229,11 @@ def apply_row(src, row, today, fetched, allowed_urls, log, supplied=None):
         if any(p in domain(u) for p in POISONED):
             log.append(f"refused {row.get('grant_id')}: {f} is an SEO-farm domain")
             return None
-    known = {u.rstrip("/") for u in fetched | allowed_urls}
-    if not any(row.get(f) and row[f].rstrip("/") in known for f in ("source_url", "nofo_url")):
+    known = set(filter(address, fetched | allowed_urls))
+    for f in ("source_url", "nofo_url"):
+        if as_opened(row.get(f), known):
+            row[f] = as_opened(row[f], known)
+    if not any(row.get(f) and row[f] in known for f in ("source_url", "nofo_url")):
         log.append(f"refused {row.get('grant_id')}: cites no page that was actually fetched")
         return None
     ev = row.get("evidence") or {}
@@ -830,11 +1252,18 @@ def apply_row(src, row, today, fetched, allowed_urls, log, supplied=None):
                 continue
             if v is None and k not in ("deadline", "cycle_watch") and cur.get(k) is not None:
                 continue
-            if k in ("source_url", "nofo_url") and v != cur.get(k) and v.rstrip("/") not in known:
+            if k in ("source_url", "nofo_url") and v != cur.get(k) and v not in known:
                 log.append(f"{row['grant_id']}: kept its {k}, because the new one was not opened ({v[:120]})")
                 continue
             merged[k] = v
+        if cur.get("deadline") and not same_round(merged, cur):
+            merged["last_deadline"] = cur["deadline"]   # tells last round's pages from this one's
+        elif one_round(merged.get("last_deadline"), merged.get("deadline")):
+            del merged["last_deadline"]
         clear_stale_details(merged, cur, supplied)
+        for key in ("requirements", "milestones"):
+            if cur.get(key) and key not in merged:
+                log.append(f"{row['grant_id']}: recorded {key} removed, this check sent none and the grant changed")
         clear_unquoted_deadline_time(merged, cur, supplied, log)
         row = merged
     if supplied & set(DATE_DETAILS + APPLICANT_DETAILS):   # the check writes details: the retired mark goes
@@ -869,11 +1298,16 @@ def apply_row(src, row, today, fetched, allowed_urls, log, supplied=None):
     return row["grant_id"]
 
 
+def tracked(src, gid):
+    """The row with this grant_id, or None."""
+    return next((r for r in src["rows"] if r["grant_id"] == gid), None)
+
+
 def apply_update(src, patch, today, fetched, allowed_urls, log, verified=frozenset()):
     """Merge a patch onto its tracked row. `verified` is what ground_details returned for the patch:
     only those details count as supplied by this check."""
     gid = patch.get("grant_id")
-    cur = next((r for r in src["rows"] if r["grant_id"] == gid), None)
+    cur = tracked(src, gid)
     if not cur:
         log.append(f"refused update: unknown grant_id {gid!r}")
         return None
@@ -906,7 +1340,7 @@ def well_formed(row, log):
     return True
 
 
-def apply_verdicts(src, verdicts, fetched, allowed, texts, today, log, recheck=None, stats=None):
+def apply_verdicts(src, verdicts, fetched, allowed, texts, today, log, recheck=None, stats=None, gone=()):
     """Ground and apply the verdicts of one conversation to src. No file or network access.
     Returns {"added": [ids], "updated": [ids], "rejected": int, "watched": int,
     "outcome": (status, note) or None}; outcome is what a lead's status becomes.
@@ -916,10 +1350,11 @@ def apply_verdicts(src, verdicts, fetched, allowed, texts, today, log, recheck=N
     recheck_tried = today, so the next week's order puts it behind rows not yet tried. No other row is ever
     stamped.
     A verdict that raises while it is handled (a shape nothing else caught) is logged, counted as rejected
-    and skipped; the next verdict of the conversation is still handled. `stats` is passed to ground_details."""
+    and skipped; the next verdict of the conversation is still handled. `stats` is passed to ground_details.
+    `gone` are the addresses known to be dead (data/dead_links.json)."""
     added, updated, rejected, watched = [], [], 0, 0
     outcome = None
-    cur_by_id = {r["grant_id"]: r for r in src["rows"]}
+    fetched = set(fetched) | {u for page in texts for u in getattr(page, "urls", ())}   # also where a page had moved to
     if recheck is not None and not texts:
         log.append(f"{recheck}: no page was opened, so nothing was checked")
         verdicts = []
@@ -931,12 +1366,20 @@ def apply_verdicts(src, verdicts, fetched, allowed, texts, today, log, recheck=N
             verified = set()
             if row and d in ("add", "update", "watch"):
                 row = normalize(row)
+                if d == "watch":
+                    row.setdefault("deadline", None)   # none sent: the round closed, or none is announced
                 if not well_formed(row, log):
                     continue
-                cur = cur_by_id.get(row.get("grant_id"))
+                cur = tracked(src, row.get("grant_id"))
                 if not grounded(row, cur, texts, log):
                     continue
+                steps = row.get("milestones")
                 verified = ground_details(row, cur, texts, log, urls=fetched | allowed, stats=stats)
+                reading = Reading(row, cur, texts)
+                if cur:
+                    settle_notice(row, cur, reading, set(filter(address, fetched | allowed)), gone, log)
+                keep_recorded(row, cur, reading, today, log, sent=steps)
+                marks_need_the_notice(row, cur, reading, log)
             if d == "add" and row:
                 existed = row.get("grant_id") in {r["grant_id"] for r in src["rows"]}
                 gid = apply_row(src, row, today, fetched, allowed, log)
@@ -951,7 +1394,6 @@ def apply_verdicts(src, verdicts, fetched, allowed, texts, today, log, recheck=N
             elif d == "watch":
                 watched += 1
                 if row.get("grant_id") and row.get("source_url"):
-                    row.setdefault("deadline", None)
                     gid = apply_row(src, row, today, fetched, allowed, log)
                     if gid:
                         added.append(gid)
@@ -964,9 +1406,20 @@ def apply_verdicts(src, verdicts, fetched, allowed, texts, today, log, recheck=N
             subject = v.get("subject") if isinstance(v, dict) else None
             log.append(f"{str(subject)[:60]}: verdict skipped ({type(e).__name__}: {str(e)[:120]})")
             rejected += 1
-    if recheck in cur_by_id and recheck not in added + updated:
-        cur_by_id[recheck]["recheck_tried"] = today.isoformat()
+    if tracked(src, recheck) and recheck not in added + updated:
+        tracked(src, recheck)["recheck_tried"] = today.isoformat()
     return {"added": added, "updated": updated, "rejected": rejected, "watched": watched, "outcome": outcome}
+
+
+def is_dead(link):
+    """True for an entry of data/dead_links.json whose first and latest failure lie DEAD_DAYS apart, without an answer
+    between: one failed request can be an outage."""
+    return (date.fromisoformat(link["last"]) - date.fromisoformat(link["since"])).days >= DEAD_DAYS
+
+
+def dead_addresses(dead):
+    """The addresses in data/dead_links.json that are gone."""
+    return {link["url"] for link in dead.values() if is_dead(link)}
 
 
 def flag_is_fresh(row, flags):
@@ -1130,6 +1583,7 @@ def main():
     src = json.loads(GRANTS.read_text(encoding="utf-8"))
     leads_doc = json.loads(LEADS.read_text(encoding="utf-8")) if LEADS.exists() else {"leads": []}
     flags = json.loads(FLAGS.read_text(encoding="utf-8")) if FLAGS.exists() else {}
+    gone = dead_addresses(json.loads(DEAD.read_text(encoding="utf-8")) if DEAD.exists() else {})
 
     todo_leads = [l for l in leads_doc["leads"] if l.get("status") == "new" and not l.get("ai_checked")]
     todo_leads.sort(key=lambda l: (-len(l.get("fit_terms") or []), l.get("deadline") or "9999"))
@@ -1164,7 +1618,7 @@ def main():
     def handle(verdicts, fetched, allowed, lead=None, texts=(), recheck=None):
         nonlocal rejected, watched
         result = apply_verdicts(src, verdicts, fetched, allowed, texts, today, log, recheck=recheck,
-                               stats=stats)
+                               stats=stats, gone=gone)
         added.extend(result["added"])
         updated.extend(result["updated"])
         rejected += result["rejected"]
@@ -1254,7 +1708,7 @@ def main():
     LEADS.write_text(json.dumps(leads_doc, indent=1, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
     note = f"{MODEL} + {SWEEP_MODEL} sweep · ${budget.spent:.2f} spent · swept {','.join(sweep)}"
     if log:
-        note += " · " + " | ".join(log[:6])
+        note += " · " + for_the_note(log)
     runlog.record("ai_pass", "ok" if not errors else "partial", note=note[:900],
                   added=len(set(added)), updated=len(set(updated)), rejected=rejected, watch=watched,
                   errors=errors, swept=len(sweep), **detail_coverage(src["rows"], today),

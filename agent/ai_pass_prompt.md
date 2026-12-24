@@ -67,14 +67,32 @@ quote is not found. A missing detail is better than a guessed one: leave out wha
   and all mapped; else false. applicant_types_quote.
 - service_areas: [`US`, a 2-letter state, or `ST:kebab-place` such as `PA:bucks-county`].
   service_area_label (the plain name). service_area_quote.
-- requirements: conditions beyond the applicant type (licence, certification, Medicaid enrolment, county
-  of operation, years in operation, match): [{id (kebab-case), label (one plain sentence), quote,
-  source_url}]. requirements_checked: true once you read the page for such conditions;
-  `requirements: []` with true means you looked and found none.
-- milestones: steps with their own date before the deadline: [{id, kind (`letter-of-intent` |
-  `registration` | `pre-application` | `conference` | `portal-access` | `other`), label, required
-  (true|false), date (YYYY-MM-DD), due_at (ISO time with offset, only if the page gives time and zone),
-  quote, source_url}]. milestones_checked: as for requirements.
+- requirements: every condition an applicant must meet beyond its type: licence, certification, Medicaid
+  enrolment, county of operation, years in operation, past experience, tax status, registration or good
+  standing with the state, a registration to finish before applying, match, what the project must be or
+  serve. [{id (kebab-case), label (one plain sentence an applicant can answer yes or no), quote,
+  source_url}]. List each condition you name in `eligibility` here too. Start one that binds only some
+  applicants with "If" ("If you run a recovery residence, ..."). Leave out how-to-apply advice, documents
+  to attach and scoring criteria. Send back the ones on the row with the same id. One marked unconfirmed
+  is from an earlier round: send it only if a page of this round still states it.
+  If the funder dropped one, send {id, removed: true, quote, source_url}, quoting only the funder's sentence
+  that drops it ("deleted", "waived", "no longer required"); code keeps any other.
+  If your wording replaces one under a new id, also send the old id as removed, with the same quote.
+  requirements_checked: true only when you opened the notice or RFP itself, quoted it, sent it as
+  nofo_url (the funder's page, if that page is the notice) and listed every condition in it;
+  `requirements: []` with true means it has none. A list counts as complete only if that notice shows this
+  round's due date, if the round has one: last round's notice can still be online. Open the page of every
+  rule on the row (its source_url) too, so that code can see that the rule still stands. Leave the nofo_url
+  on the row as it is when that notice does not open, unless its link is dead or you opened this round's
+  notice at another address.
+- milestones: steps with their own date before the deadline: [{id (the same id for a step on the row,
+  also when its date moved), kind (`letter-of-intent` | `registration` | `pre-application` |
+  `conference` | `portal-access` | `other`), label, required (true|false), date (YYYY-MM-DD), time_label
+  (the time and zone as written in the quote), due_at (ISO time with offset, only if the page gives time
+  and zone), quote, source_url}]. milestones_checked and removed: as for requirements. Send back every
+  step of this round on the row, also one whose day has passed; code may drop a step you leave out. When
+  the deadline replaces that of an earlier round, the steps on the row are last round's: send only the new
+  round's own.
 - application_status: `open` (accepting now) | `announced` (opening date published) | `watch` (next round
   not announced) | `closed`. opens_on (YYYY-MM-DD) when announced. status_quote.
 - deadline_time_label (the cut-off time and zone as written) and deadline_at (ISO time with offset):
@@ -85,7 +103,8 @@ quote is not found. A missing detail is better than a guessed one: leave out wha
   most 300 characters, written to the applicant ("you", "your
   organization", "a treatment provider"; never "we", "our", "us"): what the funder pays for, then how an
   applicant could include MORE clinician training (a staff-training budget line, the evidence-based
-  treatment delivered, or a MORE training provider named as partner). No fact or figure that is not on
+  treatment delivered, or a MORE training provider named as partner). If the funder names the training or
+  the topics it pays for, say which, and do not imply that it pays for others. No fact or figure that is not on
   the row; leave dates and amounts out. Use "could" or "may" for anything the funder does not state.
   Never "More Therapy" or its plans or chances, Garland, UCSD, University of Utah, or internal words
   (likelihood, pipeline, kit, long shot, unverified). If the round is not open, do not imply it is. No em dash.

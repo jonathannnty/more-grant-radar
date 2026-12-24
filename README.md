@@ -44,8 +44,8 @@ apps_script/setup.gs  one-shot Google Sheet builder (paste into Apps Script, run
 site/template.html    data-driven Cobalt ledger (design per Website Mockup)
 site/index.html       generated — deployable to GitHub Pages
 ics/                  generated — one .ics per dated row (all-day + −3d alarm)
-.github/workflows/radar.yml  daily CI — rebuilds+publishes the site, runs the sweeps,
-                             opens a review Issue; never edits grants.json
+.github/workflows/radar.yml  daily CI — rebuilds+publishes the site and runs the sweeps
+                             and the paid checks, which edit grants.json
 ```
 
 ## Daily driver
@@ -111,9 +111,11 @@ sequential phases on one checkout:
 
 Two rails stay intact:
 
-- **`grants.json` is never auto-edited (verify-first).** The bot only writes
-  generated artifacts; discovered opportunities are queued in the Issue for a
-  human to confirm against the primary source before a row is added.
+- **Of the automatic runs, only the weekly and daily checks edit `grants.json`
+  (verify-first).** They add or change a due date, a step's date, an opening date,
+  an award amount or a rule only if it is on a page they opened. Notes and the
+  date to look again are not compared with a page. A recorded rule stays for its
+  round. The other scans only write generated files.
 - **`partner_match` / `outreach_wave` stay local (PII).** They read the enriched
   contacts export and are out of scope for CI — they never run in the workflow.
 

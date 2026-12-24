@@ -41,12 +41,11 @@ import runlog  # noqa: E402
 from ai_pass import PROVIDER_PATHS, flag_has_upcoming_date, flag_is_fresh, last_touched  # noqa: E402
 from generate import effective_expiry, validate  # noqa: E402
 
-DEAD = ai_pass.ROOT / "data" / "dead_links.json"
+DEAD = ai_pass.DEAD
 PHASE = "daily_recheck"
 GAP_HOURS = 14     # GitHub starts the daily job hours late: two can be 15 hours apart, and a merge starts one more
 READING_USD = 0.15  # no reading starts with less than this left (one costs about 0.13): cut short, it tells nothing
 ROUND_DAYS = 21    # the page is read once in this many days, which leaves room for the signs before day 30
-DEAD_DAYS = 2      # a link is dead when its first and latest failure are this far apart, with no answer between
 CLOSED_DAYS = 120  # how long after its deadline a grant is worth a look for the next round
 REST_DAYS = 21     # a grant with no new sign is left alone this long after it was last read
 DUE_DAYS = 26      # unread this long, a grant on the page goes before closed ones and old news: 4 days to reach it
@@ -70,8 +69,8 @@ def signs(row, today, flags, dead):
         out.append((1 if flag_has_upcoming_date(flag, max(today, next_day)) else 6, flag["date"],
                     "the page watcher saw new dates: " + ", ".join(flag["added_dates"])))
     link = dead.get(row["grant_id"])
-    if link and link["last"] >= _days_on(link["since"], DEAD_DAYS):
-        out.append((2, _days_on(link["since"], DEAD_DAYS),
+    if link and ai_pass.is_dead(link):
+        out.append((2, _days_on(link["since"], ai_pass.DEAD_DAYS),
                     f"its link has been dead since {link['since']} ({link['error']}, {link['url']}): find the page that "
                     "replaced it on the funder's own site and set nofo_url to an address you fetched"))
     look, closed = row.get("cycle_watch"), row.get("deadline")
@@ -215,7 +214,8 @@ def main():
         if not verdicts:
             log.append(f"{row['grant_id']}: no verdict")
         result = ai_pass.apply_verdicts(src, verdicts, fetched, {row.get("source_url"), row.get("nofo_url")} - {None},
-                                        texts, today, log, recheck=row["grant_id"], stats=stats)
+                                        texts, today, log, recheck=row["grant_id"], stats=stats,
+                                        gone=ai_pass.dead_addresses(dead))
         answers = {"added": len(set(result["added"])), "updated": len(set(result["updated"])),
                    "rejected": result["rejected"], "watch": result["watched"]}
         errors += not any(answers.values())   # no verdict, no page opened, or every answer refused
@@ -231,7 +231,7 @@ def main():
     done = {"checked": checked, "waiting": waiting, "read_in_30_days": fresh, "on_page": len(live),
             **{k: counts[k] for k in ("added", "updated", "rejected", "watch")}, "errors": errors,
             "with_details": detailed, "cost_cents": round(budget.spent * 100)}
-    note = [ai_pass.MODEL, f"${budget.spent:.2f} spent"] + ([" | ".join(log[:6])] if log else [])
+    note = [ai_pass.MODEL, f"${budget.spent:.2f} spent"] + ([ai_pass.for_the_note(log)] if log else [])
     status = "ok" if not errors else "partial" if errors < checked else "error"
     unread, earlier = len(live) - fresh, unread_before()
     if unread > BEHIND_SHARE * len(live) and earlier is not None and unread >= earlier \
