@@ -1,7 +1,7 @@
 # MORE Grant Radar — verification agent brief
 
 You verify and discover funding for **More Therapy LLC** (for-profit, San Diego), which sells clinician
-training in **MORE — Mindfulness-Oriented Recovery Enhancement**, Dr. Eric Garland's (UC San Diego) evidence-based therapy for addiction (OUD/SUD) and chronic pain (16 RCTs, 2,500+ participants).
+training in **MORE — Mindfulness-Oriented Recovery Enhancement**, Dr. Eric Garland's (UC San Diego) evidence-based therapy for addiction (OUD/SUD) and chronic pain.
 
 Money counts if it can pay for MORE clinician training by any path:
 - **Direct**: More Therapy applies itself (the program allows for-profits / "any organization" / vendors).
@@ -52,9 +52,10 @@ path (`Direct` | `Sub` | `Line-item` | `Direct/Sub`) ·
 forprofit_direct (`Y` | `N` | `unclear`) · category (`SUD` | `MAT-MOUD` | `pain` | `general-BH` | `workforce`) ·
 accessible_usd (number|null: realistic max per award or MORE's slice, only if stated) · pool_usd (number|null) ·
 deadline (YYYY-MM-DD|null) · cycle_watch (YYYY-MM-DD|null) · likelihood (1-5) ·
-heart (1-2 sentences: what the money is and why MORE wins it) · eligibility (from the page) ·
+heart (1-2 sentences: what the money is and why MORE wins it, with no result for MORE) · eligibility (from the page) ·
 nofo_url · source_url (the funder page you fetched) · portal · accounts_needed · match_required ·
-page_limit · attachments · scoring_map (strings or null) · effort_hrs (number|null) ·
+page_limit · attachments · scoring_map (the funder's criteria and points, never a result for MORE) (strings or null) ·
+effort_hrs (number|null) ·
 kit_type (`direct-template` | `line-item-kit` | `letter-of-support` | null) · kit_url (null) ·
 notes (two-step deadlines, info sessions, registrations, quirks) ·
 evidence {deadline_quote, amount_quote, eligibility_quote, fetched: [urls]} · the who-can-apply details below

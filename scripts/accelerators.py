@@ -3,20 +3,41 @@
 Pure functions over a grant row + a More Therapy profile. Imported by generate.py
 so every row on the site carries: an eligibility label, a registration lead-time
 alert, a first-draft "why MORE fits" paragraph, and an application checklist.
-Stats come only from the canonical MORE evidence below — never invented.
+Results for MORE come only from the checked evidence below. A row's scoring_map is
+quoted as it is, so it must not claim one.
 """
 from datetime import date
 
-# Canonical MORE evidence — single source of truth (mirrors the Grant Partner Guide).
+# MORE's evidence, checked against the published papers in December 2026, for the draft paragraph below. Use each text
+# whole: a result comes with its comparison group, its source and what limits it. The finder's evidence passage
+# (site/exhibit_e_language.json) has the same two paragraphs of results, among others, and the partner email
+# (outreach_wave.py) gives the results on opioid misuse in fewer words. tests/test_evidence.py holds all of them, so
+# change them together.
 MORE_EVIDENCE = {
-    "rcts": "16 randomized controlled trials",
-    "participants": "2,500+ participants",
-    "funding": "$90M in NIH and DoD research funding",
-    "dropout": "59% reduction in treatment dropout (Garland et al., 2022, JAMA Internal Medicine)",
-    "misuse": "45% reduction in opioid misuse (three times standard group therapy)",
-    "relapse": "42% reduction in drug relapse",
-    "craving": "50% reduction in craving",
-    "pain": "25–30% reduction in chronic pain, sustained nine months post-treatment",
+    "trials": (
+        "MORE has been tested in at least 16 published randomized controlled trials, covering addiction, chronic "
+        "pain and other conditions (as of December 2026). Some were funded by the National Institutes of Health or "
+        "the Department of Defense. MORE's developer, Dr. Eric Garland, is an author of each trial described here."
+    ),
+    "misuse": (
+        "In a randomized trial of 250 people with chronic pain who were misusing their prescribed opioids, 45% of "
+        "the MORE participants assessed nine months after treatment (36 of 80) were no longer misusing them, "
+        "compared with 24% (19 of 78) in supportive group therapy; the other 92 were not assessed at nine months "
+        "(Garland et al., 2022, JAMA Internal Medicine). Another randomized trial, funded by the Department of "
+        "Defense, found that MORE reduced pain and opioid dose more than supportive group therapy did in past and "
+        "present military personnel prescribed opioids for chronic pain, but found no overall difference in opioid "
+        "misuse (Garland et al., 2024, American Journal of Psychiatry). In both trials, therapists trained by Dr. "
+        "Garland led the sessions."
+    ),
+    "methadone": (
+        "In a randomized trial of 154 people receiving methadone for opioid use disorder who also had chronic pain, "
+        "51% of those who received MORE as well as usual care used an illicit drug (marijuana included) within 16 "
+        "weeks, against 57% with usual care alone, and 13% left methadone treatment, against 22%. After adjustment "
+        "for factors chosen in advance, such as recent drug use, the risk of drug use was 42% lower with MORE and "
+        "the risk of leaving treatment was 59% lower. Without that adjustment, neither difference was statistically "
+        "significant. Research clinicians led the MORE sessions; the authors say it is still unknown how well MORE "
+        "works when a clinic's own clinicians deliver it (Cooperman et al., 2024, JAMA Psychiatry)."
+    ),
 }
 
 # Known conditional eligibility gates, matched against a row's eligibility/notes text.
@@ -115,14 +136,12 @@ def fit_draft(r):
     if sm:
         clip = sm if len(sm) <= 220 else sm[:220].rstrip() + "…"
         where = f" In this opportunity MORE maps directly onto the review criteria — {clip}"
-    e = MORE_EVIDENCE
     return (
         f"More Therapy proposes to train {funder}'s front-line behavioral-health and "
         f"substance-use clinicians in MORE (Mindfulness-Oriented Recovery Enhancement), an "
         f"evidence-based intervention for co-occurring opioid use disorder and chronic pain. "
-        f"MORE's outcomes are documented across {e['rcts']} with {e['participants']} and {e['funding']}: "
-        f"a {e['dropout']}, a {e['misuse']}, and a {e['relapse']}."
-        f"{where} As a neutral third-party training partner, MORE strengthens this application's "
+        f"{' '.join(MORE_EVIDENCE.values())}"
+        f"{where} As a neutral third-party training partner, More Therapy strengthens this application's "
         f"evidence-based-practice adoption and workforce-development case without competing for the award."
     )
 
