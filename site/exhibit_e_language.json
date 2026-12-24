@@ -1,0 +1,40 @@
+{
+  "heading": "Language for your application",
+  "intro": "Use these in an application or funding request for opioid settlement money, to include MORE clinician training.",
+  "guidance": [
+    "Exhibit E is the national opioid settlements’ list of what the money can pay for. Some states changed Exhibit E or use a list with another name, such as New York’s Schedule C.",
+    "Use the list of uses or priorities named in the funder’s notice, or both if it names two. If it names none, use the list your state adopted. If your state has several, ask the funder which one.",
+    "Change the list’s name, the agreement or document it is in (“National Opioid Settlement”) and the schedule, section and item letters or numbers to match that list.",
+    "If the list has no match for a reference, take out the reference and any words that call its use allowable. If you cite two lists, give each one only the references it has.",
+    "If the fund is not national opioid settlement money, take out Exhibit E and the National Opioid Settlement, and use the list the funder names for that fund. If the funder names none, leave out the alignment statement, every schedule and section reference, and the words “an allowable use under.” If you are not sure whether it is national settlement money, ask the funder.",
+    "If MORE is only part of your project, change “This project” to “The MORE training in this project” in the alignment statement.",
+    "Replace [N] with the number of clinicians to train and [ORGANIZATION] with the organization they work for. If you will not collect outcome measures, take out the last sentence of the short narrative.",
+    "If your funder uses Exhibit E and you reword these, say “allowable use under Exhibit E” or “aligns with Exhibit E.” It lists kinds of uses, not vendors or products."
+  ],
+  "passages": [
+    {
+      "id": "alignment",
+      "label": "Alignment statement",
+      "hint": "Goes near the top of the application.",
+      "text": "This project is an allowable opioid remediation use under Exhibit E of the National Opioid Settlement, aligning with Schedule A Core Strategy E (expansion of recovery services, including co-occurring SUD and mental health conditions) and Schedule B, Sections A (Treat OUD), F.4 (support for non-opioid pain treatment alternatives) and K (Training)."
+    },
+    {
+      "id": "narrative",
+      "label": "Short narrative",
+      "hint": "Goes in the project description.",
+      "text": "Mindfulness-Oriented Recovery Enhancement (MORE) is an evidence-based, 8-session behavioral treatment for opioid use disorder and co-occurring chronic pain, trauma and negative emotional states. MORE has been evaluated in randomized controlled trials backed by federal research funding. In people prescribed opioids for chronic pain, craving fell more with MORE than with supportive group therapy. In a sixteen-week trial of people taking methadone who also had chronic pain, fewer people used drugs and fewer left treatment with MORE added to usual care than with usual care alone, but the differences were statistically significant only after adjustment for factors chosen in advance. MORE works alongside medications for opioid use disorder. It gives clinicians a non-opioid treatment for pain, an allowable use under Exhibit E, Schedule B, Section F.4. Funds will train and certify [N] clinicians at [ORGANIZATION] to deliver MORE (Schedule B, Section K), extending evidence-based recovery services to people with co-occurring conditions (Schedule A, Core Strategy E). Standardized outcome measures will support the jurisdiction's program evaluation (Schedule B, Section L)."
+    },
+    {
+      "id": "evidence",
+      "label": "Evidence",
+      "hint": "Goes where the funder asks for evidence. Keep the first paragraph and add the ones that fit your project, each one whole and word for word.",
+      "text": "Mindfulness-Oriented Recovery Enhancement (MORE) has been tested in at least 16 published randomized controlled trials, covering addiction, chronic pain and other conditions (as of December 2026). MORE's developer, Dr. Eric Garland, is an author of each trial described here.\n\nMORE has been studied in clinical trials funded by the National Institutes of Health and the Department of Defense.\n\nIn a randomized trial of 154 people receiving methadone for opioid use disorder who also had chronic pain, 51% of those who received MORE as well as usual care used an illicit drug (marijuana included) within 16 weeks, against 57% with usual care alone, and 13% left methadone treatment, against 22%. After adjustment for factors chosen in advance, such as recent drug use, the risk of drug use was 42% lower with MORE and the risk of leaving treatment was 59% lower. Without that adjustment, neither difference was statistically significant. Research clinicians led the MORE sessions; the authors say it is still unknown how well MORE works when a clinic's own clinicians deliver it (Cooperman et al., 2024, JAMA Psychiatry).\n\nIn a randomized trial of 250 people with chronic pain who were misusing their prescribed opioids, 45% of the MORE participants assessed nine months after treatment (36 of 80) were no longer misusing them, compared with 24% (19 of 78) in supportive group therapy; the other 92 were not assessed at nine months (Garland et al., 2022, JAMA Internal Medicine). Another randomized trial, funded by the Department of Defense, found that MORE reduced pain and opioid dose more than supportive group therapy did in past and present military personnel prescribed opioids for chronic pain, but found no overall difference in opioid misuse (Garland et al., 2024, American Journal of Psychiatry). In both trials, therapists trained by Dr. Garland led the sessions.\n\nIn a secondary analysis of the trial by Garland et al. (2022, JAMA Internal Medicine), in people with chronic pain who were misusing their prescribed opioids, PTSD symptoms improved more with MORE than with supportive group therapy over nine months (Parisi et al., 2023, Nature Mental Health). A trial in past and present military personnel prescribed opioids for chronic pain found no such difference (Garland et al., 2024, American Journal of Psychiatry).\n\nA June 2026 review from the Department of Veterans Affairs Evidence Synthesis Program (Goldsmith et al., 2026) calls MORE a promising therapy for chronic pain that occurs with opioid use disorder or prescription opioid misuse, and notes that the evidence is limited by methodological concerns. For people taking methadone for opioid use disorder, it reports better results with MORE on some pain measures, but perhaps little to no difference in days of illicit opioid use at 16 weeks (low certainty). For people with chronic pain who reported signs of misusing their prescribed opioids, it reports better pain and opioid outcomes with MORE than with supportive group therapy in the trial by Garland et al. (2022, JAMA Internal Medicine)."
+    },
+    {
+      "id": "budget",
+      "label": "Budget line",
+      "hint": "Goes in the budget justification.",
+      "text": "MORE clinician certification and training — Exhibit E, Schedule B, Section K (Training) and Section A (Treat OUD). Evidence-based workforce training to expand treatment capacity for OUD and co-occurring SUD/MH conditions."
+    }
+  ]
+}

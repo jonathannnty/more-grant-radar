@@ -56,6 +56,7 @@ python scripts/scan_grants_gov.py    # what's new on Grants.gov (report only)
 python scripts/winners_feed.py       # monthly: awardees for the contact pipeline
 python scripts/nofo_watch.py --update # refresh NOFO change-detection baseline
 python scripts/learning_loop.py      # win/loss calibration report
+python scripts/finder_counts.py      # what the public finder lists today (report only; --list names the grants)
 ```
 
 ## v2: partner outreach + writing accelerators
@@ -125,6 +126,17 @@ Two rails stay intact:
 - `docs/team/` is the team page, also for staff: every active grant, rated for More Therapy applying itself. It carries no owner data.
 - `docs/providers/` is the grant finder, for healthcare organizations and open to the public. It lists only the
   Line-item, Sub and Direct/Sub grants, and only the fields `scripts/public_grants.py` allows it.
+
+On grants from opioid settlement money (channel Settlement-state or Settlement-county), the finder shows Exhibit E
+wording for applicants to paste. A fund paid for by a fee on opioid makers is not settlement money: it has the channel
+State-fund and does not show it. The page takes the wording from `site/exhibit_e_language.json`: change it there,
+never in `data/grants.json`. Keep the blanks `[N]` and `[ORGANIZATION]`. Never write "approved" or "pre-approved": Exhibit E
+lists kinds of uses, not vendors or products, and `scripts/check_site.py` fails the build on those words in the wording
+file, the page and the scripts that write it. It does not read the grants' summaries, because funders call their own
+lists "approved uses". A test (`tests/test_exhibit_e_language.py`) also holds the evidence passage, word for word, to
+the text that was checked against the papers, and refuses any other digit in the wording, apart from "8-session" and
+"F.4". To change a figure, check the sentence against its paper, have it confirmed, and change it everywhere it
+appears. The test misses figures written as words, so read for those.
 
 Run both test suites before pushing:
 

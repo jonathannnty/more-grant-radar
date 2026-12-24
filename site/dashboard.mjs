@@ -249,6 +249,37 @@ export function applicationRequirementsHTML(row, providers) {
   return facts ? `<details><summary>Application requirements</summary><dl class="detail-facts">${facts}</dl></details>` : "";
 }
 
+// Exhibit E wording to paste into an application, on settlement grants only. It is shown word for word from
+// site/exhibit_e_language.json; [N] and [ORGANIZATION] stay in it, marked, for the applicant to fill in.
+export function applicationLanguageHTML(row, language) {
+  if (!language || !["Settlement-state", "Settlement-county"].includes(row.channel)) return "";
+  const withBlanks = value => escape(value).replace(/\[[A-Z]+\]/g, "<mark>$&</mark>");
+  return `<section class="application-language" aria-labelledby="application-language-title">
+    <h4 id="application-language-title">${escape(language.heading)}</h4>
+    <p>${escape(language.intro)}</p>
+    <ul>${language.guidance.map(item => `<li>${withBlanks(item)}</li>`).join("")}</ul>
+    ${language.passages.map(({ id, label, hint, text }) => `<div class="passage">
+      <h5>${escape(label)}</h5>
+      <p class="passage-hint">${escape(hint)}</p>
+      <p class="passage-text" id="passage-${escape(id)}">${withBlanks(text)}</p>
+      <div class="passage-actions"><button type="button" class="button" data-copy-passage="passage-${escape(id)}">Copy ${escape(label.toLowerCase())}</button>
+        <span class="copy-feedback" role="status"></span></div>
+    </div>`).join("")}
+  </section>`;
+}
+
+// Copies a passage as shown and returns the message for the visitor. A browser can refuse, for example when
+// another site frames this page; the passage is then left selected for the visitor to copy.
+export async function copyPassage(passage, clipboard, selection) {
+  try {
+    await clipboard.writeText(passage.textContent);
+    return "Copied";
+  } catch {
+    selection.selectAllChildren(passage);
+    return "Your browser blocked copying. The text is selected, so you can copy it yourself.";
+  }
+}
+
 // The finder's rows carry the portal's address alone (portal_url); the team page reads it out of the portal text.
 export function portalLink(row, providers) {
   if (providers) return httpURL(row.portal_url);
@@ -325,7 +356,7 @@ function areaName(area) {
 
 function initDashboard() {
   const get = id => document.getElementById(id);
-  const { audience, rows: allRows, asOf, closed = [] } = JSON.parse(get("grants").textContent);
+  const { audience, rows: allRows, asOf, closed = [], language } = JSON.parse(get("grants").textContent);
   const providers = audience === "providers";
   const rows = audienceRows(allRows, audience);
   const fitLabel = fitLabels[providers ? "providers" : "team"];
@@ -459,6 +490,7 @@ function initDashboard() {
       ${reasons.length ? `<div><h4>What to confirm</h4><ul>${[...new Set(reasons)].map(reason => "<li>" + text(reason) + "</li>").join("")}</ul></div>` : ""}
       ${checks}
       ${applicationRequirementsHTML(row, providers)}
+      ${applicationLanguageHTML(row, language)}
       ${!providers ? section("Registration lead time", row.reg_alert) : ""}
       ${providers ? `<p class="kit-reference">When you request the kit, mention <strong>${text(title)}</strong> (grant ID <code>${escape(row.grant_id)}</code>).
         <button type="button" class="text-button" data-copy-text="${escape(kitRequestText(kitRequest))}">Copy grant details</button>
@@ -574,6 +606,15 @@ function initDashboard() {
   detail.addEventListener("click", async event => {
     if (event.target.closest("[data-back-results]")) {
       (list.querySelector("[aria-current]") || get("search")).focus();
+      return;
+    }
+    const copyButton = event.target.closest("[data-copy-passage], [data-copy-text], [data-copy-link]");
+    // Only the latest copy is on the clipboard, so only its message stays.
+    if (copyButton) for (const message of detail.querySelectorAll(".copy-feedback")) message.textContent = "";
+    if (copyButton?.dataset.copyPassage) {
+      const feedback = copyButton.parentElement.querySelector(".copy-feedback");
+      feedback.textContent = await copyPassage(get(copyButton.dataset.copyPassage), navigator.clipboard, getSelection());
+      feedback.scrollIntoView({ block: "nearest" });
       return;
     }
     const copyText = event.target.closest("[data-copy-text]");

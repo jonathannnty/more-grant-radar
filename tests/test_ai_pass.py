@@ -1623,6 +1623,15 @@ class BriefTests(unittest.TestCase):
             with self.subTest(value=value):
                 self.assertIn(f"`{value}`", ai_pass.PROMPT)
 
+    def test_the_brief_has_a_channel_for_a_states_own_money(self):
+        # The finder shows Exhibit E wording on the two Settlement channels. Without a channel of its own, a fund paid
+        # by a state fee and given out by a settlement commission would be set back to Settlement-state on a re-check.
+        channels = re.search(r"channel \((.*?)\) · state", ai_pass.PROMPT, re.S).group(1)
+        self.assertIn("| `State-fund` |", " ".join(channels.split()))   # in the list, not only in its explanation
+        # Opioid money only: a state's grants to its courts, for one, stay in Workforce.
+        self.assertRegex(" ".join(channels.split()), r"`State-fund` is opioid money from a state's own source, not from a "
+                                                     r"settlement, such as a fee on opioid makers[^)]*settlement commission")
+
     def test_recheck_task_asks_for_the_details_and_the_sentence_only_when_the_row_needs_one(self):
         row = tracked_row(next_check="2026-12-01")
         task = ai_pass.recheck_task(row, TODAY, {})

@@ -55,8 +55,10 @@ COLS = [
 DATE_FIELDS = ["deadline", "cycle_watch", "last_verified", "next_check", "found_date",
                "award_date", "outreach_by"]
 DIR_COLS = ["state", "agency", "url", "settlement_url", "notes"]
-# Copied from site/ to docs/assets/ on every build. A missing one, or a missing
-# site/dashboard.html, stops the build before the finder and the team page are written.
+# The finder's Exhibit E wording, for applicants to paste. It is embedded in the finder's data.
+LANGUAGE_FILE = "exhibit_e_language.json"
+# Copied from site/ to docs/assets/ on every build. A missing one, or a missing site/dashboard.html
+# or LANGUAGE_FILE, stops the build before the finder and the team page are written.
 DASHBOARD_ASSETS = (
     "dashboard.css", "dashboard.mjs", "grant-matching.mjs", "more-logo.avif",
     "providers.css", "provider-icons.svg", "octicons-license.txt", "more-favicon.ico", "more-favicon.png",
@@ -436,14 +438,16 @@ def main():
     (docs_dir / ".nojekyll").touch()
     (docs_dir / "index.html").write_text(html, encoding="utf-8")
     print("  + docs/index.html (GitHub Pages)")
-    missing = [name for name in ("dashboard.html",) + DASHBOARD_ASSETS if not (ROOT / "site" / name).exists()]
+    missing = [name for name in ("dashboard.html", LANGUAGE_FILE) + DASHBOARD_ASSETS if not (ROOT / "site" / name).exists()]
     if missing:
         raise SystemExit("missing site asset(s): " + ", ".join(missing))
     template = (ROOT / "site/dashboard.html").read_text(encoding="utf-8")
+    language = json.loads((ROOT / "site" / LANGUAGE_FILE).read_text(encoding="utf-8"))
     public_site = os.environ.get("RADAR_SITE_URL", "https://jonathannnty.github.io/more-grant-radar/")
     public_site = escape_html(public_site.rstrip("/") + "/")
     for audience, title, data in (
-            ("providers", "Grants for healthcare organizations", finder_data(site_rows, today, closed_grants(expired))),
+            ("providers", "Grants for healthcare organizations",
+             {**finder_data(site_rows, today, closed_grants(expired)), "language": language}),
             ("team", "Grants for More Therapy", team_data(site_rows, today))):
         directory = docs_dir / audience
         directory.mkdir(exist_ok=True)
