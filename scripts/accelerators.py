@@ -19,8 +19,6 @@ MORE_EVIDENCE = {
         "pain and other conditions (as of December 2026). Some were funded by the National Institutes of Health or "
         "the Department of Defense. MORE's developer, Dr. Eric Garland, is an author of each trial described here."
     ),
-    # From the papers' own conflict-of-interest statements.
-    "income": "Dr. Garland also earns income from MORE training and books.",
     "misuse": (
         "In a randomized trial of 250 people with chronic pain who were misusing their prescribed opioids, 45% of "
         "the MORE participants assessed nine months after treatment (36 of 80) were no longer misusing them, "
