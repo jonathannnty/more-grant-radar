@@ -556,24 +556,19 @@
   "url": "https://greenecountymo.gov/files/file.php?id=46450"
  },
  "md-baltimore-city-orf-community-r2-fy27": {
-  "hash": "3f24d085e3ffbd57",
-  "len": 17100,
+  "hash": "adfedc6daf9e8863",
+  "len": 14105,
   "dates": [
-   "09/30/2026",
-   "april 16, 2024",
-   "august 29, 2024",
+   "05/20/2026",
+   "10/28/2026",
    "december 4, 2026",
    "july 1, 2027",
    "june 30, 2029",
-   "november 1, 2026",
    "october 19, 2026",
-   "october 21, 2026",
-   "october 22, 2026",
    "october 23, 2026",
-   "october 29, 2026",
-   "september 29, 2026"
+   "october 29, 2026"
   ],
-  "url": "https://www.baltimorecity.gov/bcmoor/news/mayors-office-of-overdose-response-and-mayors-office-of-recovery-programs-announce-applications-for-round-two-of-opioid-restitution-fund-community-grants"
+  "url": "https://www.baltimorecity.gov/morp/orf-community-grant-opportunity"
  },
  "md-moor-competitive-fy28": {
   "hash": "f682cd5be30377d8",
@@ -884,8 +879,8 @@
   "url": "https://www.blackhawkcounty.iowa.gov/844/Opioid-Settlement-Funds"
  },
  "nv-dhs-frn-opioid-settlement-nofo-watch": {
-  "hash": "c00e75062e58e8d4",
-  "len": 2635,
+  "hash": "10ab36c7680a678a",
+  "len": 2623,
   "dates": [
    "11/12/2025",
    "december 25, 2026"
@@ -893,12 +888,13 @@
   "url": "https://www.dhs.nv.gov/Programs/frn/nofo/"
  },
  "nv-dpbh-sor-next-cycle-watch": {
-  "hash": "85f2a1407d068512",
-  "len": 2186,
+  "hash": "e354a85aeb287bcc",
+  "len": 2224,
   "dates": [
    "01/08/2026",
    "december 25, 2026",
    "january 1, 2025",
+   "october 31, 1864",
    "september 29, 2027"
   ],
   "url": "https://www.dpbh.nv.gov/programs/bh-wellness-and-prevention-bbhwp/sor/sor4rfa/"
@@ -1426,8 +1422,8 @@
   "url": "https://www.ncdps.gov/about-dps/boards-and-commissions/governors-crime-commission/grant-information/gcc-request-applications"
  },
  "nc-forsyth-opioid-settlement-2027": {
-  "hash": "890dd5fd149de1c9",
-  "len": 5102,
+  "hash": "1b5934817c0bfca9",
+  "len": 5094,
   "dates": [
    "april 1, 2027",
    "february 15, 2027",

@@ -223,6 +223,31 @@
    "ai_checked": "2026-11-09"
   },
   {
+   "key": "states:https://s3.amazonaws.com/baltimorecity.gov.if-us-east-1/s3fs-public/2026-10/rfp_orf_applicant_instructions_27_appendix_f_portal_user_guide.pdf",
+   "source": "states",
+   "kind": "new",
+   "id": "https://s3.amazonaws.com/baltimorecity.gov.if-us-east-1/s3fs-public/2026-10/rfp_orf_applicant_instructions_27_appendix_f_portal_user_guide.pdf",
+   "title": "Appendix F",
+   "funder": "Baltimore City Mayor's Office of Overdose Response (BCMOOR) & Mayor's Office of Recovery Programs (MORP)",
+   "url": "https://s3.amazonaws.com/baltimorecity.gov.if-us-east-1/s3fs-public/2026-10/rfp_orf_applicant_instructions_27_appendix_f_portal_user_guide.pdf",
+   "nofo_url": null,
+   "state": "MD",
+   "found_date": "2026-12-24",
+   "last_seen": "2026-12-24",
+   "deadline": null,
+   "deadline_quote": "New funding link on https://www.baltimorecity.gov/morp/orf-community-grant-opportunity",
+   "cycle_watch": null,
+   "award_ceiling": null,
+   "applicant_types": [],
+   "forprofit_eligible": null,
+   "eligibility_text": "",
+   "synopsis": "",
+   "aln": [],
+   "status": "new",
+   "status_note": "",
+   "fit_terms": []
+  },
+  {
    "key": "states:https://sefbhn.org/rfa2526/",
    "source": "states",
    "kind": "new",
@@ -1211,6 +1236,33 @@
     "evidence-based"
    ],
    "ai_checked": "2026-10-21"
+  },
+  {
+   "key": "states:https://www.baltimorecity.gov/media/document/rfporfapplicantinstructionsfy27pdf",
+   "source": "states",
+   "kind": "new",
+   "id": "https://www.baltimorecity.gov/media/document/rfporfapplicantinstructionsfy27pdf",
+   "title": "Instructions for Proposals for Funding for Baltimore City Opioid Restitution Community Grants Round 2 (Fiscal Year 2027)",
+   "funder": "Baltimore City Mayor's Office of Overdose Response (BCMOOR) & Mayor's Office of Recovery Programs (MORP)",
+   "url": "https://www.baltimorecity.gov/media/document/rfporfapplicantinstructionsfy27pdf",
+   "nofo_url": null,
+   "state": "MD",
+   "found_date": "2026-12-24",
+   "last_seen": "2026-12-24",
+   "deadline": "2026-12-04",
+   "deadline_quote": "New funding link on https://www.baltimorecity.gov/morp/orf-community-grant-opportunity · page says: “due on Friday, December 4, 2026”",
+   "cycle_watch": null,
+   "award_ceiling": null,
+   "applicant_types": [],
+   "forprofit_eligible": null,
+   "eligibility_text": "",
+   "synopsis": "",
+   "aln": [],
+   "status": "expired",
+   "status_note": "closed 2026-12-04",
+   "fit_terms": [
+    "opioid"
+   ]
   },
   {
    "key": "states:https://mh.alabama.gov/wp-content/uploads/2026/12/2027-09-Adolescent-Treatment.pdf",
