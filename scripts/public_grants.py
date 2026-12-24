@@ -20,7 +20,7 @@ GRANT_FIELDS = (
     "team_fit",
 )
 REQUIREMENT_FIELDS = ("id", "label", "quote", "source_url")
-MILESTONE_FIELDS = ("id", "kind", "label", "required", "date", "due_at", "quote", "source_url")
+MILESTONE_FIELDS = ("id", "kind", "label", "required", "date", "due_at", "time_label", "quote", "source_url")
 LEAD_FIELDS = (
     "title", "funder", "url", "nofo_url", "source", "state", "found_date", "deadline",
     "cycle_watch", "deadline_quote", "forprofit_eligible", "synopsis", "award_ceiling",
@@ -93,10 +93,13 @@ TEAM_FORBIDDEN = ("owner", "status", "next_action", "notes", "contact")
 
 
 def _nested(row, grant):
-    """Add the row's requirement and milestone lists, each item cut to its allowed fields."""
+    """Add the row's requirement and milestone lists, each item cut to its allowed fields. A rule that no page of this
+    round has settled (`unconfirmed`, written by ai_pass.py) is last round's, and its label says so, if there was one."""
     if isinstance(row.get("requirements"), list):
         grant["requirements"] = [
-            fields(item, REQUIREMENT_FIELDS) for item in row["requirements"] if isinstance(item, dict)
+            {**fields(item, REQUIREMENT_FIELDS), **(
+                {"label": f"Last round’s rule: {item.get('label')}"} if item.get("unconfirmed") and row.get("last_deadline") else {})}
+            for item in row["requirements"] if isinstance(item, dict)
         ]
     if isinstance(row.get("milestones"), list):
         grant["milestones"] = [
@@ -105,11 +108,11 @@ def _nested(row, grant):
     return grant
 
 
-def is_past_round_link(address):
-    """Whether address is in FINDER_PAST_ROUND_LINKS, each side read without one trailing "/" or "."."""
+def is_past_round_link(address, past=FINDER_PAST_ROUND_LINKS):
+    """Whether address is among `past`, each side read without one trailing "/" or "."."""
     def key(link):
         return link[:-1] if link.endswith(("/", ".")) else link
-    return isinstance(address, str) and key(address) in {key(link) for link in FINDER_PAST_ROUND_LINKS}
+    return isinstance(address, str) and key(address) in {key(link) for link in past if isinstance(link, str)}
 
 
 def portal_address(portal):
@@ -130,8 +133,13 @@ def portal_address(portal):
 def finder_grant(row):
     """A row for the finder: FINDER_FIELDS, cut requirement and milestone items, and the
     application portal's address (portal_url) when the portal text holds one. A notice, source or
-    portal address of a closed round (is_past_round_link) is left out."""
+    portal address of a closed round (is_past_round_link) is left out, and so is a notice whose
+    rules wait for this round's (`unconfirmed`): it is that of the round before."""
     grant = _nested(row, fields(row, FINDER_FIELDS))
+    rules = row["requirements"] if row.get("last_deadline") and isinstance(row.get("requirements"), list) else []
+    if is_past_round_link(grant.get("nofo_url"), {item.get("source_url") for item in rules if isinstance(item, dict)
+                                                  and item.get("unconfirmed") == "nofo_url"}):
+        del grant["nofo_url"]
     for name in ("nofo_url", "source_url"):
         if is_past_round_link(grant.get(name)):
             del grant[name]

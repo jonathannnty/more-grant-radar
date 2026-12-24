@@ -228,9 +228,10 @@ class RunTests(unittest.TestCase):
     maxDiff = None
 
     def daily(self, rows, answers=None, runs=(), args=(), key="placeholder, never sent", key_check=None,
-              dead_links=None, cost=0.10):
+              dead_links=None, cost=0.10, said=()):
         """`answers`: per grant an exception to raise, "silent" for no verdict, "unopened" for an update that opened
-        no page, the decision (default update) or the fields of an update. Returns the stored grants by id, the
+        no page, the decision (default update) or the fields of an update. `said`: what each reading adds to the
+        run's log. Returns the stored grants by id, the
         stamps this run added, the tasks it sent and what it printed; self.saved holds the grants file as it was
         when each reading began."""
         tasks, self.saved = [], []
@@ -239,6 +240,7 @@ class RunTests(unittest.TestCase):
             tasks.append(task)
             self.saved.append({r["grant_id"]: r for r in json.loads(ai_pass.GRANTS.read_bytes())["rows"]})
             budget.spent += cost
+            kwargs["log"] += said
             grant_id = json.loads(task.split("ROW:\n", 1)[1])["grant_id"]
             answer = (answers or {}).get(grant_id, "update")
             if isinstance(answer, Exception):
@@ -288,6 +290,11 @@ class RunTests(unittest.TestCase):
         text = json.dumps({"rows": list(stored.values())}, indent=1, ensure_ascii=False) + "\n"
         self.assertEqual(self.raw, text.encode("utf-8"))   # the format every other writer of the file uses
 
+    def test_the_note_names_what_changed_before_the_lists_that_are_not_complete(self):
+        said = ["a: requirements_checked false, its notice was not read"] * 9 + ["refused a: no page was opened"]
+        _, [stamped], _, _ = self.daily([due("a")], said=said)
+        self.assertIn("refused a: no page was opened", stamped["note"])
+
     def test_each_reading_is_saved_before_the_next_begins(self):
         self.daily([due("a"), due("b")], args=["--max-rechecks", "5"])   # a run cut off keeps what it paid for
         self.assertEqual([saved["a"]["last_verified"] for saved in self.saved], [ago(30), ago(0)])
@@ -305,6 +312,13 @@ class RunTests(unittest.TestCase):
         _, _, [task], _ = self.daily([grant("example", last_verified=ago(9))],
                                      dead_links={"example": dead(ago(6), ago(0))})
         self.assertIn(f"Re-verify this tracked row (its link has been dead since {ago(6)} (HTTP 404", task)
+
+    def test_another_page_takes_the_place_of_a_notice_only_when_its_link_is_dead(self):
+        row, answer = grant("example", last_verified=ago(30), nofo_url="https://example.org/gone.pdf"), {"example": {"nofo_url": PAGE}}
+        for dead_links, notice in ({}, row["nofo_url"]), ({"example": {**dead(ago(6), ago(0)), "url": row["nofo_url"]}}, PAGE):
+            with self.subTest(dead=dead_links):
+                stored, *_ = self.daily([row], answer, dead_links=dead_links)
+                self.assertEqual(stored["example"]["nofo_url"], notice)
 
     def test_two_runs_in_one_day_pay_once(self):
         for hours_ago, status, asked in ((13, "ok", []), (13, "partial", []), (15, "ok", ["a"]),

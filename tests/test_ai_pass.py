@@ -674,7 +674,7 @@ class QuoteCheckTests(unittest.TestCase):
 
         row = dict(self.row, requirements=[requirement(1, other), requirement(2, unfetched), requirement(3, farm)])
         ai_pass.ground_details(row, None, [self.page], [], urls={SOURCE, other + "/", farm})
-        self.assertEqual([r["source_url"] for r in row["requirements"]], [other, SOURCE, SOURCE])
+        self.assertEqual([r["source_url"] for r in row["requirements"]], [other + "/", SOURCE, SOURCE])
 
         # Without urls, any address the model sends is kept, as before.
         row = dict(self.row, requirements=[requirement(1, unfetched)])
@@ -753,7 +753,7 @@ def checked_row(**changes):
         **list_details(),
         **status_details(), opens_on="2027-01-05", timing_verified=True,
         details_checked_on="2026-12-10", last_verified="2026-12-10", next_check="2026-12-31",
-        **changes)
+        **{"nofo_url": SOURCE, **changes})
 
 
 class StaleDetailTests(unittest.TestCase):
@@ -767,8 +767,8 @@ class StaleDetailTests(unittest.TestCase):
     def update(self, patch, cur=None, texts=(MARKDOWN_PAGE,)):
         """Apply one update verdict to a source holding `cur` (default checked_row()); return the stored row."""
         src = {"rows": [cur if cur is not None else checked_row()]}
-        log = []
-        result = ai_pass.apply_verdicts(src, [verdict("update", patch)], set(), {SOURCE}, list(texts), TODAY, log)
+        log, pages = [], [ai_pass.Page(t, [SOURCE]) for t in texts]
+        result = ai_pass.apply_verdicts(src, [verdict("update", patch)], set(), {SOURCE}, pages, TODAY, log)
         self.assertEqual(result["updated"], ["example"], log)
         return src["rows"][0]
 
@@ -781,7 +781,7 @@ class StaleDetailTests(unittest.TestCase):
     def assertGone(self, row, keys):
         for key in keys:
             with self.subTest(gone=key):
-                self.assertNotIn(key, row)
+                self.assertIn(row.get(key, "absent"), ("absent", []))
 
     def test_update_with_new_deadline_and_no_fresh_details_clears_date_details(self):
         row = self.update({"grant_id": "example", "deadline": "2027-04-30",
@@ -820,8 +820,9 @@ class StaleDetailTests(unittest.TestCase):
                           cur=cur)
         self.assertEqual(row["eligibility"], "Nonprofits, local governments and Tribes.")
         self.assertKept(row, applicant_details(), cur)
-        self.assertGone(row, ("requirements", "requirements_checked", "service_areas", "service_area_label",
+        self.assertGone(row, ("requirements_checked", "service_areas", "service_area_label",
                               "service_area_quote", "details_checked_on"))
+        self.assertKept(row, ["requirements"], cur)   # a recorded rule stays for its round
         self.assertKept(row, [k for k in ai_pass.DATE_DETAILS if k in cur], cur)
 
     def test_unchanged_row_keeps_details_and_their_check_date(self):
@@ -1000,21 +1001,24 @@ class StaleDetailTests(unittest.TestCase):
                 self.assertEqual(result["updated"], ["example"], log)
                 row = src["rows"][0]
                 self.assertEqual(row[field], changes[field])
+                # A recorded rule stays for its round, a dated step while the deadline stands.
+                stay = ["requirements"] if field == "deadline" else ["requirements", "milestones"]
                 for group_triggers, keys in groups:
                     if field in group_triggers:
-                        self.assertGone(row, keys)
+                        self.assertGone(row, [k for k in keys if k not in stay])
                     else:
                         self.assertKept(row, keys)
+                self.assertKept(row, stay)
                 self.assertNotIn("details_checked_on", row)
 
     def test_check_date_is_not_refreshed_by_checks_that_do_not_re_read_the_lists(self):
         # A full check on 2026-11-01, then three checks that send only the applicant and status details,
         # against a page that no longer carries the requirement or the letter of intent.
-        src = {"rows": [tracked_row(deadline="2027-03-15", evidence={"deadline_quote": DEADLINE_QUOTE})]}
+        src = {"rows": [tracked_row(deadline="2027-03-15", evidence={"deadline_quote": DEADLINE_QUOTE}, nofo_url=SOURCE)]}
         full = {"grant_id": "example", **applicant_details(), **status_details(), **list_details()}
         log = []
-        ai_pass.apply_verdicts(src, [verdict("update", full)], set(), {SOURCE}, [MARKDOWN_PAGE], date(2026, 11, 1),
-                               log)
+        ai_pass.apply_verdicts(src, [verdict("update", full)], set(), {SOURCE}, [ai_pass.Page(MARKDOWN_PAGE, [SOURCE])],
+                               date(2026, 11, 1), log)
         row = src["rows"][0]
         self.assertEqual((row["details_checked_on"], row["requirements_checked"], row["milestones_checked"]),
                          ("2026-11-01", True, True), log)
@@ -1050,7 +1054,7 @@ class StaleDetailTests(unittest.TestCase):
     def test_apply_verdicts_update_with_quotes_writes_details_and_stamps(self):
         details = {k: v for k, v in checked_row().items()
                    if k in ai_pass.DATE_DETAILS + ai_pass.APPLICANT_DETAILS and k != "timing_verified"}
-        cur = tracked_row(deadline="2027-03-15", evidence={"deadline_quote": DEADLINE_QUOTE},
+        cur = tracked_row(deadline="2027-03-15", evidence={"deadline_quote": DEADLINE_QUOTE}, nofo_url=SOURCE,
                           applicant_types_incomplete=True)
         row = self.update({"grant_id": "example", **copy.deepcopy(details)}, cur=cur)
         self.assertEqual({k: row.get(k) for k in details}, details)
@@ -1066,11 +1070,1123 @@ class StaleDetailTests(unittest.TestCase):
                                                                      "status_quote"}))
         details = set(ai_pass.DATE_DETAILS + ai_pass.APPLICANT_DETAILS)
         self.assertEqual({k for k in merged if k in details}, {"applicant_types", "applicant_types_quote",
-                                                                "status_quote"})
+                                                                "status_quote", "requirements", "milestones"})
         self.assertNotIn("details_checked_on", merged)
 
 
 RECHECK_DAY = date(2026, 12, 23)
+
+
+class RecordedRuleTests(unittest.TestCase):
+    """A requirement once recorded stays for its round. A check lists only what it could open and thought of, so code
+    puts back what it left out; the check removes a rule by sending it as removed, with the quote that shows it."""
+    RFP, NEXT, TERMS = (f"https://example.org/{name}.pdf" for name in ("rfp", "next-rfp", "terms"))
+    # What a page says when it shows this due date. More than 90 days lie between the first and the last: two rounds.
+    DUE = {"2027-03-15": "Applications are due March 15, 2027.", "2027-03-29": "Applications are now due March 29, 2027.",
+           "2027-07-30": "The next round is due July 30, 2027.", "2027-08-30": "The next round is now due August 30, 2027."}
+    LICENSE = {"id": "state-license", "label": "Hold a current state behavioral health license.",
+               "quote": "Applicants must hold a current state behavioral health license.", "source_url": SOURCE}
+    HISTORY = {"id": "business-history", "label": "Have at least 12 months of business history.",
+               "quote": "A minimum of 12 months of verifiable business history is required.", "source_url": RFP}
+    MATCH = {"id": "match", "label": "Provide a cash match.", "quote": "A cash match of ten percent is required of every applicant.",
+             "source_url": TERMS}
+    INTENT = {"id": "intent", "kind": "letter-of-intent", "label": "Notice of intent", "required": True,
+              "date": "2027-01-10", "quote": "The notice of intent is due January 10, 2027.", "source_url": RFP}
+    OPENED = ai_pass.Page(MARKDOWN_PAGE, [SOURCE])
+
+    def setUp(self):
+        self.saved_today = ai_pass.TODAY_ISO[0]
+        ai_pass.TODAY_ISO[0] = TODAY.isoformat()
+
+    def tearDown(self):
+        ai_pass.TODAY_ISO[0] = self.saved_today
+
+    def recheck(self, patch, stored, pages=(OPENED,), asked=(SOURCE, RFP), decision="update"):
+        """Re-check a tracked row that has the `stored` fields. `asked` are the addresses the check asked for and
+        `pages` those that opened. Returns (the row afterwards, the log)."""
+        src, log = {"rows": [tracked_row(**copy.deepcopy(stored))]}, []
+        sent = {"grant_id": "example", **({} if decision == "update" else tracked_row()), **copy.deepcopy(patch)}
+        result = ai_pass.apply_verdicts(src, [verdict(decision, sent)], set(asked), {SOURCE}, list(pages), TODAY, log,
+                                        recheck="example")
+        self.assertEqual(result["updated"] + result["added"], ["example"], log)
+        return src["rows"][0], log
+
+    def ids(self, row, key="requirements"):
+        return [item["id"] for item in row[key]]
+
+    def test_a_rule_the_check_leaves_out_stays(self):
+        stored = {"requirements": [self.LICENSE, self.HISTORY]}
+        viewer = ai_pass.Page("Thumbnails Document Outline Zoom Out Zoom In", [self.RFP])
+        for label, sent, pages in (("its page did not open", [self.LICENSE], [self.OPENED]),
+                                   ("its page opened without the text", [self.LICENSE], [self.OPENED, viewer]),
+                                   ("none listed", [], [self.OPENED]),
+                                   ("sent again, not found", [self.LICENSE, self.HISTORY], [self.OPENED])):
+            for decision in ("update", "add", "watch"):
+                with self.subTest(label, decision=decision):
+                    row, log = self.recheck({"requirements": sent}, stored, pages, decision=decision)
+                    self.assertEqual(sorted(self.ids(row)), ["business-history", "state-license"])
+                    self.assertIn(self.HISTORY, row["requirements"])
+                    self.assertTrue(any("business history" in line and "kept, this check did not confirm it" in line
+                                        for line in log), log)
+
+    def test_a_rule_goes_when_the_check_quotes_that_it_was_dropped(self):
+        dropped = {"id": "business-history", "removed": True,
+                   "quote": "The business history requirement no longer applies to this round."}
+        addendum = ai_pass.Page("Addendum 1. " + dropped["quote"], ["https://example.org/addendum"])
+        stored = {"requirements": [self.LICENSE, self.HISTORY]}
+        row, log = self.recheck({"requirements": [self.LICENSE, dropped]}, stored, [self.OPENED, addendum])
+        self.assertEqual(row["requirements"], [self.LICENSE])
+        self.assertTrue(any("business-history" in line and "removed" in line for line in log), log)
+        row, _ = self.recheck({"requirements": [dropped]}, stored, [self.OPENED, addendum])
+        self.assertEqual(row["requirements"], [self.LICENSE])
+        # The words may name the sentence they drop.
+        for words in ("The following sentence is deleted from the RFP: {}", "Section 3.2 no longer says: {}",
+                      "Waived for this round: {}", "{} This requirement is hereby stricken.", "No business history is needed.",
+                      "Business history is not required.", "Applicants do not need to show their business history.",
+                      "Section 3.2 is replaced in its entirety."):
+            words = words.format(self.HISTORY["quote"])
+            with self.subTest(words):
+                row, log = self.recheck({"requirements": [self.LICENSE, dict(dropped, quote=words)]}, stored,
+                                        [self.OPENED, ai_pass.Page("Addendum 1. " + words, ["https://example.org/addendum"])])
+                self.assertEqual(row["requirements"], [self.LICENSE], log)
+        # Without the quote on a page it stays, and the list is not called complete.
+        row, log = self.recheck({"requirements": [self.LICENSE, dropped], "requirements_checked": True},
+                                {**stored, "nofo_url": SOURCE})
+        self.assertEqual((self.ids(row), row["requirements_checked"]), (["state-license", "business-history"], False))
+        self.assertTrue(any("business-history" in line and "not removed" in line for line in log), log)
+        # A removed item is never stored, also where there is nothing to remove, and a step needs no date for it.
+        for stored in ({}, {"deadline": "2027-09-15"}):
+            row, _ = self.recheck({"deadline": None, "requirements": [dropped],
+                                   "milestones": [dict(dropped, due_at="2027-01-10T17:00:00-05:00")]}, stored,
+                                  [self.OPENED, addendum])
+            self.assertEqual((row["requirements"], row["milestones"]), ([], []))
+
+    def test_a_rules_own_sentence_does_not_show_that_it_was_dropped(self):
+        removed = {"id": "state-license", "removed": True, "quote": self.LICENSE["quote"]}
+        reworded = dict(self.LICENSE, id="license", label="Be licensed.", quote="must hold a current state behavioral health license")
+        medicaid = dict(self.LICENSE, id="medicaid", label="Be enrolled in Medicaid.")
+        for label, sent, ids in (("alone", [removed], ["state-license"]),
+                                 ("inside a longer quote", [dict(removed, quote="Who may apply ... " + removed["quote"])],
+                                  ["state-license"]),
+                                 ("a part of it", [dict(removed, quote="Applicants must hold a current state")], ["state-license"]),
+                                 ("with words left out", [dict(removed, quote="Applicants must hold ... health license.")],
+                                  ["state-license"]),
+                                 ("its end and the words after it", [dict(removed, quote="behavioral health license. - Applicants must be enrolled")],
+                                  ["state-license"]),
+                                 ("the words before it and its start", [dict(removed, quote="Requirements - Applicants must hold a current")],
+                                  ["state-license"]),
+                                 ("other words of the notice", [dict(removed, quote="The portal opened January 5, 2027.")],
+                                  ["state-license"]),
+                                 ("listed again under a new id", [reworded, removed], ["license"]),
+                                 ("listed again with more words", [dict(reworded, quote="Who may apply ... " + removed["quote"]), removed],
+                                  ["license"]),
+                                 ("another rule in that sentence", [medicaid, removed], ["medicaid", "state-license"])):
+            with self.subTest(label):
+                row, log = self.recheck({"requirements": sent}, {"requirements": [self.LICENSE] + [medicaid] * (medicaid in sent)},
+                                        [ai_pass.Page("Who may apply. " + MARKDOWN_PAGE, [SOURCE])])
+                self.assertEqual(self.ids(row), ids, log)
+        # Recorded with words left out: the funder's whole sentence is still the rule's own.
+        short = dict(self.LICENSE, quote="Applicants must hold ... behavioral health license.")
+        row, log = self.recheck({"requirements": [removed], "requirements_checked": True},
+                                {"requirements": [short], "nofo_url": SOURCE})
+        self.assertEqual(row["requirements"], [short], log)
+        # The words around a rule can say that something else is not required, and some only sound like it.
+        page = ai_pass.Page("No match is required. " + self.LICENSE["quote"] + " Matching funds are not required.", [SOURCE])
+        for quote in ("behavioral health license. Matching funds are not required.", self.LICENSE["quote"] + " Matching funds are not required.",
+                      "No match is required. Applicants must hold a current"):
+            with self.subTest(quote):
+                row, log = self.recheck({"requirements": [dict(removed, quote=quote)]}, {"requirements": [self.LICENSE]}, [page])
+                self.assertEqual(self.ids(row), ["state-license"], log)
+        for words in ("Applicants must provide withdrawal management services.", "Projects must remove barriers and eliminate stigma.",
+                      "Programs under a Medicaid waiver may apply.", "Prescribers must be DATA-waived practitioners.",
+                      "No application is accepted without the license that is required.", "Organizations that are not licensed may not apply."):
+            with self.subTest(words):
+                row, log = self.recheck({"requirements": [dict(removed, quote=words)]}, {"requirements": [self.LICENSE]},
+                                        [ai_pass.Page(MARKDOWN_PAGE + words, [SOURCE])])
+                self.assertEqual(self.ids(row), ["state-license"], log)
+        # Words about dropping something that are part of the rule itself show nothing either.
+        barred = dict(self.LICENSE, id="barred", label="Not have been removed from Medicaid.",
+                      quote="Applicants must not have been removed from Medicaid.")
+        page = ai_pass.Page(MARKDOWN_PAGE + barred["quote"] + " It was removed from the list.", [SOURCE])
+        for quote, ids in ((barred["quote"], ["barred"]), (barred["quote"] + " It was removed from the list.", [])):
+            row, log = self.recheck({"requirements": [{"id": "barred", "removed": True, "quote": quote}]},
+                                    {"requirements": [barred]}, [page])
+            self.assertEqual(self.ids(row), ids, log)
+
+    def test_a_rule_in_a_longer_sentence_is_not_replaced_by_its_neighbour(self):
+        # Two recorded rules, one quoting a sentence and one a part of it. The other one, sent again, is no rewording.
+        sentence = "Applicants must be licensed by the state and must have three years of experience serving clients."
+        license = {"id": "license", "label": "Be licensed.", "quote": sentence, "source_url": SOURCE}
+        years = {"id": "years", "label": "Have three years of experience.", "source_url": SOURCE,
+                 "quote": "must have three years of experience serving clients"}
+        page = ai_pass.Page(MARKDOWN_PAGE + sentence, [SOURCE])
+        for again, gone in ((years, license), (license, years), (dict(years, id="new"), license),
+                            (dict(years, id="new", label="New.", quote="three years of experience"), license)):
+            with self.subTest(again=again["id"], gone=gone["id"]):
+                row, log = self.recheck({"requirements": [again, {"id": gone["id"], "removed": True, "quote": gone["quote"]}]},
+                                        {"requirements": [license, years]}, [page])
+                self.assertIn(gone, row["requirements"], log)
+        # Nor is a rule that is sent again under its own id, now quoting the other one's sentence.
+        again = dict(self.HISTORY, quote=self.LICENSE["quote"], source_url=SOURCE)
+        removed = {"id": "state-license", "removed": True, "quote": self.LICENSE["quote"]}
+        row, log = self.recheck({"requirements": [again, removed]}, {"requirements": [self.LICENSE, self.HISTORY]})
+        self.assertEqual(row["requirements"], [again, self.LICENSE], log)
+
+    def test_one_listed_rule_stands_for_one_recorded_rule(self):
+        sentence = "Applicants must be licensed, enrolled in Medicaid, and have three years of experience."
+        license, medicaid, years = ({"id": i, "label": label, "quote": sentence, "source_url": SOURCE} for i, label in (
+            ("license", "Be licensed."), ("medicaid", "Be enrolled in Medicaid."), ("years", "Have three years of experience.")))
+        page = ai_pass.Page(MARKDOWN_PAGE + sentence, [SOURCE])
+        for label, stored, sent, ids in (
+                ("same id", [self.LICENSE], dict(self.LICENSE, label="Be licensed."), ["state-license"]),
+                ("same id, all its words new, and the page still states the old ones", [self.LICENSE],
+                 dict(self.LICENSE, label="Be licensed.", quote=sentence), ["state-license-2", "state-license"]),
+                ("two rules under one id", [self.LICENSE, dict(self.HISTORY, id="state-license")], self.LICENSE,
+                 ["state-license", "state-license-2"]),
+                ("same label", [self.LICENSE], dict(self.LICENSE, id="new", quote=sentence), ["new"]),
+                ("same quote", [self.LICENSE], dict(self.LICENSE, id="new", label="Be licensed."), ["new", "state-license"]),
+                ("three rules in one sentence", [license, medicaid, years], medicaid, ["medicaid", "license", "years"]),
+                ("one of them under a new id", [license, medicaid, years], dict(medicaid, id="new"), ["new", "license", "years"]),
+                ("a fourth rule in that sentence", [license, medicaid, years], dict(medicaid, id="new", label="Be insured."),
+                 ["new", "license", "medicaid", "years"]),
+                ("another rule in a longer quote", [dict(license, quote="Applicants must be licensed, enrolled")], medicaid,
+                 ["medicaid", "license"]),
+                ("an id that is not text", [dict(self.HISTORY, id=["x"])], self.LICENSE, ["state-license", ["x"]]),
+                ("a rule typed by hand, without a quote", [{"id": "typed", "label": "Typed."}], self.LICENSE, ["state-license"])):
+            with self.subTest(label):
+                row, log = self.recheck({"requirements": [sent]}, {"requirements": stored}, [page])
+                self.assertEqual(self.ids(row), ids)
+                self.assertEqual(any("replaced by" in line for line in log), label == "same id", log)
+        # Its old name sent as removed makes it a new name.
+        row, log = self.recheck({"requirements": [dict(self.LICENSE, id="new", label="Be licensed."), {**self.LICENSE, "removed": True}]},
+                                {"requirements": [self.LICENSE]}, [page])
+        self.assertEqual(self.ids(row), ["new"], log)
+
+    def test_a_rule_sent_twice_is_listed_once(self):
+        again, other = dict(self.LICENSE, id="again"), dict(self.LICENSE, id="other", label="Show the license.")
+        steps = [dict(self.INTENT, source_url=SOURCE)] * 2
+        page = self.page(SOURCE, self.LICENSE, self.INTENT)
+        for stored in ({}, {"requirements": [self.LICENSE]}, {"requirements": [self.LICENSE], "last_deadline": "2026-03-16"}):
+            with self.subTest(stored=stored):
+                row, log = self.recheck({"requirements": [self.LICENSE, self.LICENSE, again, other], "milestones": steps}, stored, [page])
+                self.assertEqual((self.ids(row), self.ids(row, "milestones")), (["state-license", "other"], ["intent"]), log)
+
+    def test_each_rule_has_an_id_of_its_own(self):
+        # The finder keeps one tick for each id. The same slip in two checks, and two rules sent under one id.
+        history, page = dict(self.HISTORY, id="state-license"), self.page(SOURCE, self.LICENSE, self.MATCH)
+        slip = dict(self.MATCH, id="business-history", source_url=SOURCE)
+        for label, stored, sent in (("the same slip twice", [self.LICENSE, self.HISTORY], [self.LICENSE, slip]),
+                                    ("two sent under one id", [self.HISTORY], [slip, dict(self.LICENSE, id="business-history")]),
+                                    ("two recorded under one id", [self.LICENSE, history], [self.LICENSE, dict(slip, id="state-license-2")])):
+            with self.subTest(label):
+                for row in self.checks({"requirements": stored}, *[({"requirements": sent}, [page])] * 3):
+                    self.assertEqual({i["quote"] for i in row["requirements"]}, {i["quote"] for i in stored + sent})
+                    self.assertEqual(len(set(self.ids(row))), 3, self.ids(row))
+                    self.assertIn(stored[0]["id"], [i["id"] for i in row["requirements"] if i["quote"] == stored[0]["quote"]])
+
+    def page(self, url, *words, due=None):
+        """A page at this address, or at each of several: the one asked for, then the one it led to."""
+        text = " ".join([*(w["quote"] if isinstance(w, dict) else w for w in words), self.DUE.get(due, "")])
+        return ai_pass.Page(text, [url] if isinstance(url, str) else url)
+
+    def due(self, day):
+        return {"deadline": day, "evidence": {"deadline_quote": self.DUE[day]}}
+
+    def checks(self, stored, *checks, gone=()):
+        """Several checks of one grant in a row, each (what it sent, the pages that opened). Returns the row after each."""
+        src, rows = {"rows": [tracked_row(**copy.deepcopy(stored))]}, []
+        for sent, pages in checks:
+            log = []
+            sent = sent if isinstance(sent, list) else [sent]   # several verdicts of one conversation
+            ai_pass.apply_verdicts(src, [verdict("update", {"grant_id": "example", **copy.deepcopy(s)}) for s in sent],
+                                   {SOURCE, self.RFP, self.NEXT, self.TERMS}, {SOURCE}, list(pages), TODAY, log,
+                                   recheck="example", gone=gone)
+            rows.append(copy.deepcopy(src["rows"][0]))
+        return rows
+
+    def waiting(self, row):
+        """Each rule on the row, and the page of an earlier round it still waits on (None: it holds in this one)."""
+        return {i["id"]: i.get("unconfirmed") for i in row.get("requirements") or []}
+
+    def test_the_deadline_tells_one_round_from_the_next(self):
+        pages = [self.page(url, self.LICENSE, *self.DUE.values()) for url in (SOURCE, self.RFP)]
+        stored = {"requirements": [self.HISTORY], "nofo_url": self.RFP, **self.due("2027-03-15")}
+        extended, later = self.due("2027-03-29"), self.due("2027-07-30")
+        kept, new = ["state-license", "business-history"], ["state-license"]
+        for label, patch, before, decision, ids in (
+                ("the same deadline", {}, stored, "update", kept),
+                ("an extension", extended, stored, "update", kept),
+                ("no deadline before or after", {}, {"requirements": [self.HISTORY]}, "watch", kept),
+                ("a later round", later, stored, "update", new),
+                ("a first deadline", later, {"requirements": [self.HISTORY], "nofo_url": self.RFP}, "update", new)):
+            with self.subTest(label):
+                row, log = self.recheck({**patch, "requirements": [self.LICENSE]}, before, pages, decision=decision)
+                self.assertEqual(self.ids(row), ids, log)
+                self.assertEqual(any("business-history" in line and "no longer states it" in line for line in log), ids == new, log)
+        # The round closed: its rules wait for the next one, also when the check sent no deadline with `watch`.
+        for patch, decision in (({"deadline": None}, "update"), ({}, "watch")):
+            row, log = self.recheck({**patch, "requirements": [self.LICENSE]}, stored, pages, decision=decision)
+            self.assertEqual(self.waiting(row), {"state-license": "source_url", "business-history": "nofo_url"}, log)
+        # No page can say what the next round will drop, before that round has a due date.
+        undated = [self.page(url, self.LICENSE) for url in (SOURCE, self.RFP)]
+        for checks in range(1, 3):
+            row = self.checks(stored, *[({"deadline": None, "requirements": [self.LICENSE]}, undated)] * checks)[-1]
+            self.assertEqual(self.waiting(row), {"state-license": None, "business-history": "nofo_url"})
+
+    def test_a_rule_waits_for_a_page_of_the_new_round(self):
+        license = dict(self.LICENSE, source_url=self.RFP)
+        stored = {"nofo_url": self.RFP, "requirements": [license, self.HISTORY, self.MATCH], "requirements_checked": True,
+                  **self.due("2027-03-15")}
+        first, new = "2027-03-15", "2027-07-30"
+        lists = {"requirements": [license, self.MATCH], "requirements_checked": True}
+        web, terms, old = self.page(SOURCE, "News.", due=new), self.page(self.TERMS, self.MATCH), self.page(self.RFP, license, self.HISTORY, due=first)
+        web_rule, landed = self.page(SOURCE, license, due=new), "https://example.org/landed"
+        both, rest = {"state-license": None, "match": None}, {"business-history": "nofo_url", "match": None}
+        unread = {"state-license": "nofo_url", **rest}
+        for label, sent, pages, rules, complete, notice in (
+                ("the notice was updated", lists, [web, self.page(self.RFP, license, due=new), terms], both, True, self.RFP),
+                ("it still states a rule left out", lists, [web, self.page(self.RFP, license, self.HISTORY, due=new), terms],
+                 {**both, "business-history": None}, True, self.RFP),
+                ("the notice moved to another address", lists, [web, self.page([self.RFP, landed], license, due=new), terms], both, True, self.RFP),
+                ("one notice with the due dates of both rounds", lists, [self.page(self.RFP, license, self.HISTORY, self.DUE[first], due=new), terms],
+                 {**both, "business-history": None}, True, self.RFP),
+                ("another page of its rules was not opened", lists, [web, self.page(self.RFP, license, due=new)],
+                 {"state-license": None, "match": "other"}, False, self.RFP),
+                ("that page is dated to last round", lists, [web, self.page(self.RFP, license, due=new), self.page(self.TERMS, self.MATCH, due=first)],
+                 {"state-license": None, "match": "other"}, False, self.RFP),
+                ("that page no longer states its rule", {**lists, "requirements": [license]},
+                 [web, self.page(self.RFP, license, due=new), self.page(self.TERMS, license)], {"state-license": None}, True, self.RFP),
+                ("that page, reached from another address", {**lists, "requirements": [license]},
+                 [web, self.page(self.RFP, license, due=new), self.page([landed, self.TERMS], license)], {"state-license": None}, True, self.RFP),
+                ("the address of that page now leads elsewhere", {**lists, "requirements": [license]},
+                 [web, self.page(self.RFP, license, due=new), self.page([self.TERMS, landed], license, due=new)],
+                 {"state-license": None, "match": "other"}, False, self.RFP),
+                ("the notice did not open", lists, [web, terms], unread, False, self.RFP),
+                ("it did not open, none sent", {}, [web], {**unread, "match": "other"}, None, self.RFP),
+                ("last round's notice is still online", {**lists, "requirements": stored["requirements"]}, [web, old, terms], unread, False, self.RFP),
+                ("the same, without a date", {**lists, "requirements": stored["requirements"]},
+                 [web, self.page(self.RFP, license, self.HISTORY), terms], unread, False, self.RFP),
+                ("it has its own notice", {**lists, "nofo_url": self.NEXT}, [web, self.page(self.NEXT, license, due=new), terms], both, True, self.NEXT),
+                ("last round's was opened too", {**lists, "nofo_url": self.NEXT}, [web, self.page(self.NEXT, license, due=new), old, terms],
+                 both, True, self.NEXT),
+                ("its own notice did not open", {"nofo_url": self.NEXT}, [web], {**unread, "match": "other"}, None, self.NEXT),
+                ("what the check calls its own notice is dated to last round", {**lists, "nofo_url": self.NEXT},
+                 [web, self.page(self.NEXT, license, due=first), terms], unread, False, self.NEXT),
+                ("its own notice is a sign-in page", {**lists, "nofo_url": self.NEXT}, [web, self.page(self.NEXT, "Sign in.", due=new), terms],
+                 unread, False, self.NEXT),
+                ("its own notice does not show the due date", {**lists, "nofo_url": self.NEXT}, [web, self.page(self.NEXT, license), terms],
+                 {"state-license": None, **rest}, False, self.NEXT),
+                ("the same, and it states another page's rule", {**lists, "nofo_url": self.NEXT},
+                 [web, self.page(self.NEXT, license, self.MATCH)], {"state-license": None, **rest}, False, self.NEXT),
+                ("last round's notice does not show a due date", {**lists, "nofo_url": self.NEXT}, [web, self.page(self.RFP, license, self.MATCH)],
+                 {**unread, "match": "other"}, False, self.NEXT),
+                ("one page of its own is web page and notice", {**lists, "nofo_url": self.NEXT, "source_url": self.NEXT},
+                 [self.page(self.NEXT, license, due=new), terms], both, True, self.NEXT),
+                # The web page the grant had before can leave rules out.
+                ("the web page as the notice", {**lists, "nofo_url": SOURCE}, [web_rule, terms], {"state-license": None, **rest}, False, self.RFP),
+                ("the web page, and last round's notice is still online", {**lists, "nofo_url": SOURCE}, [web_rule, old, terms],
+                 {"state-license": None, **rest}, False, self.RFP),
+                ("the web page under the address it leads to", {**lists, "nofo_url": landed},
+                 [self.page([SOURCE, landed], license, due=new), terms], {"state-license": None, **rest}, False, self.RFP),
+                ("the notice now leads to the web page", lists, [self.page([self.RFP, SOURCE], license, due=new), terms],
+                 {"state-license": None, **rest}, False, self.RFP),
+                ("an address nobody asked for", {**lists, "nofo_url": "https://example.org/no"}, [web, terms], unread, False, self.RFP),
+                ("the same, and the notice was updated", {**lists, "nofo_url": "https://example.org/no"},
+                 [web, self.page(self.RFP, license, due=new), terms], both, True, self.RFP)):
+            for decision in ("update", "watch"):
+                with self.subTest(label, decision=decision):
+                    row, log = self.recheck({**self.due(new), **sent}, stored, pages, decision=decision,
+                                            asked=(SOURCE, self.RFP, self.NEXT, self.TERMS))
+                    self.assertEqual((self.waiting(row), row.get("requirements_checked"), row["nofo_url"]), (rules, complete, notice), log)
+        # A list that was complete last round needs this round's due date on the notice, though all its rules hold.
+        row, log = self.recheck({**self.due(new), "requirements": [self.LICENSE], "requirements_checked": True},
+                                {**stored, "requirements": [self.LICENSE]}, [self.page(SOURCE, self.LICENSE, due=new), self.page(self.RFP, self.LICENSE)])
+        self.assertEqual((self.waiting(row), row["requirements_checked"]), ({"state-license": None}, False), log)
+        # The link of the notice is dead: the web page takes its place, and may still leave a rule out or show last round's.
+        for page, rules in ((web_rule, {"state-license": None, **rest}), (self.page(SOURCE, license), unread)):
+            row = self.checks(stored, ({**self.due(new), **lists, "nofo_url": SOURCE}, [page, self.page(self.TERMS, self.MATCH, due=new)]),
+                              gone=(self.RFP,))[-1]
+            self.assertEqual((self.waiting(row), row["requirements_checked"], row["nofo_url"]), (rules, False, SOURCE))
+
+    def test_a_rule_of_the_notice_needs_a_page_with_this_rounds_due_date(self):
+        # A page without a date can be from any round. For a rule that came from such a page, that is all there is.
+        stored = {"nofo_url": self.RFP, "requirements": [dict(self.LICENSE, source_url=self.RFP), self.MATCH], **self.due("2027-03-15")}
+        web, terms = self.page(SOURCE, "News.", due="2027-07-30"), self.page(self.TERMS, self.LICENSE, self.MATCH)
+        for sent in ([], stored["requirements"]):
+            row, log = self.recheck({**self.due("2027-07-30"), "requirements": sent}, stored, [web, terms], asked=(SOURCE, self.RFP, self.TERMS))
+            self.assertEqual(self.waiting(row), {"state-license": "nofo_url", "match": None}, log)
+
+    def test_a_new_notice_speaks_for_its_round_without_a_date_that_code_knows(self):
+        # It says "due on Friday, July 30". Only the notice of the round before can be out of date.
+        new, two = "2027-07-30", ["state-license", "business-history"]
+        rules = [dict(self.LICENSE, source_url=self.NEXT), dict(self.HISTORY, source_url=self.NEXT)]
+        web, own = self.page(SOURCE, "News.", due=new), self.page(self.NEXT, *rules, "Proposals are due on Friday, July 30.")
+        sent = {"nofo_url": self.NEXT, "requirements": rules, "requirements_checked": True}
+        check, gap = ({**self.due(new), **sent}, [web, own]), (sent, [self.page(SOURCE, "News."), own])
+        last, both = {"nofo_url": self.RFP, "requirements": [dict(self.MATCH, source_url=self.RFP)], **self.due("2027-03-15")}, dict.fromkeys(two)
+        closed = {"nofo_url": self.RFP, "last_deadline": "2027-03-15",
+                  "requirements": [dict(self.MATCH, source_url=self.RFP, unconfirmed="nofo_url")]}
+        for label, stored, checks, waiting in (
+                ("the first due date", {}, [check], both),
+                ("a rule of last round that it leaves out", last, [check], {**both, "match": "nofo_url"}),
+                ("last round has closed", closed, [check], {**both, "match": "nofo_url"}),
+                ("it was there before the due date", closed, [gap, check], {**both, "match": "nofo_url"}),
+                ("last round had one of its rules", {**last, "requirements": [dict(self.LICENSE, source_url=self.RFP)]}, [check], both),
+                ("the same, not sent", {**last, "requirements": [dict(self.LICENSE, source_url=self.RFP)]},
+                 [({**self.due(new), "nofo_url": self.NEXT}, [web, own])], {"state-license": None}),
+                ("it is the notice of last round", {**last, "nofo_url": self.NEXT, "requirements": []}, [check], dict.fromkeys(two, "nofo_url")),
+                ("the same, and a rule still waits for the one before", {**last, "nofo_url": self.NEXT, "requirements": closed["requirements"]}, [check],
+                 {**dict.fromkeys(two, "nofo_url"), "match": "nofo_url"}),
+                ("the same, last round has closed", {"last_deadline": "2027-03-15", "nofo_url": self.NEXT}, [check], dict.fromkeys(two, "nofo_url"))):
+            for row in self.checks(stored, *checks, checks[-1])[len(checks) - 1:]:
+                with self.subTest(label):
+                    self.assertEqual((self.waiting(row), bool(row.get("requirements_checked")), row["nofo_url"]), (waiting, False, self.NEXT))
+
+    def test_a_first_due_date_leaves_the_rules_of_its_notice(self):
+        # No round came before it whose rules they could be.
+        rules = [dict(self.LICENSE, source_url=self.RFP), self.HISTORY]
+        web, notice = self.page(SOURCE, "News.", due="2027-07-30"), self.page(self.RFP, *rules, "See the website for the due date.")
+        stored = {"nofo_url": self.RFP, "requirements": rules, "requirements_checked": True}
+        lists, closed = {"requirements": rules, "requirements_checked": True}, ({"deadline": None}, [self.page(SOURCE, "The round has closed.")])
+        for label, sent, pages in (("sent again", lists, [web, notice]), ("not sent", {}, [web, notice]), ("it did not open", {}, [web]),
+                                   ("only another document has them", lists, [web, self.page(self.TERMS, *rules)])):
+            with self.subTest(label):
+                first, again, after = self.checks(stored, ({**self.due("2027-07-30"), **sent}, pages), (sent, pages), closed)
+                for row in (first, again):
+                    self.assertEqual((row["requirements"], bool(row.get("requirements_checked"))), (rules, False))
+                self.assertEqual(self.waiting(after), dict.fromkeys(("state-license", "business-history"), "nofo_url"))
+
+    def test_a_rule_keeps_the_page_it_came_from(self):
+        # The check can cite another page: the web page, which leaves it out or may do so later, or last round's notice.
+        first, new = "2027-03-15", "2027-07-30"
+        license, history = dict(self.LICENSE, source_url=self.RFP), dict(self.HISTORY, source_url=self.TERMS)
+        web, terms, own = self.page(SOURCE, license, due=new), self.page(self.TERMS, history), self.page(self.NEXT, license, due=new)
+        old, part = self.page(self.RFP, license, self.HISTORY, due=first), "12 months of verifiable business history"
+        for label, recorded, cited, pages, waits, source in (
+                ("the web page leaves it out", self.HISTORY, SOURCE, [web, old], "nofo_url", self.RFP),
+                ("last round's notice has it too", history, self.RFP, [web, old, terms, own], None, self.TERMS),
+                ("this round's notice has it too", history, self.NEXT, [web, terms, self.page(self.NEXT, license, history, due=new)], None, self.TERMS),
+                ("only the web page was read", self.HISTORY, SOURCE, [self.page(SOURCE, self.HISTORY, due=new)], None, self.RFP),
+                ("it is on this round's notice now", self.HISTORY, SOURCE, [web, old, self.page(self.NEXT, self.HISTORY, due=new)], None, self.NEXT),
+                ("another document of this round has it", self.HISTORY, self.TERMS, [web, self.page(self.TERMS, self.HISTORY, due=new)], None, self.TERMS),
+                ("the check found the document that the web page quotes", dict(self.HISTORY, source_url=SOURCE), self.TERMS, [web, terms], None, self.TERMS)):
+            for sent in ([dict(recorded, source_url=cited)], []) if cited != self.TERMS else ([dict(recorded, source_url=cited)],):
+                with self.subTest(label, sent=len(sent)):
+                    row = self.checks({"nofo_url": self.RFP, "requirements": [recorded], **self.due(first)},
+                                      ({**self.due(new), "nofo_url": self.NEXT, "requirements": sent}, pages))[0]
+                    self.assertEqual((self.waiting(row), row["requirements"][0]["source_url"]), ({"business-history": waits}, source))
+        row = self.checks({"nofo_url": self.RFP, "requirements": [self.HISTORY], **self.due(first)},
+                          ({**self.due(new), "nofo_url": self.NEXT, "requirements": [dict(self.HISTORY, quote=part, source_url=SOURCE)]},
+                           [web, self.page(self.NEXT, f"You need {part}.", due=new)]))[0]
+        self.assertEqual((self.waiting(row), row["requirements"][0]["source_url"]), ({"business-history": None}, self.NEXT))   # part of its words
+        # Then the web page of the round after that can leave it out.
+        rows = self.checks({"nofo_url": self.RFP, "requirements": [self.HISTORY], **self.due(first)},
+                           ({"requirements": [dict(self.HISTORY, source_url=SOURCE)]}, [self.page(SOURCE, self.HISTORY, due=first)]),
+                           (self.due(new), [web]))
+        self.assertEqual(self.waiting(rows[-1]), {"business-history": "nofo_url"})
+
+    def test_a_later_check_settles_the_rules_that_wait(self):
+        license = dict(self.LICENSE, source_url=self.RFP)
+        stored = {"nofo_url": self.RFP, "requirements": [license, self.HISTORY, self.MATCH], "requirements_checked": True,
+                  **self.due("2027-03-15")}
+        new = "2027-07-30"
+        lists = {"requirements": [license, self.MATCH], "requirements_checked": True}
+        web, terms = self.page(SOURCE, "News.", due=new), self.page(self.TERMS, self.MATCH)
+        old, own = self.page(self.RFP, license, self.HISTORY, due="2027-03-15"), self.page(self.NEXT, license, due=new)
+        both = {"state-license": None, "match": None}
+        unread = {"state-license": "nofo_url", "business-history": "nofo_url", "match": "other"}
+        closed, announced = ({"deadline": None}, [self.page(SOURCE, "The round has closed.")]), (self.due(new), [web])
+        named = ({**self.due(new), "nofo_url": self.NEXT}, [web])
+        for label, checks, rules, complete, notice in (
+                ("the notice opens", [announced, (lists, [self.page(self.RFP, license, due=new), terms])], both, True, self.RFP),
+                ("it opens, none sent", [announced, ({}, [self.page(self.RFP, license, due=new), terms])],
+                 {"state-license": None, "match": None}, None, self.RFP),
+                ("it still does not open", [announced, ({}, [web])], unread, None, self.RFP),
+                ("last round's is still online", [announced, ({**lists, "requirements": stored["requirements"]}, [web, old, terms])],
+                 {**unread, "match": None}, False, self.RFP),
+                ("the round has its own notice", [announced, ({**lists, "nofo_url": self.NEXT}, [web, own, terms])], both, True, self.NEXT),
+                ("its own notice opens later", [named, (lists, [own, terms])], both, True, self.NEXT),
+                ("and last round's is still online", [named, (lists, [own, old, terms])], both, True, self.NEXT),
+                ("only last round's opens", [named, (lists, [web, old, terms])], {**unread, "match": None}, False, self.NEXT),
+                ("its web page in place of its own notice", [named, ({**lists, "nofo_url": SOURCE}, [self.page(SOURCE, license, due=new), terms])],
+                 {"state-license": None, "business-history": "nofo_url", "match": None}, False, self.NEXT)):
+            for before in ([], [closed]):
+                with self.subTest(label, closed_first=bool(before)):
+                    row = self.checks(stored, *before, *checks)[-1]
+                    self.assertEqual((self.waiting(row), row.get("requirements_checked"), row["nofo_url"]), (rules, complete, notice))
+        # Once settled, a rule that a later check leaves out stays as any other.
+        rows = self.checks(stored, announced, ({**lists, "nofo_url": self.NEXT}, [own, terms]), ({"requirements": []}, [web]))
+        self.assertEqual(self.waiting(rows[-1]), both)
+
+    def test_last_rounds_pages_are_known_in_every_check(self):
+        license, first, new = dict(self.LICENSE, source_url=self.RFP), "2027-03-15", "2027-07-30"
+        asked = dict(self.MATCH, id="asked", label="Match in cash.")   # from the answers to questions of last round
+        stored = {"nofo_url": self.RFP, "requirements": [license, asked], "milestones": [self.INTENT], **self.due(first),
+                  "requirements_checked": True, "milestones_checked": True}
+        lists = {"requirements": [license, self.HISTORY, asked], "requirements_checked": True, "milestones": [self.INTENT], "milestones_checked": True}
+        web, old = self.page(SOURCE, "News.", due=new), self.page(self.RFP, license, self.HISTORY, self.INTENT, due=first)
+        answers, reviewed = self.page(self.TERMS, asked, due=first), self.page(SOURCE, "Applications are reviewed as they arrive.")
+        waiting = {"state-license": "nofo_url", "business-history": "nofo_url", "asked": "other"}
+        for label, patch, page in (("another due date", self.due(new), web), ("no due date", {"deadline": None}, reviewed)):
+            with self.subTest(label):   # also when the round before had one before it
+                for row in self.checks({**stored, "last_deadline": "2026-03-16"}, *[({**patch, **lists}, [page, old, answers])] * 3):
+                    self.assertEqual((self.waiting(row), row["requirements_checked"], row["milestones"], row["milestones_checked"], row["last_deadline"]),
+                                     (waiting, False, [], False, first))
+        # A closed round, then one announced: the due date of the last one is still known.
+        closed = ({"deadline": None}, [reviewed])
+        rows = self.checks(stored, closed, *[({**self.due(new), **lists}, [web, old, answers])] * 2)
+        self.assertEqual([(self.waiting(r), r["requirements_checked"], r["last_deadline"]) for r in rows[1:]], [(waiting, False, first)] * 2)
+        # A rule of this round is not put back in the words of last round, and one found later on last round's notice waits.
+        own = dict(license, quote="Applicants must hold a state license or show that they applied for one.", source_url=self.NEXT)
+        named = ({**self.due(new), "nofo_url": self.NEXT, "requirements": [own]}, [web, self.page(self.NEXT, own, due=new)])
+        row = self.checks(stored, named, ({"requirements": [license, self.HISTORY]}, [web, old]))[-1]
+        self.assertEqual({i["id"]: (i["quote"], i.get("unconfirmed")) for i in row["requirements"]}, {
+            "state-license": (own["quote"], None), "business-history": (self.HISTORY["quote"], "other"), "asked": (asked["quote"], "other")})
+        # A page that names both due dates is one of this round.
+        letter = dict(self.INTENT, date="2027-05-10", quote="The notice of intent is due May 10, 2027.")
+        row = self.checks({**stored, **self.due(new), "last_deadline": first, "requirements": [license], "milestones": []},
+                          ({"requirements": [license, self.HISTORY], "milestones": [letter]},
+                           [self.page(self.RFP, license, self.HISTORY, letter, self.DUE[first], due=new)]))[-1]
+        self.assertEqual((self.waiting(row), self.ids(row, "milestones")), ({"state-license": None, "business-history": None}, ["intent"]))
+        # An extension is the same round: a page with the first date still counts, and the round before stays known.
+        extended = self.due("2027-08-30")
+        row = self.checks({**stored, **self.due(new), "last_deadline": first, "requirements": [license], "milestones": []},
+                          ({**extended, "requirements": [license, self.HISTORY], "milestones": [letter]},
+                           [self.page(SOURCE, due="2027-08-30"), self.page(self.RFP, license, self.HISTORY, letter, due=new)]))[-1]
+        self.assertEqual((self.waiting(row), self.ids(row, "milestones"), row["last_deadline"]),
+                         ({"state-license": None, "business-history": None}, ["intent"], first))
+        # Only code records it.
+        row, _ = self.recheck({"last_deadline": "2026-01-01"}, {"nofo_url": self.RFP})
+        self.assertNotIn("last_deadline", row)
+
+    def test_a_rule_that_this_rounds_notice_no_longer_states_goes_though_it_was_sent(self):
+        license, new = dict(self.LICENSE, source_url=self.RFP), "2027-07-30"
+        stored = {"nofo_url": self.RFP, "requirements": [license, self.HISTORY], **self.due("2027-03-15")}
+        old, own = self.page(self.RFP, license, self.HISTORY, due="2027-03-15"), self.page(self.NEXT, license, due=new)
+        sent = {**self.due(new), "nofo_url": self.NEXT, "requirements": [license, self.HISTORY], "requirements_checked": True}
+        announced = ({**self.due(new), "nofo_url": self.NEXT}, [self.page(SOURCE, "News.", due=new)])
+        for before in ([], [announced]):
+            row = self.checks(stored, *before, (sent, [own, old]))[-1]
+            self.assertEqual((self.waiting(row), row["requirements_checked"]), ({"state-license": None}, True))
+
+    def test_a_due_date_that_has_passed_starts_no_round(self):
+        license, first, new = self.LICENSE, "2027-03-15", "2027-07-30"
+        wrong = {"deadline": "2026-03-15", "evidence": {"deadline_quote": "Applications were due March 15, 2026."}}
+        past = [self.page(SOURCE, license, wrong["evidence"]["deadline_quote"])]
+        for label, stored, back in (("a wrong year, corrected", self.due(first), first), ("the last round's, then the next", {"deadline": None}, new)):
+            with self.subTest(label):
+                rows = self.checks({"nofo_url": self.RFP, "requirements": [license, self.HISTORY], **stored}, (wrong, past),
+                                   (self.due(back), [self.page(SOURCE, license, due=back)]))
+                self.assertEqual([self.waiting(r) for r in rows], [{"state-license": None, "business-history": None},
+                                                                   {"state-license": None, "business-history": "nofo_url"}])
+        # One that is due today does.
+        today = f"Applications are due {TODAY:%B} {TODAY.day}, {TODAY.year}."
+        row = self.checks({"nofo_url": self.RFP, "requirements": [license, self.HISTORY], **self.due(new)},
+                          ({"deadline": TODAY.isoformat(), "evidence": {"deadline_quote": today}}, [self.page(SOURCE, license, today)]))[-1]
+        self.assertEqual(self.waiting(row), {"state-license": None, "business-history": "nofo_url"})
+
+    def test_a_rule_seen_on_last_rounds_notice_does_not_go_with_the_web_page(self):
+        first, new = "2027-03-15", "2027-07-30"
+        stored = {"nofo_url": SOURCE, "last_deadline": first, "requirements": [dict(self.HISTORY, source_url=SOURCE, unconfirmed="source_url")]}
+        found = ({"requirements": [self.HISTORY]}, [self.page(self.RFP, self.HISTORY, due=first)])
+        web = ({**self.due(new), "requirements": [self.LICENSE]}, [self.page(SOURCE, self.LICENSE, due=new)])
+        for checks, rules in (([web], {"state-license": None}), ([found, web], {"state-license": None, "business-history": "other"})):
+            self.assertEqual(self.waiting(self.checks(stored, *checks)[-1]), rules)
+
+    def test_a_due_date_that_went_and_came_back_is_not_that_of_a_round_before(self):
+        # One check found no due date, the next one did. Then it is extended, and the notice still shows the first date.
+        license, first = dict(self.LICENSE, source_url=self.RFP), "2027-03-15"
+        lists = {"requirements": [license, self.HISTORY], "milestones": [self.INTENT]}
+        notice = self.page(self.RFP, license, self.HISTORY, self.INTENT, due=first)
+        rows = self.checks({"nofo_url": self.RFP, **self.due(first), **lists}, ({"deadline": None}, [self.page(SOURCE, "News.")]),
+                           ({**self.due(first), **lists}, [notice]), ({**self.due("2027-03-29"), **lists}, [self.page(SOURCE, due="2027-03-29"), notice]))
+        self.assertEqual([r.get("last_deadline") for r in rows], [first, None, None])
+        for row in rows[1:]:
+            self.assertEqual((self.waiting(row), self.ids(row, "milestones")), ({"state-license": None, "business-history": None}, ["intent"]))
+        # The notice shows no date, and the check that brings the date back reads a rule there for the first time.
+        row = self.checks({"nofo_url": self.RFP, **self.due(first), "requirements": [license]}, ({"deadline": None}, [self.page(SOURCE, "News.")]),
+                          ({**self.due(first), "requirements": [license, self.HISTORY]},
+                           [self.page(SOURCE, due=first), self.page(self.RFP, license, self.HISTORY)]))[-1]
+        self.assertEqual(self.waiting(row), {"state-license": None, "business-history": None})
+        # It can come back extended.
+        row = self.checks({"nofo_url": self.RFP, **self.due(first), **lists}, ({"deadline": None}, [self.page(SOURCE, "News.")]),
+                          ({**self.due("2027-03-29"), **lists}, [self.page(SOURCE, due="2027-03-29"), notice]))[-1]
+        self.assertEqual((row.get("last_deadline"), self.ids(row, "milestones")), (None, ["intent"]))
+
+    def test_the_grants_new_web_page_settles_the_rules_of_the_old_one(self):
+        # Each round of a grant can have its own web page, next to a notice that never opens.
+        medicaid = dict(self.LICENSE, id="medicaid", label="Be enrolled in Medicaid.", quote="Applicants must be enrolled in Medicaid as a provider.")
+        stored = {"nofo_url": self.RFP, "requirements": [self.LICENSE, medicaid], **self.due("2027-03-15")}
+        page, notice = "https://example.org/2028", "https://example.org/2028-rfp.pdf"
+        sent = {**self.due("2027-07-30"), "source_url": page, "nofo_url": notice, "requirements": [dict(self.LICENSE, source_url=page)]}
+        row, log = self.recheck(sent, stored, [self.page(page, self.LICENSE, due="2027-07-30")], asked=(page, notice))
+        self.assertEqual((self.waiting(row), row["nofo_url"]), ({"state-license": None}, notice), log)
+        # The web page was the notice too.
+        row, log = self.recheck({**sent, "nofo_url": None}, {**stored, "nofo_url": SOURCE}, [self.page(page, self.LICENSE, due="2027-07-30")], asked=(page,))
+        self.assertEqual(self.waiting(row), {"state-license": None}, log)
+        # It was, and this round has a notice of its own: its rules wait for that one, also when the web page keeps its address.
+        both = {**stored, "nofo_url": SOURCE}
+        for web in (page, SOURCE):
+            with self.subTest(web=web):
+                first = ({**sent, "source_url": web}, [self.page(web, self.LICENSE, due="2027-07-30")])
+                own = [self.page(notice, *stated, due="2027-07-30") for stated in ((self.LICENSE, medicaid), (self.LICENSE,))]
+                src, log = {"rows": [tracked_row(**copy.deepcopy(both))]}, []
+                for sent_now, pages, rules in ((*first, {"state-license": None, "medicaid": "nofo_url"}),
+                                               ({"requirements": []}, own[:1], {"state-license": None, "medicaid": None})):
+                    ai_pass.apply_verdicts(src, [verdict("update", {"grant_id": "example", **copy.deepcopy(sent_now)})], {web, notice}, {SOURCE},
+                                           pages, TODAY, log, recheck="example")
+                    self.assertEqual(self.waiting(src["rows"][0]), rules, log)
+                row, log = self.recheck({**sent, "source_url": web}, both, [first[1][0], own[1]], asked=(web, notice))
+                self.assertEqual(self.waiting(row), {"state-license": None}, log)
+        # One new page for both settles them.
+        row, log = self.recheck({**sent, "nofo_url": page}, both, [self.page(page, self.LICENSE, due="2027-07-30")], asked=(page,))
+        self.assertEqual((self.waiting(row), row["nofo_url"]), ({"state-license": None}, page), log)
+        # Also when it does not open at first.
+        rows = self.checks(both, ({**sent, "source_url": self.NEXT, "nofo_url": self.NEXT, "requirements": []}, [self.page(self.TERMS, "Terms.", due="2027-07-30")]),
+                           ({"requirements": []}, [self.page(self.NEXT, self.LICENSE, due="2027-07-30")]))
+        self.assertEqual([self.waiting(r) for r in rows], [{"state-license": "source_url", "medicaid": "source_url"}, {"state-license": None}])
+        # The same page, updated for the new round.
+        row, log = self.recheck({**self.due("2027-07-30"), "requirements": []}, stored, [self.page(SOURCE, self.LICENSE, due="2027-07-30")])
+        self.assertEqual(self.waiting(row), {"state-license": None}, log)
+        # Until that page has opened, both wait.
+        row, log = self.recheck({**sent, "requirements": []}, stored, [self.page(self.TERMS, "Terms.", due="2027-07-30")], asked=(page, notice))
+        self.assertEqual(self.waiting(row), {"state-license": "source_url", "medicaid": "source_url"}, log)
+
+    def test_a_rule_that_no_page_shows_goes_when_a_second_round_has_ended(self):
+        waits = [dict(self.HISTORY, unconfirmed="nofo_url"), dict(self.MATCH, unconfirmed="other")]
+        license = dict(self.LICENSE, source_url=self.RFP)
+        news = self.page(SOURCE, "News.", due="2027-07-30")
+        for label, day, patch, rules in (
+                ("it has ended", "2026-12-01", self.due("2027-07-30"), {"state-license": "nofo_url"}),
+                ("it closed", "2026-12-01", {"deadline": None}, {"state-license": "nofo_url"}),
+                ("its due date was corrected", "2027-01-15", self.due("2027-07-30"),
+                 {"state-license": "nofo_url", "business-history": "nofo_url", "match": "other"}),
+                ("it goes on", "2026-12-01", {}, {"state-license": None, "business-history": "nofo_url", "match": "other"})):
+            with self.subTest(label):
+                stored = {"nofo_url": self.RFP, "requirements": [license, *waits], "deadline": day, "evidence": {"deadline_quote": "Due."}}
+                row, log = self.recheck({**patch, "requirements": [], "requirements_checked": True}, stored, [news])
+                self.assertEqual((self.waiting(row), row["requirements_checked"]), (rules, False), log)
+        # Sent again with a page that states it, it stays whatever its age.
+        row, log = self.recheck({**self.due("2027-07-30"), "requirements": [waits[1]]},
+                                {"nofo_url": self.RFP, "requirements": waits, "deadline": "2026-12-01"}, [news, self.page(self.TERMS, self.MATCH)])
+        self.assertEqual(self.waiting(row), {"match": None}, log)
+
+    def test_a_grant_without_a_notice_keeps_the_rules_of_its_documents(self):
+        web = self.page(SOURCE, self.LICENSE, due="2027-07-30")
+        document = self.page(self.RFP, self.HISTORY)
+        lists = {"requirements": [self.LICENSE], "requirements_checked": True, "nofo_url": SOURCE,
+                 "milestones": [], "milestones_checked": True}
+        for label, deadline, waiting in (("the same round", "2027-07-30", None), ("another round", "2027-03-15", "other"),
+                                         ("the first due date", None, None)):
+            stored = {"requirements": [self.LICENSE, self.HISTORY], "deadline": deadline}
+            for opened, pages, complete in (("the web page alone", [web], False), ("the document too", [web, document], True)):
+                with self.subTest(label, opened=opened):
+                    row, log = self.recheck({**self.due("2027-07-30"), **lists}, stored, pages)
+                    self.assertEqual((self.waiting(row), row["requirements_checked"], row["milestones_checked"], row["nofo_url"]),
+                                     ({"state-license": None, "business-history": None if complete else waiting}, complete, complete, SOURCE), log)
+                    # Nor are the steps of a check that sent no rules.
+                    row, log = self.recheck({**self.due("2027-07-30"), "nofo_url": SOURCE, "milestones": [], "milestones_checked": True}, stored, pages)
+                    self.assertIs(row["milestones_checked"], complete, log)
+
+    def test_a_notice_gives_way_only_to_one_that_was_read(self):
+        license, first = dict(self.LICENSE, source_url=self.RFP), "2027-03-15"
+        stored = {"nofo_url": self.RFP, "requirements": [license], **self.due(first)}
+        lists = {"requirements": [license], "requirements_checked": True, "milestones": [], "milestones_checked": True}
+        other = {**lists, "requirements": [dict(self.MATCH, source_url=self.NEXT)]}
+        web, moved = self.page(SOURCE, license, due=first), "https://example.org/moved.pdf"
+        for label, sent, pages, gone, notice, complete in (
+                ("the web page", {**lists, "nofo_url": SOURCE}, [web], (), self.RFP, False),
+                ("the web page, and the notice was read", {**lists, "nofo_url": SOURCE}, [web, self.page(self.RFP, license)], (), SOURCE, True),
+                ("the web page, and the notice opened without its text", {**lists, "nofo_url": SOURCE},
+                 [web, self.page(self.RFP, "Thumbnails Document Outline")], (), self.RFP, False),
+                ("a document that states its rule", {**lists, "nofo_url": self.NEXT}, [self.page(self.NEXT, license, due=first)], (), self.NEXT, True),
+                ("one that does not", {**other, "nofo_url": self.NEXT}, [self.page(self.NEXT, self.MATCH, due=first)], (), self.RFP, False),
+                ("one that states its rule and not another page's", {**lists, "nofo_url": self.NEXT, "also": self.MATCH},
+                 [self.page(self.NEXT, license, due=first)], (), self.NEXT, False),
+                ("one without the due date", {**lists, "nofo_url": self.NEXT}, [self.page(self.NEXT, license)], (), self.RFP, False),
+                ("one that did not open", {**lists, "nofo_url": self.NEXT}, [web], (), self.RFP, False),
+                ("the address it moved to", {**lists, "nofo_url": moved}, [self.page([self.RFP, moved], license, due=first)], (), moved, True),
+                ("its link is dead", {**other, "nofo_url": self.NEXT}, [self.page(self.NEXT, self.MATCH, due=first)], (self.RFP,), self.NEXT, False),
+                ("its link is dead, the web page", {**lists, "nofo_url": SOURCE}, [web], (self.RFP,), SOURCE, True),
+                ("an address nobody asked for", {**lists, "nofo_url": "https://example.org/no"}, [web], (), self.RFP, False),
+                # The next check, or the next verdict of this one, starts from the notice that stayed.
+                ("two verdicts in one check", [{**lists, "nofo_url": SOURCE}, lists], [web], (), self.RFP, False)):
+            with self.subTest(label):
+                also = [sent.pop("also")] if "also" in sent else []
+                row = self.checks({**stored, "requirements": [license, *also]}, (sent, pages), gone=gone)[-1]
+                self.assertEqual((row["nofo_url"], row["requirements_checked"], row["milestones_checked"]), (notice, complete, complete))
+                self.assertIn("state-license", self.ids(row))
+        # A page with the date and no rule is no notice, also where no rule came from the notice on record.
+        row = self.checks({**stored, "requirements": [self.LICENSE]}, ({**lists, "nofo_url": self.NEXT}, [web, self.page(self.NEXT, "Sign in.", due=first)]))[-1]
+        self.assertEqual((row["nofo_url"], row["requirements_checked"]), (self.RFP, False))
+        # The same address is no change, and a farm's address is still refused with the whole verdict.
+        _, log = self.recheck({"nofo_url": self.RFP}, stored)
+        self.assertFalse(any("nofo_url" in line for line in log), log)
+        with self.assertRaisesRegex(AssertionError, "SEO-farm"):
+            self.recheck({"nofo_url": "https://www.grantfinder.com/rfp"}, stored)
+        # Where the web page was the notice, a document can take its place before it has opened.
+        row = self.checks({**stored, "nofo_url": SOURCE}, ({**lists, "nofo_url": self.NEXT}, [web]))[-1]
+        self.assertEqual((row["nofo_url"], row["requirements_checked"]), (self.NEXT, False))
+        # Complete lists stay complete for their round when the notice moved, though its new page shows no date.
+        whole = {**stored, "requirements_checked": True, "milestones": [], "milestones_checked": True}
+        row = self.checks(whole, ({**lists, "nofo_url": moved}, [self.page([self.RFP, moved], license)]))[-1]
+        self.assertEqual((row["nofo_url"], row["requirements_checked"], row["milestones_checked"]), (moved, True, True))
+
+    def test_only_code_says_that_a_rule_waits(self):
+        license = dict(self.LICENSE, source_url=self.RFP)
+        stored = {"nofo_url": self.RFP, "requirements": [dict(license, unconfirmed="nofo_url")], "last_deadline": "2027-03-15", **self.due("2027-07-30")}
+        pages, match = [self.page(self.RFP, license, due="2027-03-15"), self.page(self.TERMS, self.MATCH)], dict(self.MATCH, unconfirmed="nofo_url")
+        for mine in (None, False, "", "other"):
+            with self.subTest(mine):
+                row, log = self.recheck({"requirements": [dict(license, unconfirmed=mine), match]}, stored, pages)
+                self.assertEqual(self.waiting(row), {"state-license": "nofo_url", "match": None}, log)
+        # The web page can still repeat last round's rules, so it settles a rule of the notice only with the due date.
+        for due in (None, "2027-07-30"):
+            sent = {"requirements": [dict(license, source_url=SOURCE)]}
+            row = self.checks(stored, (sent, [self.page(SOURCE, license, due=due)]))[0]
+            self.assertEqual(self.waiting(row), {"state-license": None if due else "nofo_url"})
+
+    def test_a_rule_first_read_on_last_rounds_notice_waits_too(self):
+        # That notice is still online and shows no date. Code knows it by the rules that wait for this round's.
+        license, new = dict(self.LICENSE, source_url=self.RFP), "2027-07-30"
+        web, old = self.page(SOURCE, "News.", due=new), self.page(self.RFP, license, self.HISTORY)
+        for notice in (self.RFP, self.NEXT):
+            row = self.checks({"nofo_url": self.RFP, "requirements": [license], **self.due("2027-03-15")},
+                              ({**self.due(new), "nofo_url": notice}, [web]), ({"requirements": [license, self.HISTORY]}, [web, old]))[-1]
+            waits = row["requirements"][1].get("unconfirmed")
+            self.assertEqual((self.waiting(row)["state-license"], waits), ("nofo_url", "nofo_url" if notice == self.RFP else "other"))
+        # Also when the round after that starts, and the notice on record is that of the round in between.
+        stored = {"nofo_url": self.NEXT, "requirements": [dict(license, unconfirmed="nofo_url")], "last_deadline": "2026-11-30", **self.due("2027-03-15")}
+        row = self.checks(stored, ({**self.due(new), "requirements": [license, self.HISTORY]}, [web, old]))[0]
+        self.assertEqual(self.waiting(row), {"state-license": "nofo_url", "business-history": "other"})
+
+    def test_last_rounds_notice_does_not_reword_a_rule_of_this_round(self):
+        # Both rounds ask for a match. The check read last round's notice, which shows no date, and this round's did not open.
+        license, mine = dict(self.LICENSE, source_url=self.RFP, unconfirmed="nofo_url"), dict(self.MATCH, source_url=self.NEXT)
+        theirs = dict(self.MATCH, quote="A cash match of twenty percent is required of every applicant.", source_url=self.RFP)
+        stored = {"nofo_url": self.NEXT, "requirements": [license, mine], "last_deadline": "2027-03-15", **self.due("2027-07-30")}
+        old = self.page(self.RFP, self.LICENSE, theirs)
+        for pages, words in (([old], mine), ([old, self.page(self.NEXT, "The next round.", theirs)], {**theirs, "source_url": self.NEXT})):
+            sent = dict(theirs, source_url=self.NEXT) if len(pages) > 1 else theirs
+            row = self.checks(stored, ({"requirements": [sent]}, [*pages, self.page(self.TERMS, "Terms.")]))[0]
+            self.assertIn(words, row["requirements"])
+            self.assertEqual(self.waiting(row), {"match": None, "state-license": "nofo_url"})
+        # A notice that stays at one address is this round's as soon as it shows the due date. A step has a date of its own.
+        stored = {**stored, "nofo_url": self.RFP, "requirements": [license, dict(self.MATCH, source_url=self.RFP)]}
+        for due, words in (("2027-07-30", theirs), (None, dict(self.MATCH, source_url=self.RFP))):
+            step = {**self.INTENT, "date": "2027-06-10", "quote": "The notice of intent is due June 10, 2027."}
+            row = self.checks(stored, ({"requirements": [theirs], "milestones": [step]}, [self.page(self.RFP, self.LICENSE, theirs, step, due=due)]))[0]
+            self.assertIn(words, row["requirements"])
+            self.assertEqual((self.waiting(row), row["milestones"]), ({"match": None, "state-license": None if due else "nofo_url"}, [step]))
+
+    def test_a_reworded_rule_is_not_listed_twice(self):
+        # Last round's words wait under their id, this round's got a number. The check sends this round's under the first id.
+        old = dict(self.MATCH, source_url=self.RFP, unconfirmed="nofo_url")
+        words = {"quote": "A cash match of twenty percent is required of every applicant.", "source_url": self.NEXT}
+        mine, sent = {"id": "match-2", "label": "Provide a cash match of 20%.", **words}, {"id": "match", "label": "Bring a 20% match.", **words}
+        stored = {"nofo_url": self.NEXT, "requirements": [old, mine], "last_deadline": "2027-03-15", **self.due("2027-07-30")}
+        # Or an earlier check gave this round's an id of its own, under the same label.
+        for listed in (mine, {**sent, "id": "new-match"}):
+            row = self.checks({**stored, "requirements": [old, listed]}, ({"requirements": [sent]}, [self.page(self.NEXT, sent, due="2027-07-30")]))[0]
+            self.assertEqual(row["requirements"], [sent])
+        # Without this round's notice the old words still wait, and each keeps its id.
+        row = self.checks(stored, ({"requirements": [sent]}, [self.page(SOURCE, sent)]))[0]
+        self.assertEqual(self.waiting(row), {"match-2": None, "match": "nofo_url"})
+        # Other words under a number are another rule: it stays when the check sends only the first one.
+        ten, again = dict(self.MATCH, source_url=self.NEXT), dict(self.MATCH, source_url=self.NEXT, label="Bring a ten percent match.")
+        row = self.checks({**stored, "requirements": [ten, mine]}, ({"requirements": [again]}, [self.page(self.NEXT, ten, mine, due="2027-07-30")]))[0]
+        self.assertEqual(row["requirements"], [again, mine])
+        # Two rules from one sentence both stay, and so do two steps with a day each.
+        row = self.checks({**stored, "requirements": [{**mine, "id": "match-in-cash"}]}, ({"requirements": [sent]}, [self.page(self.NEXT, sent, due="2027-07-30")]))[0]
+        self.assertEqual(sorted(self.ids(row)), ["match", "match-in-cash"])
+        first, second = {**sent, "id": "part-1", "label": "Bring a match."}, {**sent, "id": "part-2", "label": "Bring cash."}
+        steps = [{**self.INTENT, "id": f"notice{n}", "label": f"Notice{n}.", "date": f"2027-06-{day}", "quote": "Notices are due June 10, 2027 and June 20, 2027."}
+                 for n, day in (("", 10), ("-2", 20))]
+        row = self.checks({**stored, "requirements": [first], "milestones": steps[1:]},
+                          ({"requirements": [second], "milestones": steps[:1]}, [self.page(self.NEXT, sent, *steps, due="2027-07-30")]))[0]
+        self.assertEqual((sorted(self.ids(row)), sorted(i["date"] for i in row["milestones"])), (["part-1", "part-2"], ["2027-06-10", "2027-06-20"]))
+
+    def test_a_check_that_sends_no_list_leaves_the_recorded_one(self):
+        # Rules and counties recorded by hand from a document, on a row without an applicant quote.
+        stored = {"requirements": [self.HISTORY], "requirements_checked": True, "service_areas": ["PA:bucks-county"],
+                  "service_area_quote": "located in Bucks County", "details_checked_on": "2026-12-10", "eligibility": "Any."}
+        row, _ = self.recheck({}, stored)
+        self.assertEqual((row["requirements"], row["service_areas"]), ([self.HISTORY], ["PA:bucks-county"]))
+        self.assertNotIn("requirements_checked", row)
+        # The same address over https is no change; another round keeps the rules without the mark until its notice is read.
+        whole = {**stored, **applicant_details(), **status_details(), "source_url": SOURCE.replace("https", "http")}
+        row, _ = self.recheck({"source_url": SOURCE}, whole)
+        self.assertIs(row["requirements_checked"], True)
+        page = ai_pass.Page(MARKDOWN_PAGE + " The next round is due July 30, 2027.", [SOURCE])
+        dated = {**whole, "deadline": "2027-03-15", "evidence": {"deadline_quote": DEADLINE_QUOTE}}
+        for patch in ({"deadline": None}, {"eligibility": "Nonprofits.", "deadline": None}, {
+                "deadline": "2027-07-30", "evidence": {"deadline_quote": "The next round is due July 30, 2027."}}):
+            for sent in ({}, {"requirements": None}, {"requirements": "text"}):
+                with self.subTest(patch, sent=sent):
+                    row, log = self.recheck({**patch, **sent}, dated, [page])
+                    self.assertEqual(row["requirements"], [dict(self.HISTORY, unconfirmed="other")], log)
+                    self.assertNotIn("details_checked_on", row)
+                    self.assertFalse(row.get("requirements_checked"))
+                    self.assertTrue(any("no page of this round has settled it" in line for line in log), log)
+        for label, patch, before in (("a reworded eligibility", {"eligibility": "Nonprofits."}, {}),
+                                     ("a first notice", {"nofo_url": SOURCE}, {})):
+            with self.subTest(label):
+                row, _ = self.recheck(patch, {**stored, **applicant_details(), **before})
+                self.assertEqual(row["requirements"], [self.HISTORY])
+                for gone in ("requirements_checked", "details_checked_on", "applicant_types"):
+                    self.assertNotIn(gone, row)
+
+    def test_a_grant_added_in_this_conversation_keeps_its_rules_too(self):
+        rfp = ai_pass.Page(f"{self.LICENSE['quote']} {self.HISTORY['quote']}", [self.RFP])
+        first = tracked_row(nofo_url=self.RFP, requirements=[self.LICENSE, self.HISTORY], requirements_checked=True)
+        second = {"grant_id": "example", "requirements": [self.LICENSE], "requirements_checked": True}
+        for decision, sent in (("update", second), ("add", {**tracked_row(nofo_url=self.RFP), **second})):
+            with self.subTest(decision):
+                src, log = {"rows": []}, []
+                ai_pass.apply_verdicts(src, copy.deepcopy([verdict("add", first), verdict(decision, sent)]), {SOURCE, self.RFP},
+                                       {SOURCE}, [self.OPENED, rfp], TODAY, log)
+                self.assertEqual(self.ids(src["rows"][0]), ["state-license", "business-history"], log)
+
+    def test_a_recorded_list_that_is_no_list_does_not_stop_the_check(self):
+        for broken in (5, "text", {"id": "x"}, ["text", 5]):
+            row, log = self.recheck({"nofo_url": self.NEXT, "requirements": [self.LICENSE]}, {"nofo_url": self.RFP, "requirements": broken},
+                                    [self.page(self.NEXT, self.LICENSE)], asked=(SOURCE, self.NEXT))
+            self.assertEqual(self.ids(row), ["state-license"], log)
+
+    def test_a_new_round_puts_no_list_on_a_grant_without_one(self):
+        row, _ = self.recheck(self.due("2027-07-30"), {"nofo_url": self.RFP, **self.due("2027-03-15")}, [self.page(SOURCE, due="2027-07-30")])
+        self.assertFalse({"requirements", "milestones"} & set(row))
+
+    def test_a_removed_list_is_logged(self):
+        stored = {"milestones": [self.INTENT], **self.due("2027-03-15")}
+        row, log = self.recheck({"deadline": None}, stored)
+        self.assertEqual(row["milestones"], [])
+        self.assertTrue(any("'intent' not carried over, this is another round" in line for line in log), log)
+        # Steps typed by hand were never seen on a page, so they go with the address they were typed for.
+        typed = [{"id": "typed", "label": "Typed.", "date": "2027-01-10"}]
+        row, log = self.recheck({"nofo_url": SOURCE}, {**stored, "milestones": typed})
+        self.assertNotIn("milestones", row)
+        self.assertTrue(any("milestones removed" in line for line in log), log)
+
+    def test_a_list_is_complete_only_when_the_notice_was_read(self):
+        license, first = dict(self.LICENSE, source_url=self.RFP), "2027-03-15"
+        lists = {"requirements": [license], "requirements_checked": True, "milestones": [], "milestones_checked": True}
+        notice, dated = self.page(self.RFP, "The full notice.", license), self.page(self.RFP, license, due=first)
+        due, whole = self.due(first), {"requirements_checked": True, "milestones": [], "milestones_checked": True}
+        who = {"applicant_types": ["nonprofit"], "applicant_types_quote": APPLICANT_QUOTE}
+        none = {**lists, **who, "requirements": []}
+        for label, stored, sent, pages, complete in (
+                ("it did not open", {"nofo_url": self.RFP}, lists, [self.OPENED], False),
+                ("it opened without its text", {"nofo_url": self.RFP}, lists, [self.OPENED, self.page(self.RFP, "Zoom Out Zoom In")], False),
+                ("it opened and is quoted", {"nofo_url": self.RFP}, lists, [self.OPENED, notice], True),
+                ("it shows the due date", {"nofo_url": self.RFP, **due}, lists, [dated], True),
+                ("it does not show the due date", {"nofo_url": self.RFP, **due}, lists, [self.OPENED, notice], False),
+                ("complete before in this round, it does not either", {"nofo_url": self.RFP, **due, **whole}, lists, [self.OPENED, notice], True),
+                ("complete before, but it did not open", {"nofo_url": self.RFP, **due, **whole}, lists, [self.OPENED], False),
+                ("only its deadline and status are on it", {"nofo_url": self.RFP, **due}, {**lists, **status_details()},
+                 [self.OPENED, self.page(self.RFP, "Log in to see this RFP.", DEADLINE_QUOTE, STATUS_QUOTE)], False),
+                ("a page before the log-in says who may apply", {"nofo_url": self.RFP, **due}, {**lists, **who},
+                 [self.OPENED, self.page(self.RFP, "Log in to see this RFP.", DEADLINE_QUOTE, APPLICANT_QUOTE)], False),
+                ("a notice with no rules says who may apply", {"nofo_url": self.RFP}, none, [self.page(self.RFP, APPLICANT_QUOTE)], True),
+                ("no rules, and only its deadline and status are on it", {"nofo_url": self.RFP, **due},
+                 {**none, **status_details(), "applicant_types_quote": None}, [self.OPENED, self.page(self.RFP, DEADLINE_QUOTE, STATUS_QUOTE)], False),
+                ("a recorded rule is on no page", {"nofo_url": self.RFP, "requirements": [self.HISTORY]}, lists, [notice], False),
+                ("it is on another page", {"nofo_url": self.RFP, "requirements": [self.MATCH]}, lists,
+                 [notice, self.page(self.TERMS, self.MATCH)], True),
+                ("it is on no page, complete before", {"nofo_url": self.RFP, **whole, "requirements": [self.HISTORY]}, lists, [notice], True),
+                ("the same, and the check sent it back", {"nofo_url": self.RFP, **whole, "requirements": [license, self.MATCH]},
+                 {**lists, "requirements": [license, self.MATCH]}, [notice], True),
+                ("only the recorded rule is on it", {"nofo_url": self.RFP, "requirements": [self.HISTORY]}, {**lists, "requirements": []},
+                 [self.page(self.RFP, self.HISTORY)], True),
+                ("the same address over http", {"nofo_url": "http://www.example.org/grant/#apply"}, lists, [self.OPENED], True),
+                ("the same address, encoded", {"nofo_url": "https://example.org/the%20rfp.pdf"}, lists,
+                 [self.page("https://example.org/the rfp.pdf", license)], True),
+                ("the notice this check found", {}, {**lists, "nofo_url": SOURCE}, [self.OPENED], True),
+                ("an amended notice that is a sign-in page", {"nofo_url": self.RFP}, {**lists, "nofo_url": self.NEXT},
+                 [self.OPENED, notice, self.page(self.NEXT, "Sign in to continue.")], False),
+                ("no notice recorded", {}, lists, [self.OPENED], False)):
+            for decision in ("update", "add", "watch"):
+                with self.subTest(label, decision=decision):
+                    sent_due = {"deadline": stored["deadline"], "evidence": stored["evidence"]} if "deadline" in stored else {}
+                    row, log = self.recheck({**sent_due, **sent}, stored, pages, asked=(SOURCE, self.RFP, self.NEXT), decision=decision)
+                    self.assertEqual(row["requirements_checked"], complete, log)
+                    if complete or "who may apply" not in label:   # that one is about the rules alone
+                        self.assertEqual(row["milestones_checked"], complete, log)
+                    self.assertEqual(any("requirements_checked false" in line for line in log), not complete, log)
+        # A rule that is on no page and not on record either: what else is missing is not known.
+        for label, recorded, sent in (("a new rule", [], self.MATCH), ("new words", [self.MATCH], dict(self.MATCH, quote="A cash match of one half is required.")),
+                                      ("another rule of its sentence", [self.MATCH], dict(self.MATCH, id="cash", label="Show the cash."))):
+            with self.subTest(label):
+                row, log = self.recheck({**lists, "requirements": [license, sent]},
+                                        {"nofo_url": self.RFP, **whole, "requirements": [license, *recorded]}, [notice])
+                self.assertEqual((row["requirements"], row["requirements_checked"]), ([license, *recorded], False), log)
+        # A new grant is held to the same rule.
+        for nofo, complete in ((SOURCE, True), (self.RFP, False), (None, False)):
+            with self.subTest(new_grant=nofo):
+                src = {"rows": []}
+                ai_pass.apply_verdicts(src, [verdict("add", tracked_row(nofo_url=nofo, **lists, **due))], {SOURCE, self.RFP},
+                                       {SOURCE}, [self.OPENED], TODAY, [])
+                self.assertIs(src["rows"][0]["requirements_checked"], complete)
+
+    def test_a_dated_step_does_not_show_that_the_rules_were_read(self):
+        # A portal can show its dates before one signs in.
+        portal = self.page(self.RFP, "Log in to see this RFP.", self.INTENT)
+        lists = {"requirements": [self.LICENSE], "requirements_checked": True, "milestones": [self.INTENT],
+                 "milestones_checked": True}
+        for label, sent in (("sent", lists), ("recorded", {**lists, "milestones": []})):
+            with self.subTest(label):
+                row, log = self.recheck(sent, {"nofo_url": self.RFP, "milestones": [self.INTENT]}, [self.OPENED, portal])
+                self.assertEqual((row["requirements_checked"], row["milestones_checked"]), (False, True), log)
+
+    def test_who_may_apply_shows_that_a_notice_without_rules_was_read(self):
+        words = "Applicants must be licensed nonprofits in Pennsylvania."
+        for recorded in ({"applicant_types_quote": words}, {"service_area_quote": words},
+                         {"evidence": {"eligibility_quote": words}}):
+            with self.subTest(recorded):
+                row, log = self.recheck({"requirements": [], "requirements_checked": True}, {"nofo_url": self.RFP, **recorded},
+                                        [self.OPENED, self.page(self.RFP, words)])
+                self.assertIs(row["requirements_checked"], True, log)
+
+    def test_new_words_replace_a_rule_only_when_its_page_was_read(self):
+        # The same id with another sentence: a rewording, or another rule under an old id.
+        other = {"id": "business-history", "label": "Be an established organization.", "source_url": SOURCE,
+                 "quote": "Proposals from established organizations are welcome in this program."}
+        web, reworded = self.page(SOURCE, other), dict(other, quote="Applicants need one year of verifiable history.", source_url=self.RFP)
+        stored = {"nofo_url": self.RFP, "requirements": [self.HISTORY]}
+        for label, sent, pages, ids in (
+                ("neither its page nor the notice opened", other, [web], ["business-history-2", "business-history"]),
+                ("its page opened without its text", other, [web, self.page(self.RFP, "Zoom Out")], ["business-history-2", "business-history"]),
+                ("its page was read", reworded, [self.page(self.RFP, reworded)], ["business-history"]),
+                ("its page was read and still states it", reworded, [self.page(self.RFP, reworded, self.HISTORY)],
+                 ["business-history-2", "business-history"]),
+                ("another page still states it", reworded, [self.page(self.RFP, reworded), self.page(self.TERMS, self.HISTORY)],
+                 ["business-history-2", "business-history"]),
+                ("the same sentence on another page", dict(self.HISTORY, label="One year.", source_url=SOURCE), [self.page(SOURCE, self.HISTORY)],
+                 ["business-history"]),
+                ("a part of it on another page", dict(self.HISTORY, label="One year.", quote="12 months of verifiable business history is required",
+                                                      source_url=SOURCE), [self.page(SOURCE, self.HISTORY)], ["business-history"])):
+            with self.subTest(label):
+                row, log = self.recheck({"requirements": [sent]}, stored, pages)
+                self.assertEqual(self.ids(row), ids, log)
+                self.assertEqual(row["requirements"][0]["label"], sent["label"])
+        # So does its own page, when the notice did not open.
+        amended = dict(reworded, source_url=self.TERMS)
+        row, log = self.recheck({"requirements": [amended]}, {"nofo_url": self.RFP, "requirements": [dict(self.HISTORY, source_url=self.TERMS)]},
+                                [self.page(self.TERMS, amended)], asked=(SOURCE, self.RFP, self.TERMS))
+        self.assertEqual(self.ids(row), ["business-history"], log)
+        # So does the notice, for a rule from another page.
+        row, log = self.recheck({"requirements": [reworded]}, {"nofo_url": self.RFP, "requirements": [dict(self.HISTORY, source_url=self.TERMS)]},
+                                [self.page(self.RFP, reworded)])
+        self.assertEqual(self.ids(row), ["business-history"], log)
+
+    def test_a_step_stays_unless_it_may_have_moved(self):
+        stored = {**self.due("2027-03-15"), "milestones": [self.INTENT], "nofo_url": SOURCE, "requirements": [self.LICENSE]}
+        page = ai_pass.Page(MARKDOWN_PAGE + " Applications are now due March 29, 2027. No notice of intent is needed.", [SOURCE])
+        loi = list_details()["milestones"][0]
+        both = "Send a notice of intent by January 10, 2027 and join the bidder conference on January 5, 2027."
+        shared = {**stored, "milestones": [dict(self.INTENT, quote=both)]}
+        meeting = dict(self.INTENT, id="meeting", label="Bidder conference", kind="conference", date="2027-01-05",
+                       required=False, quote=both, source_url=SOURCE)
+        page = ai_pass.Page(f"{page} {both}", [SOURCE])
+        dropped = {"id": "intent", "removed": True, "quote": "No notice of intent is needed."}
+        passed = {**stored, "milestones": [dict(self.INTENT, date="2026-12-21")]}
+        optional = {**stored, "milestones": [dict(self.INTENT, date="2026-12-21", required=False)]}
+        whole, extended = {"requirements_checked": True, "milestones_checked": True}, self.due("2027-03-29")
+        rfp = self.page(self.RFP, self.INTENT, self.DUE["2027-03-15"], due="2027-03-29")
+        later = dict(self.INTENT, date="2027-01-20", quote="The notice of intent is now due January 20, 2027.", source_url=self.TERMS)
+        ahead = {**stored, "milestones": [dict(self.INTENT, required=False)]}
+        for label, patch, before, pages, ids, complete in (
+                ("no step listed", {"milestones": []}, stored, [page], ["intent"], False),
+                ("no step listed, complete before", {"milestones": []}, {**stored, **whole}, [page], ["intent"], True),
+                ("no step listed, its page states it", {"milestones": []}, stored, [page, rfp], ["intent"], True),
+                ("another step listed", {"milestones": [loi]}, stored, [page], ["loi"], False),
+                ("another step listed, its page states it", {"milestones": [loi]}, stored, [page, rfp], ["loi", "intent"], True),
+                ("another step listed, its page states it without the due date", {"milestones": [loi]}, stored,
+                 [page, self.page(self.RFP, self.INTENT)], ["loi"], False),
+                ("sent again, its page did not open", {"milestones": [loi, self.INTENT]}, stored, [page], ["loi", "intent"], False),
+                ("sent again with another date", {"milestones": [loi, dict(self.INTENT, date="2027-01-20")]}, stored, [page, rfp],
+                 ["loi"], False),
+                ("sent again with another date and new words", {"milestones": [later]}, stored, [page, self.page(self.TERMS, later)], ["intent"], True),
+                ("dropped, with words that show it", {"milestones": [loi, dropped]}, stored, [page], ["loi"], True),
+                ("dropped, without them", {"milestones": [loi, dict(dropped, quote="The notice was cancelled.")]}, stored, [page],
+                 ["loi", "intent"], False),
+                ("sent again in other words, neither its page nor the notice opened",
+                 {"milestones": [dict(self.INTENT, label="Letter.", quote=both, source_url=SOURCE)]}, {**stored, "nofo_url": self.RFP}, [self.page(SOURCE, both)],
+                 ["intent"], False),
+                ("another step on its day, not found", {"milestones": [loi, dict(self.INTENT, id="new", label="New.")]}, stored, [page],
+                 ["loi"], False),
+                ("another step of the same sentence", {"milestones": [meeting]}, shared, [page], ["meeting", "intent"], True),
+                ("the same step under a new id", {"milestones": [dict(self.INTENT, id="new", label="New.", quote=both)]}, shared, [page],
+                 ["new"], True),
+                ("one of two steps of a sentence and a day under a new id", {"milestones": [dict(self.INTENT, id="new", label="New.", quote=both)]},
+                 {**shared, "milestones": [*shared["milestones"], dict(self.INTENT, id="form", label="Budget form", quote=both)]}, [page],
+                 ["new", "intent", "form"], True),
+                ("an item that is not a step", {"milestones": [loi, "text"]}, stored, [page], ["loi"], False),
+                ("not a list", {"milestones": 5}, stored, [page], ["intent"], False),
+                ("its day has passed", {"milestones": []}, {**passed, **whole}, [page], ["intent"], True),
+                ("its day has passed, another step listed", {"milestones": [loi]}, passed, [page], ["loi"], False),
+                ("optional and passed, another step listed", {"milestones": [loi]}, optional, [page], ["loi"], True),
+                ("optional and still ahead, another step listed", {"milestones": [loi]}, ahead, [page], ["loi"], False),
+                ("the deadline moved", {"milestones": [], **extended}, stored, [page], [], False),
+                ("the deadline moved, its page states both", {"milestones": [], **extended}, stored, [page, rfp], ["intent"], True),
+                ("the round closed", {"milestones": [], "deadline": None}, stored, [page, rfp], [], False)):
+            with self.subTest(label):
+                row, log = self.recheck({**patch, "milestones_checked": True}, before, pages)
+                self.assertEqual((self.ids(row, "milestones"), row["milestones_checked"]), (ids, complete), log)
+                if not complete and "intent" not in ids:
+                    self.assertTrue(any("'intent' not carried over" in line for line in log), log)
+        # The same without a list: the steps stand while the deadline does, also at another address.
+        for label, patch, pages, ids in (("nothing changed", {}, [page], ["intent"]),
+                                         ("the notice moved", {"nofo_url": self.NEXT}, [page], ["intent"]),
+                                         ("the deadline moved", extended, [page], []),
+                                         ("the deadline moved, its page states both", extended, [page, rfp], ["intent"]),
+                                         ("the round closed", {"deadline": None}, [page], [])):
+            with self.subTest(label, sent="no list"):
+                row, log = self.recheck(patch, {**stored, **whole, **status_details()}, pages, asked=(SOURCE, self.RFP, self.NEXT))
+                self.assertEqual(self.ids(row, "milestones"), ids, log)
+                self.assertEqual(row.get("milestones_checked"), True if not patch else None, log)
+
+    def test_another_round_takes_only_its_own_steps(self):
+        # The step of last round has passed, or will before this round's notice says so: it would close an open grant.
+        new = "2027-07-30"
+        stored = {**self.due("2027-03-15"), "nofo_url": self.RFP, "requirements": [dict(self.LICENSE, source_url=self.RFP)],
+                  "milestones": [self.INTENT]}
+        letter = {"id": "intent", "kind": "letter-of-intent", "label": "Notice of intent", "required": True, "date": "2027-05-10",
+                  "quote": "The notice of intent is due May 10, 2027.", "source_url": self.RFP}
+        license = stored["requirements"][0]
+        old, own = self.page(self.RFP, license, self.INTENT, letter, due="2027-03-15"), self.page(self.RFP, license, self.INTENT, letter, due=new)
+        web, words = self.page(SOURCE, "News.", due=new), "Last round, a notice of intent was due January 10, 2027."
+        copies = dict(self.INTENT, date="2027-03-15", quote="Paper copies are due March 15, 2027.")
+        for label, steps, pages, dates, complete in (
+                ("last round's sent back", [self.INTENT], [own], [], False),
+                ("in other words", [dict(self.INTENT, quote=words)], [own, self.page(SOURCE, words, due=new)], [], False),
+                ("under another id", [dict(self.INTENT, id="new")], [own], [], False),
+                ("its own", [letter], [own], ["2027-05-10"], True),
+                ("both", [self.INTENT, letter], [own], ["2027-05-10"], False),
+                ("one from last round's notice", [letter], [web, old], [], False),
+                ("one from a notice without a due date", [letter], [web, self.page(self.RFP, license, letter)], ["2027-05-10"], False),
+                ("one of the day last round was due", [copies], [self.page(self.RFP, license, copies, due=new)], [], False),
+                ("none", [], [own], [], True)):
+            with self.subTest(label):
+                row, log = self.recheck({**self.due(new), "requirements": [license], "requirements_checked": True,
+                                         "milestones": steps, "milestones_checked": True}, stored, pages)
+                self.assertEqual(([m["date"] for m in row["milestones"]], row["milestones_checked"]), (dates, complete), log)
+        # One that was recorded before the new due date was: it stays only if a page showing that date states it.
+        for sent in ([letter], []):
+            for page, dates in ((own, ["2027-05-10"]), (self.page(self.RFP, license, due=new), [])):
+                row, log = self.recheck({**self.due(new), "milestones": sent, "milestones_checked": True}, {**stored, "milestones": [letter]}, [web, page])
+                self.assertEqual([m["date"] for m in row["milestones"]], dates, log)
+        # The round closed, and a page without a date still states its step.
+        row, log = self.recheck({"deadline": None, "milestones": [self.INTENT]}, stored, [self.page(self.RFP, license, self.INTENT)])
+        self.assertEqual((row["milestones"], row["milestones_checked"]), ([], False), log)
+
+    def test_last_rounds_step_does_not_take_the_place_of_this_rounds(self):
+        # Both have the same id, and last round's notice is still online.
+        first, new = "2027-03-15", "2027-07-30"
+        letter = dict(self.INTENT, date="2027-05-10", quote="The notice of intent is due May 10, 2027.", source_url=self.NEXT)
+        stored = {**self.due(new), "last_deadline": first, "nofo_url": self.NEXT, "requirements": [], "milestones": [letter]}
+        web = self.page(SOURCE, "News.", due=new)
+        # That notice can lack a date or show the one before an extension: a day before the last round ended tells too.
+        for due in (first, None, "2027-03-29"):
+            for sent in (self.INTENT, dict(self.INTENT, id="letter")):
+                with self.subTest(due=due, id=sent["id"]):
+                    row, log = self.recheck({"milestones": [sent], "milestones_checked": True}, stored, [web, self.page(self.RFP, self.INTENT, due=due)])
+                    self.assertEqual((row["milestones"], row["milestones_checked"]), ([letter], False), log)
+        # One that was recorded for this round goes too.
+        row, log = self.recheck({"milestones": []}, {**stored, "milestones": [dict(self.INTENT, id="old"), letter]}, [web])
+        self.assertEqual(row["milestones"], [letter], log)
+        # Not one of a round whose due date was corrected to an earlier day.
+        row, log = self.recheck({**self.due(first), "milestones": [self.INTENT]}, {**self.due(new), "nofo_url": self.RFP}, [self.page(self.RFP, self.INTENT, due=first)])
+        self.assertEqual(row["milestones"], [self.INTENT], log)
+
+    def test_a_first_due_date_leaves_the_steps_of_its_notice(self):
+        stored = {"nofo_url": self.RFP, "requirements": [self.HISTORY], "milestones": [self.INTENT]}
+        for sent in ([self.INTENT], []):
+            row, log = self.recheck({**self.due("2027-03-15"), "requirements": [self.HISTORY], "requirements_checked": True,
+                                     "milestones": sent, "milestones_checked": True}, stored,
+                                    [self.page(self.RFP, self.HISTORY, self.INTENT, due="2027-03-15")])
+            self.assertEqual((self.ids(row, "milestones"), row["milestones_checked"]), (["intent"], True), log)
+
+    def test_a_notice_sent_under_the_address_it_moved_to_is_recorded(self):
+        moved = "https://example.org/moved/rfp.pdf"
+        notice = ai_pass.Page("The full notice. " + self.LICENSE["quote"], [self.RFP, moved])
+        for sent, stored in ((moved, moved), ("http://www.example.org/rfp.pdf", self.RFP)):
+            with self.subTest(sent):
+                row, log = self.recheck({"nofo_url": sent, "requirements": [self.LICENSE], "requirements_checked": True},
+                                        {}, [self.OPENED, notice])
+                self.assertEqual((row.get("nofo_url"), row["requirements_checked"]), (stored, True), log)
+        row, log = self.recheck({"nofo_url": "https://example.org/other.pdf"}, {}, [self.OPENED, notice])
+        self.assertIsNone(row.get("nofo_url"), log)
+        # The grant's own page can be named without opening it again.
+        row, log = self.recheck({"nofo_url": SOURCE}, {}, [notice], asked=(self.RFP,))
+        self.assertEqual(row.get("nofo_url"), SOURCE, log)
+
+    def test_an_item_is_filed_under_a_page_that_opened(self):
+        rfp = ai_pass.Page(self.HISTORY["quote"], ["https://www.grantfinder.com/rfp", self.RFP])   # never a farm's address
+        both = self.page(SOURCE, self.LICENSE, self.HISTORY)
+        row, _ = self.recheck({"requirements": [self.HISTORY]}, {}, [both, rfp])
+        self.assertEqual(row["requirements"][0]["source_url"], self.RFP)   # the one cited, of two pages that state it
+        for label, sent, filed in (("the same address over http", "http://www.example.org/rfp.pdf", self.RFP),
+                                   ("a page that was not opened", "https://example.org/unopened", self.RFP),
+                                   ("a page that does not state it", SOURCE, self.RFP),
+                                   ("no address", None, self.RFP)):
+            with self.subTest(label):
+                row, _ = self.recheck({"requirements": [dict(self.HISTORY, source_url=sent)]}, {}, [self.OPENED, rfp])
+                self.assertEqual(row["requirements"][0]["source_url"], filed)
+
+    def test_a_steps_time_label_must_be_in_its_quote(self):
+        step = dict(self.INTENT, quote="The notice of intent is due January 10, 2027 by 5 p.m. CST.",
+                    due_at="2027-01-10T17:00:00-06:00")
+        page = ai_pass.Page(step["quote"], [SOURCE])
+        for label, stays in (("5 p.m. CST", True), ("noon", False), (["5 p.m. CST"], False)):
+            with self.subTest(label=label):
+                row, _ = self.recheck({"milestones": [dict(step, time_label=label)]}, {}, [page])
+                self.assertEqual(row["milestones"][0].get("time_label"), label if stays else None)
+
+    def test_an_address_ends_where_its_fragment_begins(self):
+        self.assertEqual(ai_pass.address("https://example.org/rfp.pdf#page=2"), "example.org/rfp.pdf")
+        self.assertNotEqual(ai_pass.address("https://example.org/rfp%231.pdf"), ai_pass.address("https://example.org/rfp%232.pdf"))
+
+    def test_converse_knows_which_pages_opened(self):
+        moved, refused = "https://example.org/moved", "https://example.org/refused"
+        source = {"type": "text", "media_type": "text/plain", "data": "The page."}
+        pages = [block("server_tool_use", id="s1", name="web_fetch", input={"url": SOURCE}),
+                 block("web_fetch_tool_result", tool_use_id="s1", content={
+                     "type": "web_fetch_result", "url": moved, "content": {"type": "document", "source": source}}),
+                 block("server_tool_use", id="s2", name="web_fetch", input={"url": refused}),
+                 block("web_fetch_tool_result", tool_use_id="s2", content={
+                     "type": "web_fetch_tool_result_error", "error_code": "url_not_accessible"})]
+        _, fetched, texts = ai_pass.converse(FakeClient([("end_turn", pages)]), ai_pass.Budget(1), "task")
+        self.assertEqual((fetched, texts), ({SOURCE, refused}, ["The page."]))
+        opened = ai_pass.Reading({}, None, texts)
+        self.assertTrue(opened.at(SOURCE) and opened.at(moved))
+        self.assertEqual(opened.at(refused), [])
+
+    def test_a_long_pdf_is_searched_past_its_40th_page(self):
+        reader = SimpleNamespace(pages=[SimpleNamespace(extract_text=lambda n=n: f"Page {n} text.") for n in range(1, 91)])
+        source = {"type": "base64", "media_type": "application/pdf", "data": ""}
+        with mock.patch.dict(sys.modules, {"pypdf": SimpleNamespace(PdfReader=lambda file: reader)}):   # GitHub's test job has no pypdf
+            text, = ai_pass.page_texts({"content": {"type": "web_fetch_result", "url": self.RFP, "content": {"source": source}}})
+        self.assertIn("Page 77 text.", text)
+
+    def test_the_brief_asks_for_what_the_code_needs(self):
+        rules = " ".join(ai_pass.PROMPT.split("- requirements: ", 1)[1].split("- milestones: ", 1)[0].split())
+        steps = " ".join(ai_pass.PROMPT.split("- milestones: ", 1)[1].split("- application_status: ", 1)[0].split())
+        self.assertIn("each condition you name in `eligibility`", rules)
+        self.assertIn("same id", rules)
+        self.assertIn("removed: true", rules)
+        self.assertIn("quoting only the funder's sentence that drops it (\"deleted\", \"waived\", \"no longer required\")", rules)
+        self.assertIn("One marked unconfirmed is from an earlier round: send it only if a page of this round still states it", rules)
+        self.assertIn("Leave the nofo_url on the row as it is when that notice does not open, unless its link is dead", rules)
+        self.assertIn("Open the page of every rule on the row (its source_url) too", rules)
+        self.assertIn("shows this round's due date, if the round has one", rules)
+        self.assertIn("requirements_checked: true only when you opened the notice or RFP itself, quoted it", rules)
+        self.assertIn("nofo_url", rules)
+        self.assertIn("If your wording replaces one under a new id, also send the old id as removed", rules)
+        self.assertIn("Send back every step of this round on the row, also one whose day has passed", steps)
+        self.assertIn("When the deadline replaces that of an earlier round, the steps on the row are last round's: send only the new round's own", steps)
+        self.assertIn("same id", steps)
+        self.assertIn("time_label", steps)
 
 
 class RecheckOrderTests(unittest.TestCase):
@@ -1122,11 +2238,11 @@ class RecheckOrderTests(unittest.TestCase):
         for label, sent in cases:
             with self.subTest(label):
                 # A successful check that verifies these details but neither group quote.
-                src = {"rows": [tracked_row(path="Direct", deadline="2027-03-15",
+                src = {"rows": [tracked_row(path="Direct", deadline="2027-03-15", nofo_url=SOURCE,
                                             evidence={"deadline_quote": DEADLINE_QUOTE})]}
                 log = []
                 result = ai_pass.apply_verdicts(src, [verdict("update", {"grant_id": "example", **sent})], set(),
-                                                {SOURCE}, [MARKDOWN_PAGE], TODAY, log)
+                                                {SOURCE}, [ai_pass.Page(MARKDOWN_PAGE, [SOURCE])], TODAY, log)
                 self.assertEqual(result["updated"], ["example"], log)
                 row = src["rows"][0]
                 self.assertEqual({k: row.get(k) for k in sent}, sent)
@@ -1958,7 +3074,7 @@ class RecheckTriedTests(unittest.TestCase):
                                                 TODAY, log, recheck="example")
                 self.assertEqual(result["updated"], [])
                 self.assertEqual(src, {"rows": [dict(before["rows"][0], recheck_tried="2026-12-22")]})
-                self.assertEqual(log, [refusal])
+                self.assertEqual(log[-1:], [refusal])
 
     def test_a_recheck_with_no_verdict_for_its_row_stamps_it(self):
         for label, verdicts in (("no verdict at all", []),
@@ -1997,7 +3113,7 @@ class RecheckTriedTests(unittest.TestCase):
         # The link visitors click. That the row cites one page it fetched is not enough: its other link does.
         moved, unopened = "https://example.org/grant-2027", "https://example.org/never-opened"
         for field, other in (("nofo_url", "source_url"), ("source_url", "nofo_url")):
-            for new, stored in ((moved, moved), (moved + "/", moved + "/"), (unopened, tracked_row().get(field))):
+            for new, stored in ((moved, moved), (moved + "/", moved), (unopened, tracked_row().get(field))):
                 with self.subTest(field, new=new):
                     src = {"rows": [tracked_row()]}
                     log = []
@@ -2006,6 +3122,50 @@ class RecheckTriedTests(unittest.TestCase):
                                                     [MARKDOWN_PAGE], TODAY, log, recheck="example")
                     self.assertEqual((result["updated"], src["rows"][0].get(field)), (["example"], stored))
                     self.assertEqual(any("was not opened" in line for line in log), new == unopened)
+
+    def test_an_address_is_stored_as_it_was_opened(self):
+        # Two spellings of one address are the same page to the code, but not to every server.
+        rfp = "https://example.org/Docs/RFP%2027-01.pdf"
+        for sent in ("https://example.org/Docs/RFP 27-01.pdf", "https://example.org/docs/rfp%2027-01.pdf", "http://www." + rfp[8:]):
+            for asked in ({SOURCE}, {SOURCE, rfp}):
+                with self.subTest(sent, asked=len(asked)):
+                    src = {"rows": [tracked_row(nofo_url=rfp)]}
+                    ai_pass.apply_verdicts(src, [verdict("update", {"grant_id": "example", "nofo_url": sent})], asked, {SOURCE},
+                                           [MARKDOWN_PAGE], TODAY, [], recheck="example")
+                    self.assertEqual(src["rows"][0]["nofo_url"], rfp)
+            with self.subTest(sent, new=True):
+                src = {"rows": []}
+                ai_pass.apply_verdicts(src, [verdict("add", tracked_row(nofo_url=sent))], {SOURCE, rfp}, set(),
+                                       [MARKDOWN_PAGE], TODAY, [])
+                self.assertEqual(src["rows"][0]["nofo_url"], rfp)
+        src = {"rows": []}
+        asked = {SOURCE, "http://example.org/rfp.pdf", "https://example.org/rfp.pdf"}
+        ai_pass.apply_verdicts(src, [verdict("add", tracked_row(nofo_url="https://www.example.org/rfp.pdf"))], asked, set(),
+                               [MARKDOWN_PAGE], TODAY, [])
+        self.assertEqual(src["rows"][0]["nofo_url"], "https://example.org/rfp.pdf")
+
+    def test_an_address_without_https_is_not_an_opened_page(self):
+        farm = "https://www.grantfinder.com/x"
+        for sent in ("grantfinder.com/x", "www.grantfinder.com/x", "//grantfinder.com/x", " grantfinder.com/x", farm):
+            for links in ({"source_url": sent, "nofo_url": None}, {"source_url": sent, "nofo_url": SOURCE},
+                          {"source_url": SOURCE, "nofo_url": sent}):
+                with self.subTest(links):
+                    src, log = {"rows": []}, []
+                    ai_pass.apply_verdicts(src, [verdict("add", tracked_row(**links))], {farm, SOURCE}, set(),
+                                           [ai_pass.Page(MARKDOWN_PAGE, [farm]), ai_pass.Page(MARKDOWN_PAGE, [SOURCE])], TODAY, log)
+                    self.assertEqual(src["rows"], [])
+                    self.assertTrue(any("SEO-farm" in line for line in log), log)
+        rfp = "https://example.org/rfp.pdf"
+        row = tracked_row(nofo_url=rfp)
+        for sent in ("example.org/rfp.pdf", "www.example.org/rfp.pdf", "ftp://example.org/rfp.pdf"):
+            with self.subTest(sent):
+                src, log = {"rows": [copy.deepcopy(row)]}, []
+                rule = {"id": "a", "label": "A rule.", "quote": MARKDOWN_PAGE[:60], "source_url": sent}
+                ai_pass.apply_verdicts(src, [verdict("update", {"grant_id": "example", "source_url": sent, "nofo_url": sent, "requirements": [rule]})],
+                                       {rfp, "example.org/rfp.pdf"}, {SOURCE}, [ai_pass.Page(MARKDOWN_PAGE, [rfp])], TODAY, log)
+                self.assertEqual((src["rows"][0]["source_url"], src["rows"][0]["nofo_url"]), (SOURCE, rfp))
+                self.assertEqual([r["source_url"] for r in src["rows"][0]["requirements"]], [rfp], log)
+        self.assertEqual(ai_pass.Reading({}, None, [ai_pass.Page("text", ["example.org/x", "example.org/y"])]).at("example.org/x"), [])
 
     def test_the_recheck_loop_stamps_its_row_when_the_conversation_fails_or_says_nothing(self):
         # The seam: main() calls the module-level converse and imports anthropic; both are replaced here,
@@ -2125,7 +3285,7 @@ class RecheckTriedTests(unittest.TestCase):
             if "ROW:" not in task:
                 return [], set(), []
             stats["cut_off"] += 2   # as converse counts them
-            log.append(f"{name}: answer cut off at max_tokens")
+            log += [f"{name}: requirements_checked false, its notice was not read"] * 9 + [f"{name}: answer cut off at max_tokens"]
             patch = {"grant_id": "due", **applicant_details(),
                      "application_status": "open", "status_quote": "Applications are taken by invitation only."}
             return [verdict("update", patch)], set(), [MARKDOWN_PAGE]
@@ -2151,6 +3311,34 @@ class RecheckTriedTests(unittest.TestCase):
         counts = record.call_args.kwargs
         self.assertEqual((counts["details_kept"], counts["details_dropped"], counts["cut_off"]), (3, 2, 2))
         self.assertIn("recheck due: answer cut off at max_tokens", counts["note"])
+
+    def test_the_run_note_names_what_changed_before_the_lists_that_are_not_complete(self):
+        unread = [f"row-{n}: {mark}_checked false, its notice was not read (none recorded)" for n in range(4) for mark in ("requirements", "milestones")]
+        note = ai_pass.for_the_note([*unread, "refused row-9: deadline 2027-03-15 not found on any fetched page"])
+        self.assertTrue(note.startswith("refused row-9: "), note)
+        self.assertEqual(note.count(" | "), 5)
+
+    def test_the_weekly_check_lets_another_page_take_the_place_of_a_dead_notice(self):
+        gone = "https://example.org/gone.pdf"
+        failed = {"url": gone, "error": "HTTP 404", "last": "2026-12-23"}
+        for dead, notice in (({}, gone), ({"due": {**failed, "since": "2026-12-22"}}, gone), ({"due": {**failed, "since": "2026-12-21"}}, SOURCE)):
+            with self.subTest(dead=dead), tempfile.TemporaryDirectory() as tmp:
+                grants = Path(tmp) / "grants.json"
+                grants.write_text(json.dumps({"rows": [tracked_row(grant_id="due", nofo_url=gone, last_verified="2026-11-24",
+                                                                   next_check="2026-12-01")]}), encoding="utf-8")
+                (Path(tmp) / "dead_links.json").write_text(json.dumps(dead), encoding="utf-8")
+                answer = ([verdict("update", {"grant_id": "due", "nofo_url": SOURCE})], {SOURCE}, [ai_pass.Page(MARKDOWN_PAGE, [SOURCE])])
+                with mock.patch.object(ai_pass, "GRANTS", grants), mock.patch.object(ai_pass, "LEADS", Path(tmp) / "leads.json"), \
+                        mock.patch.object(ai_pass, "FLAGS", Path(tmp) / "row_flags.json"), \
+                        mock.patch.object(ai_pass, "DEAD", Path(tmp) / "dead_links.json"), \
+                        mock.patch.object(ai_pass, "converse", return_value=answer), \
+                        mock.patch.object(ai_pass.runlog, "record"), \
+                        mock.patch.dict(sys.modules, {"anthropic": fake_anthropic()}), \
+                        mock.patch.dict(os.environ, {"ANTHROPIC_API_KEY": "placeholder, never sent"}), \
+                        mock.patch.object(sys, "argv", ["ai_pass.py", "--today", "2026-12-23", "--sweep-states", "0"]), \
+                        contextlib.redirect_stdout(io.StringIO()):
+                    ai_pass.main()
+                self.assertEqual(json.loads(grants.read_text(encoding="utf-8"))["rows"][0]["nofo_url"], notice)
 
     def test_leads_leave_money_for_the_rechecks(self):
         self.assertEqual((ai_pass.SWEEP_RESERVE, ai_pass.RECHECK_RESERVE), (4.0, 1.5))

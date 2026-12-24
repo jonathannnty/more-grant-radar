@@ -126,10 +126,10 @@ class PublicGrantTests(unittest.TestCase):
         grant = public_grant({
             "grant_id": "example", "name": "Public grant", "owner": "PRIVATE",
             "next_action": "PRIVATE", "contact": "PRIVATE", "notes": "PRIVATE",
-            "milestones": [{"id": "loi", "label": "Letter of intent", "contact": "PRIVATE"}],
+            "milestones": [{"id": "loi", "label": "Letter of intent", "time_label": "5 p.m. CST", "contact": "PRIVATE"}],
         })
         self.assertEqual(grant["grant_id"], "example")
-        self.assertEqual(grant["milestones"], [{"id": "loi", "label": "Letter of intent"}])
+        self.assertEqual(grant["milestones"], [{"id": "loi", "label": "Letter of intent", "time_label": "5 p.m. CST"}])
         self.assertNotIn("PRIVATE", json.dumps(grant))
 
     def test_nested_items_keep_quote_and_drop_everything_else(self):
@@ -150,6 +150,21 @@ class PublicGrantTests(unittest.TestCase):
                 self.assertNotIn("contact", grant["milestones"][0])
         self.assertNotIn("page_flag", finder)
         self.assertEqual(team["page_flag"], {"date": "2026-12-01", "added_dates": ["2027-01-15"], "url": SOURCE})
+
+    def test_a_rule_of_last_round_says_so(self):
+        from public_grants import finder_grant, public_grant
+
+        rule = {"id": "license", "label": "You must hold a state license.", "quote": "Must hold a license"}
+        row = dict(self.row, last_deadline="2026-03-01", requirements=[rule, {**rule, "id": "history", "unconfirmed": "nofo_url"}])
+        # Without a due date of an earlier round there was none that the rule could be from.
+        first = finder_grant({k: v for k, v in row.items() if k != "last_deadline"})
+        self.assertEqual(first["requirements"], [rule, {**rule, "id": "history"}])
+        for none in ({}, {"requirements": None}):   # an earlier round, and no rules on record
+            finder_grant({**self.row, "last_deadline": "2026-03-01", "nofo_url": SOURCE, **none})
+        for name, grant in (("finder", finder_grant(row)), ("team", public_grant(row))):
+            with self.subTest(page=name):
+                self.assertEqual(grant["requirements"], [rule, {**rule, "id": "history", "label": "Last round’s rule: You must hold a state license."}])
+        self.assertEqual(row["requirements"][1]["label"], rule["label"])
 
     def test_finder_fields_exclude_everything_forbidden(self):
         from public_grants import FINDER_FIELDS, FINDER_FORBIDDEN, finder_data
@@ -218,6 +233,29 @@ class PublicGrantTests(unittest.TestCase):
         self.assertNotIn("nofo_url", finder)
         self.assertNotIn("portal_url", finder)
         self.assertEqual(finder["source_url"], SOURCE)
+
+    def test_finder_drops_the_notice_that_last_rounds_rules_came_from(self):
+        from public_grants import finder_grant
+
+        notice, own = "https://example.org/rfp-2026.pdf", "https://example.org/rfp-2027.pdf"
+        rule = {"id": "license", "label": "You must hold a state license.", "quote": "Must hold a license", "source_url": notice}
+        for label, mark, address, offered in (
+                ("the rule holds in this round", None, notice, notice),
+                ("it waits for this round's notice", "nofo_url", notice, None),
+                ("the same address with a slash", "nofo_url", notice + "/", None),
+                ("this round has its own notice", "nofo_url", own, own),
+                ("it waits for another page", "other", notice, notice)):
+            with self.subTest(label):
+                row = dict(self.row, nofo_url=address, requirements=[dict(rule, unconfirmed=mark), "typed by hand"])
+                self.assertEqual(finder_grant(row)["nofo_url"], address)   # no earlier round is on record
+                row["last_deadline"] = "2026-03-01"
+                self.assertEqual((finder_grant(row).get("nofo_url"), finder_grant(row)["source_url"]), (offered, SOURCE))
+        # One page can be the grant's web page and its notice: the finder still leads there.
+        both = finder_grant(dict(self.row, nofo_url=SOURCE, last_deadline="2026-03-01", requirements=[dict(rule, source_url=SOURCE, unconfirmed="nofo_url")]))
+        self.assertEqual((both.get("nofo_url"), both["source_url"]), (None, SOURCE))
+        # A waiting rule without its page must not stop the build.
+        bare = finder_grant(dict(self.row, nofo_url=notice, last_deadline="2026-03-01", requirements=[dict(rule, source_url=None, unconfirmed="nofo_url")]))
+        self.assertEqual(bare["nofo_url"], notice)
 
     def test_finder_shows_a_new_rounds_addresses(self):
         from public_grants import finder_grant
