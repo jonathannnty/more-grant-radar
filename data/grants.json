@@ -406,7 +406,7 @@
    "cycle_watch": null,
    "likelihood": 4,
    "heart": "Health-systems implementation of integrative interventions for co-occurring chronic pain + OUD — MORE's exact dyad and evidence space, and clinician training is a core implementation strategy this NOFO funds. Team with Garland/U. Utah.",
-   "provider_summary": "This is research funding: NIH team awards on how health systems put integrative treatments for co-occurring chronic pain and opioid use disorder into practice. The funder supports clinician training as an implementation strategy, so a study could train clinicians in MORE.",
+   "provider_summary": "Research funding for clinical trials of how health systems put integrated care for chronic pain and opioid use disorder into practice. The funder supports clinician training as an implementation strategy, so a trial could train clinicians in MORE.",
    "eligibility": "Forecast lists small businesses AND for-profit organizations as eligible.",
    "nofo_url": "https://files.simpler.grants.gov/opportunities/bdea7396-f052-4c3f-89a5-4677d3f2339a/attachments/9882ad30-7e78-443f-a4fc-3daab723c87d/RFA-DA-28-011-Full-Announcement.html",
    "source_url": "https://files.simpler.grants.gov/opportunities/bdea7396-f052-4c3f-89a5-4677d3f2339a/attachments/9882ad30-7e78-443f-a4fc-3daab723c87d/RFA-DA-28-011-Full-Announcement.html",
@@ -444,14 +444,75 @@
     "tribal",
     "higher-education"
    ],
-   "applicant_types_complete": false,
-   "applicant_types_quote": "Non-domestic (non-U.S.) Entities (Foreign Organizations) **are not** eligible to apply.",
+   "applicant_types_complete": true,
+   "applicant_types_quote": "Higher Education Institutions ... Nonprofits Other Than Institutions of Higher Education ... For-Profit Organizations ... Local Governments ... State Governments ... County Governments ... Indian/Native American Tribal Governments",
    "service_areas": [
     "US"
    ],
-   "service_area_label": "United States",
+   "service_area_label": "United States (domestic organizations only)",
    "service_area_quote": "Non-domestic (non-U.S.) Entities (Foreign Organizations) **are not** eligible to apply.",
-   "requirements": [],
+   "requirements": [
+    {
+     "id": "registrations",
+     "label": "Your organization must finish its SAM.gov, Grants.gov and eRA Commons registrations before it applies. They can take 6 weeks or more.",
+     "quote": "All registrations must be completed prior to the application being submitted. Registration can take 6 weeks or more",
+     "source_url": "https://files.simpler.grants.gov/opportunities/bdea7396-f052-4c3f-89a5-4677d3f2339a/attachments/9882ad30-7e78-443f-a4fc-3daab723c87d/RFA-DA-28-011-Full-Announcement.html"
+    },
+    {
+     "id": "clinical-trial-required",
+     "label": "The project must be a clinical trial.",
+     "quote": "Required: Only accepting applications that propose clinical trial(s).",
+     "source_url": "https://files.simpler.grants.gov/opportunities/bdea7396-f052-4c3f-89a5-4677d3f2339a/attachments/9882ad30-7e78-443f-a4fc-3daab723c87d/RFA-DA-28-011-Full-Announcement.html"
+    },
+    {
+     "id": "integrated-care",
+     "label": "The study must include services that treat opioid use disorder and chronic pain together.",
+     "quote": "Studies that do not include services integrating OUD and CP treatment.",
+     "source_url": "https://files.simpler.grants.gov/opportunities/bdea7396-f052-4c3f-89a5-4677d3f2339a/attachments/9882ad30-7e78-443f-a4fc-3daab723c87d/RFA-DA-28-011-Full-Announcement.html"
+    },
+    {
+     "id": "implementation-design",
+     "label": "The trial must use a hybrid effectiveness-implementation design or an implementation trial design.",
+     "quote": "Research designs that do not include a Hybrid Effectiveness-Implementation Type I, II, III approach or implementation clinical trial design.",
+     "source_url": "https://files.simpler.grants.gov/opportunities/bdea7396-f052-4c3f-89a5-4677d3f2339a/attachments/9882ad30-7e78-443f-a4fc-3daab723c87d/RFA-DA-28-011-Full-Announcement.html"
+    },
+    {
+     "id": "lead-effort",
+     "label": "At least one lead investigator must commit 2 or more person-months a year.",
+     "quote": "PD/PIs must commit at least 2.0 person-months annually throughout the award period. In multi-PI applications, at least one PD/PI must meet this requirement.",
+     "source_url": "https://files.simpler.grants.gov/opportunities/bdea7396-f052-4c3f-89a5-4677d3f2339a/attachments/9882ad30-7e78-443f-a4fc-3daab723c87d/RFA-DA-28-011-Full-Announcement.html"
+    },
+    {
+     "id": "lead-investigators",
+     "label": "Each lead investigator must have an eRA Commons account and an ORCID iD.",
+     "quote": "All PD(s)/PI(s) must have an eRA Commons account. ... All PD(s)/PI(s) must be registered with ORCID.",
+     "source_url": "https://files.simpler.grants.gov/opportunities/bdea7396-f052-4c3f-89a5-4677d3f2339a/attachments/9882ad30-7e78-443f-a4fc-3daab723c87d/RFA-DA-28-011-Full-Announcement.html"
+    },
+    {
+     "id": "participants",
+     "label": "The study must enroll people who have both opioid use disorder and chronic pain (90 days or more), and must measure both.",
+     "quote": "Study participants must have co-occurring CP (pain for at least 90 days) and meet DSM criteria for OUD. ... OUD and pain outcomes must be included.",
+     "source_url": "https://files.simpler.grants.gov/opportunities/bdea7396-f052-4c3f-89a5-4677d3f2339a/attachments/9882ad30-7e78-443f-a4fc-3daab723c87d/RFA-DA-28-011-Full-Announcement.html"
+    },
+    {
+     "id": "partner-plans",
+     "label": "The project must include plans for working with two outside partners: decision makers or service providers, and people living with chronic pain and opioid use disorder.",
+     "quote": "All projects must include an OUD and Pain Partner (OPP) Engagement Plan that incorporates perspectives from individuals living with CP/OUD ... All projects must include an EAP Engagement Plan.",
+     "source_url": "https://files.simpler.grants.gov/opportunities/bdea7396-f052-4c3f-89a5-4677d3f2339a/attachments/9882ad30-7e78-443f-a4fc-3daab723c87d/RFA-DA-28-011-Full-Announcement.html"
+    },
+    {
+     "id": "no-foreign-components",
+     "label": "No significant part of the project may take place outside the United States.",
+     "quote": "Foreign components, as defined in the NIH Grants Policy Statement, are not allowed.",
+     "source_url": "https://files.simpler.grants.gov/opportunities/bdea7396-f052-4c3f-89a5-4677d3f2339a/attachments/9882ad30-7e78-443f-a4fc-3daab723c87d/RFA-DA-28-011-Full-Announcement.html"
+    },
+    {
+     "id": "no-harm-reduction",
+     "label": "If the project involves substance use, it must not support harm reduction.",
+     "quote": "For applications involving substance abuse, the application must not support harm reduction.",
+     "source_url": "https://files.simpler.grants.gov/opportunities/bdea7396-f052-4c3f-89a5-4677d3f2339a/attachments/9882ad30-7e78-443f-a4fc-3daab723c87d/RFA-DA-28-011-Full-Announcement.html"
+    }
+   ],
    "requirements_checked": true,
    "milestones": [],
    "milestones_checked": true,
@@ -477,10 +538,10 @@
    "deadline": "2027-01-26",
    "cycle_watch": null,
    "likelihood": 3,
-   "heart": "The single capacity-building hub for scaling evidence-based practices across the chronic pain + OUD consortium — one award, $1.75M, and clinician training at the EBP/implementation intersection is its core duty.",
-   "provider_summary": "NIH funding for one center that coordinates and builds capacity across a chronic pain and opioid use disorder consortium. Its work includes clinician training in evidence-based practices, and an applicant could include MORE as one of the therapies clinicians are trained in.",
+   "heart": "The single capacity-building hub for scaling evidence-based practices across the chronic pain + OUD consortium — one award, $1.75M. Its training is mainly for researchers; its resources for pain and addiction providers could include MORE as a small part.",
+   "provider_summary": "Research funding for one center that coordinates a network of studies on chronic pain and opioid use disorder. Its training is mainly for researchers. Its resources for pain and addiction providers could include MORE as a small part.",
    "eligibility": "Full NOFO lists For-Profit Organizations (small businesses and other than small businesses) as eligible.",
-   "nofo_url": "https://www.grants.gov/search-results-detail/360366",
+   "nofo_url": "https://files.simpler.grants.gov/opportunities/8e1f564e-26b9-47d2-b838-486402d83eae/attachments/8b6d24ff-8c0a-4d73-b150-793a1cf70ef3/RFA-DA-28-012-Full-Announcement.html",
    "source_url": "https://www.grants.gov/search-results-detail/360366",
    "portal": "Grants.gov",
    "accounts_needed": "SAM/UEI + eRA Commons + Grants.gov",
@@ -516,13 +577,56 @@
     "higher-education"
    ],
    "applicant_types_complete": true,
-   "applicant_types_quote": "Higher Education Institutions - Includes all types ... For-Profit Organizations - Small Businesses - For-Profit Organizations (Other than Small Businesses)",
+   "applicant_types_quote": "Higher Education Institutions ... Nonprofits Other Than Institutions of Higher Education ... For-Profit Organizations ... Local Governments ... State Governments ... County Governments ... Indian/Native American Tribal Governments",
    "service_areas": [
     "US"
    ],
    "service_area_label": "United States (domestic organizations only)",
    "service_area_quote": "Non-domestic (non-U.S.) components of U.S. Organizations **are not** eligible to apply.",
-   "requirements": [],
+   "requirements": [
+    {
+     "id": "registrations",
+     "label": "Your organization must finish its SAM.gov, Grants.gov and eRA Commons registrations before it applies. They can take 6 weeks or more.",
+     "quote": "All registrations must be completed prior to the application being submitted. Registration can take 6 weeks or more",
+     "source_url": "https://files.simpler.grants.gov/opportunities/8e1f564e-26b9-47d2-b838-486402d83eae/attachments/8b6d24ff-8c0a-4d73-b150-793a1cf70ef3/RFA-DA-28-012-Full-Announcement.html"
+    },
+    {
+     "id": "no-clinical-trial",
+     "label": "The application must not propose a clinical trial.",
+     "quote": "Not Allowed: Only accepting applications that do not propose clinical trials.",
+     "source_url": "https://files.simpler.grants.gov/opportunities/8e1f564e-26b9-47d2-b838-486402d83eae/attachments/8b6d24ff-8c0a-4d73-b150-793a1cf70ef3/RFA-DA-28-012-Full-Announcement.html"
+    },
+    {
+     "id": "core-leads",
+     "label": "Each of the four cores must have a lead who has run similar programs and has a track record of NIH funding.",
+     "quote": "At least one Core Lead per Core must have experience leading similar programs and a track record of NIH funding",
+     "source_url": "https://files.simpler.grants.gov/opportunities/8e1f564e-26b9-47d2-b838-486402d83eae/attachments/8b6d24ff-8c0a-4d73-b150-793a1cf70ef3/RFA-DA-28-012-Full-Announcement.html"
+    },
+    {
+     "id": "lead-investigators",
+     "label": "Each lead investigator must have an eRA Commons account and an ORCID iD.",
+     "quote": "All PD(s)/PI(s) must have an eRA Commons account. ... All PD(s)/PI(s) must be registered with ORCID.",
+     "source_url": "https://files.simpler.grants.gov/opportunities/8e1f564e-26b9-47d2-b838-486402d83eae/attachments/8b6d24ff-8c0a-4d73-b150-793a1cf70ef3/RFA-DA-28-012-Full-Announcement.html"
+    },
+    {
+     "id": "four-cores",
+     "label": "The application must cover four cores: administration, research education, survey and qualitative data, and evidence to clinical impact.",
+     "quote": "BEACON will establish: an Administrative Core ... a Research Education Core ... a Survey and Qualitative Data Core ... and an Evidence to Clinical Impact Core",
+     "source_url": "https://files.simpler.grants.gov/opportunities/8e1f564e-26b9-47d2-b838-486402d83eae/attachments/8b6d24ff-8c0a-4d73-b150-793a1cf70ef3/RFA-DA-28-012-Full-Announcement.html"
+    },
+    {
+     "id": "no-foreign-components",
+     "label": "No significant part of the project may take place outside the United States.",
+     "quote": "Foreign components, as defined in the NIH Grants Policy Statement, are not allowed.",
+     "source_url": "https://files.simpler.grants.gov/opportunities/8e1f564e-26b9-47d2-b838-486402d83eae/attachments/8b6d24ff-8c0a-4d73-b150-793a1cf70ef3/RFA-DA-28-012-Full-Announcement.html"
+    },
+    {
+     "id": "no-harm-reduction",
+     "label": "If the project involves substance use, it must not support harm reduction.",
+     "quote": "For applications involving substance abuse, the application must not support harm reduction.",
+     "source_url": "https://files.simpler.grants.gov/opportunities/8e1f564e-26b9-47d2-b838-486402d83eae/attachments/8b6d24ff-8c0a-4d73-b150-793a1cf70ef3/RFA-DA-28-012-Full-Announcement.html"
+    }
+   ],
    "requirements_checked": true,
    "milestones": [],
    "milestones_checked": true,
@@ -597,9 +701,9 @@
    "cycle_watch": "2027-01-15",
    "likelihood": 2,
    "heart": "Maryland settlement money, up to $1M per 2-year project, for evidence-based treatment and staff training. MORE can be a named training/subcontract line in a nonprofit partner's application. The 2027 round closed; watch the award list for funded partners and for the next NOFA.",
-   "provider_summary": "Maryland settlement money for evidence-based treatment and staff training. The 2027 round has closed and the next has not been announced; when it opens, an eligible nonprofit could name MORE clinician training as a training or contracted cost in its application.",
+   "provider_summary": "Maryland settlement money for projects on topics the state picks each round. Last round allowed training mainly for staff paid by the grant. The 2027 round has closed and the next is not announced; when it opens, an eligible nonprofit could budget MORE clinician training.",
    "eligibility": "Nonprofits providing non-billable services (billable-service nonprofits only for disproportionately impacted populations) + governments not receiving their own opioid settlement funding. For-profit More Therapy can only be a subcontracted training vendor.",
-   "nofo_url": null,
+   "nofo_url": "https://stopoverdose.maryland.gov/media/10",
    "source_url": "https://stopoverdose.maryland.gov/grants/opioid-restitution-fund-grant-program",
    "portal": "Smartsheet application form",
    "accounts_needed": "Partner needs 501(c) letter, MD SDAT good standing, charity registration, 990, W-9; no SAM/Grants.gov",
@@ -639,22 +743,88 @@
    "requirements": [
     {
      "id": "nonprofit-non-billable-services",
-     "label": "Nonprofits must provide non-billable services, or billable services only for a project serving disproportionately impacted populations.",
-     "quote": "Non-profits are eligible to apply if they provide non-billable services. Non-profits providing billable services are only eligible if they are proposing a project to serve disproportionately impacted populations as outlined in the NOFA.",
-     "source_url": "https://stopoverdose.maryland.gov/grants/opioid-restitution-fund-grant-program"
+     "label": "If your organization is a nonprofit, it must not bill public or private insurance for its services, unless the project serves youth or disproportionately impacted groups.",
+     "quote": "In order for a non-profit to be considered, they must not provide billable services, unless their project provides billable services for disproportionately impacted populations or youth",
+     "source_url": "https://stopoverdose.maryland.gov/media/10",
+     "unconfirmed": "nofo_url"
     },
     {
      "id": "government-no-own-settlement-funds",
-     "label": "Governments must not be receiving their own opioid settlement funding.",
+     "label": "If your organization is a government, it must not be receiving its own opioid settlement money.",
      "quote": "Governments that are not receiving their own opioid settlement funding are also eligible to apply.",
-     "source_url": "https://stopoverdose.maryland.gov/grants/opioid-restitution-fund-grant-program"
+     "source_url": "https://stopoverdose.maryland.gov/grants/opioid-restitution-fund-grant-program",
+     "unconfirmed": "source_url"
+    },
+    {
+     "id": "tax-exempt-status",
+     "label": "If your organization is a nonprofit, it or its fiscal sponsor must have 501(c)(3) status.",
+     "quote": "A non-profit entity classified by the IRS as tax-exempt under section 501(c)(3) of the Internal Revenue Code. ... documentation of tax-exempt status of the Applicant or the Applicant’s fiscal sponsor",
+     "source_url": "https://stopoverdose.maryland.gov/media/10",
+     "unconfirmed": "nofo_url"
+    },
+    {
+     "id": "good-standing",
+     "label": "Your organization must be in good standing with the state tax and assessments department (SDAT).",
+     "quote": "The Applicant must be in good standing with the State of Maryland Department of Assessments and Taxation (SDAT) to be considered for award",
+     "source_url": "https://stopoverdose.maryland.gov/media/10",
+     "unconfirmed": "nofo_url"
+    },
+    {
+     "id": "no-taxes-owed",
+     "label": "Your organization must not owe taxes to the State of Maryland, unless they are in open dispute.",
+     "quote": "All applicants must not have outstanding taxes owed to the State ... of Maryland unless there is an open dispute without final determination at the time of application submission.",
+     "source_url": "https://stopoverdose.maryland.gov/media/10",
+     "unconfirmed": "nofo_url"
+    },
+    {
+     "id": "recovery-residence-certified",
+     "label": "If you run a recovery residence, it must be state certified (MCORR) before the grant begins, and accept people who take medication for opioid use disorder.",
+     "quote": "MCORR certification must be established before the grant period begins. The Applicant Residence must have a policy in place stating that they do not discriminate on the basis of a person’s use of any Federal Drug Administration-approved medication for Opioid Use Disorder",
+     "source_url": "https://stopoverdose.maryland.gov/media/10",
+     "unconfirmed": "nofo_url"
+    },
+    {
+     "id": "focus-topics",
+     "label": "The project must address a listed topic, such as youth treatment, leaving the justice system, recovery and family support, or peer support.",
+     "quote": "For this funding opportunity, MOOR will only consider projects that address the topics below ... Youth SUD treatment and recovery support services. ... Support for individuals leaving the criminal justice system ... Recovery Continuum ... Family Support ... Peer integration into non-clinical settings",
+     "source_url": "https://stopoverdose.maryland.gov/media/10",
+     "unconfirmed": "nofo_url"
+    },
+    {
+     "id": "served-population",
+     "label": "The project must serve people with opioid use disorder or at risk of an opioid overdose.",
+     "quote": "All services must be for individuals: a. with Opioid Use Disorder “OUD”; b. with OUD and any co-occurring substance use disorder (SUD) or mental health conditions; or c. at risk of opioid overdose/OUD.",
+     "source_url": "https://stopoverdose.maryland.gov/media/10",
+     "unconfirmed": "nofo_url"
+    },
+    {
+     "id": "charity-registration",
+     "label": "If your organization is a charity that takes donations, it must be registered with the Maryland Secretary of State.",
+     "quote": "Charitable organizations that receive donations must comply with the Maryland Solicitations Act by registering with the Maryland Secretary of State’s Office",
+     "source_url": "https://stopoverdose.maryland.gov/media/10",
+     "unconfirmed": "nofo_url"
+    },
+    {
+     "id": "not-debarred",
+     "label": "Your organization must not be debarred by the state.",
+     "quote": "The entity must not be subject to debarment under state law.",
+     "source_url": "https://stopoverdose.maryland.gov/media/10",
+     "unconfirmed": "nofo_url"
+    },
+    {
+     "id": "no-supplanting",
+     "label": "The money must not replace other funding.",
+     "quote": "ORF cannot be used to supplant, meaning it cannot replace other funding streams.",
+     "source_url": "https://stopoverdose.maryland.gov/media/10",
+     "unconfirmed": "nofo_url"
     }
    ],
-   "requirements_checked": true,
+   "requirements_checked": false,
    "milestones": [],
-   "milestones_checked": true,
+   "milestones_checked": false,
    "timing_verified": true,
-   "details_checked_on": "2026-12-23"
+   "details_checked_on": "2026-12-23",
+   "last_deadline": "2026-09-15"
   },
   {
    "grant_id": "al-admh-settlement-r4",
@@ -1263,7 +1433,7 @@
    "found_date": "2026-10-20",
    "notes": "Standard due dates (Feb 5 / Jun 5 / Oct 5) through Nov 2027; next new-application date Feb 5, 2027. Budget not capped (5 yr max). R21 version PAR-25-143 has the same dates.",
    "evidence": {
-    "deadline_quote": "February 05, 2027 *   | March 05, 2027 *                               | Not Applicable",
+    "deadline_quote": "February 05, 2027 * ... All applications are due by 5:00 PM local time of applicant organization.",
     "amount_quote": "Application budgets are not limited but need to reflect the actual needs of the proposed project.",
     "fetched": [
      "https://grants.nih.gov/grants/guide/pa-files/PAR-25-144.html",
@@ -1281,19 +1451,57 @@
     "higher-education"
    ],
    "applicant_types_complete": true,
-   "applicant_types_quote": "For-Profit Organizations - Small Businesses - For-Profit Organizations (Other than Small Businesses) Local Governments - State Governments - County Governments",
+   "applicant_types_quote": "Higher Education Institutions ... Nonprofits Other Than Institutions of Higher Education ... For-Profit Organizations ... Local Governments ... State Governments ... County Governments ... Indian/Native American Tribal Governments",
    "service_areas": [
     "US"
    ],
    "service_area_label": "United States (foreign organizations also eligible)",
    "service_area_quote": "Non-domestic (non-U.S.) components of U.S. Organizations are eligible to apply.",
-   "requirements": [],
+   "requirements": [
+    {
+     "id": "registrations",
+     "label": "Your organization must finish its SAM.gov, Grants.gov and eRA Commons registrations before it applies. They can take 6 weeks or more.",
+     "quote": "All registrations must be completed prior to the application being submitted. Registration can take 6 weeks or more",
+     "source_url": "https://grants.nih.gov/grants/guide/pa-files/PAR-25-144.html"
+    },
+    {
+     "id": "lead-investigators",
+     "label": "Each lead investigator must have an eRA Commons account and an ORCID iD.",
+     "quote": "All PD(s)/PI(s) must have an eRA Commons account. ... All PD(s)/PI(s) must be registered with ORCID.",
+     "source_url": "https://grants.nih.gov/grants/guide/pa-files/PAR-25-144.html"
+    },
+    {
+     "id": "implementation-not-efficacy",
+     "label": "The study must not test a therapy, imaging, diagnostic, biologic or device, or be an efficacy trial.",
+     "quote": "Applications that propose to test therapies, imaging, diagnostics, biologics, or devices ... Applications that propose to test an intervention in an efficacy trial",
+     "source_url": "https://grants.nih.gov/grants/guide/pa-files/PAR-25-144.html"
+    },
+    {
+     "id": "institute-mission",
+     "label": "The study must fit the mission of one of the NIH institutes or centers that the notice lists.",
+     "quote": "All applications must be within the scope of the mission of one of the Institutes/Centers listed above.",
+     "source_url": "https://grants.nih.gov/grants/guide/pa-files/PAR-25-144.html"
+    },
+    {
+     "id": "no-foreign-subawards",
+     "label": "The application must not include subawards or subcontracts to foreign organizations.",
+     "quote": "Applications involving foreign subawards/subcontracts submitted in response to this NOFO will be deemed noncompliant and will not be considered for funding.",
+     "source_url": "https://grants.nih.gov/grants/guide/pa-files/PAR-25-144.html"
+    },
+    {
+     "id": "no-harm-reduction",
+     "label": "If the project involves substance use, it must not support harm reduction.",
+     "quote": "For applications involving substance abuse, the application must not support harm reduction.",
+     "source_url": "https://grants.nih.gov/grants/guide/pa-files/PAR-25-144.html"
+    }
+   ],
    "requirements_checked": true,
    "milestones": [],
    "milestones_checked": true,
    "timing_verified": true,
    "details_checked_on": "2026-12-23",
-   "verified_by": "ai_pass"
+   "verified_by": "ai_pass",
+   "deadline_time_label": "5:00 PM local time of applicant organization"
   },
   {
    "grant_id": "bja-cossup-tta-fy26",
@@ -2082,7 +2290,7 @@
    "cycle_watch": "2027-03-01",
    "likelihood": 2,
    "heart": "Springfield's yearly opioid settlement mini-grants. If MORE clinician training is an allowable cost, a local treatment or recovery provider could include it in its budget.",
-   "provider_summary": "Springfield's opioid settlement mini-grants go to 501(c)(3) nonprofits serving the city's CDBG-eligible neighborhoods. A nonprofit treatment or recovery provider could try to include MORE clinician training under workforce development. The next round is not announced.",
+   "provider_summary": "Springfield's opioid settlement mini-grants fund prevention projects by 501(c)(3) nonprofits serving the city's CDBG-eligible neighborhoods. Workforce training was a focus area last round, so a project could include MORE clinician training. The next round is not announced.",
    "eligibility": "Nonprofit organizations with 501(c)(3) status serving Springfield CDBG-eligible block group neighborhoods; organizations funded under the 2024-2025 ORRF RFP are ineligible (2025-26 RFP).",
    "nofo_url": "https://www.springfield-ma.gov/hhs/fileadmin/health/ORRF/Mini_Grants/Mini_Grant_RFP_-_FINAL.pdf",
    "source_url": "https://www.springfield-ma.gov/hhs/orrf/orrf-mini-grants",
@@ -2125,22 +2333,60 @@
    "requirements": [
     {
      "id": "501c3-status",
-     "label": "Applicant must be a 501(c)(3) nonprofit serving Springfield CDBG-eligible neighborhoods.",
+     "label": "Your organization must be a 501(c)(3) nonprofit serving the city’s CDBG-eligible neighborhoods.",
      "quote": "Be a nonprofit organization with 501(c)(3) status, currently serving and committed to prioritizing residents in CDBG-Eligible Block Group neighborhoods.",
-     "source_url": "https://www.springfield-ma.gov/hhs/fileadmin/health/ORRF/Mini_Grants/Mini_Grant_RFP_-_FINAL.pdf"
+     "source_url": "https://www.springfield-ma.gov/hhs/fileadmin/health/ORRF/Mini_Grants/Mini_Grant_RFP_-_FINAL.pdf",
+     "unconfirmed": "nofo_url"
     },
     {
      "id": "prior-awardee-excluded",
-     "label": "Organizations funded in the prior ORRF RFP could not apply in the 2025-26 cycle.",
+     "label": "Your organization must not have a grant from the city’s 2024–2025 opioid settlement RFP.",
      "quote": "Organizations currently receiving funding from the most recent SDHHS ORRF RFP (2024–2025) are not eligible to apply for this Mini-Grant Program.",
-     "source_url": "https://www.springfield-ma.gov/hhs/fileadmin/health/ORRF/Mini_Grants/Mini_Grant_RFP_-_FINAL.pdf"
+     "source_url": "https://www.springfield-ma.gov/hhs/fileadmin/health/ORRF/Mini_Grants/Mini_Grant_RFP_-_FINAL.pdf",
+     "unconfirmed": "nofo_url"
+    },
+    {
+     "id": "prevention-project",
+     "label": "The project must be a prevention project that fits one of the state’s seven opioid settlement areas.",
+     "quote": "Deliver primary and/or secondary prevention initiatives that align with at least one of the seven strategic focus areas",
+     "source_url": "https://www.springfield-ma.gov/hhs/fileadmin/health/ORRF/Mini_Grants/Mini_Grant_RFP_-_FINAL.pdf",
+     "unconfirmed": "nofo_url"
+    },
+    {
+     "id": "program-capacity",
+     "label": "Your organization must show it can run substance use prevention, harm reduction, treatment or recovery programs.",
+     "quote": "Demonstrate the capacity to implement and manage programs related to opioid/substance use prevention, harm reduction, treatment, or recovery.",
+     "source_url": "https://www.springfield-ma.gov/hhs/fileadmin/health/ORRF/Mini_Grants/Mini_Grant_RFP_-_FINAL.pdf",
+     "unconfirmed": "nofo_url"
+    },
+    {
+     "id": "community-engagement",
+     "label": "Your organization must show community engagement and a commitment to the groups hit hardest.",
+     "quote": "Show evidence of community engagement and a commitment to serving disproportionately affected populations.",
+     "source_url": "https://www.springfield-ma.gov/hhs/fileadmin/health/ORRF/Mini_Grants/Mini_Grant_RFP_-_FINAL.pdf",
+     "unconfirmed": "nofo_url"
+    },
+    {
+     "id": "data-reporting",
+     "label": "Your organization must be able to track and report program data to the city.",
+     "quote": "Be willing and able to collect, track, and report program data and outcomes to SDHHS.",
+     "source_url": "https://www.springfield-ma.gov/hhs/fileadmin/health/ORRF/Mini_Grants/Mini_Grant_RFP_-_FINAL.pdf",
+     "unconfirmed": "nofo_url"
+    },
+    {
+     "id": "target-population",
+     "label": "The project must name at least one main target population.",
+     "quote": "Applicants must identify at least one primary target population for their project.",
+     "source_url": "https://www.springfield-ma.gov/hhs/fileadmin/health/ORRF/Mini_Grants/Mini_Grant_RFP_-_FINAL.pdf",
+     "unconfirmed": "nofo_url"
     }
    ],
-   "requirements_checked": true,
+   "requirements_checked": false,
    "milestones": [],
-   "milestones_checked": true,
+   "milestones_checked": false,
    "timing_verified": true,
-   "details_checked_on": "2026-12-23"
+   "details_checked_on": "2026-12-23",
+   "last_deadline": "2025-12-08"
   },
   {
    "grant_id": "tn-oac-community-cycle4",
@@ -2709,7 +2955,7 @@
    "cycle_watch": null,
    "likelihood": 3,
    "heart": "Open RFA: up to four awards, up to $1M total, for MOUD education and implementation at Wisconsin FQHCs, RHCs and CHCs. At least 20% of each award must go to training primary care providers, and MORE could be the evidence-based behavioral and pain training line in a health center's budget or as a named subcontractor.",
-   "provider_summary": "Wisconsin DHS funds FQHCs, rural health clinics and community health centers to build MOUD services, and at least 20% of an award must train primary care providers. You could budget MORE clinician training for the behavioral and chronic pain side of care.",
+   "provider_summary": "Pays Wisconsin community, federally qualified and rural health clinics to build care that uses medications for opioid use disorder. At least 20% of an award must train primary care providers in it. MORE training for behavioral health staff could be a smaller, separate budget line.",
    "eligibility": "Only a federally qualified health center, rural health clinic or community health center physically located in Wisconsin may apply. For-profit training vendors cannot apply directly.",
    "nofo_url": "https://www.dhs.wisconsin.gov/contracts/medications-opioid-use-disorder-services-implementation-and-expansion.htm",
    "source_url": "https://www.dhs.wisconsin.gov/contracts/medications-opioid-use-disorder-services-implementation-and-expansion.htm",
@@ -2759,6 +3005,24 @@
      "label": "At least 20 percent of the award must be used to train the organization's primary care providers.",
      "quote": "At least 20 percent of the funding awarded must be used to educate and train the organization's primary care providers.",
      "source_url": "https://www.dhs.wisconsin.gov/contracts/medications-opioid-use-disorder-services-implementation-and-expansion.htm"
+    },
+    {
+     "id": "irs-listing",
+     "label": "If your organization is a nonprofit, it must be listed on the IRS website when you apply.",
+     "quote": "Nonprofit agencies must be listed on the Internal Revenue Service website at the time of application.",
+     "source_url": "https://www.dhs.wisconsin.gov/business/funding-definitions-requirements.htm"
+    },
+    {
+     "id": "in-wisconsin",
+     "label": "Your clinic must be in Wisconsin and serve Wisconsin residents.",
+     "quote": "Applicants must be physically located in Wisconsin and providing services to Wisconsin residents.",
+     "source_url": "https://www.dhs.wisconsin.gov/contracts/medications-opioid-use-disorder-services-implementation-and-expansion.htm"
+    },
+    {
+     "id": "no-cannabis-treatment",
+     "label": "Your organization must not provide or permit cannabis as a treatment for substance use or mental disorders.",
+     "quote": "Grant funds also cannot be provided to any individual or organization that provides or permits cannabis/marijuana use for the purposes of treating substance use or mental disorders",
+     "source_url": "https://www.dhs.wisconsin.gov/business/funding-definitions-requirements.htm"
     }
    ],
    "requirements_checked": true,
@@ -2839,7 +3103,7 @@
    "requirements": [],
    "requirements_checked": false,
    "milestones": [],
-   "milestones_checked": true,
+   "milestones_checked": false,
    "timing_verified": true,
    "details_checked_on": "2026-12-23"
   },
@@ -4441,9 +4705,9 @@
    "service_area_label": "Rhode Island",
    "service_area_quote": "80% of the funds secured for abatement will be overseen by the state’s Executive Office of Health and Human Services and allocated to opioid abatement programs throughout the state.",
    "requirements": [],
-   "requirements_checked": true,
+   "requirements_checked": false,
    "milestones": [],
-   "milestones_checked": true,
+   "milestones_checked": false,
    "timing_verified": true
   },
   {
@@ -4458,11 +4722,11 @@
    "forprofit_direct": "unclear",
    "category": "SUD",
    "accessible_usd": null,
-   "pool_usd": 697304.91,
+   "pool_usd": 476287.91,
    "deadline": "2027-02-15",
    "cycle_watch": null,
    "likelihood": 3,
-   "heart": "About $697K in remaining national opioid settlement money for the north-central Montana counties of Region 2 (Pondera, Toole, Blaine, Chouteau, Hill, Teton and others), awarded through MOAT's regional committees. A regional clinic or health partner could request MORE clinician training as treatment-workforce capacity in a region where awards so far have gone mostly to prevention and education.",
+   "heart": "About $476K in remaining national opioid settlement money for the north-central Montana counties of Region 2 (Pondera, Toole, Blaine, Chouteau, Hill, Teton and others), awarded through MOAT's regional committees. A regional clinic or health partner could request MORE clinician training as treatment-workforce capacity in a region where awards so far have gone mostly to prevention and education.",
    "provider_summary": "Opioid settlement money for the north-central Montana counties of Region 2, awarded through regional committees. A regional clinic or health partner could request MORE clinician training as a way to build treatment workforce capacity.",
    "eligibility": "Not stated on the fetched pages. The portal invites applicants to apply for opioid settlement funding after reviewing their region's requirements. Prior Region 2 awardees include nonprofits, a county DES office, a volunteer fire department, Mountain Pacific Quality Health Foundation and The LifeGuard Group.",
    "nofo_url": null,
@@ -4479,11 +4743,13 @@
    "notes": "Three-step review: (1) submit in the MOAT portal, which takes 5-7 business days to forward to the region; (2) the Region 2 governance committee approves or denies (next meeting March 9, 2027); (3) the MOAT Advisory Committee, which meets quarterly, makes final decisions. Submit well before Feb 15 to allow for the forwarding lag. Before applying, call MOAT (406-534-2024) to confirm whether a for-profit vendor can apply directly. Chair: Kellie Waldbillig, kwaldbillig@chouteaucountymt.gov. A Hill or Chouteau County health department or a regional CMHC would be the best partner for a line-item request.",
    "evidence": {
     "deadline_quote": "Next Meeting March 9, 2027 | Application Deadline February 15, 2027",
-    "amount_quote": "National Opioid Settlement Funding Available $697,304.91",
+    "amount_quote": "Remaining Funding Available $476,287.91",
     "eligibility_quote": "Take the next step toward supporting opioid prevention, treatment, recovery, and community-based solutions in Montana.",
     "fetched": [
      "https://montanaopioid.org/abatement-region-2/",
-     "https://montanaopioid.org/grant-portal/"
+     "https://montanaopioid.org/grant-portal/",
+     "https://montanaopioid.org/wp-content/uploads/2026/12/Mountain-Pacific-Region-2.pdf",
+     "https://montanaopioid.org/"
     ]
    },
    "last_verified": "2026-12-23",
@@ -4493,21 +4759,40 @@
    "application_status": "open",
    "status_quote": "Apply for Opioid Settlement Funding Take the next step toward supporting opioid prevention, treatment, recovery, and community-based solutions in Montana.",
    "service_areas": [
-    "MT"
+    "MT:blaine-county",
+    "MT:chouteau-county",
+    "MT:glacier-county",
+    "MT:hill-county",
+    "MT:liberty-county",
+    "MT:pondera-county",
+    "MT:teton-county",
+    "MT:toole-county"
    ],
-   "service_area_label": "Montana (Abatement Region 2)",
-   "service_area_quote": "Each of Montana’s 14 Abatement Regions has its own governance committee, meeting schedule, and application deadlines.",
+   "service_area_label": "Montana Abatement Region 2: Blaine, Chouteau, Glacier, Hill, Liberty, Pondera, Teton and Toole counties",
+   "service_area_quote": "8 counties in Region 2 Blaine County Chouteau County Glacier County Hill County Liberty County Pondera County Teton County Toole County",
    "requirements": [
     {
-     "id": "region-specific-requirements",
-     "label": "Applicants must confirm the specific requirements and timelines of the region they seek funding from.",
-     "quote": "Before applying, review the information for the region from which you are seeking funding and confirm its specific requirements and timelines.",
-     "source_url": "https://montanaopioid.org/grant-portal/"
+     "id": "tax-exempt",
+     "label": "Your organization must be tax exempt. Past applications asked for its 501(c)(3) letter.",
+     "quote": "By clicking this box you are confirming the applying organization is a tax exempt organization. ... Please upload a copy of the Organization 501(C)(3) Tax Exempt Determination Letter.",
+     "source_url": "https://montanaopioid.org/wp-content/uploads/2026/12/Mountain-Pacific-Region-2.pdf"
+    },
+    {
+     "id": "new-or-expanded",
+     "label": "The money must start or expand opioid prevention, treatment or recovery work, not replace existing funding.",
+     "quote": "Grant funding is intended for the creation or expansion of opioid prevention, treatment, and recovery projects. The money is NOT meant to replace or supplant existing funding.",
+     "source_url": "https://montanaopioid.org/wp-content/uploads/2026/12/Mountain-Pacific-Region-2.pdf"
+    },
+    {
+     "id": "approved-uses",
+     "label": "The project must fit one of the approved opioid remediation uses.",
+     "quote": "Provide a detailed explanation of how the program fits into the approved Opioid Remediation Guidelines",
+     "source_url": "https://montanaopioid.org/wp-content/uploads/2026/12/Mountain-Pacific-Region-2.pdf"
     }
    ],
-   "requirements_checked": true,
+   "requirements_checked": false,
    "milestones": [],
-   "milestones_checked": true,
+   "milestones_checked": false,
    "timing_verified": true
   },
   {
@@ -4838,18 +5123,66 @@
     "tribal"
    ],
    "applicant_types_complete": false,
-   "applicant_types_quote": "State, tribal, county, and local government entities",
+   "applicant_types_quote": "Eligible Offeror Categories (Not All-Inclusive): ... Accredited community mental health and substance use disorder treatment centers; ... Federally Qualified Health Centers (FQHCs); ... Accredited healthcare and hospital systems; ... State, tribal, county, and local government entities",
    "requirements": [
     {
      "id": "sd-medicaid-enrollment",
-     "label": "Non-governmental offerors delivering billable clinical services must be SD Medicaid providers or show documented progress toward enrollment at submission.",
+     "label": "If you are not a government and will deliver billable clinical services such as counseling, you must be a South Dakota Medicaid provider or show progress toward enrolling.",
      "quote": "shall be enrolled as South Dakota Medicaid providers or demonstrate active, documented progress toward Medicaid enrollment",
      "source_url": "https://dss.sd.gov/docs/rfp/21518/21518.pdf"
     },
     {
-     "id": "dss-case-by-case-eligibility",
-     "label": "The category list is not all-inclusive and DSS decides each offeror's eligibility case by case.",
-     "quote": "Eligibility determinations shall be evaluated on a case-by-case basis.",
+     "id": "serve-south-dakota",
+     "label": "The project must serve South Dakota residents. Your organization can be based elsewhere.",
+     "quote": "RFPs 21292, 21517, and 21518 do not require offerors to be based in South Dakota. Projects must serve South Dakota residents",
+     "source_url": "https://dss.sd.gov/docs/rfp/21517/Q&A.pdf"
+    },
+    {
+     "id": "delivers-a-program",
+     "label": "Your organization must deliver a program itself. One that only trains others cannot apply.",
+     "quote": "No. RFP 21518 is intended to support the delivery of evidence-based programming. Training individuals to deliver a selected EBP is at the discretion of the entity proposing to deliver the programming.",
+     "source_url": "https://dss.sd.gov/docs/rfp/21517/Q&A.pdf"
+    },
+    {
+     "id": "evidence-based",
+     "label": "The program must be evidence-based and follow recognized clinical or public health standards.",
+     "quote": "Proposed interventions shall be evidence-based and adhere to recognized clinical or public health standards",
+     "source_url": "https://dss.sd.gov/docs/rfp/21518/21518.pdf"
+    },
+    {
+     "id": "allowable-uses",
+     "label": "The activities must be uses that the state’s opioid settlement agreement allows.",
+     "quote": "Offerors shall confirm that proposed activities conform to allowable abatement uses set forth in the Opioid Settlement Memorandum of Agreement (MOA).",
+     "source_url": "https://dss.sd.gov/docs/rfp/21518/21518.pdf"
+    },
+    {
+     "id": "accreditation-plan",
+     "label": "If your organization is not accredited, it must submit a plan and timeline for getting state accreditation or credentials.",
+     "quote": "Such Offerors shall submit a detailed timeline and operational plan for securing appropriate state accreditation or credentialing during the grant term",
+     "source_url": "https://dss.sd.gov/docs/rfp/21518/21518.pdf"
+    },
+    {
+     "id": "outside-justice-system",
+     "label": "The project must focus on people in the community who are not in the justice system.",
+     "quote": "Community-based individuals with Opioid Use Disorder (OUD) or co-occurring substance use / mental health disorders, and their families (non-justice-involved focus)",
+     "source_url": "https://dss.sd.gov/docs/rfp/21518/21518.pdf"
+    },
+    {
+     "id": "no-debt-to-state",
+     "label": "Your organization must not be behind on anything it owes the State of South Dakota.",
+     "quote": "No proposal may be accepted from, or any contract or purchase order awarded to any person, firm or corporation that is in arrears upon any obligations to the State of South Dakota",
+     "source_url": "https://dss.sd.gov/docs/rfp/21518/21518.pdf"
+    },
+    {
+     "id": "no-supplanting",
+     "label": "The money must not replace existing funding.",
+     "quote": "shall confirm that grant funds do not replace existing funding (anti-supplanting)",
+     "source_url": "https://dss.sd.gov/docs/rfp/21518/21518.pdf"
+    },
+    {
+     "id": "insurance",
+     "label": "If you win the grant, your organization must have the insurance the state requires, with at least $1 million of general liability cover.",
+     "quote": "Grantee shall maintain occurrence-based commercial general liability insurance or equivalent form of coverage with a limit of not less than one million dollars ($1,000,000) for each occurrence.",
      "source_url": "https://dss.sd.gov/docs/rfp/21518/21518.pdf"
     }
    ],
@@ -4861,13 +5194,20 @@
      "label": "Request an SFTP folder from DSS to upload the proposal",
      "required": true,
      "date": "2026-12-30",
-     "quote": "RFP 21518: Responses posted December 7, 2026; SFTP request by December 30, 2026; proposals due January 4, 2027.",
-     "source_url": "https://dss.sd.gov/docs/rfp/21517/Q&A.pdf"
+     "quote": "All deadlines are 5:00 PM CST. ... RFP 21518: Responses posted December 7, 2026; SFTP request by December 30, 2026; proposals due January 4, 2027.",
+     "source_url": "https://dss.sd.gov/docs/rfp/21517/Q&A.pdf",
+     "due_at": "2026-12-30T17:00-06:00",
+     "time_label": "5:00 PM CST"
     }
    ],
    "milestones_checked": true,
    "timing_verified": true,
-   "details_checked_on": "2026-12-23"
+   "details_checked_on": "2026-12-23",
+   "service_areas": [
+    "SD"
+   ],
+   "service_area_label": "South Dakota",
+   "service_area_quote": "Projects must serve South Dakota residents, and proposals should describe how services will be delivered"
   },
   {
    "grant_id": "sd-dss-rfp21517-justice-impacted-fy27",
@@ -5268,9 +5608,9 @@
      "source_url": "https://procurement.opengov.com/portal/shastaca/projects/327409/document?section=all"
     }
    ],
-   "requirements_checked": true,
+   "requirements_checked": false,
    "milestones": [],
-   "milestones_checked": true,
+   "milestones_checked": false,
    "timing_verified": true,
    "details_checked_on": "2026-12-23"
   },
@@ -5476,7 +5816,7 @@
    "cycle_watch": null,
    "likelihood": 2,
    "heart": "One 5-year contract (up to $1M/yr) for a statewide 'center without walls' that provides training, TA and coordinated MH/SUD resources to first responders and corrections staff. MORE could be the evidence-based SUD and chronic-pain clinical training module, offered as a subcontract under a nonprofit bidder (first responders have high rates of chronic pain and opioid exposure).",
-   "provider_summary": "Pays for one statewide center giving training, technical assistance and mental health and substance use resources to first responders and corrections staff. A nonprofit bidder could offer MORE as clinical training on substance use and chronic pain, with a MORE training provider as a subcontractor.",
+   "provider_summary": "Pays for one statewide center that trains and supports first responders and corrections staff, mainly in peer support. A nonprofit bidder could add MORE as clinical training on substance use, with a MORE training provider as a subcontractor.",
    "eligibility": "Only nonprofits with Active NYS status can bid. They also need 3+ years of BH/SUD/peer/training-TA experience, at least one first-responder/public-safety project in the past 5 years, and at least one multi-region project in the past 5 years.",
    "nofo_url": "https://www.nyscr.ny.gov/Ads/Search?Skip=0&UseBookmarks=&UseNotifications=&UseProfile=&SubcontractId=&DivisionId=&Status=Open&Keyword=26018&DateFilter=All&GovernmentId=&Top=25&Sort=-DateIssued",
    "source_url": "https://oasas.ny.gov/rfp-26018",
@@ -5514,21 +5854,33 @@
    "service_area_quote": "The New York State Office of Addiction Services and Supports (NYS OASAS) and Office of Mental Health (OMH) seek a qualified organization to develop and support a New York State First Responder Behavioral Health Center of Excellence",
    "requirements": [
     {
+     "id": "active-nonprofit",
+     "label": "Your organization must be a nonprofit authorized to do business in New York State, and listed as Active in the Department of State’s business database.",
+     "quote": "A not-for-profit organization authorized to conduct business in New York State with an Active status; ... a current printout from the New York State Department of State’s Corporation and Business Entity Database identifying the Bidder as an active domestic or foreign not-for-profit corporation",
+     "source_url": "https://oasas.ny.gov/rfp-26018"
+    },
+    {
+     "id": "three-years-experience",
+     "label": "Your organization must have at least three years of experience in behavioral health, substance use, peer support, wellness, training or similar services.",
+     "quote": "Have a minimum of three (3) years of organizational experience providing behavioral health, mental health, substance use disorder, peer-support, wellness, training and technical assistance, or other substantially similar services;",
+     "source_url": "https://oasas.ny.gov/rfp-26018"
+    },
+    {
      "id": "first-responder-project",
-     "label": "Bidder must have a first responder or public safety project in the past five years.",
+     "label": "Your organization must have had a behavioral health, training or similar project for first responders or public safety staff in the past five years.",
      "quote": "Have completed or currently be performing at least one (1) project within the past five (5) years involving behavioral health, wellness, peer-support, training, technical assistance, or related services for first responders or other public safety professionals",
      "source_url": "https://oasas.ny.gov/rfp-26018"
     },
     {
      "id": "multi-region-project",
-     "label": "Bidder must have a project across multiple regions, counties or jurisdictions in the past five years.",
+     "label": "Your organization must have had a project across several regions, counties or jurisdictions in the past five years.",
      "quote": "Have completed or currently be performing at least one (1) project within the past five (5) years involving coordination or delivery of services across multiple geographic regions, counties, or jurisdictions.",
      "source_url": "https://oasas.ny.gov/rfp-26018"
     }
    ],
-   "requirements_checked": true,
+   "requirements_checked": false,
    "milestones": [],
-   "milestones_checked": true,
+   "milestones_checked": false,
    "application_status": "open",
    "status_quote": "Bid Proposals Due February 5, 2027",
    "timing_verified": true,
@@ -7049,7 +7401,7 @@
    "cycle_watch": "2027-01-25",
    "likelihood": 2,
    "heart": "State-funded operating grants for Georgia's drug, mental health, veterans, DUI, family and juvenile treatment courts; only the courts (local entities) apply. CACJ requires every funded court to use evidence-based treatment modalities and lists \"the use of evidenced-based treatment\" as a review factor, so a court could budget MORE training for its treatment providers, subject to CACJ's curriculum-approval process and the FY27 bar on out-of-state training.",
-   "provider_summary": "State operating grants for Georgia's treatment courts; only the courts apply. Funded courts must use evidence-based treatment, so a court could budget MORE training for its treatment providers, subject to the funder's curriculum approval. The FY28 rules are not out yet; last year's barred out-of-state training.",
+   "provider_summary": "State operating grants for Georgia's treatment courts; only courts apply. They must use evidence-based treatment, so a court could budget MORE training for its treatment providers if the funder approves the curriculum. The FY28 rules are not out yet; last year's barred out-of-state training.",
    "eligibility": "Prior round or published program rules. FY27 packet (FY28 packet not yet posted): applicants are limited to local entities for new and existing Adult Felony Drug Court, Adult Mental Health Court, Veterans Treatment Court, DUI Court, Family Treatment Court and Juvenile Treatment Court. Applications of the same court type within one jurisdiction are reviewed together as one application.",
    "nofo_url": null,
    "source_url": "https://cacj.georgia.gov/events/2027-01-25/fy28-accountability-court-operating-grant-opens",
@@ -7069,7 +7421,9 @@
     "eligibility_quote": "Applicants are limited to local entities for new and existing Adult Felony Drug Court, Adult Mental Health Court, Veterans Treatment Court, DUI Court, Family Treatment Court, Juvenile Treatment Court.",
     "fetched": [
      "https://cacj.georgia.gov/events/2027-01-25/fy28-accountability-court-operating-grant-opens",
-     "https://cacj.georgia.gov/document/document/fy27-accountability-court-solicitation-packetfinalpdf/download"
+     "https://cacj.georgia.gov/document/document/fy27-accountability-court-solicitation-packetfinalpdf/download",
+     "https://cacj.georgia.gov/events/2026-12-31/fy27-accountability-court-certification-season-closes",
+     "https://cacj.georgia.gov/data-research/fy27-court-operating-profile"
     ]
    },
    "last_verified": "2026-12-23",
@@ -7093,15 +7447,45 @@
    "service_area_quote": "seeking applications for competitive funding for qualified new and existing Accountability Courts in the State of Georgia.",
    "requirements": [
     {
-     "id": "cash-match-15",
-     "label": "FY27 packet required a 15% cash match; FY28 terms not yet published.",
-     "quote": "There is a 15% cash match requirement.",
+     "id": "notice-of-intent",
+     "label": "The court must have filed the mandatory notice of intent, which was due July 10, 2026.",
+     "quote": "This form is mandatory for all courts that will apply for state grant funds. ... Friday, July 10, 2026",
+     "source_url": "https://cacj.georgia.gov/events/2026-07-10/fy28-accountability-court-notice-intent-apply-funding-submission-deadline"
+    },
+    {
+     "id": "court-certification",
+     "label": "The court must be certified, provisionally certified, or have a waiver of certification.",
+     "quote": "awards state appropriated funds to accountability court divisions who have been granted certification, provisional certification, or a waiver of certification requirements",
+     "source_url": "https://cacj.georgia.gov/media/5871/download"
+    },
+    {
+     "id": "fiscal-agent-audit-list",
+     "label": "The court’s fiscal agent must not be on the Georgia Department of Audits & Accounts audit list (FY27 rule).",
+     "quote": "awards can only be made to circuits whose fiscal agents do not appear on the Georgia Department of Audits & Accounts (DOAA) audit list.",
      "source_url": "https://cacj.georgia.gov/document/document/fy27-accountability-court-solicitation-packetfinalpdf/download"
+    },
+    {
+     "id": "cash-match-15",
+     "label": "The court must be able to put up a 15% cash match, or ask for the hardship waiver (FY27 rule).",
+     "quote": "There is a 15% cash match requirement. ... The CACJ may waive the match requirement upon a determination of fiscal hardship.",
+     "source_url": "https://cacj.georgia.gov/document/document/fy27-accountability-court-solicitation-packetfinalpdf/download"
+    },
+    {
+     "id": "certification-season",
+     "label": "If the court must certify or renew its certification this season, its application is due December 31, 2026.",
+     "quote": "The CACJ FY27 Accountability Court Certification season closes on December 31, 2026.",
+     "source_url": "https://cacj.georgia.gov/events/2026-12-31/fy27-accountability-court-certification-season-closes"
+    },
+    {
+     "id": "court-operating-profile",
+     "label": "The court must complete its FY27 Court Operating Profile by January 29, 2027.",
+     "quote": "The CACJ FY27 Court Operating Profile is due no later than 5:00pm on January 29th, 2027.",
+     "source_url": "https://cacj.georgia.gov/events/2027-01-29/fy27-court-operating-profile-closes"
     }
    ],
-   "requirements_checked": true,
+   "requirements_checked": false,
    "milestones": [],
-   "milestones_checked": true,
+   "milestones_checked": false,
    "details_checked_on": "2026-12-23"
   },
   {
@@ -7606,12 +7990,13 @@
    "kit_url": null,
    "notes": "This is the first of four Wake County opioid settlement funding opportunities expected over the coming months; watch for the other three. Contracts start 2027-07-01 and could run to 2030-06-30. The Board reviews the FY28-30 funding plan in spring 2027. Bonfire RFP document not fetched (url_not_allowed); check it for eligibility, the cut-off time and any Q&A dates. Partner targets: prior awardees Coastal Horizons, Healing Transitions, Morse Clinic, Raleigh CTC, Carter Clinic.",
    "evidence": {
-    "deadline_quote": "Applications are open now through Thursday, Feb. 4, 2027.",
+    "deadline_quote": "RFP #27-005 Opioid Overdose Prevention & Treatment Due Date/Time: Feb. 4, 2027, by 3 p.m.",
     "amount_quote": "More than $1 million in overall funding is available.",
     "eligibility_quote": "Eligible organizations are encouraged to submit proposals for programs and services that help treat opioid use disorder, reduce overdose deaths and address the ongoing impacts of the opioid epidemic in Wake County.",
     "fetched": [
      "https://www.wake.gov/news/wake-county-accepting-proposals-opioid-settlement-funding",
-     "https://www.wake.gov/departments-government/behavioral-health/national-opioid-settlement"
+     "https://www.wake.gov/departments-government/behavioral-health/national-opioid-settlement",
+     "https://www.wake.gov/departments-government/finance/current-business-opportunities"
     ]
    },
    "service_areas": [
@@ -7630,7 +8015,8 @@
    "last_verified": "2026-12-23",
    "next_check": "2026-12-30",
    "found_date": "2026-12-23",
-   "verified_by": "ai_pass"
+   "verified_by": "ai_pass",
+   "deadline_time_label": "by 3 p.m."
   },
   {
    "grant_id": "nc-mecklenburg-opioid-settlement-rfp-fy28-29",
@@ -7651,7 +8037,7 @@
    "cycle_watch": null,
    "likelihood": 2,
    "heart": "Charlotte-area opioid settlement RFP for FY28-FY29 covering six Exhibit A priorities, including evidence-based addiction treatment (ASAM-aligned care and MAT for OUD and co-occurring conditions) and reentry. A treatment or reentry provider could put MORE clinician training in its budget as part of its evidence-based care model.",
-   "eligibility": "'Qualified organizations' / 'interested vendors' delivering programs in the six priority areas; funded programs must target persons with OUD or co-occurring SUD/MH conditions (NC MOA Exhibit A). The full eligibility terms are in the RFP document (not fetched).",
+   "eligibility": "'Qualified organizations' / 'interested vendors' delivering programs in the six priority areas; funded programs must target persons with OUD or co-occurring SUD/MH conditions (NC MOA Exhibit A). The RFP also asks for 12 months in business, North Carolina registration, experience serving people with OUD/SUD, and service across the whole county.",
    "nofo_url": "https://mecknc.widen.net/s/bb2hzc2kqx/hlt_rfp_opioid_prevention_and_support-services_fy2027_final",
    "source_url": "https://health.mecknc.gov/service/opioid-settlement-request-proposal",
    "portal": "MeckProcure (mecknc-vss.hostams.com, Advantage4)",
@@ -7663,14 +8049,15 @@
    "effort_hrs": null,
    "kit_type": "line-item-kit",
    "kit_url": null,
-   "notes": "Solicitation issued 2026-12-16 and the pre-proposal conference was 2026-12-22 (both past). Vendor questions due 2027-01-04 before 2:00pm; county answers posted 2027-01-11; optional vendor registration and submittal training on 2027-01-13 or 2027-01-27 at 2:00pm. Submit online via MeckProcure. A news-aggregator figure of $5.91M is NOT verified on a primary page. The RFP document (widen.net) did not load; check it for award size and eligibility.",
+   "notes": "Solicitation issued 2026-12-16 and the pre-proposal conference was 2026-12-22 (both past). Vendor questions due 2027-01-04 before 2:00pm; county answers posted 2027-01-11; optional vendor registration and submittal training on 2027-01-13 or 2027-01-27 at 2:00pm. Submit online via MeckProcure. A news-aggregator figure of $5.91M is NOT verified on a primary page. RFP document read 2026-12-23 in a browser: it sets the conditions recorded here and gives no award size.",
    "evidence": {
-    "deadline_quote": "Proposals will be accepted through Feb. 1, 2027.",
+    "deadline_quote": "2/1/2027 Before 4:00pm Propoals Due",
     "amount_quote": null,
     "eligibility_quote": "Through a transparent and competitive Request for Proposals (RFP) process, we will be seeking qualified organizations to deliver impactful, community-centered programs across the continuum of care.",
     "fetched": [
      "https://health.mecknc.gov/service/opioid-settlement-request-proposal",
-     "https://news.mecknc.gov/news/fight-opioid-epidemic-funding-available-prevention-and-support-partners-0"
+     "https://news.mecknc.gov/news/fight-opioid-epidemic-funding-available-prevention-and-support-partners-0",
+     "https://mecknc.widen.net/s/bb2hzc2kqx/hlt_rfp_opioid_prevention_and_support-services_fy2027_final"
     ]
    },
    "service_areas": [
@@ -7684,9 +8071,75 @@
      "label": "Funded programs must serve people with opioid use disorder or co-occurring substance use and mental health conditions.",
      "quote": "Funded programs must target persons with OUD or co-occurring SUD/mental health conditions",
      "source_url": "https://health.mecknc.gov/service/opioid-settlement-request-proposal"
+    },
+    {
+     "id": "business-history",
+     "label": "Your organization must have at least 12 months of verifiable business history.",
+     "quote": "A minimum of 12 months of verifiable business history is required.",
+     "source_url": "https://mecknc.widen.net/s/bb2hzc2kqx/hlt_rfp_opioid_prevention_and_support-services_fy2027_final"
+    },
+    {
+     "id": "nc-registration",
+     "label": "Your organization must be registered with the North Carolina Secretary of State, except for telehealth services.",
+     "quote": "Vendors are required to have their organization registered with the North Carolina Secretary of State, authorized to conduct business in North Carolina, apart from telehealth services.",
+     "source_url": "https://mecknc.widen.net/s/bb2hzc2kqx/hlt_rfp_opioid_prevention_and_support-services_fy2027_final"
+    },
+    {
+     "id": "sud-experience",
+     "label": "Your organization must have experience serving people with opioid or other substance use disorders and be able to use evidence-based practices.",
+     "quote": "Experience serving individuals with OUD/SUD ... Ability to implement evidence-based practices",
+     "source_url": "https://mecknc.widen.net/s/bb2hzc2kqx/hlt_rfp_opioid_prevention_and_support-services_fy2027_final"
+    },
+    {
+     "id": "countywide-access",
+     "label": "Your program must be able to serve every town in the county, and you must submit a countywide access plan.",
+     "quote": "All vendors must demonstrate the ability to deliver services across all Mecklenburg County municipalities ... Vendors must submit a Countywide Access Plan",
+     "source_url": "https://mecknc.widen.net/s/bb2hzc2kqx/hlt_rfp_opioid_prevention_and_support-services_fy2027_final"
+    },
+    {
+     "id": "staff-checks",
+     "label": "Staff who work with vulnerable people must have background checks, and clinical and support staff must be credentialed.",
+     "quote": "Background checks required for all staff working with vulnerable populations. ... Credentialing required for all clinical and support staff",
+     "source_url": "https://mecknc.widen.net/s/bb2hzc2kqx/hlt_rfp_opioid_prevention_and_support-services_fy2027_final"
+    },
+    {
+     "id": "insurance",
+     "label": "Your organization must have the insurance the county requires, at least $1 million for most types, or proof that it can get it.",
+     "quote": "Evidence of adequate insurance or ability to obtain insurance must be included in the bid/response. ... Commercial General Liability • Minimum $1,000,000",
+     "source_url": "https://mecknc.widen.net/s/bb2hzc2kqx/hlt_rfp_opioid_prevention_and_support-services_fy2027_final"
+    },
+    {
+     "id": "no-supplanting",
+     "label": "The money must pay for new, expanded or better services, not replace existing funding.",
+     "quote": "These funds may not supplant existing federal, state, local, or private funding. Vendors must demonstrate that proposed services represent new capacity, expanded reach, or improved service quality",
+     "source_url": "https://mecknc.widen.net/s/bb2hzc2kqx/hlt_rfp_opioid_prevention_and_support-services_fy2027_final"
+    },
+    {
+     "id": "strategy-1-medication",
+     "label": "If you apply for addiction treatment (Strategy 1), you must offer medication treatment or partner with a prescriber.",
+     "quote": "Access to MAT or partnership with MAT prescribers",
+     "source_url": "https://mecknc.widen.net/s/bb2hzc2kqx/hlt_rfp_opioid_prevention_and_support-services_fy2027_final"
+    },
+    {
+     "id": "vendor-registration",
+     "label": "Your organization must register as a vendor in the county’s MECKProcure system before it submits.",
+     "quote": "To submit a response to the Solicitation, vendors must create a profile in MECKProcure.",
+     "source_url": "https://mecknc.widen.net/s/bb2hzc2kqx/hlt_rfp_opioid_prevention_and_support-services_fy2027_final"
+    },
+    {
+     "id": "solvency",
+     "label": "Your organization must show it is financially solvent and has no outstanding debt.",
+     "quote": "Demonstrate financial solvency, absence of outstanding debt, and capital liquidity to operate effectively",
+     "source_url": "https://mecknc.widen.net/s/bb2hzc2kqx/hlt_rfp_opioid_prevention_and_support-services_fy2027_final"
+    },
+    {
+     "id": "strategy-elements",
+     "label": "Your program must include every part the RFP requires for its strategy. For example, recovery housing must accept people on medication, and reentry must include follow-up.",
+     "quote": "Medication-Assisted Treatment (MAT) friendly policies ... Follow up with those served for up to 90 days post release ... Ability to meet all required elements",
+     "source_url": "https://mecknc.widen.net/s/bb2hzc2kqx/hlt_rfp_opioid_prevention_and_support-services_fy2027_final"
     }
    ],
-   "requirements_checked": true,
+   "requirements_checked": false,
    "milestones": [
     {
      "id": "vendor-questions-due",
@@ -7707,7 +8160,7 @@
      "source_url": "https://health.mecknc.gov/service/opioid-settlement-request-proposal"
     }
    ],
-   "milestones_checked": true,
+   "milestones_checked": false,
    "application_status": "open",
    "status_quote": "A request for proposal application is now open for high-impact opioid abatement strategies through Mecklenburg County Opioid Settlement funding.",
    "timing_verified": true,
@@ -7715,7 +8168,8 @@
    "last_verified": "2026-12-23",
    "next_check": "2026-12-30",
    "found_date": "2026-12-23",
-   "verified_by": "ai_pass"
+   "verified_by": "ai_pass",
+   "deadline_time_label": "Before 4:00pm"
   }
  ],
  "coverage": [
