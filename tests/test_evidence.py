@@ -38,13 +38,14 @@ METHADONE = (
 FINDER_WORDING = ROOT / "site" / "exhibit_e_language.json"
 
 # Both texts are held whole, because a claim could be added anywhere in them. MORE is the therapy: the trials did not
-# test the training.
+# test the training. More Therapy sells the training and can apply for some of these grants itself, so neither text
+# may call it neutral or say that it does not compete for the award.
 PARAGRAPH = (
     "More Therapy proposes to train Example County's front-line behavioral-health and substance-use clinicians in MORE "
     "(Mindfulness-Oriented Recovery Enhancement), an evidence-based intervention for co-occurring opioid use disorder "
     f"and chronic pain. {TRIALS} {MISUSE} {METHADONE} In this opportunity MORE maps directly onto the review "
-    "criteria — Need; Approach; Staffing. As a neutral third-party training partner, More Therapy strengthens this "
-    "application's evidence-based-practice adoption and workforce-development case without competing for the award."
+    "criteria — Need; Approach; Staffing. More Therapy's training strengthens this application's evidence-based-practice "
+    "adoption and workforce-development case."
 )
 EMAIL = """Hi Sam,
 
@@ -52,9 +53,7 @@ I'm reaching out from More Therapy about Example County settlement grant (due 20
 
 We train clinicians in MORE (Mindfulness-Oriented Recovery Enhancement), an evidence-based therapy for chronic pain and prescription opioid misuse, also studied alongside methadone treatment. In a randomized trial of 250 people with chronic pain who were misusing their prescribed opioids, 45% of those assessed nine months after MORE (36 of 80) were no longer misusing them, compared with 24% (19 of 78) after supportive group therapy; the other 92 were not assessed at nine months (Garland et al., 2022, JAMA Internal Medicine). A later trial in military personnel and veterans prescribed opioids for chronic pain found less pain and lower opioid doses with MORE than with that therapy, but no overall difference in misuse (Garland et al., 2024, American Journal of Psychiatry). MORE's developer, Dr. Eric Garland, is an author of both and trained the therapists who led the sessions.
 
-We are a neutral third-party training partner: we upskill your existing counselors and we do not compete for your award.
-
-For this application, MORE training gives you concrete evidence-based-practice and workforce-development language to cite — it maps to Need; Approach; Staffing. If you're preparing a submission, we can provide a ready-to-drop line item, a letter of support, and a summary of the evidence.
+We upskill your existing counselors. For this application, MORE training gives you concrete evidence-based-practice and workforce-development language to cite — it maps to Need; Approach; Staffing. If you're preparing a submission, we can provide a ready-to-drop line item, a letter of support, and a summary of the evidence.
 
 Would a short call this week make sense to see whether it fits your application and timeline?
 
@@ -78,6 +77,8 @@ class EvidenceTests(unittest.TestCase):
     def test_the_draft_paragraph(self):
         notes = "Need; Approach; Staffing."
         self.assertEqual(PARAGRAPH, accelerators.fit_draft({"funder": "Example County", "scoring_map": notes}))
+        # Many grants' notes end without a full stop, and the closing sentence follows them.
+        self.assertEqual(PARAGRAPH, accelerators.fit_draft({"funder": "Example County", "scoring_map": notes[:-1]}))
         long_notes = "Need; " * 50
         self.assertEqual(PARAGRAPH.replace(notes, long_notes[:220].rstrip() + "…"),
                          accelerators.fit_draft({"funder": "Example County", "scoring_map": long_notes}))
