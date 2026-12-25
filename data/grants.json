@@ -847,7 +847,7 @@
    "heart": "Round 4 closed and awardees are posted; no Round 5 RFP announced yet. MORE training would be a line item in certified nonprofit providers' proposals; use the Round 4 awardee list as partner leads.",
    "provider_summary": "Alabama's opioid settlement grants go to nonprofits certified by the state Department of Mental Health. Round 4 has closed and no Round 5 has been announced; if one opens, a certified nonprofit provider could include MORE clinician training as a staff-training cost in its proposal.",
    "eligibility": "Public/private NONPROFITS certified (or certifiable within 4 months) by ADMH — for-profits cannot apply directly; partner path via prior-round awardee lists on the ADMH page.",
-   "nofo_url": "https://mh.alabama.gov/wp-content/uploads/2026/07/RFP-2027-04-Opioid-Settlement-Round-4.pdf",
+   "nofo_url": "https://mh.alabama.gov/opioid-settlement/",
    "source_url": "https://mh.alabama.gov/opioid-settlement/",
    "portal": "PAPER ONLY — 1 original + 2 copies + 1 USB physically received by 2:00 pm CT at ADMH Contracts & Purchasing, Montgomery; email/fax not accepted",
    "accounts_needed": "Partner needs AL SoS registration, E-Verify, STAARS vendor registration, ADMH certification",
@@ -857,19 +857,25 @@
    "effort_hrs": 8,
    "kit_type": "line-item-kit",
    "kit_url": "https://docs.google.com/document/d/1nYvlnmWmL0Pmzax3coSLEcJoaJ8hNSCaUN1UWbDcE3Q/edit",
-   "last_verified": "2026-12-16",
-   "next_check": "2026-12-23",
+   "last_verified": "2026-12-25",
+   "next_check": "2027-01-01",
    "found_date": "2026-08-04",
-   "notes": "Round 4 RFP submission period closed 2026-07-22 per ADMH page (earlier note said 08-24). Round 4 awardees PDF posted Dec 2026. Prior rounds closed Dec 2023, Sep 2024, Sep 2025, so expect the next RFP mid-2027. Re-check each July. Use awardees as partner leads.",
+   "notes": "Re-checked 2026-12-25: original RFP 2027-04 PDF now 404 and ADMH has not posted a replacement. Page lists Round 4 closed 2026-07-22 with awardees PDF (Dec 2026); no Round 5 announced. Prior rounds closed Dec 2023, Sep 2024, Sep 2025, so expect next RFP mid-2027. Eligibility (certified nonprofits) is from the earlier RFP and is not on the current page, so it is unconfirmed this round.",
    "evidence": {
     "deadline_quote": "The RFP submission period closed July 22, 2026.",
     "amount_quote": "appropriated $8,930,000 in prevention, treatment, and recovery grants",
     "eligibility_quote": null,
     "fetched": [
-     "https://mh.alabama.gov/opioid-settlement/"
+     "https://mh.alabama.gov/opioid-settlement/",
+     "https://mh.alabama.gov/wp-content/uploads/2026/07/OSF-Bidders-Conference.ROUND-4.pdf"
     ]
    },
-   "verified_by": "ai_pass"
+   "verified_by": "ai_pass",
+   "application_status": "watch",
+   "status_quote": "The RFP submission period closed July 22, 2026.",
+   "requirements_checked": false,
+   "milestones_checked": false,
+   "timing_verified": true
   },
   {
    "grant_id": "ks-sedgwick-wichita-2026",
@@ -2543,22 +2549,57 @@
    "likelihood": 2,
    "source_url": "https://www.cityoflewiston.org/816/Opioid-Crisis-Response-Grant-Program",
    "deadline": null,
-   "cycle_watch": "2026-12-01",
+   "cycle_watch": null,
    "forprofit_direct": "unclear",
    "portal": "Neighborly",
-   "notes": "Direct fetch failed. Page content was seen only via search result. Award size and applicant eligibility not verified.",
+   "notes": "Page fetched 2026-12-25. Rolling and ongoing, reviewed monthly by a task force. Apply via Neighborly. Award size not stated. Presentations to the committee may be required. For-profit status not explicit: 'healthcare providers' are listed.",
    "evidence": {
-    "deadline_quote": "Applications accepted on a rolling basis",
+    "deadline_quote": "This is an ongoing program as the City receives additional settlement funds. Grant applications are reviewed monthly as they are received.",
     "amount_quote": null,
-    "eligibility_quote": null,
-    "fetched": []
+    "eligibility_quote": "Nonprofits, healthcare providers, public agencies, and community-based organizations serving Lewiston residents.",
+    "fetched": [
+     "https://www.cityoflewiston.org/816/Opioid-Crisis-Response-Grant-Program"
+    ]
    },
    "aliases": [],
    "kit_url": null,
-   "last_verified": "2026-10-26",
-   "next_check": "2026-11-02",
+   "last_verified": "2026-12-25",
+   "next_check": "2027-01-15",
    "found_date": "2026-10-26",
-   "verified_by": "ai_pass"
+   "verified_by": "ai_pass",
+   "nofo_url": "https://www.cityoflewiston.org/816/Opioid-Crisis-Response-Grant-Program",
+   "applicant_types": [
+    "nonprofit",
+    "government"
+   ],
+   "applicant_types_complete": false,
+   "applicant_types_quote": "Nonprofits, healthcare providers, public agencies, and community-based organizations serving Lewiston residents.",
+   "service_areas": [
+    "ID:lewiston"
+   ],
+   "service_area_label": "Lewiston, Idaho",
+   "service_area_quote": "Nonprofits, healthcare providers, public agencies, and community-based organizations serving Lewiston residents.",
+   "requirements": [
+    {
+     "id": "serve-lewiston-residents",
+     "label": "Does your organization serve Lewiston residents?",
+     "quote": "Nonprofits, healthcare providers, public agencies, and community-based organizations serving Lewiston residents.",
+     "source_url": "https://www.cityoflewiston.org/816/Opioid-Crisis-Response-Grant-Program"
+    },
+    {
+     "id": "approved-opioid-remediation-use",
+     "label": "Does your project align with an approved opioid remediation strategy?",
+     "quote": "Projects must align with approved opioid remediation strategies, including:",
+     "source_url": "https://www.cityoflewiston.org/816/Opioid-Crisis-Response-Grant-Program"
+    }
+   ],
+   "requirements_checked": true,
+   "milestones": [],
+   "milestones_checked": true,
+   "application_status": "open",
+   "status_quote": "The City of Lewiston is now accepting applications for opioid crisis response funding. Eligible organizations may apply at any time.",
+   "timing_verified": true,
+   "details_checked_on": "2026-12-25"
   },
   {
    "grant_id": "ia-ag-opioid-settlement-rolling",
@@ -3395,13 +3436,13 @@
    "category": "SUD",
    "accessible_usd": null,
    "pool_usd": null,
-   "deadline": "2026-11-30",
+   "deadline": null,
    "cycle_watch": "2027-03-01",
    "likelihood": 2,
    "heart": "Oklahoma settlement abatement grants for 3-year projects. Priority strategies include contingency management, integrated care and MOUD. A university or school district applicant could contract More Therapy for MORE training, since subgrants are barred but contracting for services is allowed. Treat as a weak fit that only works through a partner.",
    "provider_summary": "Oklahoma's 2026 opioid abatement cycle was limited to school districts, technology school districts and institutes of higher education. Contracting for services is allowed, so such an applicant could contract a MORE training provider if clinician training supports its project.",
    "eligibility": "Limited to Oklahoma political subdivisions. This cycle only K-12 school districts, technology school districts and institutes of higher education. Counties, municipalities, public trusts and joint applications open Spring 2027.",
-   "nofo_url": null,
+   "nofo_url": "https://oklahoma.gov/content/dam/ok/en/oag/resources/grants/opioid-abatement-grant/2026%20Funding%20Opportunity%20for%20Educational%20Institutions.pdf",
    "source_url": "https://oklahoma.gov/oag/resources/grants/opioid-abatement-grant.html",
    "portal": "OAG opioid abatement grant portal (link on the source page)",
    "accounts_needed": null,
@@ -3412,20 +3453,56 @@
    "effort_hrs": null,
    "kit_type": "line-item-kit",
    "kit_url": null,
-   "notes": "The Board reviews applications December through February 2027, with awards announced March/April 2027. Salaries must be tied to abatement work. Indirect costs are capped at 5%, and contractors may not charge grantees indirect. The next cycle opens to counties and municipalities in Spring 2027, which is a better fit for treatment-provider partners. Related to the tracked ok-tulsa-county-opioid-abatement row, but this is a separate state program. The deck's funding tier amounts are in images and were not readable.",
+   "notes": "Checked 2026-12-25: the educational cycle closed 2026-11-30 with no extension posted. Dates now on the page (review Dec 1 2026 to Feb 28 2027, awards March/April 2027) are the Board's review timeline. The next cycle for counties, municipalities, public trusts and joint applications is only stated as Spring 2027, with no portal dates yet. The application page still shows the 2026 schedule. Re-check the OAG page in March 2027. Subgrants are barred but contracting for services is allowed. Indirect costs are capped at 5%, and contractors may not charge grantees indirect.",
    "evidence": {
-    "deadline_quote": "Application Portal Opens: October 01, 2026 / Application Portal Closes: November 30, 2026",
+    "deadline_quote": "Application Portal Closes: November 30, 2026 Application Portal Opens: October 01, 2026",
     "amount_quote": null,
     "eligibility_quote": "Grant awards are limited to Political Subdivisions of the State of Oklahoma only.",
     "fetched": [
      "https://oklahoma.gov/content/dam/ok/en/oag/resources/grants/opioid-abatement-grant/2026%20Funding%20Opportunity%20for%20Educational%20Institutions.pdf",
-     "https://oklahoma.gov/oag/resources/grants/opioid-abatement-grant.html"
+     "https://oklahoma.gov/oag/resources/grants/opioid-abatement-grant.html",
+     "https://oklahoma.gov/oag/resources/grants/opioid-abatement-grant/application.html"
     ]
    },
-   "last_verified": "2026-11-02",
-   "next_check": "2026-11-09",
+   "last_verified": "2026-12-25",
+   "next_check": "2027-01-15",
    "found_date": "2026-11-02",
-   "verified_by": "ai_pass"
+   "verified_by": "ai_pass",
+   "application_status": "watch",
+   "status_quote": "Counties, Municipalities, Public Trusts, and Joint Applications will be eligible to apply in Spring 2027.",
+   "applicant_types": [
+    "government",
+    "higher-education"
+   ],
+   "applicant_types_complete": true,
+   "applicant_types_quote": "Political subdivisions eligible to apply for grant funding this cycle are: K-12 School Districts Technology School Districts Institutes of Higher Education",
+   "service_areas": [
+    "OK"
+   ],
+   "service_area_label": "Oklahoma",
+   "service_area_quote": "Grant awards are limited to Political Subdivisions of the State of Oklahoma only.",
+   "requirements": [
+    {
+     "id": "oklahoma-political-subdivision",
+     "label": "Are you a political subdivision of the State of Oklahoma?",
+     "quote": "Grant awards are limited to Political Subdivisions of the State of Oklahoma only.",
+     "source_url": "https://oklahoma.gov/content/dam/ok/en/oag/resources/grants/opioid-abatement-grant/2026%20Funding%20Opportunity%20for%20Educational%20Institutions.pdf",
+     "unconfirmed": "other"
+    },
+    {
+     "id": "no-subgrants",
+     "label": "Will you deliver the project yourself or by contracting for services, without making subgrants?",
+     "quote": "Are subgrants allowable? No. However, a grantee may contract for goods and/or services.",
+     "source_url": "https://oklahoma.gov/content/dam/ok/en/oag/resources/grants/opioid-abatement-grant/2026%20Funding%20Opportunity%20for%20Educational%20Institutions.pdf",
+     "unconfirmed": "other"
+    }
+   ],
+   "requirements_checked": false,
+   "milestones": [],
+   "milestones_checked": false,
+   "timing_verified": true,
+   "last_deadline": "2026-11-30",
+   "details_checked_on": "2026-12-25"
   },
   {
    "grant_id": "sc-scorf-opioid-recovery-fund-watch",
@@ -3440,15 +3517,15 @@
    "category": "SUD",
    "accessible_usd": null,
    "pool_usd": null,
-   "deadline": null,
-   "cycle_watch": "2026-12-01",
+   "deadline": "2027-05-14",
+   "cycle_watch": null,
    "likelihood": 2,
    "heart": "Statewide opioid settlement fund that the SCORF Board pays out to address and remediate the opioid epidemic in SC. Treatment and recovery are listed focus areas, so MORE clinician training could be a line item in a funded provider's or subdivision's budget.",
-   "provider_summary": "A statewide opioid settlement fund that the SCORF Board pays out to address the opioid epidemic in South Carolina. Treatment and recovery are listed focus areas, so a funded provider or political subdivision could include MORE clinician training in its budget.",
-   "eligibility": null,
-   "nofo_url": null,
-   "source_url": "https://scorf.sc.gov",
-   "portal": "SCORF Grant Management System (per site; URL not verified)",
+   "provider_summary": "This South Carolina opioid settlement fund pays for approved abatement strategies, including treatment and training for health care providers. A treatment provider or local government could include clinician training in the evidence-based treatment it delivers in its budget.",
+   "eligibility": "Discretionary Subfund: state agencies, local governments, medical and mental health treatment providers, educational providers, nonprofits, or others helping address the opioid epidemic; businesses must be registered in SC and in good standing. GPS Subfund: participating political subdivisions only. Funds must implement an Approved Abatement Strategy in SC and not supplant existing funds.",
+   "nofo_url": "https://scorf.sc.gov/apply-for-funds",
+   "source_url": "https://scorf.sc.gov/apply-for-funds",
+   "portal": "SCORF Grant Management System, portal.scorf.sc.gov (GPS applicants get credentials from SCORF; DSF applies through the website per the Apply For Funds page)",
    "accounts_needed": null,
    "match_required": null,
    "page_limit": null,
@@ -3457,19 +3534,71 @@
    "effort_hrs": null,
    "kit_type": "line-item-kit",
    "kit_url": null,
-   "notes": "Fetched homepage content is stale (2025 events). Still to verify: the current application window, eligible applicants (whether these are political subdivisions or also providers/nonprofits), the Guiding Principles / approved-uses list, and the grant management system URL. Check SCORF Board meeting agendas/minutes for 2026–27 cycle announcements.",
+   "notes": "Next DSF window announced: portal open 4/1/2027, close 5/14/2027, Board meeting 8/4/2027, project period 10/1/2027-9/30/2028. GPS windows (political subdivisions only): 12/14/2026-1/29/2027, 3/29-4/30/2027, 6/28-7/30/2027, 9/14-10/16/2027. DSF technical proposal requirements PDF and 2026 pre-application meeting materials exist (not opened). Approved Uses include training for health care providers (e.g. MAT training, workforce training, K. Training). Not-supplant rule applies. Pool and award size not stated on page.",
    "evidence": {
-    "deadline_quote": null,
+    "deadline_quote": "| **DSF** | 4/1/2027 | 5/14/2027 | 8/4/2027 | 10/1/2027 - 9/30/2028 |",
     "amount_quote": null,
-    "eligibility_quote": null,
+    "eligibility_quote": "Businesses and organizations applying for funding from the Discretionary Subfund must be registered to conduct business in the State of South Carolina or registered as a non-profit organization in the State of South Carolina and in good standing.",
     "fetched": [
-     "https://scorf.sc.gov"
+     "https://scorf.sc.gov",
+     "https://scorf.sc.gov/apply-for-funds",
+     "https://scorf.sc.gov/apply-for-funds/technical-proposal",
+     "https://scorf.sc.gov/fund-uses/approved-uses",
+     "https://scorf.sc.gov/announce",
+     "https://scorf.sc.gov/gms"
     ]
    },
-   "last_verified": "2026-11-02",
-   "next_check": "2026-11-09",
+   "last_verified": "2026-12-25",
+   "next_check": "2027-01-15",
    "found_date": "2026-11-02",
-   "verified_by": "ai_pass"
+   "verified_by": "ai_pass",
+   "application_status": "announced",
+   "opens_on": "2027-04-01",
+   "status_quote": "| **DSF** | 4/1/2027 | 5/14/2027 | 8/4/2027 | 10/1/2027 - 9/30/2028 |",
+   "applicant_types": [
+    "government",
+    "nonprofit",
+    "higher-education",
+    "for-profit"
+   ],
+   "applicant_types_complete": false,
+   "applicant_types_quote": "All other qualified applicants, including nonprofits, hospitals, state agencies, educational providers, and any other person or entity working to help address the opioid epidemic may apply for funds from the Discretionary Subfund.",
+   "service_areas": [
+    "SC"
+   ],
+   "service_area_label": "South Carolina",
+   "service_area_quote": "Funds provided by the South Carolina Opioid Recovery Fund must be used to implement an Approved Abatement Strategy within the state of South Carolina and for the benefit of persons living within the state of South Carolina.",
+   "requirements": [
+    {
+     "id": "sc-registered-good-standing",
+     "label": "Are you registered to do business in South Carolina (or registered as an SC nonprofit) and in good standing?",
+     "quote": "Businesses and organizations applying for funding from the Discretionary Subfund must be registered to conduct business in the State of South Carolina or registered as a non-profit organization in the State of South Carolina and in good standing.",
+     "source_url": "https://scorf.sc.gov/apply-for-funds"
+    },
+    {
+     "id": "approved-abatement-strategy-in-sc",
+     "label": "Will the project implement an Approved Abatement Strategy in South Carolina for people living in the state?",
+     "quote": "Funds provided by the South Carolina Opioid Recovery Fund must be used to implement an Approved Abatement Strategy within the state of South Carolina and for the benefit of persons living within the state of South Carolina.",
+     "source_url": "https://scorf.sc.gov/apply-for-funds"
+    },
+    {
+     "id": "no-supplanting",
+     "label": "Is the request for something other than replacing existing local, state or federal funds?",
+     "quote": "Requests for funds from the SC Opioid Recovery Fund cannot be for purposes of supplanting —replacing/take the place of — existing local, state or federal funds for a project and its activities.",
+     "source_url": "https://scorf.sc.gov/apply-for-funds"
+    },
+    {
+     "id": "if-gps-political-subdivision",
+     "label": "If you apply to the Guaranteed Political Subdivision Subfund, are you a political subdivision with an allocation under Exhibit B?",
+     "quote": "Applicants for funds from the Guaranteed Political Subdivision Subfund, must be political subdivision allocated a percentage of the Subfund as set forth in Exhibit B of the South Carolina Opioid Settlement Allocation Agreement.",
+     "source_url": "https://scorf.sc.gov/apply-for-funds"
+    }
+   ],
+   "requirements_checked": false,
+   "milestones": [],
+   "milestones_checked": false,
+   "timing_verified": true,
+   "details_checked_on": "2026-12-25"
   },
   {
    "grant_id": "sc-bhdd-osus-subgrant-watch",
@@ -3532,8 +3661,8 @@
    "category": "SUD",
    "accessible_usd": null,
    "pool_usd": 500000,
-   "deadline": "2026-12-07",
-   "cycle_watch": null,
+   "deadline": null,
+   "cycle_watch": "2027-02-01",
    "likelihood": 2,
    "heart": "A one-time pot of $250K x 2 for ADMH-certified providers to start adolescent SUD early intervention and outpatient care in Region 4. The RFP says ADMH wants awardees to 'adopt and integrate evidence-based treatment practices' and scores named EBPs, so MORE training could be a budget line for a partner provider. Fit is weak because the population is adolescents.",
    "provider_summary": "Pays state-certified providers to start adolescent substance use early intervention and outpatient care in Region 4. The RFP asks awardees to adopt evidence-based treatment practices; MORE clinician training could support that if it suits an adolescent program.",
@@ -3549,23 +3678,26 @@
    "effort_hrs": null,
    "kit_type": "line-item-kit",
    "kit_url": null,
-   "notes": "The question deadline (2026-10-22) has passed, and Q&A was tentatively due 2026-10-30 on the ADMH site. The budget section lists initiation costs and does not name training, so present MORE as the named EBP plus staff training. Funding is one-time over a 12-month cost-reimbursement cycle. The RFP text says both 12 and 13 counties for Region 4, and a partner must be ADMH-certified. Only a hard-copy proposal received by the deadline counts; postmarks do not.",
+   "notes": "Re-check 2026-12-25: the Region 4 adolescent RFP (deadline 2026-12-07) is gone from the ADMH Contracts & Purchasing page, with no extension or successor posted. The old PDF link is dead per the tracker. The nofo_url could not be re-confirmed at a replacement address. Watch for a re-issue.",
    "evidence": {
     "deadline_quote": "Request for Proposals (RFP) will be accepted until 2:00 pm on Monday, December 7, 2026.",
-    "amount_quote": "The Alabama Department of Mental Health will award a total of $250,000 each to two applicants ... A total of $500,000 will be awarded through this RFP.",
-    "eligibility_quote": "ANY Public or Private organizations who meet the following: Agencies and/or organizations certified by ADMH to provide prevention or substance use treatment services. Can be certified by ADMH to provide such services within four months of award.",
+    "amount_quote": null,
+    "eligibility_quote": null,
     "fetched": [
-     "https://mh.alabama.gov/grants/",
-     "https://mh.alabama.gov/faq/opioid-grants/",
-     "https://mh.alabama.gov/opioid-settlement/",
      "https://mh.alabama.gov/contracts-and-purchasing/",
-     "https://mh.alabama.gov/wp-content/uploads/2026/10/2027-09-Adolescent-Treatment.pdf"
+     "https://mh.alabama.gov/grants/"
     ]
    },
-   "last_verified": "2026-11-02",
-   "next_check": "2026-11-09",
+   "last_verified": "2026-12-25",
+   "next_check": "2027-01-01",
    "found_date": "2026-11-02",
-   "verified_by": "ai_pass"
+   "verified_by": "ai_pass",
+   "application_status": "watch",
+   "status_quote": "Current Requests for Proposal (RFP) for professional services contracts: Interpreter & CART Services—open until further notice",
+   "requirements_checked": false,
+   "milestones_checked": false,
+   "timing_verified": true,
+   "last_deadline": "2026-12-07"
   },
   {
    "grant_id": "la-ebr-baton-rouge-opioid-abatement-nofa-watch",
@@ -3739,21 +3871,46 @@
    "effort_hrs": null,
    "kit_type": "line-item-kit",
    "kit_url": null,
-   "notes": "Spring 2027 dates are still to be announced. The 2026 government cycle ran Feb 1 to Mar 31, 2026, with awards in Aug 2026. Award maximums depend on population tier and cover the full 3-year period. Funds are paid in equal quarterly disbursements. The OAG and Healthy Minds are running prospective-applicant regional learning sessions (McAlester 2026-11-05; more in Jan 2027 in NE, NW and SW Oklahoma). Pitch MORE under the Integrated Care or MOUD priority strategy. Contacts: Jill Nichols (Jill.Nichols@oag.ok.gov) and Khylee Rankin.",
+   "notes": "Spring 2027 dates still not announced as of 2026-12-25. Funder page shows only the 2026 schedule (government cycle Feb 1 to Mar 31, 2026; education cycle Oct 1 to Nov 30, 2026, review to Feb 28, 2027). Re-check mid-January 2027 and the Jan 2027 regional sessions. Watcher dates after 2027 are not government deadlines.",
    "evidence": {
-    "deadline_quote": "Counties, Municipalities, Public Trusts and Collaborative/Joint Applications will be eligible to apply in Spring 2027.",
+    "deadline_quote": "Counties, Municipalities, Public Trusts and Collaborative/Joint Applications will be eligible to apply in Spring 2027. An announcement from the Attorney General's Office on the timeline will be released at a later date.",
     "amount_quote": null,
-    "eligibility_quote": "No. The law limits applicants to only political subdivisions, as defined in in 51 O.S. § 152(11)(a - d).",
+    "eligibility_quote": "Counties, Municipalities, Public Trusts and Collaborative/Joint Applications will be eligible to apply in Spring 2027. An announcement from the Attorney General's Office on the timeline will be released at a later date.",
     "fetched": [
      "https://oklahoma.gov/oag/resources/grants/opioid-abatement-grant.html",
      "https://content.govdelivery.com/accounts/OKAG/bulletins/42ee78b",
-     "https://oklahoma.gov/content/dam/ok/en/oag/resources/grants/opioid-abatement-grant/grant-application/2026.10-%20FAQs.pdf"
+     "https://oklahoma.gov/oag/about/divisions/opioid-abatement/grant-application-information.html"
     ]
    },
-   "last_verified": "2026-11-09",
-   "next_check": "2026-11-16",
+   "last_verified": "2026-12-25",
+   "next_check": "2027-01-15",
    "found_date": "2026-11-09",
-   "verified_by": "ai_pass"
+   "verified_by": "ai_pass",
+   "application_status": "watch",
+   "status_quote": "Counties, Municipalities, Public Trusts and Collaborative/Joint Applications will be eligible to apply in Spring 2027. An announcement from the Attorney General's Office on the timeline will be released at a later date.",
+   "applicant_types": [
+    "government"
+   ],
+   "applicant_types_complete": false,
+   "applicant_types_quote": "Counties, Municipalities, Public Trusts and Collaborative/Joint Applications will be eligible to apply in Spring 2027. An announcement from the Attorney General's Office on the timeline will be released at a later date.",
+   "service_areas": [
+    "OK"
+   ],
+   "service_area_label": "Oklahoma",
+   "service_area_quote": "promote and protect the health of Oklahomans by using monetary grants to abate the opioid crisis in a comprehensive manner",
+   "requirements": [
+    {
+     "id": "political-subdivision-applicant",
+     "label": "Are you a county, municipality, public trust or a joint application of these (a political subdivision)?",
+     "quote": "Counties, Municipalities, Public Trusts and Collaborative/Joint Applications will be eligible to apply in Spring 2027. An announcement from the Attorney General's Office on the timeline will be released at a later date.",
+     "source_url": "https://content.govdelivery.com/accounts/OKAG/bulletins/42ee78b"
+    }
+   ],
+   "requirements_checked": false,
+   "milestones": [],
+   "milestones_checked": false,
+   "timing_verified": true,
+   "details_checked_on": "2026-12-25"
   },
   {
    "grant_id": "ct-osac-funding-recommendation-watch",
@@ -3903,7 +4060,7 @@
    "accessible_usd": null,
    "pool_usd": null,
    "deadline": null,
-   "cycle_watch": "2026-12-01",
+   "cycle_watch": "2027-02-01",
    "likelihood": 1,
    "heart": "Utah gives out its state settlement share only through line-item appropriations to named projects, which SUMH then manages. Past awards include rural OUD treatment expansion, jail MOUD, ED bridge MOUD, and 2026 OUD treatment at community health centers. A Utah partner such as a community health center, First Step House, or a county jail program could request money for MORE clinician training through a legislator-sponsored appropriation request.",
    "provider_summary": "Utah gives out its state opioid settlement share only through legislative appropriations to named projects; there is no open application. An organization such as a community health center or county jail program could seek funds for MORE clinician training through a legislator-sponsored request.",
@@ -3919,21 +4076,38 @@
    "effort_hrs": null,
    "kit_type": "letter-of-support",
    "kit_url": null,
-   "notes": "SUMH: settlement dollars must be held in a restricted fund and paid out only through legislative appropriation. Past awards: $2.8M in 2022, $6.4M in 2023, $1.5M in 2024, $4,064,800 in 2025. The counties' 50% share is handled separately by each county. I did not verify the 2027 General Session request deadline or the appropriation request process.",
+   "notes": "Re-checked 2026-12-25: SUMH page lists 2026 approvals but no 2027 request process or deadline. Look again once the 2027 General Session is under way. The counties' 50% share is handled separately by each county.",
    "evidence": {
     "deadline_quote": null,
     "amount_quote": "Legislation from 2025 appropriated $4,064,800 in state opioid settlement funds.",
     "eligibility_quote": "Legislation requires that the state settlement dollars be placed in a restricted fund and disbursed only through legislative appropriation.",
     "fetched": [
-     "https://sumh.utah.gov/data-reports/opioidlitigation/",
-     "https://www.utahcounties.org/for-counties-pages/opioid-settlement-resources",
-     "https://www.utahopioidpriorities.org/"
+     "https://sumh.utah.gov/data-reports/opioidlitigation/"
     ]
    },
-   "last_verified": "2026-11-09",
-   "next_check": "2026-11-16",
+   "last_verified": "2026-12-25",
+   "next_check": "2027-01-01",
    "found_date": "2026-11-09",
-   "verified_by": "ai_pass"
+   "verified_by": "ai_pass",
+   "application_status": "watch",
+   "status_quote": "Utah has passed legislation that outlines basic funding routing mechanisms, with funding decisions at the state level being made by the legislative appropriation process.",
+   "service_areas": [
+    "UT"
+   ],
+   "service_area_label": "Utah",
+   "service_area_quote": "Utah will receive an estimated total of $495 million (this amount subject to change) over 18 years.",
+   "requirements": [
+    {
+     "id": "legislative-appropriation-only",
+     "label": "Is your project being put forward through the Utah legislative appropriation process rather than a direct application?",
+     "quote": "Legislation requires that the state settlement dollars be placed in a restricted fund and disbursed only through legislative appropriation.",
+     "source_url": "https://sumh.utah.gov/data-reports/opioidlitigation/"
+    }
+   ],
+   "requirements_checked": false,
+   "milestones": [],
+   "milestones_checked": false,
+   "timing_verified": true
   },
   {
    "grant_id": "ia-hhs-osf-competitive-rfp-next",

@@ -678,8 +678,8 @@ UID:al-admh-settlement-r4-watch-20270701@more-grant-radar
 DTSTAMP:20261225T120000Z
 DTSTART;VALUE=DATE:20270701
 SUMMARY:[Grant Radar] Alabama ADMH Opioid Settlement Round 4 (RFP 2027-04) — cycle watch
-DESCRIPTION:Round 4 closed and awardees are posted\; no Round 5 RFP announced yet. MORE training would be a line item in certified nonprofit providers' proposals\; use the Round 4 awardee list as partner leads.\n\nPath: Line-item · Priority 9.1\nhttps://mh.alabama.gov/wp-content/uploads/2026/07/RFP-2027-04-Opioid-Settlement-Round-4.pdf
-URL:https://mh.alabama.gov/wp-content/uploads/2026/07/RFP-2027-04-Opioid-Settlement-Round-4.pdf
+DESCRIPTION:Round 4 closed and awardees are posted\; no Round 5 RFP announced yet. MORE training would be a line item in certified nonprofit providers' proposals\; use the Round 4 awardee list as partner leads.\n\nPath: Line-item · Priority 9.1\nhttps://mh.alabama.gov/opioid-settlement/
+URL:https://mh.alabama.gov/opioid-settlement/
 BEGIN:VALARM
 TRIGGER:-P14D
 ACTION:DISPLAY
@@ -1304,24 +1304,6 @@ DESCRIPTION:[Grant Radar] Tennessee Opioid Abatement Council Community Grants �
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:id-lewiston-opioid-response-grant-watch-20261201@more-grant-radar
-DTSTAMP:20261225T120000Z
-DTSTART;VALUE=DATE:20261201
-SUMMARY:[Grant Radar] Lewiston Opioid Crisis Response Grant Program — cycle watch
-DESCRIPTION:Rolling city opioid-settlement grants for treatment\, recovery and training. MORE training could be funded as a line item in a local provider's application. The city's page does not say whether for-profits may apply.\n\nPath: Line-item · Priority 2.0\nhttps://www.cityoflewiston.org/816/Opioid-Crisis-Response-Grant-Program
-URL:https://www.cityoflewiston.org/816/Opioid-Crisis-Response-Grant-Program
-BEGIN:VALARM
-TRIGGER:-P14D
-ACTION:DISPLAY
-DESCRIPTION:[Grant Radar] Lewiston Opioid Crisis Response Grant Program — cycle watch
-END:VALARM
-BEGIN:VALARM
-TRIGGER:-P3D
-ACTION:DISPLAY
-DESCRIPTION:[Grant Radar] Lewiston Opioid Crisis Response Grant Program — cycle watch
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:mo-greene-county-osp-watch-20270601@more-grant-radar
 DTSTAMP:20261225T120000Z
 DTSTART;VALUE=DATE:20270601
@@ -1430,21 +1412,39 @@ DESCRIPTION:[Grant Radar] IHS Substance Abuse Prevention\, Treatment\, and After
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:sc-scorf-opioid-recovery-fund-watch-watch-20261201@more-grant-radar
+UID:ok-oag-opioid-abatement-educational-2026-watch-20270301@more-grant-radar
 DTSTAMP:20261225T120000Z
-DTSTART;VALUE=DATE:20261201
-SUMMARY:[Grant Radar] South Carolina Opioid Recovery Fund (SCORF) grants — cycle watch
-DESCRIPTION:Statewide opioid settlement fund that the SCORF Board pays out to address and remediate the opioid epidemic in SC. Treatment and recovery are listed focus areas\, so MORE clinician training could be a line item in a funded provider's or subdivision's budget.\n\nPath: Line-item · Priority 2.0\nhttps://scorf.sc.gov
-URL:https://scorf.sc.gov
+DTSTART;VALUE=DATE:20270301
+SUMMARY:[Grant Radar] Oklahoma Opioid Abatement Grant - Educational Institutions cycle (2026) — cycle watch
+DESCRIPTION:Oklahoma settlement abatement grants for 3-year projects. Priority strategies include contingency management\, integrated care and MOUD. A university or school district applicant could contract More Therapy for MORE training\, since subgrants are barred but contracting for services is allowed. Treat as a weak fit that only works through a partner.\n\nPath: Line-item · Priority 2.0\nhttps://oklahoma.gov/content/dam/ok/en/oag/resources/grants/opioid-abatement-grant/2026%20Funding%20Opportunity%20for%20Educational%20Institutions.pdf
+URL:https://oklahoma.gov/content/dam/ok/en/oag/resources/grants/opioid-abatement-grant/2026%20Funding%20Opportunity%20for%20Educational%20Institutions.pdf
 BEGIN:VALARM
 TRIGGER:-P14D
 ACTION:DISPLAY
-DESCRIPTION:[Grant Radar] South Carolina Opioid Recovery Fund (SCORF) grants — cycle watch
+DESCRIPTION:[Grant Radar] Oklahoma Opioid Abatement Grant - Educational Institutions cycle (2026) — cycle watch
 END:VALARM
 BEGIN:VALARM
 TRIGGER:-P3D
 ACTION:DISPLAY
-DESCRIPTION:[Grant Radar] South Carolina Opioid Recovery Fund (SCORF) grants — cycle watch
+DESCRIPTION:[Grant Radar] Oklahoma Opioid Abatement Grant - Educational Institutions cycle (2026) — cycle watch
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:sc-scorf-opioid-recovery-fund-watch-due-20270514@more-grant-radar
+DTSTAMP:20261225T120000Z
+DTSTART;VALUE=DATE:20270514
+SUMMARY:[Grant Radar] South Carolina Opioid Recovery Fund (SCORF) grants — due
+DESCRIPTION:Statewide opioid settlement fund that the SCORF Board pays out to address and remediate the opioid epidemic in SC. Treatment and recovery are listed focus areas\, so MORE clinician training could be a line item in a funded provider's or subdivision's budget.\n\nPath: Line-item · Priority 2.0\nhttps://scorf.sc.gov/apply-for-funds
+URL:https://scorf.sc.gov/apply-for-funds
+BEGIN:VALARM
+TRIGGER:-P14D
+ACTION:DISPLAY
+DESCRIPTION:[Grant Radar] South Carolina Opioid Recovery Fund (SCORF) grants — due
+END:VALARM
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:[Grant Radar] South Carolina Opioid Recovery Fund (SCORF) grants — due
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -1463,6 +1463,24 @@ BEGIN:VALARM
 TRIGGER:-P3D
 ACTION:DISPLAY
 DESCRIPTION:[Grant Radar] SC BHDD Office of Substance Use Services sub-grants (SUBG / SOR) — cycle watch
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:al-admh-rfp-2027-09-adolescent-tx-watch-20270201@more-grant-radar
+DTSTAMP:20261225T120000Z
+DTSTART;VALUE=DATE:20270201
+SUMMARY:[Grant Radar] ADMH Adolescent Early Intervention and/or Outpatient Substance Use Treatment Services – Region 4 — cycle watch
+DESCRIPTION:A one-time pot of $250K x 2 for ADMH-certified providers to start adolescent SUD early intervention and outpatient care in Region 4. The RFP says ADMH wants awardees to 'adopt and integrate evidence-based treatment practices' and scores named EBPs\, so MORE training could be a budget line for a partner provider. Fit is weak because the population is adolescents.\n\nPath: Line-item · Priority 2.0\nhttps://mh.alabama.gov/wp-content/uploads/2026/10/2027-09-Adolescent-Treatment.pdf
+URL:https://mh.alabama.gov/wp-content/uploads/2026/10/2027-09-Adolescent-Treatment.pdf
+BEGIN:VALARM
+TRIGGER:-P14D
+ACTION:DISPLAY
+DESCRIPTION:[Grant Radar] ADMH Adolescent Early Intervention and/or Outpatient Substance Use Treatment Services – Region 4 — cycle watch
+END:VALARM
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:[Grant Radar] ADMH Adolescent Early Intervention and/or Outpatient Substance Use Treatment Services – Region 4 — cycle watch
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -2420,9 +2438,9 @@ DESCRIPTION:[Grant Radar] First Responders-Comprehensive Addiction and Recovery 
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:ut-state-opioid-settlement-appropriation-watch-watch-20261201@more-grant-radar
+UID:ut-state-opioid-settlement-appropriation-watch-watch-20270201@more-grant-radar
 DTSTAMP:20261225T120000Z
-DTSTART;VALUE=DATE:20261201
+DTSTART;VALUE=DATE:20270201
 SUMMARY:[Grant Radar] Utah Opioid Litigation Settlement Restricted Account – legislative appropriations — cycle watch
 DESCRIPTION:Utah gives out its state settlement share only through line-item appropriations to named projects\, which SUMH then manages. Past awards include rural OUD treatment expansion\, jail MOUD\, ED bridge MOUD\, and 2026 OUD treatment at community health centers. A Utah partner such as a community health center\, First Step House\, or a county jail program could request money for MORE clinician training through a legislator-sponsored appropriation request.\n\nPath: Sub · Priority 1.0\nhttps://sumh.utah.gov/data-reports/opioidlitigation/
 URL:https://sumh.utah.gov/data-reports/opioidlitigation/

@@ -26,20 +26,11 @@
   "url": "https://www.dhs.nv.gov/Programs/frn/nofo/"
  },
  "nv-dpbh-sor-next-cycle-watch": {
-  "date": "2026-12-24",
+  "date": "2026-12-25",
   "added_dates": [
    "october 31, 1864"
   ],
   "url": "https://www.dpbh.nv.gov/programs/bh-wellness-and-prevention-bbhwp/sor/sor4rfa/"
- },
- "wv-fairmont-opioid-settlement": {
-  "date": "2026-12-03",
-  "added_dates": [
-   "12/1/2026",
-   "3/10/2026",
-   "6/16/2026"
-  ],
-  "url": "https://www.fairmontwv.gov/511/Opioid-Settlement-Funds"
  },
  "hrsa-rcorp-csd-fy27": {
   "date": "2026-12-04",
@@ -155,5 +146,29 @@
    "september 13, 2022"
   ],
   "url": "https://www.delcopa.gov/opioid-settlement"
+ },
+ "ok-oag-opioid-abatement-educational-2026": {
+  "date": "2026-12-25",
+  "added_dates": [
+   "february 28, 2028",
+   "december 1, 2027",
+   "november 30, 2027",
+   "october 1, 2027",
+   "june 30, 2027",
+   "april 1, 2027"
+  ],
+  "url": "https://oklahoma.gov/oag/resources/grants/opioid-abatement-grant.html"
+ },
+ "ok-oag-opioid-abatement-government-2027": {
+  "date": "2026-12-25",
+  "added_dates": [
+   "february 28, 2028",
+   "december 1, 2027",
+   "november 30, 2027",
+   "october 1, 2027",
+   "june 30, 2027",
+   "april 1, 2027"
+  ],
+  "url": "https://oklahoma.gov/oag/resources/grants/opioid-abatement-grant.html"
  }
 }

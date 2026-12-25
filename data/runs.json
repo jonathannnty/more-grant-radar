@@ -3926,5 +3926,127 @@
   "counts": {
    "errors": 0
   }
+ },
+ {
+  "phase": "generate",
+  "ts": "2026-12-25T17:26:14Z",
+  "status": "ok",
+  "note": "",
+  "counts": {
+   "rows": 148,
+   "skipped": 0
+  }
+ },
+ {
+  "phase": "check_site",
+  "ts": "2026-12-25T17:26:14Z",
+  "status": "ok",
+  "note": "",
+  "counts": {
+   "errors": 0
+  }
+ },
+ {
+  "phase": "scan_grants_gov",
+  "ts": "2026-12-25T17:26:21Z",
+  "status": "ok",
+  "note": "",
+  "counts": {
+   "queries": 23,
+   "unknown": 25
+  }
+ },
+ {
+  "phase": "scan_sam",
+  "ts": "2026-12-25T17:26:22Z",
+  "status": "ok",
+  "note": "",
+  "counts": {
+   "relevant": 0
+  }
+ },
+ {
+  "phase": "scan_states",
+  "ts": "2026-12-25T17:26:55Z",
+  "status": "ok",
+  "note": "195/224 pages read · tracker list updated 2026-08-02",
+  "counts": {
+   "pages": 224,
+   "read": 195,
+   "unreachable": 29,
+   "new_links": 0,
+   "tracker_open": 18
+  }
+ },
+ {
+  "phase": "nofo_watch",
+  "ts": "2026-12-25T17:28:18Z",
+  "status": "ok",
+  "note": "",
+  "counts": {
+   "checked": 160,
+   "changed": 3,
+   "unreachable": 8,
+   "dead_links": 2
+  }
+ },
+ {
+  "phase": "promote_leads",
+  "ts": "2026-12-25T17:28:18Z",
+  "status": "ok",
+  "note": "",
+  "counts": {
+   "added": 0,
+   "active": 9,
+   "expired": 0
+  }
+ },
+ {
+  "phase": "daily_recheck",
+  "ts": "2026-12-25T17:31:58Z",
+  "status": "ok",
+  "note": "claude-sonnet-5-5 · $0.76 spent · ut-state-opioid-settlement-appropriation-watch: applicant_types_complete dropped, applicant_types is not a list | ut-state-opioid-settlement-appropriation-watch: milestones_checked false, its notice was not read (none recorded)",
+  "counts": {
+   "checked": 7,
+   "waiting": 52,
+   "read_in_30_days": 97,
+   "on_page": 135,
+   "added": 0,
+   "updated": 7,
+   "rejected": 0,
+   "watch": 0,
+   "errors": 0,
+   "with_details": 17,
+   "cost_cents": 76
+  }
+ },
+ {
+  "phase": "notify",
+  "ts": "2026-12-25T17:31:59Z",
+  "status": "ok",
+  "note": "",
+  "counts": {
+   "sent": 0,
+   "recipients": 2
+  }
+ },
+ {
+  "phase": "generate",
+  "ts": "2026-12-25T17:31:59Z",
+  "status": "ok",
+  "note": "",
+  "counts": {
+   "rows": 150,
+   "skipped": 0
+  }
+ },
+ {
+  "phase": "check_site",
+  "ts": "2026-12-25T17:31:59Z",
+  "status": "ok",
+  "note": "",
+  "counts": {
+   "errors": 0
+  }
  }
 ]

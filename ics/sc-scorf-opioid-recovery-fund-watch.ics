@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//MORE Grant Radar//EN
+BEGIN:VEVENT
+UID:sc-scorf-opioid-recovery-fund-watch-due-20270514@more-grant-radar
+DTSTAMP:20261225T120000Z
+DTSTART;VALUE=DATE:20270514
+SUMMARY:[Grant Radar] South Carolina Opioid Recovery Fund (SCORF) grants — due
+DESCRIPTION:Statewide opioid settlement fund that the SCORF Board pays out to address and remediate the opioid epidemic in SC. Treatment and recovery are listed focus areas\, so MORE clinician training could be a line item in a funded provider's or subdivision's budget.\n\nPath: Line-item · Priority 2.0\nhttps://scorf.sc.gov/apply-for-funds
+URL:https://scorf.sc.gov/apply-for-funds
+BEGIN:VALARM
+TRIGGER:-P14D
+ACTION:DISPLAY
+DESCRIPTION:[Grant Radar] South Carolina Opioid Recovery Fund (SCORF) grants — due
+END:VALARM
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:[Grant Radar] South Carolina Opioid Recovery Fund (SCORF) grants — due
+END:VALARM
+END:VEVENT
+END:VCALENDAR
