@@ -9,7 +9,7 @@ REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
 UID:in-evansville-opioid-settlement-fund-2027-due-20261231@more-grant-radar
-DTSTAMP:20261224T120000Z
+DTSTAMP:20261225T120000Z
 DTSTART;VALUE=DATE:20261231
 SUMMARY:[Grant Radar] City of Evansville 2027 Opioid Settlement Fund - call for proposals — due
 DESCRIPTION:Evansville is awarding $500\,000 of opioid settlement money for 2027 to community organizations and service providers whose proposals align with Exhibit E. The City says it will prioritize treatment for people with or at risk of OUD/SUD and proposals that strengthen evidence-based practices and measurable outcomes\, and Exhibit E (Schedule B\, K. Training) covers staff training\, so MORE training fits as a line in a local provider's two-page request.\n\nPath: Line-item · Priority 3.0\nhttps://www.evansville.in.gov/CivicAlerts.aspx?AID=97
@@ -27,7 +27,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:sd-dss-rfp21518-treatment-recovery-continuum-fy27-due-20270104@more-grant-radar
-DTSTAMP:20261224T120000Z
+DTSTAMP:20261225T120000Z
 DTSTART;VALUE=DATE:20270104
 SUMMARY:[Grant Radar] Opioid Settlement – Treatment & Recovery Continuum of Care Funding Opportunity — due
 DESCRIPTION:South Dakota's statewide opioid settlement share pays for time-limited investments that expand outpatient\, residential and recovery capacity for OUD and co-occurring disorders. Workforce development and staff training are allowable uses. A CMHC\, FQHC or hospital system can add MORE clinician training as a one-time\, evidence-based investment that it can sustain\, with fidelity monitoring built in\, which matches the RFP's emphasis on EBPs delivered to fidelity.\n\nPath: Line-item · Priority 3.0\nhttps://dss.sd.gov/docs/rfp/21518/21518.pdf
@@ -45,7 +45,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:pa-27-100-due-20270105@more-grant-radar
-DTSTAMP:20261224T120000Z
+DTSTAMP:20261225T120000Z
 DTSTART;VALUE=DATE:20270105
 SUMMARY:[Grant Radar] NIH/NIDA SBIR Phase I (PA-27-100) — due
 DESCRIPTION:The one big pot built for for-profits — R&D money for the MORE app and training platform. Eric wants the ~$2M path\; Phase I is the door. The Sep 5 date passed\; the next standard due date is Jan 5\, 2027.\n\nPath: Direct · Priority 28.0\nhttps://simpler.grants.gov/opportunity/d1ba49e5-3684-4420-849a-ab2330ec493e
@@ -63,7 +63,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:il-madison-mcmhb-system-development-fy27-due-20270108@more-grant-radar
-DTSTAMP:20261224T120000Z
+DTSTAMP:20261225T120000Z
 DTSTART;VALUE=DATE:20270108
 SUMMARY:[Grant Radar] Madison County Mental Health Board System Development Funding (FY27 quarterly\; Quarter 2 open) — due
 DESCRIPTION:Madison County's mental health board takes quarterly applications of up to $5\,000 per project for workforce and system development in mental health\, substance use disorder and I/DD services. 'Educational & Clinical Training' is a named project type\, so a local provider or clinical practice can request the cost of MORE training for its clinicians.\n\nPath: Line-item · Priority 11.1\nhttps://www.grantinterface.com/Form/Preview/QuestionList?urlKey=MCMHB&form=1906570&opportunity=421716
@@ -81,7 +81,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:pcori-substance-use-due-20270112@more-grant-radar
-DTSTAMP:20261224T120000Z
+DTSTAMP:20261225T120000Z
 DTSTART;VALUE=DATE:20270112
 SUMMARY:[Grant Radar] PCORI — Addressing Substance Use (Cycle 3 2026) — due
 DESCRIPTION:PCORI substance-use CER (up to $12M direct costs\, for-profits eligible). The LOI gate closed 2026-09-09 and the page now shows invited applications only\, so this is reachable only if an LOI was submitted and invited (LOI notifications went out 2026-10-14). Otherwise wait for the next cycle.\n\nPath: Direct · Priority 6.3\nhttps://www.pcori.org/funding-opportunities/announcement/addressing-substance-use-pcori-funding-announcement-cycle-3-2026
@@ -99,7 +99,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:ca-shasta-county-osf-rfp-27-19-due-20270112@more-grant-radar
-DTSTAMP:20261224T120000Z
+DTSTAMP:20261225T120000Z
 DTSTART;VALUE=DATE:20270112
 SUMMARY:[Grant Radar] Shasta County Opioid Settlement Funding Opportunities RFP — due
 DESCRIPTION:Shasta County is putting $1.5M of opioid settlement money into competitive 12-36 month contracts for treatment access\, MOUD expansion\, recovery and justice diversion. A Shasta-based SUD provider or justice-diversion program could budget MORE clinician training to strengthen its 'achievable and measurable outcomes' (20%) and 'organizational capacity' (20%) scores.\n\nPath: Line-item · Priority 2.0\nhttps://procurement.opengov.com/portal/shastaca/projects/327409
@@ -117,7 +117,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:il-rcca-otpp-3-2027-due-20270115@more-grant-radar
-DTSTAMP:20261224T120000Z
+DTSTAMP:20261225T120000Z
 DTSTART;VALUE=DATE:20270115
 SUMMARY:[Grant Radar] Opioid Treatment Program Partnerships (OTPP-3) NOFO — due
 DESCRIPTION:State opioid settlement money for opioid treatment programs (OTPs) that open a new OTP\, a new satellite location at a medical partner's site\, or a new medical partnership in the West Chicago\, Peoria\, Champaign or Metro East IDPH regions. The budget rules list 'Training and Education' (training and professional development for program staff) as an allowable cost category\, so an applying OTP can budget MORE training for its staff.\n\nPath: Line-item · Priority 18.4\nhttps://ilrcca.com/nofo-content/nofo-otpp-3/
@@ -135,7 +135,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:nih-heal-impowr-rm1-due-20270126@more-grant-radar
-DTSTAMP:20261224T120000Z
+DTSTAMP:20261225T120000Z
 DTSTART;VALUE=DATE:20270126
 SUMMARY:[Grant Radar] NIH HEAL IMPOWR Research Centers — chronic pain + OUD (RFA-DA-28-011) — due
 DESCRIPTION:Health-systems implementation of integrative interventions for co-occurring chronic pain + OUD — MORE's exact dyad and evidence space\, and clinician training is a core implementation strategy this NOFO funds. Team with Garland/U. Utah.\n\nPath: Direct/Sub · Priority 23.8\nhttps://files.simpler.grants.gov/opportunities/bdea7396-f052-4c3f-89a5-4677d3f2339a/attachments/9882ad30-7e78-443f-a4fc-3daab723c87d/RFA-DA-28-011-Full-Announcement.html
@@ -153,7 +153,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:nih-heal-impowr-beacon-due-20270126@more-grant-radar
-DTSTAMP:20261224T120000Z
+DTSTAMP:20261225T120000Z
 DTSTART;VALUE=DATE:20270126
 SUMMARY:[Grant Radar] NIH HEAL IMPOWR BEACON Coordination Center (RFA-DA-28-012) — due
 DESCRIPTION:The single capacity-building hub for scaling evidence-based practices across the chronic pain + OUD consortium — one award\, $1.75M. Its training is mainly for researchers\; its resources for pain and addiction providers could include MORE as a small part.\n\nPath: Direct/Sub · Priority 18.5\nhttps://files.simpler.grants.gov/opportunities/8e1f564e-26b9-47d2-b838-486402d83eae/attachments/8b6d24ff-8c0a-4d73-b150-793a1cf70ef3/RFA-DA-28-012-Full-Announcement.html
@@ -171,7 +171,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:in-fort-wayne-osf-round-4-2027-due-20270129@more-grant-radar
-DTSTAMP:20261224T120000Z
+DTSTAMP:20261225T120000Z
 DTSTART;VALUE=DATE:20270129
 SUMMARY:[Grant Radar] City of Fort Wayne Opioid Settlement Fund Grants - Round 4 (2027) — due
 DESCRIPTION:Fort Wayne's fourth round of opioid settlement grants makes $450\,000 available\, up to $50\,000 per application\, to organizations serving Fort Wayne residents\, including for-profit businesses providing OUD/SUD services. The RFA says workforce and system development (training\, capacity building) is fundable when tied to a treatment\, recovery\, harm reduction or prevention project\, and its top-weighted criterion is Evidence-Based Model & Program Design (25 points)\, which MORE training answers.\n\nPath: Line-item · Priority 14.1\nhttps://engage.cityoffortwayne.org/download_file/8553/1118
@@ -189,7 +189,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:mi-saginaw-county-opioid-settlement-q2-2027-due-20270130@more-grant-radar
-DTSTAMP:20261224T120000Z
+DTSTAMP:20261225T120000Z
 DTSTART;VALUE=DATE:20270130
 SUMMARY:[Grant Radar] Saginaw County Opioid Settlement Funds - Quarter 2 2027 window (quarterly\, rolling) — due
 DESCRIPTION:Saginaw County grants its opioid settlement money in four quarterly windows to organizations\, for-profits included\, that address opioid prevention\, harm reduction\, treatment and recovery\; the Quarter 2 window opens January 1\, 2027 with a Letter of Intent due January 30. Its approved uses list "Treat Opioid Use Disorder (OUD)" and "Training"\, and current grantees include a train-the-trainer program and a MAT-focused workforce development project\, so MORE training fits as a line-item in a Saginaw County provider's proposal.\n\nPath: Line-item · Priority 3.0\nhttps://surveygizmolibrary.s3.amazonaws.com/library/699684/CountyOpioidSettlementRFP_UPDATED10_14_26.pdf
@@ -207,7 +207,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:nc-gcc-jag-community-based-2027-due-20270131@more-grant-radar
-DTSTAMP:20261224T120000Z
+DTSTAMP:20261225T120000Z
 DTSTART;VALUE=DATE:20270131
 SUMMARY:[Grant Radar] NC Governor's Crime Commission Byrne JAG - Community-Based and Additional Programs (2026 RFA) — due
 DESCRIPTION:Federal Byrne JAG money passed down by the NC Governor's Crime Commission\; the Community-Based priority invites nonprofits and local governments to propose community-based interventions that address 'Drug epidemic response' and 'Treatment courts'\, capped at $200\,000 a year for up to two years. MORE clinician training would be a programmatic cost inside a treatment-court or drug-response project and speaks to the 'Evidence-based activities and services' line of the 40-point Project Narrative score\; training is not named as an allowable cost under this priority.\n\nPath: Line-item · Priority 15.9\nhttps://www.ncdps.gov/about-dps/boards-and-commissions/governors-crime-commission/grant-information/gcc-request-applications
@@ -225,7 +225,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:nc-gcc-rsat-local-jails-2027-due-20270131@more-grant-radar
-DTSTAMP:20261224T120000Z
+DTSTAMP:20261225T120000Z
 DTSTART;VALUE=DATE:20270131
 SUMMARY:[Grant Radar] NC Governor's Crime Commission RSAT - Local Government Only (2026 RFA) — due
 DESCRIPTION:Federal RSAT money passed down by the NC Governor's Crime Commission to local jails that can implement evidence-based residential substance use disorder treatment\, which can include medication-assisted treatment\, plus community-based aftercare. Training is a named allowable cost\, so a jail could budget MORE training for the clinicians who deliver its treatment program.\n\nPath: Line-item · Priority 2.0\nhttps://www.ncdps.gov/about-dps/boards-and-commissions/governors-crime-commission/grant-information/gcc-request-applications
@@ -243,7 +243,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:il-champaign-ccmhb-py2028-due-20270201@more-grant-radar
-DTSTAMP:20261224T120000Z
+DTSTAMP:20261225T120000Z
 DTSTART;VALUE=DATE:20270201
 SUMMARY:[Grant Radar] Champaign County Mental Health Board PY2028 funding requests (contract year July 1\, 2027 - June 30\, 2028) — due
 DESCRIPTION:Champaign County's mental health board funds local providers of mental health\, substance use disorder and I/DD services for the contract year July 1\, 2027 to June 30\, 2028. One of its approved PY2028 priorities is 'Strengthening the Behavioral Health Workforce'\, which lists training or certifications specific to current staff roles\, so MORE training fits as a budgeted line in a provider's funding request.\n\nPath: Line-item · Priority 3.0\nhttps://www.champaigncountyil.gov/MHBDDB/PDFS/MHB%20Funding%20Priorities%20for%20PY2028.pdf
@@ -261,7 +261,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:nc-mecklenburg-opioid-settlement-rfp-fy28-29-due-20270201@more-grant-radar
-DTSTAMP:20261224T120000Z
+DTSTAMP:20261225T120000Z
 DTSTART;VALUE=DATE:20270201
 SUMMARY:[Grant Radar] Mecklenburg County Opioid Settlement RFP FY2028-2029 — due
 DESCRIPTION:Charlotte-area opioid settlement RFP for FY28-FY29 covering six Exhibit A priorities\, including evidence-based addiction treatment (ASAM-aligned care and MAT for OUD and co-occurring conditions) and reentry. A treatment or reentry provider could put MORE clinician training in its budget as part of its evidence-based care model.\n\nPath: Line-item · Priority 2.0\nhttps://mecknc.widen.net/s/bb2hzc2kqx/hlt_rfp_opioid_prevention_and_support-services_fy2027_final
@@ -279,7 +279,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:nc-wake-county-opioid-settlement-rfp-2027-due-20270204@more-grant-radar
-DTSTAMP:20261224T120000Z
+DTSTAMP:20261225T120000Z
 DTSTART;VALUE=DATE:20270204
 SUMMARY:[Grant Radar] Wake County Opioid Settlement Funding RFP (contracts FY28-FY30) — due
 DESCRIPTION:Wake County is putting more than $1M of opioid settlement money into multi-year contracts (July 2027 to June 2030) for programs that treat OUD and reduce overdose deaths. A funded treatment provider could budget MORE clinician training as an evidence-based-treatment line.\n\nPath: Line-item · Priority 3.0\nhttps://wake.bonfirehub.com/opportunities/266678
@@ -297,7 +297,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:nih-dissemination-implementation-par-25-144-due-20270205@more-grant-radar
-DTSTAMP:20261224T120000Z
+DTSTAMP:20261225T120000Z
 DTSTART;VALUE=DATE:20270205
 SUMMARY:[Grant Radar] NIH Dissemination & Implementation Research in Health (R01\, PAR-25-144) — due
 DESCRIPTION:Funds research on how evidence-based treatments get adopted and scaled. That is exactly the question of clinician training and implementation for MORE in health systems\, so the study's implementation strategy can be MORE training itself.\n\nPath: Direct/Sub · Priority 3.0\nhttp://grants.nih.gov/grants/guide/pa-files/PAR-25-144.html
@@ -315,7 +315,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:wi-dhs-osf-moud-provider-training-due-20270205@more-grant-radar
-DTSTAMP:20261224T120000Z
+DTSTAMP:20261225T120000Z
 DTSTART;VALUE=DATE:20270205
 SUMMARY:[Grant Radar] WI DHS Medications for Opioid Use Disorder Services Implementation and Expansion (opioid settlement RFA) — due
 DESCRIPTION:Open RFA: up to four awards\, up to $1M total\, for MOUD education and implementation at Wisconsin FQHCs\, RHCs and CHCs. At least 20% of each award must go to training primary care providers\, and MORE could be the evidence-based behavioral and pain training line in a health center's budget or as a named subcontractor.\n\nPath: Line-item · Priority 18.0\nhttps://www.dhs.wisconsin.gov/contracts/medications-opioid-use-disorder-services-implementation-and-expansion.htm
@@ -333,7 +333,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:ny-oasas-rfp-26018-first-responder-bh-coe-due-20270205@more-grant-radar
-DTSTAMP:20261224T120000Z
+DTSTAMP:20261225T120000Z
 DTSTART;VALUE=DATE:20270205
 SUMMARY:[Grant Radar] NYS First Responder Behavioral Health Center of Excellence (RFP 26018) — due
 DESCRIPTION:One 5-year contract (up to $1M/yr) for a statewide 'center without walls' that provides training\, TA and coordinated MH/SUD resources to first responders and corrections staff. MORE could be the evidence-based SUD and chronic-pain clinical training module\, offered as a subcontract under a nonprofit bidder (first responders have high rates of chronic pain and opioid exposure).\n\nPath: Sub · Priority 2.0\nhttps://www.nyscr.ny.gov/Ads/Search?Skip=0&UseBookmarks=&UseNotifications=&UseProfile=&SubcontractId=&DivisionId=&Status=Open&Keyword=26018&DateFilter=All&GovernmentId=&Top=25&Sort=-DateIssued
@@ -350,8 +350,26 @@ DESCRIPTION:[Grant Radar] NYS First Responder Behavioral Health Center of Excell
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:nccih-mind-body-ewb-par-25-449-due-20270208@more-grant-radar
+DTSTAMP:20261225T120000Z
+DTSTART;VALUE=DATE:20270208
+SUMMARY:[Grant Radar] NCCIH — Mind and Body Interventions via Emotional Well-Being (R61/R33\, PAR-25-449) — due
+DESCRIPTION:NCCIH wants trials of mind and body practices\, naming mindfulness meditation first\, that work through emotional well-being. MORE's positive-affect and savoring mechanism is a direct match\, and for-profits can apply.\n\nPath: Direct/Sub · Priority 22.7\nhttp://grants.nih.gov/grants/guide/pa-files/PAR-25-449.html
+URL:http://grants.nih.gov/grants/guide/pa-files/PAR-25-449.html
+BEGIN:VALARM
+TRIGGER:-P14D
+ACTION:DISPLAY
+DESCRIPTION:[Grant Radar] NCCIH — Mind and Body Interventions via Emotional Well-Being (R61/R33\, PAR-25-449) — due
+END:VALARM
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:[Grant Radar] NCCIH — Mind and Body Interventions via Emotional Well-Being (R61/R33\, PAR-25-449) — due
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:tx-oafc-cjs-2026-watch-20260901@more-grant-radar
-DTSTAMP:20261224T120000Z
+DTSTAMP:20261225T120000Z
 DTSTART;VALUE=DATE:20260901
 SUMMARY:[Grant Radar] Texas OAFC — criminal-justice opioid abatement (targeted cycle) — cycle watch
 DESCRIPTION:Up to $25M for opioid abatement in the criminal-justice system\, awards $250K–$2.5M\, categories explicitly include Workforce Development and Training — train jail/reentry clinicians in MORE layered onto MOUD. NOFA overdue\; watch closely.\n\nPath: Direct · Priority 25.6\nhttps://comptroller.texas.gov/programs/opioid-council/docs/grants/Amended-2026-OAFC-grant-issuance-plan.pdf
@@ -369,7 +387,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:heal-translation-rfa-da-27-016-due-20270210@more-grant-radar
-DTSTAMP:20261224T120000Z
+DTSTAMP:20261225T120000Z
 DTSTART;VALUE=DATE:20270210
 SUMMARY:[Grant Radar] NIH HEAL — Translating Addiction Research into Practice (RFA-DA-27-016) — due
 DESCRIPTION:NIH money a for-profit can hold directly\, whose stated priority is exactly MORE's pitch: getting clinicians trained in and delivering evidence-based addiction treatment\, with chronic-pain-comorbid SUD named as a priority. An R61 (train clinicians\, pilot fidelity) into R33 (implementation trial) built around MORE dissemination.\n\nPath: Direct · Priority 23.4\nhttps://files.simpler.grants.gov/opportunities/c33f1e5e-0354-4976-adca-9aa7240778d3/attachments/d20bcf8b-9221-47b2-93d3-2351a3eac1a4/RFA-DA-27-016-Full-Announcement.html
@@ -386,26 +404,8 @@ DESCRIPTION:[Grant Radar] NIH HEAL — Translating Addiction Research into Pract
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:nccih-mind-body-ewb-par-25-449-due-20270208@more-grant-radar
-DTSTAMP:20261224T120000Z
-DTSTART;VALUE=DATE:20270208
-SUMMARY:[Grant Radar] NCCIH — Mind and Body Interventions via Emotional Well-Being (R61/R33\, PAR-25-449) — due
-DESCRIPTION:NCCIH wants trials of mind and body practices\, naming mindfulness meditation first\, that work through emotional well-being. MORE's positive-affect and savoring mechanism is a direct match\, and for-profits can apply.\n\nPath: Direct/Sub · Priority 22.7\nhttp://grants.nih.gov/grants/guide/pa-files/PAR-25-449.html
-URL:http://grants.nih.gov/grants/guide/pa-files/PAR-25-449.html
-BEGIN:VALARM
-TRIGGER:-P14D
-ACTION:DISPLAY
-DESCRIPTION:[Grant Radar] NCCIH — Mind and Body Interventions via Emotional Well-Being (R61/R33\, PAR-25-449) — due
-END:VALARM
-BEGIN:VALARM
-TRIGGER:-P3D
-ACTION:DISPLAY
-DESCRIPTION:[Grant Radar] NCCIH — Mind and Body Interventions via Emotional Well-Being (R61/R33\, PAR-25-449) — due
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:hrsa-rcorp-overdose-response-fy27-due-20270430@more-grant-radar
-DTSTAMP:20261224T120000Z
+DTSTAMP:20261225T120000Z
 DTSTART;VALUE=DATE:20270430
 SUMMARY:[Grant Radar] Rural Communities Opioid Response Program - Overdose Response (FY27) — due
 DESCRIPTION:One-year HRSA grants of up to $300K to meet urgent overdose and SUD needs in HRSA-designated rural areas. For-profits can apply directly\, and the last cycle listed clinical training (certification\, CEU/CME) as an allowable activity. More Therapy could apply itself with a MORE training and implementation package for rural OUD providers\, or a rural clinic or health system could apply and budget MORE training.\n\nPath: Direct/Sub · Priority 21.9\nhttps://simpler.grants.gov/opportunity/6e9b19d6-ad0b-423f-830e-97341e72b6da
@@ -423,7 +423,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:samhsa-sm-26-015-outreach-20261011@more-grant-radar
-DTSTAMP:20261224T120000Z
+DTSTAMP:20261225T120000Z
 DTSTART;VALUE=DATE:20261011
 SUMMARY:[Grant Radar] CCBHC Improvement & Advancement (SM-26-015) — outreach window (award ~2026-11-15)
 DESCRIPTION:The application window closed 2026-08-17. What's left is the post-award play: about 117 existing CCBHCs will each get up to $1M/yr for up to 4 years to improve services. Once SAMHSA publishes the FY26 grantees\, approach the funded clinics as their EBP and workforce-training partner (budget revision or a Year-2 line).\n\nPath: Line-item · Priority 21.2\nhttps://www.samhsa.gov/grants/grant-announcements/sm-26-015
@@ -441,7 +441,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:nida-sud-interventions-par-25-446-due-20270222@more-grant-radar
-DTSTAMP:20261224T120000Z
+DTSTAMP:20261225T120000Z
 DTSTART;VALUE=DATE:20270222
 SUMMARY:[Grant Radar] NIDA — Interventions to Prevent and Treat SUD and Overdose (UG3/UH3\, PAR-25-446) — due
 DESCRIPTION:NIDA's standing mechanism for developing and testing SUD and overdose treatments\, including co-morbid SUD. It suits a MORE trial for OUD or for a stimulant or polysubstance population\, and for-profits can lead.\n\nPath: Direct/Sub · Priority 19.4\nhttp://grants.nih.gov/grants/guide/pa-files/PAR-25-446.html
@@ -459,7 +459,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:tx-oafc-core-2026f-watch-20261217@more-grant-radar
-DTSTAMP:20261224T120000Z
+DTSTAMP:20261225T120000Z
 DTSTART;VALUE=DATE:20261217
 SUMMARY:[Grant Radar] Texas OAFC — Fall 2026 CORE grants — cycle watch
 DESCRIPTION:Up to $75M in multi-year (3-5 yr) settlement grants across Texas's 20 RHP regions. 'Workforce Training and Development' is an eligible category\, and MOUD expansion and pregnant/postpartum OUD get preference. MORE fits best as a training line-item or sub under a Texas MOUD provider in each target region. NOFA not yet posted.\n\nPath: Direct/Sub · Priority 18.8\nhttps://comptroller.texas.gov/programs/opioid-council/grants/grant-opp.php
@@ -477,7 +477,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:allegheny-osf-2026-watch-20261217@more-grant-radar
-DTSTAMP:20261224T120000Z
+DTSTAMP:20261225T120000Z
 DTSTART;VALUE=DATE:20261217
 SUMMARY:[Grant Radar] Allegheny County OSF — annual RFP — cycle watch
 DESCRIPTION:Annual county opioid settlement RFP\; for-profits eligible\, awards avg $25k-$250k. Window expected annually from the third week of November but not yet announced.\n\nPath: Direct/Sub · Priority 17.1\nhttps://solicitations.alleghenycounty.us/wp-content/uploads/2025/09/REFERENCE-ONLY-1.-OSF-RFP_Amended-08-13-26.pdf
@@ -495,7 +495,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:york-county-pa-2027-watch-20270501@more-grant-radar
-DTSTAMP:20261224T120000Z
+DTSTAMP:20261225T120000Z
 DTSTART;VALUE=DATE:20270501
 SUMMARY:[Grant Radar] York County PA opioid settlement — next cycle (unverified) — cycle watch
 DESCRIPTION:York County settlement dollars fund treatment\, recovery and training under Exhibit E\, so a MORE cohort for local SUD clinicians is a plausible use. The 2026 cycle closed 2026-08-14\; the next cycle has not been verified.\n\nPath: Direct/Sub · Priority 16.6\nhttps://www.ycpc.org/691/How-to-Apply
@@ -513,7 +513,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:hrsa-rcorp-fy27-watch-20270301@more-grant-radar
-DTSTAMP:20261224T120000Z
+DTSTAMP:20261225T120000Z
 DTSTART;VALUE=DATE:20270301
 SUMMARY:[Grant Radar] HRSA RCORP — FY27 cycle (Overdose Response\, HRSA-27-040 forecast) — cycle watch
 DESCRIPTION:HRSA has forecast an FY27 RCORP-Overdose Response round (35 × $300K) that lists for-profits as eligible. MORE fits as the evidence-based treatment/workforce piece. Training allowability is unconfirmed until the NOFO posts.\n\nPath: Direct · Priority 16.4\nhttps://simpler.grants.gov/opportunity/6e9b19d6-ad0b-423f-830e-97341e72b6da
@@ -531,7 +531,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:va-oaa-fy28-due-20270302@more-grant-radar
-DTSTAMP:20261224T120000Z
+DTSTAMP:20261225T120000Z
 DTSTART;VALUE=DATE:20270302
 SUMMARY:[Grant Radar] Virginia OAA — locality grants (FY28 new apps due 3/2/2027) — due
 DESCRIPTION:Every VA city and county has a settlement allocation it can only unlock by getting an abatement project approved. Get MORE named as the evidence-based training contractor in locality FY2028 new applications (due 3/2/2027)\, or via FY27 amendments (12/8/2026).\n\nPath: Sub · Priority 15.9\nhttps://www.oaa.virginia.gov/media/governorvirginiagov/oaa/documents/Guidance-Individual-Distribution-Gold-Standard.pdf
@@ -549,7 +549,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:ks-sedgwick-wichita-2026-watch-20270501@more-grant-radar
-DTSTAMP:20261224T120000Z
+DTSTAMP:20261225T120000Z
 DTSTART;VALUE=DATE:20270501
 SUMMARY:[Grant Radar] Sedgwick County / Wichita KS opioid settlement RFPs (4 programs) — cycle watch
 DESCRIPTION:For-profits can apply directly\; RFP 26-0081 Workforce Support goal funded clinician training. Round closed 2026-09-15\; next round not yet announced.\n\nPath: Direct · Priority 15.9\nhttps://www.sedgwickcounty.org/media/73907/26-0081-integrated-care_aod.pdf
@@ -567,7 +567,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:oneohio-c3-watch-20270115@more-grant-radar
-DTSTAMP:20261224T120000Z
+DTSTAMP:20261225T120000Z
 DTSTART;VALUE=DATE:20270115
 SUMMARY:[Grant Radar] OneOhio Recovery Foundation — Regional Grant Cycle 3 (not yet announced) — cycle watch
 DESCRIPTION:Ohio's 55% opioid-settlement foundation. Cycle 2 was $45.8M across 19 regions\, and private for-profits whose services meet the Foundation's charitable purpose could apply. Workforce development / BH continuing-education priorities in some regions fit MORE training. Cycle 3 is not announced yet\, and More Therapy's Ohio SoS registration under its EIN (2 consecutive years) is the gating item.\n\nPath: Direct · Priority 15.8\nhttps://www.oneohiofoundation.com/grants
@@ -585,7 +585,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:sm-26-014-outreach-20261011@more-grant-radar
-DTSTAMP:20261224T120000Z
+DTSTAMP:20261225T120000Z
 DTSTART;VALUE=DATE:20261011
 SUMMARY:[Grant Radar] CCBHC Planning\, Development & Implementation (SM-26-014) — outreach window (award ~2026-11-15)
 DESCRIPTION:The application window closed 2026-08-17. The post-award play remains: about 94 new CCBHCs are expected to be funded\, and training partnerships (Allowable Activity #3) can buy MORE training as a line item. Award status is unverified.\n\nPath: Line-item · Priority 12.0\nhttps://www.samhsa.gov/sites/default/files/grants/pdf/fy-2026-ccbhc-pdi-sm-26-014.pdf
@@ -603,7 +603,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:cdc-ncipc-rfa-ce-27-017-watch-20261231@more-grant-radar
-DTSTAMP:20261224T120000Z
+DTSTAMP:20261225T120000Z
 DTSTART;VALUE=DATE:20261231
 SUMMARY:[Grant Radar] Improving Linkage to Care for People with Opioid Use Disorder (U01) — cycle watch
 DESCRIPTION:CDC U01 research money to test strategies that overcome barriers to evidence-based OUD linkage-to-care in health care settings. MORE fits only if framed as an engagement/retention component that helps clinicians keep linked patients in care. Best led by Garland/UCSD with a health-system champion\, with More Therapy as the training sub.\n\nPath: Direct/Sub · Priority 11.5\nhttps://simpler.grants.gov/opportunity/04e6fd79-8789-47c8-be6f-646c0e686087
@@ -621,7 +621,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:hrsa-rcorp-csd-fy27-due-20270528@more-grant-radar
-DTSTAMP:20261224T120000Z
+DTSTAMP:20261225T120000Z
 DTSTART;VALUE=DATE:20270528
 SUMMARY:[Grant Radar] Rural Communities Opioid Response Program - Behavioral Health Network Advancement (FY2027) — due
 DESCRIPTION:RCORP line\, formerly called Community Systems Development\, that helps rural networks provide coordinated\, lasting services for SUD and related behavioral health needs. MORE is an evidence-based SUD/OUD treatment with chronic-pain overlap that network clinicians can be trained in. The most realistic role is training vendor for a rural network applicant\, since only 6 awards are expected and the program is built around networks.\n\nPath: Sub · Priority 11.4\nhttps://simpler.grants.gov/opportunity/02b2d236-f596-4aca-874d-b8e364156ddc
@@ -639,7 +639,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:md-orf-2027-moor-watch-20270115@more-grant-radar
-DTSTAMP:20261224T120000Z
+DTSTAMP:20261225T120000Z
 DTSTART;VALUE=DATE:20270115
 SUMMARY:[Grant Radar] Maryland Opioid Restitution Fund Grant Program (MOOR NOFA) — next cycle TBD — cycle watch
 DESCRIPTION:Maryland settlement money\, up to $1M per 2-year project\, for evidence-based treatment and staff training. MORE can be a named training/subcontract line in a nonprofit partner's application. The 2027 round closed\; watch the award list for funded partners and for the next NOFA.\n\nPath: Line-item · Priority 10.0\nhttps://stopoverdose.maryland.gov/media/10
@@ -657,7 +657,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:wv-fairmont-opioid-settlement-watch-20270324@more-grant-radar
-DTSTAMP:20261224T120000Z
+DTSTAMP:20261225T120000Z
 DTSTART;VALUE=DATE:20270324
 SUMMARY:[Grant Radar] City of Fairmont Opioid Settlement Funds Grant — cycle watch
 DESCRIPTION:City of Fairmont opioid settlement grants (up to $100\,000 direct services) for entities addressing opioid addiction in the community. A local treatment provider could include MORE training as a line item\; the page does not name training as allowable\, and no deadline is posted (applications reviewed periodically).\n\nPath: Line-item · Priority 10.0\nhttps://www.fairmontwv.gov/511/Opioid-Settlement-Funds
@@ -675,7 +675,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:al-admh-settlement-r4-watch-20270701@more-grant-radar
-DTSTAMP:20261224T120000Z
+DTSTAMP:20261225T120000Z
 DTSTART;VALUE=DATE:20270701
 SUMMARY:[Grant Radar] Alabama ADMH Opioid Settlement Round 4 (RFP 2027-04) — cycle watch
 DESCRIPTION:Round 4 closed and awardees are posted\; no Round 5 RFP announced yet. MORE training would be a line item in certified nonprofit providers' proposals\; use the Round 4 awardee list as partner leads.\n\nPath: Line-item · Priority 9.1\nhttps://mh.alabama.gov/wp-content/uploads/2026/07/RFP-2027-04-Opioid-Settlement-Round-4.pdf
@@ -693,7 +693,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:nh-oacgp-granite-united-way-responsive-watch-watch-20270115@more-grant-radar
-DTSTAMP:20261224T120000Z
+DTSTAMP:20261225T120000Z
 DTSTART;VALUE=DATE:20270115
 SUMMARY:[Grant Radar] NH Opioid Abatement Community Grants Program (OACGP) - Responsive & Multiyear Grants — cycle watch
 DESCRIPTION:NH sends part of its opioid settlement money to communities through 4 Responsive cycles a year (up to $15K) and occasional Multiyear grants (up to $75K/yr). Both list training and consultant/professional services as allowable costs. An NH treatment or recovery nonprofit\, county or city could pay for a MORE clinician cohort as a one-time training project.\n\nPath: Line-item · Priority 8.4\nhttps://graniteuw.org/opioid-abatement-community-grants-program/
@@ -711,7 +711,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:tn-williamson-cy27-watch-20270601@more-grant-radar
-DTSTAMP:20261224T120000Z
+DTSTAMP:20261225T120000Z
 DTSTART;VALUE=DATE:20270601
 SUMMARY:[Grant Radar] Williamson County TN opioid settlement — next cycle (CY28)\, not yet announced — cycle watch
 DESCRIPTION:For-profits are explicitly eligible to apply directly\, and remediation item FF4 funds 'training providers to offer multi-modal\, evidence-informed treatment of pain' — MORE training for Williamson County clinicians is a verbatim allowable activity. Open now\, due Aug 17.\n\nPath: Direct · Priority 4.0\nhttps://chhs.mtsu.edu/wp-content/uploads/sites/83/2026/07/Williamson-CY27-RFP-APD-3.pdf
@@ -729,7 +729,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:ky-oaac-treatment-recovery-2027-watch-20261109@more-grant-radar
-DTSTAMP:20261224T120000Z
+DTSTAMP:20261225T120000Z
 DTSTART;VALUE=DATE:20261109
 SUMMARY:[Grant Radar] KYOAAC Opioid Abatement Grants: Treatment & Recovery (next cycle\, opened Oct 2026) — cycle watch
 DESCRIPTION:Kentucky's statewide settlement fund pays for opioid treatment and recovery projects\, and any for-profit registered with the KY Secretary of State can apply. MORE can apply directly or through KY treatment providers for MOUD-retention and co-occurring OUD/mental-illness training. Both are stated priorities\, and the budget form includes contractual and training lines.\n\nPath: Direct · Priority 4.0\nhttps://kyoaac.ky.gov/pdfs/FINAL%202026%20NOFO%20Treatment%20Recovery.pdf
@@ -747,7 +747,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:oh-sos-passthrough-watch-watch-20270121@more-grant-radar
-DTSTAMP:20261224T120000Z
+DTSTAMP:20261225T120000Z
 DTSTART;VALUE=DATE:20270121
 SUMMARY:[Grant Radar] Ohio State Opioid and Stimulant Response (SOS 4.0) — Year 3 RFA watch — cycle watch
 DESCRIPTION:Ohio's ~$100M/yr SOR pass-through explicitly funds 'expanding evidence-based practices' and names for-profit licensed community BH providers as eligible applicants — MORE training fits as the EBP line item in provider and ADAMH board applications when Year-3 RFAs post (~fall).\n\nPath: Line-item · Priority 3.0\nhttps://dbh.ohio.gov/know-our-programs-and-services/state-opioid-and-stimulant-response/funding-opportunities
@@ -765,7 +765,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:ca-hcai-wet-obj1-watch-20270201@more-grant-radar
-DTSTAMP:20261224T120000Z
+DTSTAMP:20261225T120000Z
 DTSTART;VALUE=DATE:20270201
 SUMMARY:[Grant Radar] CA HCAI BHSA WET Plan — workforce training vendor watch — cycle watch
 DESCRIPTION:HCAI will fund development and statewide delivery of cross-training modules for MH and SUD providers\, which closely matches MORE clinician training. No RFP verified yet.\n\nPath: Sub · Priority 3.0\nhttps://hcai.ca.gov/document/bhsa-2026-2030-wet-plan/
@@ -783,7 +783,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:dod-cdmrp-prmrp-watch-20270301@more-grant-radar
-DTSTAMP:20261224T120000Z
+DTSTAMP:20261225T120000Z
 DTSTART;VALUE=DATE:20270301
 SUMMARY:[Grant Radar] DoD CDMRP — chronic pain research (PRMRP / CPMRP) — cycle watch
 DESCRIPTION:Rare for-profit-direct DoD money for chronic-pain research — MORE's pain dyad fits squarely. FY26 entry is closed\; FY27 opens ~spring 2027\, so we prep and apply on day one.\n\nPath: Direct · Priority 3.0\nhttps://cdmrp.health.mil/funding/prmrp
@@ -801,7 +801,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:nida-pilot-feasibility-r34-par-28-093-due-20270216@more-grant-radar
-DTSTAMP:20261224T120000Z
+DTSTAMP:20261225T120000Z
 DTSTART;VALUE=DATE:20270216
 SUMMARY:[Grant Radar] Pilot and Feasibility Studies in Preparation for Substance Use and HIV Prevention Intervention and Services Research Trials (R34 Clinical Trial Optional) — due
 DESCRIPTION:Three-year R34 grants (up to $450k direct costs in total) for pilot and feasibility work ahead of effectiveness or implementation trials in SUD treatment and recovery services. Pain-co-occurring populations and addiction-workforce training are named priorities. MORE fits as a pilot of a MORE implementation or training strategy (e.g.\, fidelity and workforce capacity in a new setting such as an OTP\, FQHC or treatment court) or an adaptation for an understudied population. Dr. Garland/UCSD would be the likely applicant\, with More Therapy as the training subcontractor\; More Therapy is also eligible to apply directly.\n\nPath: Direct/Sub · Priority 3.0\nhttps://files.simpler.grants.gov/opportunities/3820f2c5-4b44-47ad-8a29-9f6084d60bb2/attachments/ff757909-ab97-4782-8f40-2ba1c9731e1f/PAR-28-093-Full-Announcement.html
@@ -819,7 +819,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:sd-dss-opioid-settlement-fy27-watch-20261102@more-grant-radar
-DTSTAMP:20261224T120000Z
+DTSTAMP:20261225T120000Z
 DTSTART;VALUE=DATE:20261102
 SUMMARY:[Grant Radar] South Dakota Opioid Settlement FY27 Funding Opportunities (statewide share) — cycle watch
 DESCRIPTION:SD's FY27 statewide opioid settlement share opens several RFPs in Nov 2026. Justice-impacted treatment (opens 11-09) and Continuum of Care (opens 11-09) list workforce development and evidence-based treatment supports. A jail\, drug court or Medicaid-enrolled provider partner could budget MORE clinician training.\n\nPath: Line-item · Priority 3.0\nhttps://dss.sd.gov/docs/behavioralhealth/grantinfo/FY27_Opioid_Settlement_Funding_Opportunities.pdf
@@ -837,7 +837,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:ms-osfac-opioid-abatement-grants-2027-watch-20270715@more-grant-radar
-DTSTAMP:20261224T120000Z
+DTSTAMP:20261225T120000Z
 DTSTART;VALUE=DATE:20270715
 SUMMARY:[Grant Radar] Mississippi Opioid Settlement Fund Advisory Council - Opioid Abatement Grants (next annual cycle) — cycle watch
 DESCRIPTION:Mississippi's statewide settlement grant cycle funds opioid abatement projects. Recommended awards are line-items in the Legislature's appropriations bill. A Mississippi CMHC or treatment provider can budget MORE training as Contractual/Professional Services tagged to Exhibit E. The scoring rubric rewards naming evidence-based practices and has 11 priorities\, including impact and treating OUD.\n\nPath: Line-item · Priority 3.0\nhttps://attorneygenerallynnfitch.com/wp-content/uploads/2026/09/OSFC-Request-for-Grant-Applications-August-2026.pdf
@@ -855,7 +855,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:ne-region5-opioid-settlement-fy28-watch-watch-20270515@more-grant-radar
-DTSTAMP:20261224T120000Z
+DTSTAMP:20261225T120000Z
 DTSTART;VALUE=DATE:20270515
 SUMMARY:[Grant Radar] Region 5 Systems – Opioid Settlement Funds Open Application (FY28) — cycle watch
 DESCRIPTION:Region 5 Systems (Lincoln area) puts opioid settlement money toward its own priority strategies. One of them is training addiction professionals who provide direct care for OUD/SUD\, and another is expanding MAT/MOUD capacity through training. MORE clinician training fits both\, either as a provider's line item or as a direct proposal if eligibility allows.\n\nPath: Line-item · Priority 3.0\nhttps://dhhs.ne.gov/Behavioral%20Health%20Documents/June%2024\,%202026%20-%20OSRAC%20Meeting%20Minutes%20DRAFT.pdf
@@ -873,7 +873,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:mt-moat-region2-feb2027-due-20270215@more-grant-radar
-DTSTAMP:20261224T120000Z
+DTSTAMP:20261225T120000Z
 DTSTART;VALUE=DATE:20270215
 SUMMARY:[Grant Radar] MOAT Abatement Region 2 opioid settlement grant (Feb 15\, 2027 deadline) — due
 DESCRIPTION:About $476K in remaining national opioid settlement money for the north-central Montana counties of Region 2 (Pondera\, Toole\, Blaine\, Chouteau\, Hill\, Teton and others)\, awarded through MOAT's regional committees. A regional clinic or health partner could request MORE clinician training as treatment-workforce capacity in a region where awards so far have gone mostly to prevention and education.\n\nPath: Line-item · Priority 3.0\nhttps://montanaopioid.org/abatement-region-2/
@@ -891,7 +891,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:de-dosc-community-grants-round5-watch-watch-20270501@more-grant-radar
-DTSTAMP:20261224T120000Z
+DTSTAMP:20261225T120000Z
 DTSTART;VALUE=DATE:20270501
 SUMMARY:[Grant Radar] Delaware Opioid Settlement Commission — Community Grant Program (General/Mini/Micro)\, next round — cycle watch
 DESCRIPTION:Delaware's main competitive settlement grant (General $30\,000+\, up to 2-year performance period\; Mini $10k–$30k\; Micro up to $10k) funds evidence-based treatment\, recovery and training. A Delaware treatment provider could include MORE clinician training as an evidence-based treatment-expansion line item.\n\nPath: Line-item · Priority 3.0\nhttps://deopioidsettlementfunds.org/grants/general-grants
@@ -909,7 +909,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:de-dsamh-sor-tap-tier-b-c-next-watch-watch-20270315@more-grant-radar
-DTSTAMP:20261224T120000Z
+DTSTAMP:20261225T120000Z
 DTSTART;VALUE=DATE:20270315
 SUMMARY:[Grant Radar] DSAMH State Opioid Response Tier Award Program (TAP) Tier B/C — new evidence-based practices\, next cycle — cycle watch
 DESCRIPTION:TAP Tier B funds Delaware treatment providers (up to $300\,000) to implement new or specialized evidence-based practices that raise MOUD access\, treatment engagement or care transitions for OUD/STUD\, which is a direct match for adopting MORE. Training entrance fees are an allowable cost under SOR TAP rules.\n\nPath: Line-item · Priority 3.0\nhttps://atrc.dhss.delaware.gov/sor-4-0-grant-year-3-tier-award-program-tap-tier-4-b-solicitation
@@ -927,7 +927,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:nd-hhs-osf-grant-2027-2029-watch-watch-20270401@more-grant-radar
-DTSTAMP:20261224T120000Z
+DTSTAMP:20261225T120000Z
 DTSTART;VALUE=DATE:20270401
 SUMMARY:[Grant Radar] North Dakota Opioid Settlement Fund (OSF) Grant\, 2027-2029 biennium (next cycle) — cycle watch
 DESCRIPTION:ND's 85% state share of opioid settlement money goes to treatment\, recovery\, prevention and workforce grants. A protected 20% is set aside for prevention and workforce development\, and the last cycle's biggest award ($2.5M) went to addiction-counselor training. MORE clinician training for MOUD providers\, drug courts and jails fits Exhibit E remediation uses and the workforce set-aside.\n\nPath: Direct · Priority 3.0\nhttps://www.hhs.nd.gov/sites/default/files/documents/BH/Opioids/Settlement/2025_ND-OSF-Grant--Notice-of-Funding-exclusion.pdf
@@ -945,7 +945,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:tx-oafc-2027-grant-plan-watch-watch-20270131@more-grant-radar
-DTSTAMP:20261224T120000Z
+DTSTAMP:20261225T120000Z
 DTSTART;VALUE=DATE:20270131
 SUMMARY:[Grant Radar] Texas OAFC 2027 Grant Issuance Plan (next targeted / CORE cycles) — cycle watch
 DESCRIPTION:Texas's statewide opioid settlement council awards competitive grants each year\, and its 2026 cycles included Workforce Development and Training as a funded category open to any entity doing business in Texas. If the 2027 plan keeps the MOUD/criminal-justice focus\, MORE training for MOUD prescribers and jail/reentry clinicians could be proposed directly or bundled into a provider's application.\n\nPath: Direct · Priority 3.0\nhttps://comptroller.texas.gov/programs/opioid-council/grants/grant-opp.php
@@ -963,7 +963,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:fl-hillsborough-county-osf-rfa-2027-watch-watch-20270301@more-grant-radar
-DTSTAMP:20261224T120000Z
+DTSTAMP:20261225T120000Z
 DTSTART;VALUE=DATE:20270301
 SUMMARY:[Grant Radar] Hillsborough County Opioid Settlement Fund Request for Applications (next cycle\, anticipated 2027) — cycle watch
 DESCRIPTION:County opioid-settlement RFA. Last cycle let for-profit corporations apply and named 'training providers to offer or refer to multi-modal\, evidence-informed treatment of pain' (A.1) as a priority strategy. MORE clinician training for opioid misuse and chronic pain fits that strategy and the Treatment domain. This assumes the 2027 RFA keeps the same eligibility and strategies.\n\nPath: Direct · Priority 3.0\nhttps://hcfl.gov/residents/health-care-plan/opioid-use-disorder-resources/opioid-settlement-fund-rfa-information
@@ -981,7 +981,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:ny-broome-opioid-settlement-rfp-next-watch-20270115@more-grant-radar
-DTSTAMP:20261224T120000Z
+DTSTAMP:20261225T120000Z
 DTSTART;VALUE=DATE:20270115
 SUMMARY:[Grant Radar] Broome County Opioid Settlement Funds RFP (next round) — cycle watch
 DESCRIPTION:Broome County Health Department awards its opioid settlement money by RFP for treatment\, recovery\, harm reduction\, prevention and education projects that match the settlement's Schedule C approved uses. Schedule C names MAT training for providers (A8)\, workforce development for addiction professionals (A9)\, staff training\, and training providers in evidence-informed non-opioid pain treatment\, so MORE training fits as a budget line in a Broome provider's project.\n\nPath: Line-item · Priority 3.0\nhttps://broomecountyny.gov/boac/OpioidSettlementFunds/
@@ -999,7 +999,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:fl-pasco-opioid-tpr-fund-year5-watch-20270401@more-grant-radar
-DTSTAMP:20261224T120000Z
+DTSTAMP:20261225T120000Z
 DTSTART;VALUE=DATE:20270401
 SUMMARY:[Grant Radar] Pasco County Opioid Treatment\, Prevention and Recovery Fund (Year 5\, next cycle) — cycle watch
 DESCRIPTION:Pasco County runs a yearly grant round with its opioid settlement money for evidence-based treatment\, prevention and recovery of substance use disorders among Pasco residents. The Year 4 FAQ says funds can pay for training and organizational development and the budget slide lists 'Training & development' as an allowable expense\, and every project must have an evidence-based component\, so MORE training fits as a line in a provider's application.\n\nPath: Line-item · Priority 3.0\nhttps://cms1files.revize.com/pasco/Documents/Services/Support%20Services/Opioid%20TPR_Application_FAQ__YEAR%204.pdf
@@ -1017,7 +1017,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:fl-volusia-opioid-abatement-cycle-6-watch-20270107@more-grant-radar
-DTSTAMP:20261224T120000Z
+DTSTAMP:20261225T120000Z
 DTSTART;VALUE=DATE:20270107
 SUMMARY:[Grant Radar] Volusia County Opioid Abatement Funding Program (Cycle 6\, next cycle) — cycle watch
 DESCRIPTION:Volusia County runs numbered application cycles (Cycle 5 closed in September 2026) that grant regional opioid settlement money to governments\, for-profit corporations and Florida 501(c)(3)s for opioid abatement and co-occurring substance abuse and mental health services. Priority 1 is medication-assisted treatment\, described as medication combined with counseling and behavioral therapies\, and Priority 4 calls education and training resources for care professionals crucial\, so MORE training fits a provider's application\; the Priority section is worth 20 of 100 points.\n\nPath: Line-item · Priority 3.0\nhttps://www.volusia.org/file/7548/Opioid-Abatement-Funding-Information-5th-cycle-updated-ADA.pdf
@@ -1035,7 +1035,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:nc-forsyth-opioid-settlement-2027-due-20270215@more-grant-radar
-DTSTAMP:20261224T120000Z
+DTSTAMP:20261225T120000Z
 DTSTART;VALUE=DATE:20270215
 SUMMARY:[Grant Radar] Forsyth County Opioid Settlement and Behavioral Health funding applications (FY28: open January 15 to February 15\, 2027) — due
 DESCRIPTION:Forsyth County runs a yearly request for proposals for its opioid settlement money and has elected Option B\, which allows a broad range of prevention\, treatment\, recovery and harm reduction strategies. MORE training fits the listed Exhibit B strategy 'Support workforce development for addiction professionals serving individuals with OUD and co-occurring SUD/MH conditions' and the Exhibit A strategy 'Evidence-based addiction treatment'.\n\nPath: Line-item · Priority 3.0\nhttps://www.forsyth.cc/opioid_settlement.aspx
@@ -1053,7 +1053,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:nc-orange-opioid-settlement-2027-watch-20270104@more-grant-radar
-DTSTAMP:20261224T120000Z
+DTSTAMP:20261225T120000Z
 DTSTART;VALUE=DATE:20270104
 SUMMARY:[Grant Radar] Orange County Opioid Settlement Funds Awards (2027-2028 cycle\, not yet announced) — cycle watch
 DESCRIPTION:Orange County awards a yearly round of opioid settlement community funding for projects under one NC MOA Option A strategy\, for example 'Strategy 2: Evidence-Based Addiction Treatment'. MORE training would be a line in a provider's project budget and speaks to the Project Description criterion (28 points)\, which asks how the project will increase the organization's capacity over time to address opioid use disorder.\n\nPath: Line-item · Priority 3.0\nhttps://orangecountync.gov/DocumentCenter/View/36194/Orange-Opioid-Settlement-Funds-RFA-Application-Form-Template-121825-002
@@ -1071,7 +1071,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:nc-mcdowell-opioid-settlement-2027-watch-20270115@more-grant-radar
-DTSTAMP:20261224T120000Z
+DTSTAMP:20261225T120000Z
 DTSTART;VALUE=DATE:20270115
 SUMMARY:[Grant Radar] McDowell County High Impact Opioid Abatement Strategies RFA (next cycle\, not yet announced) — cycle watch
 DESCRIPTION:McDowell County grants opioid settlement money through a recurring RFA for evidence-based opioid abatement strategies under the NC MOA. The Cycle 3 RFA lists 'Essential training and conferences related to implementing your program' as an allowable cost and names staff training under its recovery support strategy\, and 5 of the 22 Program Design points go to use of evidence-based or promising practices\, so MORE training fits as a line-item.\n\nPath: Line-item · Priority 3.0\nhttps://mcdowellnc.gov/opioid-settlement-funds/McDowell_County_Opioid_Funding_Request_FY27.pdf
@@ -1089,7 +1089,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:in-porter-county-opioid-settlement-2027-watch-20270125@more-grant-radar
-DTSTAMP:20261224T120000Z
+DTSTAMP:20261225T120000Z
 DTSTART;VALUE=DATE:20270125
 SUMMARY:[Grant Radar] Porter County Opioid Settlement Committee grants (2027 funding year) — cycle watch
 DESCRIPTION:Porter County's Opioid Settlement Committee grants $125\,000 a year in opioid settlement funds from 2025 through 2038\, taking applications each funding year from February 1 through February 28. Eligible programs include Recovery Services (funding for treatment programs)\, and the application's list of approved uses includes Training\, so a Porter County treatment provider can budget MORE training in its proposal.\n\nPath: Line-item · Priority 3.0\nhttps://www.portercountyin.gov/DocumentCenter/View/56061/Porter-County-Opioid-Funding-Application-2026
@@ -1107,7 +1107,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:ga-gocat-state-regional-2027-watch-20270301@more-grant-radar
-DTSTAMP:20261224T120000Z
+DTSTAMP:20261225T120000Z
 DTSTART;VALUE=DATE:20270301
 SUMMARY:[Grant Radar] Georgia Opioid Crisis Abatement Trust (GOCAT) State and Regional Grants (2027 cycle\, not yet announced) — cycle watch
 DESCRIPTION:Georgia's opioid settlement trust runs a yearly statewide and regional grant round\; the 2026 round awarded $30.3 million to 88 projects. The 2026 notice took applicants in any tax category\, including organizations with no presence in Georgia\, set no minimum or maximum request and listed provider training among its approved project types\, so More Therapy could propose a MORE clinician training project itself or be written into a Georgia provider's application. The 2027 notice is not out yet.\n\nPath: Direct/Sub · Priority 3.0\nhttps://www.gaopioidtrust.org/wp-content/uploads/Notice-of-Funding-Opportunity-2026-FINAL.pdf
@@ -1125,7 +1125,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:wa-ncw-opioid-settlement-rfp-cy2028-watch-20270201@more-grant-radar
-DTSTAMP:20261224T120000Z
+DTSTAMP:20261225T120000Z
 DTSTART;VALUE=DATE:20270201
 SUMMARY:[Grant Radar] North Central Washington Opioid Settlement Funds RFP (CY 2028 award period) — cycle watch
 DESCRIPTION:The regional Opioid Abatement Council for Chelan\, Douglas\, Grant and Okanogan counties and the cities of East Wenatchee\, Moses Lake and Wenatchee grants local opioid settlement shares through an RFP run by Carelon\, and its minutes say the next RFP is expected in February 2027. Priority 1 is Treatment (treat opioid use disorder\, support people in treatment and recovery) and proposals are reviewed against the One Washington MOU\, which lists workforce development for addiction professionals\, so MORE training fits as a budget line in a treatment provider's proposal.\n\nPath: Line-item · Priority 3.0\nhttps://s18637.pcdn.co/wp-content/uploads/sites/24/2026-NCW-Regional-Opioid-Fund-RFP-Final.pdf
@@ -1143,7 +1143,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:wa-king-county-ccc-levy-bh-workforce-2027-watch-20270115@more-grant-radar
-DTSTAMP:20261224T120000Z
+DTSTAMP:20261225T120000Z
 DTSTART;VALUE=DATE:20270115
 SUMMARY:[Grant Radar] King County Crisis Care Centers Levy - Behavioral Health Career Pathways workforce funding (2027 multi-year opportunities) — cycle watch
 DESCRIPTION:King County's voter-approved Crisis Care Centers Levy funds community behavioral health agencies to strengthen their workforce\, and the county says new multi-year funding opportunities start in 2027. Professional development is one of the four named priority areas (with clinical supervision\, internships and workforce wellbeing)\, and the 2024 RFP covered the cost of training programs\, so MORE training fits as an agency's professional-development request.\n\nPath: Line-item · Priority 3.0\nhttps://dchsblog.com/2026/11/06/how-king-county-is-growing-the-behavioral-health-workforce/
@@ -1161,7 +1161,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:wa-kitsap-treatment-sales-tax-rfp-2028-watch-20270415@more-grant-radar
-DTSTAMP:20261224T120000Z
+DTSTAMP:20261225T120000Z
 DTSTART;VALUE=DATE:20270415
 SUMMARY:[Grant Radar] Kitsap County Mental Health\, Chemical Dependency and Therapeutic Court Programs (Treatment Sales Tax) RFP (next cycle) — cycle watch
 DESCRIPTION:Kitsap County's 1/10th-of-1% Treatment Sales Tax pays for mental health\, substance use disorder and therapeutic court programs through a once-a-year RFP open to public and private providers\, including private for-profits. The 2026 RFP gave preference to evidence-based programs that demonstrate fidelity and asked about evidence-based practices inside the 35-point Project Description\, so MORE training fits as a Training line in a provider's program budget.\n\nPath: Line-item · Priority 3.0\nhttps://kitsap.gov/das/Documents/2026-022%20RFP%20MHCDTC.pdf
@@ -1179,7 +1179,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:wa-clark-county-opioid-funds-rfp-2027-watch-20270201@more-grant-radar
-DTSTAMP:20261224T120000Z
+DTSTAMP:20261225T120000Z
 DTSTART;VALUE=DATE:20270201
 SUMMARY:[Grant Radar] Clark County Opioid Funds RFP (next cycle) — cycle watch
 DESCRIPTION:Clark County grants its opioid settlement funds to providers through a yearly RFP run by Carelon with the county's Opioid Abatement Council\; the last three RFPs came out in February or early in the year and closed in March. Priority 1 is Treatment (treat opioid use disorder\, support people in treatment and recovery) and proposals are reviewed against the One Washington MOU\, so MORE training fits as a budget line in a treatment or jail-services proposal\; a 2026 award to the county jail included training.\n\nPath: Line-item · Priority 3.0\nhttps://s18637.pcdn.co/wp-content/uploads/sites/24/2026-CC-Opioid-Fund-RFP.pdf
@@ -1197,7 +1197,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:samhsa-ti-27-010-treatment-drug-courts-watch-20270215@more-grant-radar
-DTSTAMP:20261224T120000Z
+DTSTAMP:20261225T120000Z
 DTSTART;VALUE=DATE:20270215
 SUMMARY:[Grant Radar] Grants to Expand SUD Treatment Capacity in Adult and Family Treatment Drug Courts — cycle watch
 DESCRIPTION:SAMHSA forecast to fund evidence-based SUD treatment in existing drug courts. Grantee courts and nonprofits could budget MORE clinician training as an EBP cost.\n\nPath: Line-item · Priority 3.0\nhttps://www.grants.gov/search-results-detail/364454
@@ -1215,7 +1215,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:samhsa-ed-alt-ti-27-005-watch-20261215@more-grant-radar
-DTSTAMP:20261224T120000Z
+DTSTAMP:20261225T120000Z
 DTSTART;VALUE=DATE:20261215
 SUMMARY:[Grant Radar] Emergency Department Alternatives to Opioids Program (ED-ALT) FY2027 — cycle watch
 DESCRIPTION:Hospital and ED grants to replace opioids in ED pain care with alternatives\, including required staff training and non-drug psychosocial pain treatment followed by referral to ongoing care. MORE fits as the evidence-based psychosocial pain/OUD treatment patients are referred to after the ED visit\, and as the staff-training vendor for a hospital applicant.\n\nPath: Sub · Priority 2.0\nhttps://www.samhsa.gov/grants/grants-dashboard/forecasts
@@ -1233,7 +1233,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:va-richmond-oosur-osf-2027-watch-20270115@more-grant-radar
-DTSTAMP:20261224T120000Z
+DTSTAMP:20261225T120000Z
 DTSTART;VALUE=DATE:20270115
 SUMMARY:[Grant Radar] City of Richmond Opioid Settlement Funds RFA (next cycle) — cycle watch
 DESCRIPTION:Richmond grants opioid settlement money to nonprofits and local government entities for evidence-based prevention\, treatment and recovery. A 2026 priority was adding evidence-based treatments across treatment settings\, so MORE training fits as a line-item in a provider's project.\n\nPath: Line-item · Priority 2.0\nhttps://rva.gov/sites/default/files/2026-01/Request_for_Applications_%28Open_Application%29_%20UPDATED.pdf
@@ -1251,7 +1251,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:az-ahcccs-sor-iv-passthrough-watch-20270601@more-grant-radar
-DTSTAMP:20261224T120000Z
+DTSTAMP:20261225T120000Z
 DTSTART;VALUE=DATE:20270601
 SUMMARY:[Grant Radar] AHCCCS State Opioid Response IV (SOR IV) subawards — cycle watch
 DESCRIPTION:Arizona's SOR IV federal funds pay for OUD treatment\, integrated care and recovery services across AHCCCS's provider network through 2027-09-29. Training providers in MORE\, an evidence-based OUD and chronic-pain intervention\, fits the program goal of expanding access to OUD treatment.\n\nPath: Line-item · Priority 2.0\nhttps://www.azahcccs.gov/Resources/Grants/
@@ -1269,7 +1269,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:ma-springfield-orrf-minigrant-2026-27-watch-20270301@more-grant-radar
-DTSTAMP:20261224T120000Z
+DTSTAMP:20261225T120000Z
 DTSTART;VALUE=DATE:20270301
 SUMMARY:[Grant Radar] Springfield Opioid Recovery and Remediation Fund (ORRF) Mini-Grant Program\, next cycle (2026-2027) — cycle watch
 DESCRIPTION:Springfield's yearly opioid settlement mini-grants. If MORE clinician training is an allowable cost\, a local treatment or recovery provider could include it in its budget.\n\nPath: Line-item · Priority 2.0\nhttps://www.springfield-ma.gov/hhs/fileadmin/health/ORRF/Mini_Grants/Mini_Grant_RFP_-_FINAL.pdf
@@ -1287,7 +1287,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:tn-oac-community-cycle4-watch-20270701@more-grant-radar
-DTSTAMP:20261224T120000Z
+DTSTAMP:20261225T120000Z
 DTSTART;VALUE=DATE:20270701
 SUMMARY:[Grant Radar] Tennessee Opioid Abatement Council Community Grants – Cycle 4 — cycle watch
 DESCRIPTION:Three-year statewide opioid settlement grants to Tennessee-based agencies for prevention\, harm reduction\, treatment\, recovery support\, education/training and research. 40% is set aside for treatment and 10% for education/training\, so a TN treatment provider can put MORE clinician training in its budget.\n\nPath: Sub · Priority 2.0\nhttps://www.tn.gov/oac/community.html
@@ -1305,7 +1305,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:id-lewiston-opioid-response-grant-watch-20261201@more-grant-radar
-DTSTAMP:20261224T120000Z
+DTSTAMP:20261225T120000Z
 DTSTART;VALUE=DATE:20261201
 SUMMARY:[Grant Radar] Lewiston Opioid Crisis Response Grant Program — cycle watch
 DESCRIPTION:Rolling city opioid-settlement grants for treatment\, recovery and training. MORE training could be funded as a line item in a local provider's application. The city's page does not say whether for-profits may apply.\n\nPath: Line-item · Priority 2.0\nhttps://www.cityoflewiston.org/816/Opioid-Crisis-Response-Grant-Program
@@ -1323,7 +1323,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:mo-greene-county-osp-watch-20270601@more-grant-radar
-DTSTAMP:20261224T120000Z
+DTSTAMP:20261225T120000Z
 DTSTART;VALUE=DATE:20270601
 SUMMARY:[Grant Radar] Greene County Opioid Settlement Program (OSP) Funds — cycle watch
 DESCRIPTION:Greene County gives out opioid settlement grants to community organizations working on opioid recovery. A Springfield-area SUD provider could ask for MORE clinician training as an evidence-based treatment capacity cost.\n\nPath: Line-item · Priority 2.0\nhttps://greenecountymo.gov/files/file.php?id=46450
@@ -1341,7 +1341,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:md-baltimore-city-orf-community-r2-fy27-watch-20270901@more-grant-radar
-DTSTAMP:20261224T120000Z
+DTSTAMP:20261225T120000Z
 DTSTART;VALUE=DATE:20270901
 SUMMARY:[Grant Radar] Baltimore City Opioid Restitution Community Grants (next round after Round 2 FY27) — cycle watch
 DESCRIPTION:Baltimore City's own opioid settlement fund gives community grants to nonprofits for overdose response. Round 2 focused on community hubs\, safe spaces and peer workforce\, so MORE training fits only as an allowable budget line or sub\; the next round is not announced.\n\nPath: Sub · Priority 2.0\nhttps://www.baltimorecity.gov/morp/orf-community-grant-opportunity
@@ -1359,7 +1359,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:md-moor-competitive-fy28-watch-20270115@more-grant-radar
-DTSTAMP:20261224T120000Z
+DTSTAMP:20261225T120000Z
 DTSTART;VALUE=DATE:20270115
 SUMMARY:[Grant Radar] MOOR Competitive Grant Program (FY2028) — cycle watch
 DESCRIPTION:MOOR gives out about $6M a year in competitive grants to governments and community partners. One FY27 priority was making evidence-based treatment accessible (MOUD\, holistic care\, MOUD and counseling in carceral settings\, reentry). A provider\, local health department or detention-center applicant could include MORE training to make MOUD and counseling services stronger.\n\nPath: Sub · Priority 2.0\nhttps://stopoverdose.maryland.gov/grants/
@@ -1377,7 +1377,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:co-coac-infrastructure-share-r5-watch-20270125@more-grant-radar
-DTSTAMP:20261224T120000Z
+DTSTAMP:20261225T120000Z
 DTSTART;VALUE=DATE:20270125
 SUMMARY:[Grant Radar] Colorado Opioid Abatement Council Infrastructure Share (next round\, Round 5) — cycle watch
 DESCRIPTION:A statewide competitive settlement pool for capital improvements and operational assistance for opioid-abatement infrastructure\, with rural and underserved areas prioritized. MORE fits only as a training line-item inside a ROAC's or provider's project\, for example clinician training tied to a new MOUD or outpatient site (Round 4 funded several).\n\nPath: Line-item · Priority 2.0\nhttps://coag.gov/opioids/colorado-opioid-abatement-council/
@@ -1395,7 +1395,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:co-dol-state-share-rfa-watch-watch-20270115@more-grant-radar
-DTSTAMP:20261224T120000Z
+DTSTAMP:20261225T120000Z
 DTSTART;VALUE=DATE:20270115
 SUMMARY:[Grant Radar] Colorado Department of Law State Share opioid settlement RFAs (next cycle) — cycle watch
 DESCRIPTION:The AG's state-share RFAs have repeatedly funded behavioral-health workforce growth\, justice reentry\, and evidence-based clinical interventions for OUD. MORE clinician training for rural or justice-involved providers matches those targets well when the next RFA comes out.\n\nPath: Sub · Priority 2.0\nhttps://coag.gov/funding-opportunities/
@@ -1413,7 +1413,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:ihs-sapta-fy27-watch-20270201@more-grant-radar
-DTSTAMP:20261224T120000Z
+DTSTAMP:20261225T120000Z
 DTSTART;VALUE=DATE:20270201
 SUMMARY:[Grant Radar] IHS Substance Abuse Prevention\, Treatment\, and Aftercare — cycle watch
 DESCRIPTION:IHS forecast for AI/AN substance abuse prevention\, treatment and recovery. MORE could be a training vendor or line item for a tribal or urban Indian grantee\, but no partner is identified yet.\n\nPath: Sub · Priority 2.0\nhttps://www.grants.gov/search-results-detail/363652
@@ -1431,7 +1431,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:sc-scorf-opioid-recovery-fund-watch-watch-20261201@more-grant-radar
-DTSTAMP:20261224T120000Z
+DTSTAMP:20261225T120000Z
 DTSTART;VALUE=DATE:20261201
 SUMMARY:[Grant Radar] South Carolina Opioid Recovery Fund (SCORF) grants — cycle watch
 DESCRIPTION:Statewide opioid settlement fund that the SCORF Board pays out to address and remediate the opioid epidemic in SC. Treatment and recovery are listed focus areas\, so MORE clinician training could be a line item in a funded provider's or subdivision's budget.\n\nPath: Line-item · Priority 2.0\nhttps://scorf.sc.gov
@@ -1449,7 +1449,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:sc-bhdd-osus-subgrant-watch-watch-20270115@more-grant-radar
-DTSTAMP:20261224T120000Z
+DTSTAMP:20261225T120000Z
 DTSTART;VALUE=DATE:20270115
 SUMMARY:[Grant Radar] SC BHDD Office of Substance Use Services sub-grants (SUBG / SOR) — cycle watch
 DESCRIPTION:OSUS passes SAMHSA SUBG and SOR money to SC providers and hospitals\; past rounds funded MOUD on inpatient units and peer services in criminal-justice settings. A future provider sub-grant round could include MORE training as an allowable workforce cost.\n\nPath: Line-item · Priority 2.0\nhttps://bhdd.sc.gov/about/grants
@@ -1467,7 +1467,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:la-ebr-baton-rouge-opioid-abatement-nofa-watch-watch-20270901@more-grant-radar
-DTSTAMP:20261224T120000Z
+DTSTAMP:20261225T120000Z
 DTSTART;VALUE=DATE:20270901
 SUMMARY:[Grant Radar] City of Baton Rouge / Parish of East Baton Rouge – Louisiana Opioid Abatement Settlement NOFA (two-step LOI + NOFA) — cycle watch
 DESCRIPTION:EBR Parish gives its opioid settlement share to local agencies through a yearly LOI→NOFA competition. A Baton Rouge treatment provider\, drug court or FQHC could include MORE clinician training in its budget as an evidence-based OUD treatment and workforce cost.\n\nPath: Line-item · Priority 2.0\nhttps://www.brla.gov/3185/Office-of-Community-Development
@@ -1485,7 +1485,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:or-osptr-opioid-settlement-community-grant-watch-20270121@more-grant-radar
-DTSTAMP:20261224T120000Z
+DTSTAMP:20261225T120000Z
 DTSTART;VALUE=DATE:20270121
 SUMMARY:[Grant Radar] Oregon Opioid Settlement Community Grants — cycle watch
 DESCRIPTION:OHA's community grants use state opioid settlement funds. The latest round (RFGP 6312) closed on 2026-12-17\; as first posted\, one of its five categories was Treatment. The OSPTR Board also pays for training/TA (for example\, MOUD-in-jails TA)\, so MORE clinician training could fit as a line item in a provider's application to the next round\, or as a direct application if for-profits are eligible.\n\nPath: Line-item · Priority 2.0\nhttps://www.oregon.gov/oha/ph/preventionwellness/substanceuse/opioids/pages/settlement-funds.aspx
@@ -1503,7 +1503,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:ok-oag-opioid-abatement-government-2027-watch-20270115@more-grant-radar
-DTSTAMP:20261224T120000Z
+DTSTAMP:20261225T120000Z
 DTSTART;VALUE=DATE:20270115
 SUMMARY:[Grant Radar] Oklahoma Opioid Abatement Grant – Government Applicants (Counties\, Municipalities\, Public Trusts) Spring 2027 cycle — cycle watch
 DESCRIPTION:This is Oklahoma's statewide opioid-settlement grant for cities\, counties and public trusts. It funds treatment and recovery programs and care for co-occurring disorders\, and awards last 3 years. A city or county applicant (e.g.\, OKC\, Norman\, Cleveland or Oklahoma County) can contract More Therapy to train its treatment partners' clinicians in MORE\, an evidence-based MOUD-adjunct and integrated-care approach.\n\nPath: Sub · Priority 2.0\nhttps://oklahoma.gov/oag/resources/grants/opioid-abatement-grant.html
@@ -1521,7 +1521,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:ct-osac-funding-recommendation-watch-watch-20270115@more-grant-radar
-DTSTAMP:20261224T120000Z
+DTSTAMP:20261225T120000Z
 DTSTART;VALUE=DATE:20270115
 SUMMARY:[Grant Radar] CT Opioid Settlement Advisory Committee - Funding Recommendation Process — cycle watch
 DESCRIPTION:CT's statewide opioid settlement fund pays for SUD treatment\, recovery\, prevention and harm-reduction projects. Anyone can submit a ~500-word recommendation with a yearly budget\, so More Therapy could propose statewide MORE training for DMHAS-funded OUD/chronic-pain providers. If OSAC approves it\, the idea may become an RFP that a CT nonprofit provider could win with More Therapy as its training vendor.\n\nPath: Sub · Priority 2.0\nhttps://portal.ct.gov/dmhas/newsworthy/news-items/ct-opioid-settlement-advisory-committee
@@ -1539,7 +1539,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:ct-norwalk-opioid-settlement-minigrant-watch-watch-20270115@more-grant-radar
-DTSTAMP:20261224T120000Z
+DTSTAMP:20261225T120000Z
 DTSTART;VALUE=DATE:20270115
 SUMMARY:[Grant Radar] Norwalk Opioid Settlement Mini-Grant Program — cycle watch
 DESCRIPTION:Norwalk gives opioid settlement mini-grants to nonprofits and community-based groups for prevention\, treatment\, harm reduction and recovery. A Norwalk treatment or recovery nonprofit could include MORE clinician training as a line item under treatment/access to care.\n\nPath: Line-item · Priority 2.0\nhttps://norwalkct.gov/3735/Opioid-Settlement-Funds
@@ -1557,7 +1557,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:ut-weber-county-opioid-settlement-watch-watch-20270115@more-grant-radar
-DTSTAMP:20261224T120000Z
+DTSTAMP:20261225T120000Z
 DTSTART;VALUE=DATE:20270115
 SUMMARY:[Grant Radar] Weber County Opioid Settlement Funds (annual application) — cycle watch
 DESCRIPTION:Weber County awards its opioid settlement share each year to local organizations for prevention\, treatment and recovery\, and education counts. A Weber County treatment provider\, Weber Human Services or the jail MOUD program could include MORE clinician training in its request. More Therapy may also count as an 'other qualified entity' that provides education.\n\nPath: Line-item · Priority 2.0\nhttps://www.webercountyutah.gov/opioid-settlement/documents/opioid-template-application.docx
@@ -1575,7 +1575,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:ia-hhs-osf-competitive-rfp-next-watch-20261215@more-grant-radar
-DTSTAMP:20261224T120000Z
+DTSTAMP:20261225T120000Z
 DTSTART;VALUE=DATE:20261215
 SUMMARY:[Grant Radar] Iowa HHS Opioid Settlement Funding RFP (next round after BHTHPTR26093) — cycle watch
 DESCRIPTION:Iowa HHS competitively awards state opioid settlement dollars (up to $1M/project in the last round) to Iowa organizations delivering Exhibit E abatement services across the seven BH districts\; MORE training of OUD/MOUD clinicians fits as a subcontracted\, evidence-based treatment-capacity component of a provider's project.\n\nPath: Sub · Priority 2.0\nhttps://www.iowagrants.gov/viewStorefrontOpportunity.do?OIDString=1758745329639%7COpportunity
@@ -1593,7 +1593,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:ia-johnson-county-osf-community-grants-fy28-watch-20270315@more-grant-radar
-DTSTAMP:20261224T120000Z
+DTSTAMP:20261225T120000Z
 DTSTART;VALUE=DATE:20270315
 SUMMARY:[Grant Radar] Johnson County (IA) Opioid Settlement Funds Community Grants – FY28 cycle — cycle watch
 DESCRIPTION:Annual county opioid-settlement grants (FY27: ~$200K\, $25K–$75K requests) for Schedule A core strategies including MAT provision and treatment for the incarcerated\; a Johnson County provider or the jail could budget MORE clinician training as an evidence-based treatment enhancement.\n\nPath: Line-item · Priority 2.0\nhttps://www.johnsoncountyiowa.gov/opioid-community-grants
@@ -1611,7 +1611,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:ia-black-hawk-county-osf-fy28-watch-20270301@more-grant-radar
-DTSTAMP:20261224T120000Z
+DTSTAMP:20261225T120000Z
 DTSTART;VALUE=DATE:20270301
 SUMMARY:[Grant Radar] Black Hawk County (IA) Opioid Abatement Funds – FY28-FY29 applications — cycle watch
 DESCRIPTION:Black Hawk County (Waterloo/Cedar Falls) awards settlement funds for Exhibit E remediation projects and estimates $500K/yr for FY28–FY29\; a local SUD/MOUD provider could include MORE training\, or More Therapy could test direct eligibility.\n\nPath: Line-item · Priority 2.0\nhttps://www.blackhawkcounty.iowa.gov/844/Opioid-Settlement-Funds
@@ -1629,7 +1629,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:nv-dhs-frn-opioid-settlement-nofo-watch-watch-20270131@more-grant-radar
-DTSTAMP:20261224T120000Z
+DTSTAMP:20261225T120000Z
 DTSTART;VALUE=DATE:20270131
 SUMMARY:[Grant Radar] Fund for a Resilient Nevada (FRN) opioid settlement NOFO / RFP – next cycle — cycle watch
 DESCRIPTION:Nevada's state share of opioid settlement money goes into the FRN. DHS gives it out through NOFOs (subgrants) and State Purchasing RFPs for opioid abatement work listed in the statewide plan\, including jail-based MOUD/treatment. MORE clinician training fits as a line item for an FRN-funded treatment provider or as a vendor service when a solicitation includes workforce training.\n\nPath: Line-item · Priority 2.0\nhttps://www.dhs.nv.gov/Programs/frn/nofo/
@@ -1647,7 +1647,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:nv-dpbh-sor-next-cycle-watch-watch-20270601@more-grant-radar
-DTSTAMP:20261224T120000Z
+DTSTAMP:20261225T120000Z
 DTSTART;VALUE=DATE:20270601
 SUMMARY:[Grant Radar] Nevada State Opioid Response (SOR) subgrant RFA – next cycle after SOR 4 — cycle watch
 DESCRIPTION:Nevada DPBH passes SAMHSA SOR money to community stakeholders through an RFA for opioid and stimulant projects. MORE training for MOUD providers fits either as a direct project or as a vendor line in a provider's application.\n\nPath: Sub · Priority 2.0\nhttps://www.dpbh.nv.gov/programs/bh-wellness-and-prevention-bbhwp/sor/sor4rfa/
@@ -1665,7 +1665,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:ne-region3-opioid-settlement-grant-cycle4-watch-20270615@more-grant-radar
-DTSTAMP:20261224T120000Z
+DTSTAMP:20261225T120000Z
 DTSTART;VALUE=DATE:20270615
 SUMMARY:[Grant Radar] Region 3 Behavioral Health Services – Opioid Settlement Competitive Grant (Cycle 4) — cycle watch
 DESCRIPTION:Region 3 gives out a share of Nebraska's opioid settlement money through a yearly competitive grant cycle that funds treatment and recovery projects. A Region 3 provider (for example Mid Plains Center or Revive Inc.) could include MORE clinician training as a treatment/recovery workforce cost\; More Therapy might also apply directly if for-profits are confirmed eligible.\n\nPath: Line-item · Priority 2.0\nhttps://region3.net/opioid-resources/
@@ -1683,7 +1683,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:ne-region4-opioid-settlement-fall-cycle-watch-watch-20270801@more-grant-radar
-DTSTAMP:20261224T120000Z
+DTSTAMP:20261225T120000Z
 DTSTART;VALUE=DATE:20270801
 SUMMARY:[Grant Radar] Region 4 Behavioral Health System – Annual Opioid Settlement Grant Cycle — cycle watch
 DESCRIPTION:Region 4 gives out opioid settlement money each fall. Its priorities\, set at its 2024 Opioid Summit\, include expanding access to treatment. A Region 4 provider could include MORE clinician training as a line item.\n\nPath: Line-item · Priority 2.0\nhttps://dhhs.ne.gov/Behavioral%20Health%20Documents/June%2024\,%202026%20-%20OSRAC%20Meeting%20Minutes%20DRAFT.pdf
@@ -1701,7 +1701,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:id-ibhc-opioid-settlement-recommendation-fy2029-watch-watch-20270501@more-grant-radar
-DTSTAMP:20261224T120000Z
+DTSTAMP:20261225T120000Z
 DTSTART;VALUE=DATE:20270501
 SUMMARY:[Grant Radar] Idaho Behavioral Health Council – State Opioid Settlement Fund proposal/recommendation process (FY2029 cycle) — cycle watch
 DESCRIPTION:Idaho's 40% state share of opioid settlement money is set through an annual IBHC public-proposal process. For FY2028 the council named workforce development and MOUD treatment as priorities. A proposal for statewide or rural MORE clinician training\, tied to a specific state agency budget (e.g.\, DHW Behavioral Health)\, fits both priorities.\n\nPath: Line-item · Priority 2.0\nhttps://behavioralhealthcouncil.idaho.gov/idaho-opioid-settlement-fund/
@@ -1719,7 +1719,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:wv-wvff-opioid-settlement-next-cycle-watch-watch-20270301@more-grant-radar
-DTSTAMP:20261224T120000Z
+DTSTAMP:20261225T120000Z
 DTSTART;VALUE=DATE:20270301
 SUMMARY:[Grant Radar] West Virginia First Foundation – next opioid settlement grant cycle (after 2026 Community Catalyst Grant) — cycle watch
 DESCRIPTION:WV's statewide opioid settlement foundation awards about $10-18M a year in competitive cycles covering prevention\, treatment\, recovery and workforce. In a WV treatment\, reentry or Day Report Center applicant's budget\, MORE training is an evidence-based line item that fits WVFF's measurable-outcomes requirements.\n\nPath: Line-item · Priority 2.0\nhttps://wvfirst.org/grant-cycles/
@@ -1737,7 +1737,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:me-mrc-maine-recovery-fund-watch-watch-20270201@more-grant-radar
-DTSTAMP:20261224T120000Z
+DTSTAMP:20261225T120000Z
 DTSTART;VALUE=DATE:20270201
 SUMMARY:[Grant Radar] Maine Recovery Council – Maine Recovery Fund grants (next cycle) — cycle watch
 DESCRIPTION:The Maine Recovery Fund is Maine's main pot of statewide opioid settlement money\, and expanding MAT for OUD is one of its listed uses. In a future treatment-focused cycle\, MORE training could go in a provider partner's budget or be funded directly if for-profits are allowed.\n\nPath: Line-item · Priority 2.0\nhttps://www.maine.gov/ag/about-us/special-projects/maine-recovery-council
@@ -1755,7 +1755,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:ri-eohhs-osac-statewide-abatement-watch-watch-20270201@more-grant-radar
-DTSTAMP:20261224T120000Z
+DTSTAMP:20261225T120000Z
 DTSTART;VALUE=DATE:20270201
 SUMMARY:[Grant Radar] Rhode Island Statewide Opioid Abatement Account (OSAC-recommended allocations) — cycle watch
 DESCRIPTION:80% of RI's opioid settlement recoveries are allocated by EOHHS (with OSAC recommendations\, subject to appropriations) to opioid abatement programs including OUD treatment and recovery. MORE clinician training could be a line item for funded treatment providers or a vendor contract under a BHDDH/EOHHS procurement once a solicitation is posted.\n\nPath: Line-item · Priority 2.0\nhttps://eohhs.ri.gov/Opioid-Settlement-Advisory-Committee
@@ -1773,7 +1773,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:mt-moat-region1-watch-watch-20270115@more-grant-radar
-DTSTAMP:20261224T120000Z
+DTSTAMP:20261225T120000Z
 DTSTART;VALUE=DATE:20270115
 SUMMARY:[Grant Radar] MOAT Abatement Region 1 opioid settlement grants (eastern MT) — cycle watch
 DESCRIPTION:About $636K in remaining settlement money for eastern Montana. Bighorn Valley Health Center already has a MOAT award for integrated SUD and behavioral health care and could add MORE clinician training as a line item.\n\nPath: Line-item · Priority 2.0\nhttps://montanaopioid.org/abatement-region-1/
@@ -1791,7 +1791,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:mt-moat-region5-watch-watch-20270115@more-grant-radar
-DTSTAMP:20261224T120000Z
+DTSTAMP:20261225T120000Z
 DTSTART;VALUE=DATE:20270115
 SUMMARY:[Grant Radar] MOAT Abatement Region 5 opioid settlement grants (NW MT) — cycle watch
 DESCRIPTION:About $327K in remaining settlement money for northwest Montana\, where awards so far have gone mostly to body scanners\, prevention and AEDs. Treatment-workforce training such as MORE would be a differentiated request.\n\nPath: Line-item · Priority 2.0\nhttps://montanaopioid.org/wp-content/uploads/2026/02/Opioid-Region-5-Guidelines-for-Grant-Proposal.pdf
@@ -1809,7 +1809,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:de-dosc-local-government-grants-rolling-watch-20270104@more-grant-radar
-DTSTAMP:20261224T120000Z
+DTSTAMP:20261225T120000Z
 DTSTART;VALUE=DATE:20270104
 SUMMARY:[Grant Radar] Delaware Opioid Settlement Commission — Local Government Grants (rolling) — cycle watch
 DESCRIPTION:Rolling\, noncompetitive settlement dollars for DE's 10 eligible subdivisions (New Castle/Kent/Sussex counties + Wilmington\, Newark\, Middletown\, Smyrna\, Dover\, Milford\, Seaford) to fund evidence-based treatment/recovery\, and they may designate third-party partners to implement. A county or city could put MORE clinician training for its treatment/jail/reentry providers into an application as an OARS-aligned evidence-based treatment line.\n\nPath: Line-item · Priority 2.0\nhttps://deopioidsettlementfunds.org/grants/local-government-grants
@@ -1827,7 +1827,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:ak-fnsb-opioid-remediation-grant-watch-watch-20270615@more-grant-radar
-DTSTAMP:20261224T120000Z
+DTSTAMP:20261225T120000Z
 DTSTART;VALUE=DATE:20270615
 SUMMARY:[Grant Radar] Fairbanks North Star Borough Opioid Remediation Grant (next cycle) — cycle watch
 DESCRIPTION:Annual competitive borough grants from opioid settlement funds for treatment\, rehab\, prevention and education projects. A Fairbanks provider could budget a MORE training cohort as an Emerging Project (2026 cap: $35K) or a Continuing Project (2026 cap: $25K).\n\nPath: Line-item · Priority 2.0\nhttps://www.co.fairbanks.ak.us/1202/Opioid-Remediation-Grant
@@ -1845,7 +1845,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:dc-dbh-ooa-opioid-abatement-rfa-watch-watch-20270301@more-grant-radar
-DTSTAMP:20261224T120000Z
+DTSTAMP:20261225T120000Z
 DTSTART;VALUE=DATE:20270301
 SUMMARY:[Grant Radar] DC Office of Opioid Abatement / DBH Request for Applications (next settlement-funded cycle) — cycle watch
 DESCRIPTION:DC's opioid settlement fund pays District providers for treatment expansion\, peer workforce development and physician training programs. MORE clinician training could be a training line item in a DC treatment or recovery provider's application\, or a direct application if a future RFA allows for-profit applicants.\n\nPath: Line-item · Priority 2.0\nhttps://dbh.dc.gov/page/office-opioid-abatement
@@ -1863,7 +1863,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:vt-osac-oasf-fy29-watch-watch-20270901@more-grant-radar
-DTSTAMP:20261224T120000Z
+DTSTAMP:20261225T120000Z
 DTSTART;VALUE=DATE:20270901
 SUMMARY:[Grant Radar] Vermont Opioid Abatement Special Fund – OSAC funding proposals (next open cycle\, FY29) — cycle watch
 DESCRIPTION:Vermont's state share of opioid settlement money goes into the OASF and is allocated through OSAC recommendations to the legislature. Earlier rounds took proposals from prevention coalitions\, recovery centers and MAT providers. If a new-proposal round reopens\, a provider could request MORE clinician training as an evidence-based OUD treatment item. FY28 is closed to new proposals.\n\nPath: Line-item · Priority 2.0\nhttps://www.healthvermont.gov/sites/default/files/document/dsu-osac-fy28-funding-process.pdf
@@ -1881,7 +1881,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:wy-wdh-bhd-bhc-treatment-fy28-due-20270212@more-grant-radar
-DTSTAMP:20261224T120000Z
+DTSTAMP:20261225T120000Z
 DTSTART;VALUE=DATE:20270212
 SUMMARY:[Grant Radar] Wyoming SFY2028 Community Mental Health & Substance Use Disorder Treatment Services (BHC) Application — due
 DESCRIPTION:This is Wyoming's main state funding cycle for the certified Behavioral Health Centers that deliver outpatient and residential SUD/OUD treatment in every county. The state opioid settlement share also supplements BHC OUD treatment. A BHC applicant could budget MORE clinician training as part of evidence-based OUD and co-occurring care\, if the FY28 packet allows training costs.\n\nPath: Line-item · Priority 2.0\nhttps://drive.google.com/drive/folders/1f3SyTWbEGpAedV84LrGXlKfn5Uv_TVw0?usp=sharing
@@ -1899,7 +1899,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:wy-laramie-county-opioid-settlement-2027-watch-watch-20270301@more-grant-radar
-DTSTAMP:20261224T120000Z
+DTSTAMP:20261225T120000Z
 DTSTART;VALUE=DATE:20270301
 SUMMARY:[Grant Radar] Laramie County Opioid Settlement Funds Grant Application (next cycle) — cycle watch
 DESCRIPTION:Laramie County gives local providers multi-year opioid settlement grants (up to $500\,000 per applicant in 2026) for opioid treatment and prevention. A Cheyenne treatment provider could include MORE clinician training as an itemized budget line in an evidence-based OUD treatment project.\n\nPath: Line-item · Priority 2.0\nhttps://www.laramiecountywy.gov/files/sharedassets/public/v/1/county/public-notice/laramie-county-opioid-settlement-guidance-and-application-2026.pdf
@@ -1917,7 +1917,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:ca-contra-costa-3vcf-opioid-settlement-community-grants-2027-due-20270301@more-grant-radar
-DTSTAMP:20261224T120000Z
+DTSTAMP:20261225T120000Z
 DTSTART;VALUE=DATE:20270301
 SUMMARY:[Grant Radar] Contra Costa County Opioid Settlement Community Grants (inaugural round) — due
 DESCRIPTION:Contra Costa County opioid settlement money\, granted through 3VCF\, goes to nonprofits improving OUD treatment\, recovery and harm reduction\, with priority for California's High Impact Abatement Activities. A Contra Costa nonprofit treatment or recovery provider could name More Therapy as its MORE training vendor in a 12-18 month project to improve treatment effectiveness.\n\nPath: Sub · Priority 2.0\nhttps://3vcf.org/nonprofits/contra-costa-county-opioid-grants/
@@ -1935,7 +1935,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:fl-jacksonville-ospg-fy27-28-watch-watch-20270415@more-grant-radar
-DTSTAMP:20261224T120000Z
+DTSTAMP:20261225T120000Z
 DTSTART;VALUE=DATE:20270415
 SUMMARY:[Grant Radar] City of Jacksonville Opioid Settlement Proceeds Grants (OSPG) Program – FY 2027-2028 cycle — cycle watch
 DESCRIPTION:Annual city opioid-settlement grants with Treatment and Recovery Support categories. FY26-27 treatment awards were up to $500\,000 each (Gateway\, Sulzbacher). MORE training for grantee clinicians could be a budget line in a provider's Treatment application.\n\nPath: Line-item · Priority 2.0\nhttps://www.jacksonville.gov/departments/boards-and-commissions/opioid-settlement-proceeds-grants-program
@@ -1953,7 +1953,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:ny-oasas-opioid-settlement-initiatives-watch-watch-20270301@more-grant-radar
-DTSTAMP:20261224T120000Z
+DTSTAMP:20261225T120000Z
 DTSTART;VALUE=DATE:20270301
 SUMMARY:[Grant Radar] NYS OASAS Opioid Settlement Fund RFAs/RFPs (next cycle) — cycle watch
 DESCRIPTION:NY's state opioid settlement fund regularly issues RFAs to OASAS-certified treatment providers (outpatient\, OTP\, low-threshold buprenorphine\, in-community clinic) and workforce RFPs (e.g.\, Leadership Institute RFP 23027). MORE training could be a line item for provider awardees\, or a direct/sub bid on a future workforce-training RFP.\n\nPath: Line-item · Priority 2.0\nhttps://oasas.ny.gov/opioid-settlement-funding-initiatives
@@ -1971,7 +1971,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:pa-delaware-county-osf-rfp-watch-watch-20270201@more-grant-radar
-DTSTAMP:20261224T120000Z
+DTSTAMP:20261225T120000Z
 DTSTART;VALUE=DATE:20270201
 SUMMARY:[Grant Radar] Delaware County PA Opioid Settlement Grant Initiatives RFP (next annual distribution) — cycle watch
 DESCRIPTION:Each year Delaware County puts out RFPs for specific initiatives\, paid for from its roughly $7.1M settlement distribution. A treatment provider bidding on a continuity-of-care or treatment-type initiative could put MORE training in its budget as a line-item. Fit depends on which initiatives County Council approves.\n\nPath: Line-item · Priority 2.0\nhttps://www.delcopa.gov/opioid-settlement
@@ -1989,7 +1989,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:ny-westchester-ori-rfp-next-watch-20270120@more-grant-radar
-DTSTAMP:20261224T120000Z
+DTSTAMP:20261225T120000Z
 DTSTART;VALUE=DATE:20270120
 SUMMARY:[Grant Radar] Westchester County Opioid Response and Overdose Prevention Initiative (ORI) RFPs (next round) — cycle watch
 DESCRIPTION:Westchester's mental health department passes its share of state opioid settlement regional abatement money to providers through ORI RFPs whose topic changes each round. The 2023 treatment RFP made 'enhancing providers' ability to provide co-occurring treatment' a priority area and the budget form has a Training Costs line\, so MORE training fits when a treatment-focused round returns\; the 2026 round was community engagement\, not treatment.\n\nPath: Line-item · Priority 2.0\nhttps://rfp.westchestergov.com/rfp/downloadFile?parameter1=43008_RFP_ORI_Community_Engagement_and_Impact_2026.10.05.09.57.24.pdf
@@ -2007,7 +2007,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:il-dekalb-cmhb-gy2028-watch-20261228@more-grant-radar
-DTSTAMP:20261224T120000Z
+DTSTAMP:20261225T120000Z
 DTSTART;VALUE=DATE:20261228
 SUMMARY:[Grant Radar] DeKalb County Community Mental Health Board Grant Year 2028 grant application — cycle watch
 DESCRIPTION:DeKalb County's mental health board runs an annual grant program for mental health\, developmental disability and substance use disorder services for county residents\, and says the Grant Year 2028 application will be available on December 19\, 2026. Training is not named as an allowable cost\, but the agency question list asks for evidence-based practices and the clinical staff professional development plan\, which is where MORE training would be described.\n\nPath: Line-item · Priority 2.0\nhttps://dekalbcounty.org/wp-content/uploads/2018/07/mh-funding-guidelines.pdf
@@ -2025,7 +2025,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:il-mchenry-mhb-opioid-settlement-fy28-watch-20270515@more-grant-radar
-DTSTAMP:20261224T120000Z
+DTSTAMP:20261225T120000Z
 DTSTART;VALUE=DATE:20270515
 SUMMARY:[Grant Radar] McHenry County Mental Health Board NOFA - Opioid Settlement Funds (FY28 cycle\, not yet announced) — cycle watch
 DESCRIPTION:McHenry County's mental health board grants the county's opioid settlement money for opioid use disorder prevention\, treatment and recovery support services\, with Treatment and Recovery as the stated priorities. Training is not named as an allowable cost\; the rubric looks at use of evidence-based practices with fidelity and at staff competence\, which is where a provider would place MORE training.\n\nPath: Line-item · Priority 2.0\nhttps://mc708.org/wp-content/uploads/2026/05/FY27-MHB-Requirements-and-Guidelines-for-Allocation-of-Opioid-Settlement-Funds-ADA-version.pdf
@@ -2043,7 +2043,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:fl-polk-opioid-abatement-loi-2027-watch-20270815@more-grant-radar
-DTSTAMP:20261224T120000Z
+DTSTAMP:20261225T120000Z
 DTSTART;VALUE=DATE:20270815
 SUMMARY:[Grant Radar] Polk County Opioid Abatement Funding Requests (letter of inquiry\, September-October window) — cycle watch
 DESCRIPTION:Polk County takes requests for its opioid settlement money by a short letter of inquiry each September and October\; organizations whose request fits the Florida Opioid Allocation and Statewide Response Agreement and county priorities are invited to send a full proposal in November and December. The Agreement's approved uses\, which the letter must cite\, include funding for staff training and workforce development for addiction professionals\, so a provider can ask for MORE training\; Polk's own documents do not name training.\n\nPath: Line-item · Priority 2.0\nhttps://www.polkfl.gov/wp-content/uploads/2025/12/ADA-Request-for-Opioid-Funding-Standard-Operating-Procedure-updated-121225.pdf
@@ -2061,7 +2061,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:fl-dcf-cjmhsa-reinvestment-grant-next-watch-20270122@more-grant-radar
-DTSTAMP:20261224T120000Z
+DTSTAMP:20261225T120000Z
 DTSTART;VALUE=DATE:20270122
 SUMMARY:[Grant Radar] Criminal Justice\, Mental Health\, and Substance Abuse (CJMHSA) Reinvestment Grant (next RFA) — cycle watch
 DESCRIPTION:DCF's recurring county grant for diverting people with mental illness or substance use disorders from the justice system\; counties\, or a nonprofit provider\, managing entity or sheriff designated by the county planning council\, apply. The January 2026 RFA lists 'Specialized training for criminal justice\, juvenile justice and treatment services professionals' as an allowable strategy and workforce development including training as an additional objective\, so a county or designated provider can budget MORE training for its treatment staff or name the trainer as a subcontractor.\n\nPath: Sub · Priority 2.0\nhttps://www.usf.edu/cbcs/bhsp/tac/documents/florida-main/cjmhsa-reinvestment-grantee-applications/dcfrfa2526024.pdf
@@ -2079,7 +2079,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:fl-sefbhn-indian-river-opioid-rfa-fy2728-watch-20270825@more-grant-radar
-DTSTAMP:20261224T120000Z
+DTSTAMP:20261225T120000Z
 DTSTART;VALUE=DATE:20270825
 SUMMARY:[Grant Radar] Indian River County Opioid Abatement RFA via SEFBHN (FY 27/28\, next cycle) — cycle watch
 DESCRIPTION:The regional managing entity runs a yearly RFA with Indian River County's opioid settlement money for evidence-based and evidence-informed opioid abatement\, with priority for local needs such as wider access to medication-assisted treatment and treatment for incarcerated people. Workforce development is a named approved use\, and Staffing (50 points) and Opioid Settlement Approved Uses (50 points) are scored\, so a network provider can budget MORE training for its clinicians.\n\nPath: Line-item · Priority 2.0\nhttps://sefbhn.org/wp-content/uploads/2026/09/Indian_River_Opioid_Abatement_RFA-with-Rubric.pdf
@@ -2097,7 +2097,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:mi-mdhhs-settlement-matching-initiative-2027-watch-20270111@more-grant-radar
-DTSTAMP:20261224T120000Z
+DTSTAMP:20261225T120000Z
 DTSTART;VALUE=DATE:20270111
 SUMMARY:[Grant Radar] Local Government Opioid Settlement Matching Initiative (rolling Letters of Intent) — cycle watch
 DESCRIPTION:MDHHS matches county and municipal opioid settlement dollars with state settlement dollars for projects led by local governments\, and reviews Letters of Intent every month. "SUD workforce development\, treatment access\, and infrastructure" is a named purpose and "Number of clinical staff trained in evidence-informed SUD treatment practices" is a listed Treatment output\, so a county can propose MORE training for its providers with the trainer as a subcontractor.\n\nPath: Sub · Priority 2.0\nhttps://www.michigan.gov/opioids/-/media/Project/Websites/opioids/documents/Opioid-Settlement-Docs/Letter-of-Intent-to-Apply---County-Matching.docx?rev=349dbb29811a4c40b274729f10e71a1e&hash=388410BF6D7E237655BD29BBD14F6814
@@ -2115,7 +2115,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:mi-bay-county-opioid-remediation-bacf-2027-watch-20270111@more-grant-radar
-DTSTAMP:20261224T120000Z
+DTSTAMP:20261225T120000Z
 DTSTART;VALUE=DATE:20270111
 SUMMARY:[Grant Radar] Bay County Opioid Remediation Grant Program (next cycle\, fall 2027) — cycle watch
 DESCRIPTION:The Bay Area Community Foundation distributes Bay County's opioid settlement money to nonprofits\, faith-based organizations and public entities for evidence-based or evidence-informed work on opioid use disorder and co-occurring conditions. Its eligible uses name "Treat Opioid Use Disorder" and "Training"\, so MORE training fits as a line-item in a Bay County provider's application when the next cycle opens in fall 2027.\n\nPath: Line-item · Priority 2.0\nhttps://bayfoundation.org/wp-content/uploads/2026/07/Bay-County-Opioid-Remediation-Grant-Program-Guidelines-2.pdf
@@ -2133,7 +2133,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:mi-clinton-county-opioid-settlement-2028-cycle-watch-20270816@more-grant-radar
-DTSTAMP:20261224T120000Z
+DTSTAMP:20261225T120000Z
 DTSTART;VALUE=DATE:20270816
 SUMMARY:[Grant Radar] Clinton County Opioid Settlement Funds - Request for Funding Proposals (next annual cycle) — cycle watch
 DESCRIPTION:Clinton County awards its opioid settlement money through a yearly competitive RFP to organizations addressing opioid prevention\, treatment\, recovery and harm reduction. "Evidence-Based Strategy" is the first "Highly Important" review criterion and "Training" is a listed approved use\, so MORE training fits as a line-item in a treatment provider's proposal.\n\nPath: Line-item · Priority 2.0\nhttps://www.clinton-county.org/DocumentCenter/View/10056
@@ -2151,7 +2151,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:mi-kalamazoo-kzcf-opioid-substance-use-grant-2027-watch-20270728@more-grant-radar
-DTSTAMP:20261224T120000Z
+DTSTAMP:20261225T120000Z
 DTSTART;VALUE=DATE:20270728
 SUMMARY:[Grant Radar] Opioid & Substance Use Community Health Grant - Kalamazoo County (next cycle) — cycle watch
 DESCRIPTION:The Kalamazoo Community Foundation distributes opioid settlement funds to nonprofits and public entities serving Kalamazoo County through a yearly grant round\, with treatment as the largest funding priority (50%). The page says annual grants suit a "one-time event or training"\, and the rubric's 50-point item asks applicants to highlight the evidence-based practices they use\, so MORE training fits as a line-item.\n\nPath: Line-item · Priority 2.0\nhttps://kzcf.org/funds-in-motion/opioid-remediation-grants/
@@ -2169,7 +2169,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:in-morgan-county-mooresville-opioid-settlement-2027-watch-20270104@more-grant-radar
-DTSTAMP:20261224T120000Z
+DTSTAMP:20261225T120000Z
 DTSTART;VALUE=DATE:20270104
 SUMMARY:[Grant Radar] Morgan County - Mooresville Opioid Settlement Grants (next RFP) — cycle watch
 DESCRIPTION:Morgan County and the Town of Mooresville distribute their opioid settlement funds through a competitive RFP run by the Morgan County Mental Health Task Force\; the 2026 round offered about $190\,000 to service providers\, including substance use and mental health treatment providers and businesses. The RFP's budget instructions call for training or professional development expenses\, and it gives up to 5 bonus points for increasing access to behavioral health services\, which is where MORE training fits.\n\nPath: Line-item · Priority 2.0\nhttps://kendrickfoundation.org/wp-content/uploads/2026/01/RFP-MCMHTF-2026_FINAL-1.pdf
@@ -2187,7 +2187,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:in-iocs-problem-solving-court-grants-cy2028-watch-20270125@more-grant-radar
-DTSTAMP:20261224T120000Z
+DTSTAMP:20261225T120000Z
 DTSTART;VALUE=DATE:20270125
 SUMMARY:[Grant Radar] Indiana Office of Court Services Problem-Solving Courts Grant Program (next cycle) — cycle watch
 DESCRIPTION:State grants from the Indiana Office of Court Services to certified problem-solving courts (drug\, reentry\, veterans and similar courts)\, with no maximum request. The program page lists training for team members and treatment services not otherwise covered among the costs courts may request\, so a court can budget MORE training for the clinicians on its treatment team.\n\nPath: Line-item · Priority 2.0\nhttps://gn.ecivis.com/GO/gn_redir/T/1l2p4spu0ncir
@@ -2205,7 +2205,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:in-johnson-county-opioid-remediation-2027-watch-20270517@more-grant-radar
-DTSTAMP:20261224T120000Z
+DTSTAMP:20261225T120000Z
 DTSTART;VALUE=DATE:20270517
 SUMMARY:[Grant Radar] Johnson County Opioid Remediation Grant Program (next annual cycle) — cycle watch
 DESCRIPTION:Johnson County's Opioid Remediation Grant Program takes applications once a year for evidence-based prevention\, treatment\, recovery\, harm reduction and behavioral health workforce projects allowed under Exhibit E\, with a recommended maximum of $50\,000 per applicant. Training is item 11 on the RFP's Schedule B list of approved uses\, and 30 of 100 points go to alignment with Schedule B and evidence-based expected outcomes\, which is where MORE training fits.\n\nPath: Line-item · Priority 2.0\nhttps://johnsoncounty.in.gov/egov/documents/1748374207_6641.pdf
@@ -2223,7 +2223,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:in-bartholomew-county-asap-opioid-settlement-2027-watch-20270125@more-grant-radar
-DTSTAMP:20261224T120000Z
+DTSTAMP:20261225T120000Z
 DTSTART;VALUE=DATE:20270125
 SUMMARY:[Grant Radar] Bartholomew County Opioid Settlement Funding (ASAP) - next review round — cycle watch
 DESCRIPTION:Bartholomew County's opioid settlement funds are granted through ASAP in two review rounds a year (applications due March 31 and September 30) to nonprofits\, county departments and municipalities that are in and serve the county. The application packet lists evidence-based behavioral therapy under Treatment and asks whether the project uses an evidence-based approach shown to work in other communities\, which is where MORE training fits.\n\nPath: Line-item · Priority 2.0\nhttps://asapbc.org/s/OSF-Process-and-Application-9-2026.pdf
@@ -2241,7 +2241,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:in-lafayette-opioid-settlement-grant-2028-watch-20270816@more-grant-radar
-DTSTAMP:20261224T120000Z
+DTSTAMP:20261225T120000Z
 DTSTART;VALUE=DATE:20270816
 SUMMARY:[Grant Radar] City of Lafayette Opioid Settlement Grant Program (next cycle) — cycle watch
 DESCRIPTION:Lafayette made up to $430\,000 of its Restricted Opioid Funds available for calendar-year 2027 grants to organizations addressing prevention\, treatment\, recovery and harm reduction\; that round closed October 1\, 2026 and the next has not been announced. The City set no specific priorities\; it funds personnel and other operating expenses directly attributable to an approved-use program and weighs measurable outcomes\, so MORE training would be a line in a treatment provider's program budget.\n\nPath: Line-item · Priority 2.0\nhttps://lafayette.in.gov/DocumentCenter/View/20956
@@ -2259,7 +2259,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:ga-cacj-accountability-court-operating-fy28-due-20270225@more-grant-radar
-DTSTAMP:20261224T120000Z
+DTSTAMP:20261225T120000Z
 DTSTART;VALUE=DATE:20270225
 SUMMARY:[Grant Radar] FY28 Accountability Court Operating Grant — due
 DESCRIPTION:State-funded operating grants for Georgia's drug\, mental health\, veterans\, DUI\, family and juvenile treatment courts\; only the courts (local entities) apply. CACJ requires every funded court to use evidence-based treatment modalities and lists "the use of evidenced-based treatment" as a review factor\, so a court could budget MORE training for its treatment providers\, subject to CACJ's curriculum-approval process and the FY27 bar on out-of-state training.\n\nPath: Line-item · Priority 2.0\nhttps://cacj.georgia.gov/events/2027-01-25/fy28-accountability-court-operating-grant-opens
@@ -2277,7 +2277,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:ga-cobb-opioid-abatement-next-round-watch-20270120@more-grant-radar
-DTSTAMP:20261224T120000Z
+DTSTAMP:20261225T120000Z
 DTSTART;VALUE=DATE:20270120
 SUMMARY:[Grant Radar] Cobb County Opioid Abatement Fund community grants (second round\, not yet scheduled) — cycle watch
 DESCRIPTION:Cobb County grants its opioid settlement share to organizations serving Cobb residents\, and says it plans a second round. The first round put 42% of funding toward Treatment Services ("Expanding access to evidence-based treatment") and scored the Implementation Plan at 20 of 130 points\, so MORE training fits as a contracted line in a Cobb treatment provider's project.\n\nPath: Line-item · Priority 2.0\nhttps://www.cobbcounty.gov/communications/info-center/apply-opioid-abatement-assistance
@@ -2295,7 +2295,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:wa-stevens-county-opioid-abatement-fy2028-watch-20270715@more-grant-radar
-DTSTAMP:20261224T120000Z
+DTSTAMP:20261225T120000Z
 DTSTART;VALUE=DATE:20270715
 SUMMARY:[Grant Radar] Stevens County Application for Opioid Abatement Settlement Funds (next fiscal-year round) — cycle watch
 DESCRIPTION:Stevens County awards its opioid settlement funds one year at a time through an application scored by its Opioid Reviewing Task Force and decided by the county commissioners. Any One Washington MOU strategy can be funded\, and the county's list of allowable strategies includes 'Treat Opioid Use Disorder' and 'Training'\, so MORE training could be a line in a nonprofit or government treatment project.\n\nPath: Line-item · Priority 2.0\nhttps://www.stevenscountywa.gov/21498/opioid-abatement-task-force
@@ -2313,7 +2313,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:samhsa-mat-pdoa-ti-27-008-watch-20270215@more-grant-radar
-DTSTAMP:20261224T120000Z
+DTSTAMP:20261225T120000Z
 DTSTART;VALUE=DATE:20270215
 SUMMARY:[Grant Radar] Medication-Assisted Treatment - Prescription Drug and Opioid Addiction (MAT-PDOA) — cycle watch
 DESCRIPTION:Forecast SAMHSA program to expand MOUD access for OUD. A funded nonprofit\, government or tribal grantee could name MORE training for its clinicians\, but for-profits cannot apply directly.\n\nPath: Sub · Priority 2.0\nhttps://www.grants.gov/search-results-detail/364449
@@ -2331,7 +2331,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:samhsa-corc-ti-27-007-watch-20270215@more-grant-radar
-DTSTAMP:20261224T120000Z
+DTSTAMP:20261225T120000Z
 DTSTART;VALUE=DATE:20270215
 SUMMARY:[Grant Radar] Comprehensive Opioid Recovery Centers (CORC) — cycle watch
 DESCRIPTION:Forecast SAMHSA grants for nonprofit centers delivering a full continuum of evidence-based OUD/SUD treatment and recovery. Funded centers could budget MORE clinician training as an evidence-based practice.\n\nPath: Line-item · Priority 2.0\nhttps://www.grants.gov/search-results-detail/364448
@@ -2349,7 +2349,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:hrsa-rcorp-cabh-fy27-watch-20270315@more-grant-radar
-DTSTAMP:20261224T120000Z
+DTSTAMP:20261225T120000Z
 DTSTART;VALUE=DATE:20270315
 SUMMARY:[Grant Radar] Rural Communities Opioid Response Program - Child\, Adolescent\, and Family Behavioral Health (FY2027) — cycle watch
 DESCRIPTION:About 9 grants of $750K to $1M each so that rural families affected by substance use have a full range of coordinated behavioral health and support services. The forecast as updated 2026-12-03 covers the whole family and starts early in life\; the August version was for youth aged 5-17. MORE could fit only as a training vendor to a rural applicant if the NOFO allows workforce training\; MORE's evidence base is adult\, so the fit is with services for parents.\n\nPath: Sub · Priority 1.0\nhttps://simpler.grants.gov/opportunity/579974eb-28f3-4ba0-8741-fa1a1183cd3e
@@ -2367,7 +2367,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:az-state-opioid-settlement-watch-watch-20270701@more-grant-radar
-DTSTAMP:20261224T120000Z
+DTSTAMP:20261225T120000Z
 DTSTART;VALUE=DATE:20270701
 SUMMARY:[Grant Radar] Arizona State share of opioid settlement funds (One Arizona Agreement) — cycle watch
 DESCRIPTION:The State's opioid settlement share is appropriated to state agencies for approved purposes\, including OUD treatment and prison/jail SUD programs. MORE training could enter as a line item in an agency program\, e.g. ADCRR's SUD treatment program.\n\nPath: Line-item · Priority 1.0\nhttps://www.azag.gov/issues/opioids/one-arizona-agreement/state
@@ -2385,7 +2385,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:in-fssa-rcc-ta-rff-2026-watch-20270201@more-grant-radar
-DTSTAMP:20261224T120000Z
+DTSTAMP:20261225T120000Z
 DTSTART;VALUE=DATE:20270201
 SUMMARY:[Grant Radar] Technical Assistance for Recovery Community Centers RFF — cycle watch
 DESCRIPTION:FSSA sought applications to provide technical assistance to Indiana's recovery community centers. The 2026 round has closed and no next round is announced. A MORE training vendor fit is uncertain because the centers are peer-led.\n\nPath: Direct/Sub · Priority 1.0\nhttps://www.in.gov/sba/files/opportunities.pdf
@@ -2403,7 +2403,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:samhsa-fr-cara-ti-27-006-watch-20261215@more-grant-radar
-DTSTAMP:20261224T120000Z
+DTSTAMP:20261225T120000Z
 DTSTART;VALUE=DATE:20261215
 SUMMARY:[Grant Radar] First Responders-Comprehensive Addiction and Recovery Act (FR-CARA) — cycle watch
 DESCRIPTION:SAMHSA FR-CARA funds states\, local governments and Tribes to train first responders and communities in giving opioid overdose reversal medications. MORE would fit only if a grantee budgets clinician training\, which is unverified and a weak fit.\n\nPath: Line-item · Priority 1.0\nhttps://www.grants.gov/search-results-detail/364173
@@ -2421,7 +2421,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:ut-state-opioid-settlement-appropriation-watch-watch-20261201@more-grant-radar
-DTSTAMP:20261224T120000Z
+DTSTAMP:20261225T120000Z
 DTSTART;VALUE=DATE:20261201
 SUMMARY:[Grant Radar] Utah Opioid Litigation Settlement Restricted Account – legislative appropriations — cycle watch
 DESCRIPTION:Utah gives out its state settlement share only through line-item appropriations to named projects\, which SUMH then manages. Past awards include rural OUD treatment expansion\, jail MOUD\, ED bridge MOUD\, and 2026 OUD treatment at community health centers. A Utah partner such as a community health center\, First Step House\, or a county jail program could request money for MORE clinician training through a legislator-sponsored appropriation request.\n\nPath: Sub · Priority 1.0\nhttps://sumh.utah.gov/data-reports/opioidlitigation/
@@ -2439,7 +2439,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:nm-hca-bhsd-sbirt-training-vendor-watch-watch-20270315@more-grant-radar
-DTSTAMP:20261224T120000Z
+DTSTAMP:20261225T120000Z
 DTSTART;VALUE=DATE:20270315
 SUMMARY:[Grant Radar] NM HCA BHSD SBIRT Training Vendor (next cycle) — cycle watch
 DESCRIPTION:BHSD pays up to $4M (SFY27) for one vendor to build and deliver a statewide online SBIRT training platform. This only fits MORE if a future cycle widens the scope beyond SBIRT\, or if MORE partners with or subcontracts to the SBIRT vendor.\n\nPath: Direct · Priority 1.0\nhttps://www.hca.nm.gov/wp-content/uploads/HCA_BHSD_SBIRT_RFI_FY26-04.28.26.pdf
@@ -2457,7 +2457,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:ne-region6-opioid-settlement-watch-watch-20270115@more-grant-radar
-DTSTAMP:20261224T120000Z
+DTSTAMP:20261225T120000Z
 DTSTART;VALUE=DATE:20270115
 SUMMARY:[Grant Radar] Region 6 Behavioral Healthcare – Opioid Settlement Projects (Omaha metro) — cycle watch
 DESCRIPTION:Region 6 controls nearly half of Nebraska's regional opioid settlement money for the Omaha metro\, and its FY2027 projects already include workforce development. MORE training could be proposed to Region 6 directly or included in a provider's project.\n\nPath: Sub · Priority 1.0\nhttps://dhhs.ne.gov/Behavioral%20Health%20Documents/June%2024\,%202026%20-%20OSRAC%20Meeting%20Minutes%20DRAFT.pdf
@@ -2475,7 +2475,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:wv-bbh-funding-announcements-watch-watch-20270115@more-grant-radar
-DTSTAMP:20261224T120000Z
+DTSTAMP:20261225T120000Z
 DTSTART;VALUE=DATE:20270115
 SUMMARY:[Grant Radar] WV Bureau for Behavioral Health – funding announcements (SOR/SUBG pass-through) — cycle watch
 DESCRIPTION:BBH passes federal SOR/SUBG money to WV providers and CCBHCs through funding announcements. A future workforce/EBP training or MOUD-provider announcement could fund MORE training through a provider applicant.\n\nPath: Sub · Priority 1.0\nhttps://bbh.wv.gov/bbh/funding/current-funding-announcements
@@ -2493,7 +2493,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:hi-osp-hosac-county-microgrants-watch-watch-20270115@more-grant-radar
-DTSTAMP:20261224T120000Z
+DTSTAMP:20261225T120000Z
 DTSTART;VALUE=DATE:20270115
 SUMMARY:[Grant Radar] Hawaii Opioid Settlement Program – County Microgrants (planned) — cycle watch
 DESCRIPTION:Hawaii's state opioid settlement program plans microgrants to make settlement funds available to smaller entities on each island. A funded Hawaii treatment provider or community organization could budget MORE clinician training as a line item\, if training turns out to be an allowable cost.\n\nPath: Line-item · Priority 1.0\nhttps://osp.hawaii.gov/hosac-members/
@@ -2511,7 +2511,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:de-dosc-oiff-grants-2027-watch-watch-20270201@more-grant-radar
-DTSTAMP:20261224T120000Z
+DTSTAMP:20261225T120000Z
 DTSTART;VALUE=DATE:20270201
 SUMMARY:[Grant Radar] Delaware Opioid Impact Fee Fund (OIFF) Grant Program — 2027 launch — cycle watch
 DESCRIPTION:A new community-driven fund (manufacturer impact fees\, not settlements) covering prevention\, treatment\, recovery housing and uninsured care. Listening-session input asks for evidence-based trauma/mental-health and dual-diagnosis treatment\, plus workforce training for organizations' staff\, all of which could fit MORE training if treatment providers can apply.\n\nPath: Line-item · Priority 1.0\nhttps://deopioidsettlementfunds.org/grants/opioid-impact-fee-fund-grants
@@ -2529,7 +2529,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:mi-mdhhs-opioid-healing-recovery-fund-gfo-watch-watch-20270115@more-grant-radar
-DTSTAMP:20261224T120000Z
+DTSTAMP:20261225T120000Z
 DTSTART;VALUE=DATE:20270115
 SUMMARY:[Grant Radar] MDHHS Opioid Healing and Recovery Fund competitive grant funding opportunities (next round) — cycle watch
 DESCRIPTION:Michigan's state share of opioid settlement money funds competitive MDHHS grants for treatment\, recovery and prevention providers. If a future round funds treatment or recovery services\, MORE clinician training could go in a grantee's budget as a staff-training line.\n\nPath: Line-item · Priority 1.0\nhttps://www.michigan.gov/opioids/opioidsettlements/settlement-spending
