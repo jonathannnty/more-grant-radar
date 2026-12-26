@@ -458,11 +458,11 @@ DESCRIPTION:[Grant Radar] NIDA — Interventions to Prevent and Treat SUD and Ov
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:tx-oafc-core-2026f-watch-20261217@more-grant-radar
+UID:tx-oafc-core-2026f-watch-20270115@more-grant-radar
 DTSTAMP:20261226T120000Z
-DTSTART;VALUE=DATE:20261217
+DTSTART;VALUE=DATE:20270115
 SUMMARY:[Grant Radar] Texas OAFC — Fall 2026 CORE grants — cycle watch
-DESCRIPTION:Up to $75M in multi-year (3-5 yr) settlement grants across Texas's 20 RHP regions. 'Workforce Training and Development' is an eligible category\, and MOUD expansion and pregnant/postpartum OUD get preference. MORE fits best as a training line-item or sub under a Texas MOUD provider in each target region. NOFA not yet posted.\n\nPath: Direct/Sub · Priority 18.8\nhttps://comptroller.texas.gov/programs/opioid-council/grants/grant-opp.php
+DESCRIPTION:Up to $75M in multi-year settlement grants across Texas's 20 RHP regions\; Workforce Training and Development is an eligible category. MORE fits as a training line-item or sub under a Texas MOUD provider. NOFA not yet posted as of last check.\n\nPath: Direct/Sub · Priority 18.8\nhttps://comptroller.texas.gov/programs/opioid-council/grants/grant-opp.php
 URL:https://comptroller.texas.gov/programs/opioid-council/grants/grant-opp.php
 BEGIN:VALARM
 TRIGGER:-P14D
@@ -476,9 +476,9 @@ DESCRIPTION:[Grant Radar] Texas OAFC — Fall 2026 CORE grants — cycle watch
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:allegheny-osf-2026-watch-20261217@more-grant-radar
+UID:allegheny-osf-2026-watch-20270109@more-grant-radar
 DTSTAMP:20261226T120000Z
-DTSTART;VALUE=DATE:20261217
+DTSTART;VALUE=DATE:20270109
 SUMMARY:[Grant Radar] Allegheny County OSF — annual RFP — cycle watch
 DESCRIPTION:Annual county opioid settlement RFP\; for-profits eligible\, awards avg $25k-$250k. Window expected annually from the third week of November but not yet announced.\n\nPath: Direct/Sub · Priority 17.1\nhttps://solicitations.alleghenycounty.us/wp-content/uploads/2025/09/REFERENCE-ONLY-1.-OSF-RFP_Amended-08-13-26.pdf
 URL:https://solicitations.alleghenycounty.us/wp-content/uploads/2025/09/REFERENCE-ONLY-1.-OSF-RFP_Amended-08-13-26.pdf
@@ -1214,9 +1214,9 @@ DESCRIPTION:[Grant Radar] Grants to Expand SUD Treatment Capacity in Adult and F
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:samhsa-ed-alt-ti-27-005-watch-20261215@more-grant-radar
+UID:samhsa-ed-alt-ti-27-005-watch-20270201@more-grant-radar
 DTSTAMP:20261226T120000Z
-DTSTART;VALUE=DATE:20261215
+DTSTART;VALUE=DATE:20270201
 SUMMARY:[Grant Radar] Emergency Department Alternatives to Opioids Program (ED-ALT) FY2027 — cycle watch
 DESCRIPTION:Hospital and ED grants to replace opioids in ED pain care with alternatives\, including required staff training and non-drug psychosocial pain treatment followed by referral to ongoing care. MORE fits as the evidence-based psychosocial pain/OUD treatment patients are referred to after the ED visit\, and as the staff-training vendor for a hospital applicant.\n\nPath: Sub · Priority 2.0\nhttps://www.samhsa.gov/grants/grants-dashboard/forecasts
 URL:https://www.samhsa.gov/grants/grants-dashboard/forecasts
@@ -1592,9 +1592,9 @@ DESCRIPTION:[Grant Radar] Weber County Opioid Settlement Funds (annual applicati
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:ia-hhs-osf-competitive-rfp-next-watch-20261215@more-grant-radar
+UID:ia-hhs-osf-competitive-rfp-next-watch-20270201@more-grant-radar
 DTSTAMP:20261226T120000Z
-DTSTART;VALUE=DATE:20261215
+DTSTART;VALUE=DATE:20270201
 SUMMARY:[Grant Radar] Iowa HHS Opioid Settlement Funding RFP (next round after BHTHPTR26093) — cycle watch
 DESCRIPTION:Iowa HHS competitively awards state opioid settlement dollars (up to $1M/project in the last round) to Iowa organizations delivering Exhibit E abatement services across the seven BH districts\; MORE training of OUD/MOUD clinicians fits as a subcontracted\, evidence-based treatment-capacity component of a provider's project.\n\nPath: Sub · Priority 2.0\nhttps://www.iowagrants.gov/viewStorefrontOpportunity.do?OIDString=1758745329639%7COpportunity
 URL:https://www.iowagrants.gov/viewStorefrontOpportunity.do?OIDString=1758745329639%7COpportunity
@@ -2420,9 +2420,9 @@ DESCRIPTION:[Grant Radar] Technical Assistance for Recovery Community Centers RF
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:samhsa-fr-cara-ti-27-006-watch-20261215@more-grant-radar
+UID:samhsa-fr-cara-ti-27-006-watch-20270109@more-grant-radar
 DTSTAMP:20261226T120000Z
-DTSTART;VALUE=DATE:20261215
+DTSTART;VALUE=DATE:20270109
 SUMMARY:[Grant Radar] First Responders-Comprehensive Addiction and Recovery Act (FR-CARA) — cycle watch
 DESCRIPTION:SAMHSA FR-CARA funds states\, local governments and Tribes to train first responders and communities in giving opioid overdose reversal medications. MORE would fit only if a grantee budgets clinician training\, which is unverified and a weak fit.\n\nPath: Line-item · Priority 1.0\nhttps://www.grants.gov/search-results-detail/364173
 URL:https://www.grants.gov/search-results-detail/364173

@@ -132,9 +132,9 @@
    "accessible_usd": 1875000,
    "pool_usd": 75000000,
    "deadline": null,
-   "cycle_watch": "2026-12-17",
+   "cycle_watch": "2027-01-15",
    "likelihood": 3,
-   "heart": "Up to $75M in multi-year (3-5 yr) settlement grants across Texas's 20 RHP regions. 'Workforce Training and Development' is an eligible category, and MOUD expansion and pregnant/postpartum OUD get preference. MORE fits best as a training line-item or sub under a Texas MOUD provider in each target region. NOFA not yet posted.",
+   "heart": "Up to $75M in multi-year settlement grants across Texas's 20 RHP regions; Workforce Training and Development is an eligible category. MORE fits as a training line-item or sub under a Texas MOUD provider. NOFA not yet posted as of last check.",
    "provider_summary": "Multi-year opioid settlement grants across Texas's 20 regions, with Workforce Training and Development as an eligible category. The funding notice is not yet posted; when it is, a Texas treatment provider could include MORE clinician training or name a MORE training provider in its application.",
    "eligibility": "Texas state agencies and political subdivisions, plus any entity that engages in business in Texas under 34 TAC 16.205 AND (1) has a physical address in the RHP region it applies for or (2) provides services in that region. One award per region; multi-region providers apply separately for each region. Other criteria to come in the NOFA.",
    "nofo_url": null,
@@ -148,8 +148,8 @@
    "effort_hrs": 40,
    "kit_type": "direct-template",
    "kit_url": "https://docs.google.com/document/d/1nYvlnmWmL0Pmzax3coSLEcJoaJ8hNSCaUN1UWbDcE3Q/edit",
-   "last_verified": "2026-12-10",
-   "next_check": "2026-12-17",
+   "last_verified": "2026-12-26",
+   "next_check": "2027-01-02",
    "found_date": "2026-08-01",
    "notes": "Re-checked 2026-12-10: still no NOFA; Fall 2026 CORE still listed 'Upcoming', Active Grants empty, page modified 2026-06-18. Fall ends ~Dec 21; likely slips to 2027. Keep watching GovDelivery TXCOMPT_1664 and ESBD; check OAFC meeting agenda for revised issuance plan.",
    "evidence": {
@@ -267,7 +267,7 @@
    "accessible_usd": 500000,
    "pool_usd": null,
    "deadline": null,
-   "cycle_watch": "2026-12-17",
+   "cycle_watch": "2027-01-09",
    "likelihood": 3,
    "heart": "Annual county opioid settlement RFP; for-profits eligible, awards avg $25k-$250k. Window expected annually from the third week of November but not yet announced.",
    "provider_summary": "Funds proposals for approved opioid settlement uses; nonprofits, for-profits, small businesses and individuals may apply. When the next round opens, an applicant could propose MORE clinician training for its staff or name a MORE training provider as a partner, if the county allows that cost.",
@@ -283,19 +283,29 @@
    "effort_hrs": 30,
    "kit_type": "direct-template",
    "kit_url": "https://docs.google.com/document/d/1nYvlnmWmL0Pmzax3coSLEcJoaJ8hNSCaUN1UWbDcE3Q/edit",
-   "last_verified": "2026-12-10",
-   "next_check": "2026-12-17",
+   "last_verified": "2026-12-26",
+   "next_check": "2027-01-02",
    "found_date": "2026-08-01",
-   "notes": "As of 2026-12-10: page unchanged, still not accepting applications, Release Date 'To Be Announced', Due Date blank. Opening slipped past third week of Nov. Recheck weekly.",
+   "notes": "As of 2026-12-26: page unchanged in substance, still not accepting applications, Release Date 'To Be Announced', Due Date blank. Opening has slipped past the third week of November. Page lists the prior round's awards (contracts executed 03/01/2026). Recheck every 2 weeks.",
    "evidence": {
     "deadline_quote": "Applications are not being accepted at this time. Depending on funding availability, future rounds of this RFP are expected to open annually beginning the third week of November.",
-    "amount_quote": "DHS anticipates single awards of less than $500,000 and an average award size of $25,000 - $250,000.",
-    "eligibility_quote": "Anyone, including but not limited to non-profit organizations, for-profit organizations, small businesses and individuals, is eligible to submit a Proposal",
+    "amount_quote": null,
+    "eligibility_quote": "invites proposals from existing and new providers to provide services and solutions funded by the Opioid Settlement Fund (OSF)",
     "fetched": [
      "https://solicitations.alleghenycounty.us/2025/05/08/rfp-for-open-solicitation-for-programs-that-prevent-or-treat-opioid-addiction-under-the-guidelines-of-the-opioid-settlement-fund-osf/"
     ]
    },
-   "verified_by": "ai_pass"
+   "verified_by": "ai_pass",
+   "application_status": "watch",
+   "status_quote": "Applications are not being accepted at this time. Depending on funding availability, future rounds of this RFP are expected to open annually beginning the third week of November.",
+   "service_areas": [
+    "PA:allegheny-county"
+   ],
+   "service_area_label": "Allegheny County, PA",
+   "service_area_quote": "The Department of Human Services (DHS), on behalf of Allegheny County, invites proposals from existing and new providers to provide services and solutions funded by the Opioid Settlement Fund",
+   "requirements_checked": false,
+   "milestones_checked": false,
+   "timing_verified": true
   },
   {
    "grant_id": "va-oaa-fy28",
@@ -2063,7 +2073,7 @@
    "accessible_usd": null,
    "pool_usd": null,
    "deadline": null,
-   "cycle_watch": "2026-12-15",
+   "cycle_watch": "2027-02-01",
    "likelihood": 2,
    "heart": "Hospital and ED grants to replace opioids in ED pain care with alternatives, including required staff training and non-drug psychosocial pain treatment followed by referral to ongoing care. MORE fits as the evidence-based psychosocial pain/OUD treatment patients are referred to after the ED visit, and as the staff-training vendor for a hospital applicant.",
    "provider_summary": "Funds hospitals and emergency departments to replace opioids in emergency pain care with alternatives; staff training and non-drug pain treatment with referral to ongoing care are required. A hospital could name MORE as the treatment patients are referred to and in its staff-training plan.",
@@ -2079,22 +2089,42 @@
    "effort_hrs": null,
    "kit_type": "letter-of-support",
    "kit_url": null,
-   "notes": "FY26 cycle TI-26-018 posted 2026-07-01 and was due 2026-07-27, a short window of about 4 weeks, so have a hospital partner and letter of commitment ready before the NOFO posts. FY26 award info (not confirmed for FY27): $6,000,000 total, 12 awards, $500,000/yr, 3 years. Grants.gov forecast detail page did not render, so the estimated Dec 15, 2026 posting date is unconfirmed. CA hospitals are at a disadvantage because of the geographic priority rule. Target hospitals in non-priority states (e.g. TX, TN, KS, AL, CT).",
+   "notes": "Re-checked 2026-12-26: FY26 TI-26-018 closed 2026-07-27. SAMHSA forecasts page fetched but shows only a stale FY2024 list, with no FY27 ED-ALT entry, so the estimated Dec 15, 2026 posting is unconfirmed and has not happened. Re-check the forecast and Grants.gov. Have a hospital partner and letter of commitment ready, since FY26 gave about 4 weeks to apply. FY26 award info (not confirmed for FY27): $6,000,000 total, 12 awards, $500,000/yr, 3 years.",
    "evidence": {
     "deadline_quote": null,
-    "amount_quote": null,
+    "amount_quote": "Anticipated Total Available Funding: $6,000,000 Anticipated Number of Awards: 12 Anticipated Award Amount: $500,000",
     "eligibility_quote": "Eligibility is statutorily limited to hospitals and emergency departments, including free standing emergency departments and rural emergency hospitals.",
     "fetched": [
      "https://www.samhsa.gov/grants/grants-dashboard/forecasts",
-     "https://www.samhsa.gov/grants/grant-announcements/ti-26-018",
-     "https://www.samhsa.gov/sites/default/files/grants/pdf/fy-2026-ed-alt-ti-26-018.pdf",
-     "https://www.grants.gov/search-results-detail/363813 (JS shell only, no content)"
+     "https://www.samhsa.gov/grants/grant-announcements/ti-26-018"
     ]
    },
-   "last_verified": "2026-10-21",
-   "next_check": "2026-10-28",
+   "last_verified": "2026-12-26",
+   "next_check": "2027-01-16",
    "found_date": "2026-10-21",
-   "verified_by": "ai_pass"
+   "verified_by": "ai_pass",
+   "application_status": "watch",
+   "status_quote": "Application Due Date: Monday, July 27, 2026 ... Posted on Grants.gov: Wednesday, July 01, 2026",
+   "applicant_types": [
+    "nonprofit",
+    "for-profit",
+    "government"
+   ],
+   "applicant_types_complete": false,
+   "applicant_types_quote": "Eligibility is statutorily limited to hospitals and emergency departments, including free standing emergency departments and rural emergency hospitals.",
+   "requirements": [
+    {
+     "id": "hospital-or-ed",
+     "label": "Are you a hospital or emergency department (including free standing EDs or rural emergency hospitals)?",
+     "quote": "Eligibility is statutorily limited to hospitals and emergency departments, including free standing emergency departments and rural emergency hospitals.",
+     "source_url": "https://www.samhsa.gov/grants/grant-announcements/ti-26-018"
+    }
+   ],
+   "requirements_checked": false,
+   "milestones": [],
+   "milestones_checked": false,
+   "timing_verified": true,
+   "details_checked_on": "2026-12-26"
   },
   {
    "grant_id": "ojjdp-jdtc-fy26",
@@ -3321,17 +3351,17 @@
    "forprofit_direct": "N",
    "category": "SUD",
    "deadline": null,
-   "cycle_watch": "2026-12-15",
+   "cycle_watch": "2027-01-09",
    "evidence": {
-    "deadline_quote": "grants.gov forecast: est. posting Dec 15, 2026 12:00:00 AM EST, est. due None",
+    "deadline_quote": null,
     "amount_quote": null,
-    "eligibility_quote": "Eligibility for this program is statutorily limited (Section 546 of the Public Health Service Act [42 USC 290ee-1], as amended) to states, local governmental entities, and Indian Tribes and Tribal organizations",
+    "eligibility_quote": null,
     "fetched": []
    },
    "aliases": [],
    "kit_url": null,
-   "last_verified": "2026-11-02",
-   "next_check": "2026-11-09",
+   "last_verified": "2026-12-26",
+   "next_check": "2027-01-02",
    "found_date": "2026-11-02",
    "verified_by": "ai_pass"
   },
@@ -4125,7 +4155,7 @@
    "accessible_usd": null,
    "pool_usd": null,
    "deadline": null,
-   "cycle_watch": "2026-12-15",
+   "cycle_watch": "2027-02-01",
    "likelihood": 2,
    "heart": "Iowa HHS competitively awards state opioid settlement dollars (up to $1M/project in the last round) to Iowa organizations delivering Exhibit E abatement services across the seven BH districts; MORE training of OUD/MOUD clinicians fits as a subcontracted, evidence-based treatment-capacity component of a provider's project.",
    "provider_summary": "Awards state opioid settlement funds to Iowa organizations that deliver opioid abatement services. When the next round opens, a provider could build MORE training for its opioid treatment clinicians into its project and name a MORE training provider as a subcontractor.",
@@ -4143,19 +4173,50 @@
    "kit_url": null,
    "notes": "Last round: RFP issued 2025-10-31, applications due 2025-12-02 at 4:00 PM, contract term 2026-01-09 to 2028-01-08 (1-yr base + optional 1-yr), $7M per round. Being a subcontractor on an awarded application bars that org from applying to another funding opportunity during the contract period, so choose the partner carefully. Equipment, housing and inpatient detox were not allowable. Orgs that permit marijuana as a treatment are excluded. Watch IowaGrants and hhs.iowa.gov/about/funding-opportunities.",
    "evidence": {
-    "deadline_quote": "Final Application Deadline: Dec 2, 2025 4:00 PM - Status Closed",
+    "deadline_quote": "Final Application Deadline: Dec 2, 2025 4:00 PM",
     "amount_quote": "Award Amount Range No Limit - $1,000,000.00",
     "eligibility_quote": "To be eligible, applicants must be established in Iowa as demonstrated by active filing with the Iowa Secretary of State.",
     "fetched": [
      "https://www.iowagrants.gov/viewStorefrontOpportunity.do?OIDString=1758745329639%7COpportunity",
-     "https://hhs.iowa.gov/news-release/2025-10-31/iowa-hhs-announces-new-funding-fight-opioid-crisis",
      "https://hhs.iowa.gov/about/funding-opportunities"
     ]
    },
-   "last_verified": "2026-11-09",
-   "next_check": "2026-11-16",
+   "last_verified": "2026-12-26",
+   "next_check": "2027-01-16",
    "found_date": "2026-11-09",
-   "verified_by": "ai_pass"
+   "verified_by": "ai_pass",
+   "application_status": "watch",
+   "status_quote": "Final Application Deadline: Dec 2, 2025 4:00 PM",
+   "applicant_types": [
+    "nonprofit",
+    "for-profit"
+   ],
+   "applicant_types_complete": false,
+   "applicant_types_quote": "To be eligible, applicants must be established in Iowa as demonstrated by active filing with the Iowa Secretary of State.",
+   "service_areas": [
+    "IA"
+   ],
+   "service_area_label": "Iowa",
+   "service_area_quote": "To be eligible, applicants must be established in Iowa as demonstrated by active filing with the Iowa Secretary of State.",
+   "requirements": [
+    {
+     "id": "established-in-iowa",
+     "label": "Is your organization established in Iowa with an active filing with the Iowa Secretary of State?",
+     "quote": "To be eligible, applicants must be established in Iowa as demonstrated by active filing with the Iowa Secretary of State.",
+     "source_url": "https://www.iowagrants.gov/viewStorefrontOpportunity.do?OIDString=1758745329639%7COpportunity"
+    },
+    {
+     "id": "two-years-experience-or-subcontract",
+     "label": "Do you have two years of experience providing the service you propose, or an identified subcontract for it?",
+     "quote": "An applicant can only apply to deliver services they have two years of experience providing or have an identified subcontract.",
+     "source_url": "https://www.iowagrants.gov/viewStorefrontOpportunity.do?OIDString=1758745329639%7COpportunity"
+    }
+   ],
+   "requirements_checked": false,
+   "milestones": [],
+   "milestones_checked": false,
+   "timing_verified": true,
+   "details_checked_on": "2026-12-26"
   },
   {
    "grant_id": "ia-johnson-county-osf-community-grants-fy28",
@@ -4281,17 +4342,39 @@
     "amount_quote": null,
     "eligibility_quote": "Funding will not be available for any activities not specifically identified in the Plan.",
     "fetched": [
-     "https://www.dhs.nv.gov/Programs/frn/",
      "https://www.dhs.nv.gov/Programs/frn/nofo/",
-     "https://www.dhs.nv.gov/Programs/frn/nofo/rfp/",
-     "https://www.dhs.nv.gov/Programs/frn/acrn/",
-     "https://nevadaepro.com/bso/external/bidDetail.sda?docId=40DHHS-S3545"
+     "https://www.dhs.nv.gov/Programs/frn/nofo/rfp/"
     ]
    },
-   "last_verified": "2026-11-16",
-   "next_check": "2026-11-23",
+   "last_verified": "2026-12-26",
+   "next_check": "2027-01-02",
    "found_date": "2026-11-16",
-   "verified_by": "ai_pass"
+   "verified_by": "ai_pass",
+   "application_status": "watch",
+   "status_quote": "As of 11/12/2025, there are no open NOFOs or funding opportunities available through FRN. Please check back for future updates.",
+   "service_areas": [
+    "NV"
+   ],
+   "service_area_label": "Nevada",
+   "service_area_quote": "The Nevada Department and Human Services (DHS) Director’s Office is responsible for administering the FRN to supplement and not supplant existing funding and establish new projects/programs focused on opioid abatement in Nevada.",
+   "requirements": [
+    {
+     "id": "plan-listed-activities-only",
+     "label": "Is your project an activity specifically identified in the Nevada Opioid Needs Assessment and Statewide Plan 2022?",
+     "quote": "funding is guided by the required Nevada Opioid Needs Assessment and Statewide Plan 2022. Funding will not be available for any activities not specifically identified in the Plan.",
+     "source_url": "https://www.dhs.nv.gov/Programs/frn/nofo/"
+    },
+    {
+     "id": "supplement-not-supplant",
+     "label": "Will the funding supplement rather than replace your existing funding?",
+     "quote": "responsible for administering the FRN to supplement and not supplant existing funding and establish new projects/programs focused on opioid abatement in Nevada.",
+     "source_url": "https://www.dhs.nv.gov/Programs/frn/nofo/"
+    }
+   ],
+   "requirements_checked": false,
+   "milestones": [],
+   "milestones_checked": false,
+   "timing_verified": true
   },
   {
    "grant_id": "nv-dpbh-sor-next-cycle-watch",
@@ -4323,21 +4406,42 @@
    "effort_hrs": null,
    "kit_type": "line-item-kit",
    "kit_url": null,
-   "notes": "SOR 4 is closed and only lists funded projects (the SOR 3 NCE & SOR 4 Projects PDF). Those grantees are possible sub/line-item partners now. cycle_watch is a check-in date I chose, not an announced open date. Contact: DPBHSOR@health.nv.gov.",
+   "notes": "Re-checked 2026-12-26: the 'January 1, 2027' the watcher saw is a state holiday banner (offices closed), not a grant date. SOR 4 page is unchanged (last updated 01/08/2026) and only lists funded projects; project period Jan 1 2025 to Sep 29 2027. No next RFA posted. cycle_watch is a check-in date, not an announced open date. Contact: DPBHSOR@health.nv.gov.",
    "evidence": {
     "deadline_quote": "The project period will run from January 1, 2025 through September 29, 2027.",
     "amount_quote": null,
-    "eligibility_quote": "BBHWP received applications from community stakeholders for projects to support the state's efforts to combat the opioid and stimulant epidemics",
+    "eligibility_quote": "BBHWP received applications from community stakeholders for projects to support the state's efforts to combat the opioid and stimulant epidemics and save lives.",
     "fetched": [
      "https://dpbh.nv.gov/Programs/BBHWP/SOR/SOR4RFA/",
-     "https://www.dpbh.nv.gov/programs/bh-wellness-and-prevention-bbhwp/substance-use/",
-     "https://www.dpbh.nv.gov/programs/bh-wellness-and-prevention-bbhwp/award-management/"
+     "https://www.dpbh.nv.gov/programs/bh-wellness-and-prevention-bbhwp/sor/sor4rfa/"
     ]
    },
-   "last_verified": "2026-11-16",
-   "next_check": "2026-11-23",
+   "last_verified": "2026-12-26",
+   "next_check": "2027-01-16",
    "found_date": "2026-11-16",
-   "verified_by": "ai_pass"
+   "verified_by": "ai_pass",
+   "application_status": "watch",
+   "status_quote": "BBHWP received applications from community stakeholders for projects to support the state's efforts to combat the opioid and stimulant epidemics and save lives.",
+   "applicant_types": [
+    "nonprofit",
+    "for-profit",
+    "government",
+    "tribal",
+    "higher-education"
+   ],
+   "applicant_types_complete": false,
+   "applicant_types_quote": "BBHWP received applications from community stakeholders for projects to support the state's efforts to combat the opioid and stimulant epidemics and save lives.",
+   "service_areas": [
+    "NV"
+   ],
+   "service_area_label": "Nevada",
+   "service_area_quote": "This funding opportunity is in response to the urgent need to address the opioid and stimulant crisis plaguing Nevada’s communities.",
+   "requirements": [],
+   "requirements_checked": false,
+   "milestones": [],
+   "milestones_checked": false,
+   "timing_verified": true,
+   "details_checked_on": "2026-12-26"
   },
   {
    "grant_id": "ar-arorp-general-application-rolling",
