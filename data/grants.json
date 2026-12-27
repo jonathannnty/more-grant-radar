@@ -1373,19 +1373,55 @@
    "effort_hrs": 160,
    "kit_type": "direct-template",
    "kit_url": null,
-   "last_verified": "2026-10-20",
-   "next_check": "2026-10-27",
+   "last_verified": "2026-12-27",
+   "next_check": "2027-01-17",
    "found_date": "2026-10-20",
    "notes": "Recurring due dates: Feb 8, Jun 8, Oct 7 each year through Jun 7, 2028 (Oct 7, 2026 just passed; next Feb 8, 2027). Budgets up to $475,000/yr direct; R61+R33 up to 5 years. NCCIH stated $2M in FY2026 for three awards.",
    "evidence": {
-    "deadline_quote": "October 07, 2026 | ... | February 08, 2027 | February 08, 2027 | Not Applicable",
+    "deadline_quote": "February 08, 2027",
     "amount_quote": "Application budgets may not exceed $475,000 per year in direct costs. NCCIH intends to commit $2,000,000 in FY 2026 to fund three awards.",
-    "eligibility_quote": "For-Profit Organizations: Small Businesses; For-Profit Organizations (Other than Small Businesses)",
+    "eligibility_quote": "For-Profit Organizations - Small Businesses - For-Profit Organizations (Other than Small Businesses)",
     "fetched": [
-     "https://www.grants.gov/search-results-detail/359155",
-     "http://grants.nih.gov/grants/guide/pa-files/PAR-25-449.html"
+     "http://grants.nih.gov/grants/guide/pa-files/PAR-25-449.html",
+     "https://www.grants.gov/search-results-detail/359155"
     ]
-   }
+   },
+   "application_status": "open",
+   "status_quote": "Open Date (Earliest Submission Date) October 07, 2025",
+   "applicant_types": [
+    "nonprofit",
+    "for-profit",
+    "government",
+    "tribal",
+    "higher-education"
+   ],
+   "applicant_types_complete": false,
+   "applicant_types_quote": "For-Profit Organizations - Small Businesses - For-Profit Organizations (Other than Small Businesses)",
+   "service_areas": [
+    "US"
+   ],
+   "service_area_label": "United States (domestic organizations only)",
+   "service_area_quote": "Non-domestic (non-U.S.) Entities (Foreign Organizations) ... not eligible to apply.",
+   "requirements": [
+    {
+     "id": "domestic-organization",
+     "label": "Is your organization a domestic (U.S.) entity with no foreign components?",
+     "quote": "Foreign components, as defined in the NIH Grants Policy Statement, are not allowed.",
+     "source_url": "http://grants.nih.gov/grants/guide/pa-files/PAR-25-449.html"
+    },
+    {
+     "id": "required-registrations",
+     "label": "Will you have all required registrations (SAM, Grants.gov, eRA Commons) completed before submitting?",
+     "quote": "Applicant organizations must complete and maintain the following registrations as described in the How to Apply- Application Guide to be eligible to apply for or receive an award.",
+     "source_url": "http://grants.nih.gov/grants/guide/pa-files/PAR-25-449.html"
+    }
+   ],
+   "requirements_checked": true,
+   "milestones": [],
+   "milestones_checked": true,
+   "timing_verified": true,
+   "details_checked_on": "2026-12-27",
+   "verified_by": "ai_pass"
   },
   {
    "grant_id": "nida-sud-interventions-par-25-446",
@@ -1408,7 +1444,7 @@
    "heart": "NIDA's standing mechanism for developing and testing SUD and overdose treatments, including co-morbid SUD. It suits a MORE trial for OUD or for a stimulant or polysubstance population, and for-profits can lead.",
    "provider_summary": "Research funding from NIDA for developing and testing treatments for substance use disorders and overdose. A research team could test MORE as the therapy in its trial, for example for opioid use disorder or for stimulant or polysubstance use.",
    "eligibility": "Higher-ed, nonprofits, for-profit organizations (small and other), governments, tribes.",
-   "nofo_url": "http://grants.nih.gov/grants/guide/pa-files/PAR-25-446.html",
+   "nofo_url": "https://grants.nih.gov/grants/guide/pa-files/PAR-25-446.html",
    "source_url": "https://www.grants.gov/search-results-detail/358937",
    "portal": "Grants.gov / eRA ASSIST",
    "accounts_needed": "SAM/UEI, Grants.gov, eRA Commons",
@@ -1419,18 +1455,55 @@
    "effort_hrs": 200,
    "kit_type": "direct-template",
    "kit_url": null,
-   "last_verified": "2026-10-20",
-   "next_check": "2026-10-27",
+   "last_verified": "2026-12-27",
+   "next_check": "2027-01-17",
    "found_date": "2026-10-20",
-   "notes": "New-application due dates Feb 20/22, Jun 20/22, Oct 20 each year through Jun 20, 2028; next is Feb 22, 2027 (Oct 20, 2026 is today). Direct costs up to $3M/yr; up to 5 yrs (UG3 2 + UH3 3).",
+   "notes": "Oct 20, 2026 due date has passed. Next new-application due dates: Feb 22, 2027 and Jun 21, 2027 (NOFO table), then later cycles; NOFO expires Aug 22, 2028. Direct costs up to $3M/yr; up to 5 yrs (UG3 2 + UH3 3). Register SAM/eRA Commons early (can take 6+ weeks).",
    "evidence": {
-    "deadline_quote": "October 20, 2026 | November 20, 2026 | Not Applicable | ... | February 22, 2027 | March 22, 2027 | Not Applicable",
+    "deadline_quote": "February 22, 2027 | March 22, 2027 | Not Applicable | July 2027 | October 2027 | December 2027",
     "amount_quote": "Application budgets are limited to $3 million per year for direct costs.",
     "fetched": [
-     "https://www.grants.gov/search-results-detail/358937",
-     "http://grants.nih.gov/grants/guide/pa-files/PAR-25-446.html"
-    ]
-   }
+     "https://grants.nih.gov/grants/guide/pa-files/PAR-25-446.html",
+     "https://www.grants.gov/search-results-detail/358937"
+    ],
+    "eligibility_quote": "For-Profit Organizations - Small Businesses - For-Profit Organizations (Other than Small Businesses)"
+   },
+   "applicant_types": [
+    "nonprofit",
+    "for-profit",
+    "government",
+    "tribal",
+    "higher-education"
+   ],
+   "applicant_types_complete": true,
+   "applicant_types_quote": "Higher Education Institutions - Includes all types ... Nonprofits Other Than Institutions of Higher Education ... For-Profit Organizations ... Small Businesses ... Local Governments",
+   "service_areas": [
+    "US"
+   ],
+   "service_area_label": "United States (nationwide)",
+   "service_area_quote": "Non-domestic (non-U.S.) Entities (Foreign Organizations)",
+   "requirements": [
+    {
+     "id": "required-registrations",
+     "label": "Have you completed and maintained all required registrations (SAM, eRA Commons, Grants.gov) before submitting?",
+     "quote": "Applicant organizations must complete and maintain the following registrations as described in the How to Apply- Application Guide to be eligible to apply for or receive an award.",
+     "source_url": "https://grants.nih.gov/grants/guide/pa-files/PAR-25-446.html"
+    },
+    {
+     "id": "scientifically-distinct-application",
+     "label": "If you submit more than one application, is each one scientifically distinct?",
+     "quote": "Applicant organizations may submit more than one application, provided that each application is scientifically distinct.",
+     "source_url": "https://grants.nih.gov/grants/guide/pa-files/PAR-25-446.html"
+    }
+   ],
+   "requirements_checked": false,
+   "milestones": [],
+   "milestones_checked": false,
+   "application_status": "open",
+   "status_quote": "Open Date (Earliest Submission Date) September 20, 2025",
+   "timing_verified": true,
+   "details_checked_on": "2026-12-27",
+   "verified_by": "ai_pass"
   },
   {
    "grant_id": "nih-dissemination-implementation-par-25-144",
@@ -1815,19 +1888,84 @@
    "kit_url": null,
    "notes": "Standard due dates (5:00 PM applicant local time). New applications: 2027-02-16, 2027-06-16, 2027-10-16, 2028-02-16, 2028-06-16, 2028-10-16, 2029-02-16, 2029-06-16. Renewal/resubmission/revision is one month later each cycle; the last is 2029-07-16, and the NOFO expires 2029-07-17. Earliest submission is 2027-01-16. No preliminary data required. Studies must focus on feasibility/acceptability, not a definitive test of effectiveness. Since MORE already has 16 RCTs, frame the project as an implementation, training, delivery-model or new-population pilot. NOFO says not responsive: applications that focus only on pain treatment without showing an effect on substance use-related harms, focus only on intervention manuals or standardizing protocols, or evaluate/promote SUD harm-reduction models. Program contact: NIDA DESPR, pilotstudies@mail.nih.gov; the NOFO encourages talking to program staff before applying. The grants.gov page (search-results-detail/361204) is JS-rendered and returned no content, so evidence comes from Simpler.Grants.gov and the NOFO attachment.",
    "evidence": {
-    "deadline_quote": "Open Date (Earliest Submission Date) January 16, 2027 ... New: February 16, 2027 * | Renewal / Resubmission / Revision: March 16, 2027 *",
-    "amount_quote": "Applicants may request direct costs of up to $450,000 for three years. ... in no case may any year be more than $225,000 in direct costs",
+    "deadline_quote": "Open Date (Earliest Submission Date) ... January 16, 2027 ... February 16, 2027 ... All applications are due by 5:00 PM local time of applicant organization.",
+    "amount_quote": "Applicants may request direct costs of up to $450,000 for three years. Although variations from year to year are permissible, in no case may any year be more than $225,000 in direct costs",
     "eligibility_quote": "For-Profit Organizations - Small Businesses - For-Profit Organizations (Other than Small Businesses)",
     "fetched": [
-     "https://www.grants.gov/search-results-detail/361204",
      "https://simpler.grants.gov/opportunity/3820f2c5-4b44-47ad-8a29-9f6084d60bb2",
      "https://files.simpler.grants.gov/opportunities/3820f2c5-4b44-47ad-8a29-9f6084d60bb2/attachments/ff757909-ab97-4782-8f40-2ba1c9731e1f/PAR-28-093-Full-Announcement.html"
     ]
    },
-   "last_verified": "2026-10-21",
-   "next_check": "2026-10-28",
+   "last_verified": "2026-12-27",
+   "next_check": "2027-01-17",
    "found_date": "2026-10-21",
-   "verified_by": "ai_pass"
+   "verified_by": "ai_pass",
+   "application_status": "announced",
+   "opens_on": "2027-01-16",
+   "status_quote": "Open Date (Earliest Submission Date) ... January 16, 2027",
+   "deadline_time_label": "5:00 PM local time of applicant organization",
+   "applicant_types": [
+    "nonprofit",
+    "for-profit",
+    "government",
+    "tribal",
+    "higher-education"
+   ],
+   "applicant_types_complete": false,
+   "applicant_types_quote": "For-Profit Organizations - Small Businesses - For-Profit Organizations (Other than Small Businesses)",
+   "service_areas": [
+    "US"
+   ],
+   "service_area_label": "United States (nationwide)",
+   "service_area_quote": "Non-domestic (non-U.S.) Entities (Foreign Organizations) are eligible to apply.",
+   "requirements": [
+    {
+     "id": "sam-era-grants-registrations",
+     "label": "Does your organization have active SAM.gov (UEI), eRA Commons and Grants.gov registrations completed before the due date?",
+     "quote": "Applicant organizations must complete and maintain the following registrations as described in the How to Apply- Application Guide to be eligible to apply for or receive an award.",
+     "source_url": "https://files.simpler.grants.gov/opportunities/3820f2c5-4b44-47ad-8a29-9f6084d60bb2/attachments/ff757909-ab97-4782-8f40-2ba1c9731e1f/PAR-28-093-Full-Announcement.html"
+    },
+    {
+     "id": "pi-orcid-era-commons",
+     "label": "Does every PD/PI have an eRA Commons account linked to an ORCID ID?",
+     "quote": "All PD(s)/PI(s) must be registered with ORCID.",
+     "source_url": "https://files.simpler.grants.gov/opportunities/3820f2c5-4b44-47ad-8a29-9f6084d60bb2/attachments/ff757909-ab97-4782-8f40-2ba1c9731e1f/PAR-28-093-Full-Announcement.html"
+    },
+    {
+     "id": "no-foreign-subawards",
+     "label": "Does your application avoid foreign subawards or subcontracts?",
+     "quote": "Applications involving foreign subawards/subcontracts submitted in response to this NOFO will be deemed noncompliant and will not be considered for funding.",
+     "source_url": "https://files.simpler.grants.gov/opportunities/3820f2c5-4b44-47ad-8a29-9f6084d60bb2/attachments/ff757909-ab97-4782-8f40-2ba1c9731e1f/PAR-28-093-Full-Announcement.html"
+    },
+    {
+     "id": "end-user-involvement",
+     "label": "Will the project meaningfully involve end users (providers, organizations, communities) in developing and testing the intervention?",
+     "quote": "Applicants must meaningfully involve end users in the proposed research.",
+     "source_url": "https://files.simpler.grants.gov/opportunities/3820f2c5-4b44-47ad-8a29-9f6084d60bb2/attachments/ff757909-ab97-4782-8f40-2ba1c9731e1f/PAR-28-093-Full-Announcement.html"
+    },
+    {
+     "id": "substance-use-focus-not-pain-only",
+     "label": "Does the project address substance use, and is it more than a pain-only treatment study?",
+     "quote": "Focus only on pain treatment/analgesic interventions without showing an effect on substance use–related harms",
+     "source_url": "https://files.simpler.grants.gov/opportunities/3820f2c5-4b44-47ad-8a29-9f6084d60bb2/attachments/ff757909-ab97-4782-8f40-2ba1c9731e1f/PAR-28-093-Full-Announcement.html"
+    }
+   ],
+   "requirements_checked": true,
+   "milestones": [
+    {
+     "id": "earliest-submission-date",
+     "kind": "other",
+     "label": "Earliest submission date (application opens)",
+     "required": false,
+     "date": "2027-01-16",
+     "time_label": "January 16, 2027",
+     "quote": "Open Date (Earliest Submission Date) ... January 16, 2027",
+     "source_url": "https://files.simpler.grants.gov/opportunities/3820f2c5-4b44-47ad-8a29-9f6084d60bb2/attachments/ff757909-ab97-4782-8f40-2ba1c9731e1f/PAR-28-093-Full-Announcement.html"
+    }
+   ],
+   "milestones_checked": true,
+   "timing_verified": true,
+   "details_checked_on": "2026-12-27"
   },
   {
    "grant_id": "ojjdp-opioid-affected-youth-fy26",
@@ -2260,15 +2398,47 @@
    "evidence": {
     "deadline_quote": "must be submitted by email to opioidresponse@rva.gov no later than Friday March 20,, 2026 at 5:00 PM.",
     "amount_quote": "A total of $600,000 is available through this Request for Applications (RFA).",
-    "eligibility_quote": "Applicants must be Virginia nonstock (nonprofit) corporations or local government entities authorized to conduct business in the Commonwealth of Virginia",
+    "eligibility_quote": "Applicants must be Virginia nonstock (nonprofit) corporations or local government entities authorized to conduct business in the Commonwealth of Virginia and be in good standing with the City of Richmond.",
     "fetched": [
      "https://rva.gov/sites/default/files/2026-01/Request_for_Applications_%28Open_Application%29_%20UPDATED.pdf"
     ]
    },
-   "last_verified": "2026-10-21",
-   "next_check": "2026-10-28",
+   "last_verified": "2026-12-27",
+   "next_check": "2027-01-17",
    "found_date": "2026-10-21",
-   "verified_by": "ai_pass"
+   "verified_by": "ai_pass",
+   "application_status": "watch",
+   "status_quote": "Awarded projects may be considered for renewal during the next application cycle.",
+   "applicant_types": [
+    "nonprofit",
+    "government"
+   ],
+   "applicant_types_complete": true,
+   "applicant_types_quote": "Applicants must be Virginia nonstock (nonprofit) corporations or local government entities authorized to conduct business in the Commonwealth of Virginia and be in good standing with the City of Richmond.",
+   "service_areas": [
+    "VA:richmond-city"
+   ],
+   "service_area_label": "City of Richmond, VA",
+   "service_area_quote": "support evidence-based overdose prevention, treatment, and recovery programs serving Richmond residents.",
+   "requirements": [
+    {
+     "id": "good-standing-richmond",
+     "label": "Are you authorized to do business in Virginia and in good standing with the City of Richmond?",
+     "quote": "authorized to conduct business in the Commonwealth of Virginia and be in good standing with the City of Richmond.",
+     "source_url": "https://rva.gov/sites/default/files/2026-01/Request_for_Applications_%28Open_Application%29_%20UPDATED.pdf"
+    },
+    {
+     "id": "full-form-990",
+     "label": "Can you provide a complete IRS Form 990 (Form 990-N is not accepted)?",
+     "quote": "Most recent IRS Form 990 (Must be a complete 990. Form 990-N will not be accepted)",
+     "source_url": "https://rva.gov/sites/default/files/2026-01/Request_for_Applications_%28Open_Application%29_%20UPDATED.pdf"
+    }
+   ],
+   "requirements_checked": false,
+   "milestones": [],
+   "milestones_checked": false,
+   "timing_verified": true,
+   "details_checked_on": "2026-12-27"
   },
   {
    "grant_id": "az-ahcccs-sor-iv-passthrough",
@@ -2360,20 +2530,48 @@
    "notes": "Watch the FY2028 budget/appropriation and any AG expenditure plan submitted to JLBC. ADCRR already receives settlement money for SUD treatment staff (FY26 row: $1,137,957.74, 'SUD Treatment - ADCRR Payroll Costs'), which makes ADCRR a possible line-item partner. Local share (56%) is controlled by each county, city and town; see the Regions page.",
    "evidence": {
     "deadline_quote": null,
-    "amount_quote": "The State will receive 44 percent of the total, $546.2 million",
-    "eligibility_quote": "all opioid settlement funds are subject to legislative appropriation. A.R.S. § 44-1531.02(C).",
+    "amount_quote": "Total anticipated allocations over 18 years",
+    "eligibility_quote": "However, all opioid settlement funds are subject to legislative appropriation. A.R.S. § 44-1531.02(C).",
     "fetched": [
-     "https://www.azag.gov/issues/opioids/one-arizona-agreement",
-     "https://www.azag.gov/issues/opioids/one-arizona-agreement/state",
-     "https://www.azag.gov/issues/opioids/one-arizona-agreement/regions",
-     "https://www.azag.gov/issues/opioids",
-     "https://www.azag.gov/procurement"
+     "https://www.azag.gov/issues/opioids/one-arizona-agreement/state"
     ]
    },
-   "last_verified": "2026-10-21",
-   "next_check": "2026-10-28",
+   "last_verified": "2026-12-27",
+   "next_check": "2027-01-17",
    "found_date": "2026-10-21",
-   "verified_by": "ai_pass"
+   "verified_by": "ai_pass",
+   "amount_quote_note": "546.2M figure no longer verbatim on page; page now shows 546,233,925.24 anticipated over 18 years",
+   "applicant_types": [
+    "government"
+   ],
+   "applicant_types_complete": false,
+   "applicant_types_quote": "The settlements provide for the Attorney General to direct the use of these funds with the consent of the Arizona Legislature, and for the funds to be used only for Approved Purposes.",
+   "service_areas": [
+    "AZ"
+   ],
+   "service_area_label": "Arizona",
+   "service_area_quote": "The State’s share of the opioid settlement funds is intended for use by the State to remediate the harms caused by the opioid epidemic.",
+   "requirements": [
+    {
+     "id": "approved-purposes-only",
+     "label": "Will the funds be used only for Approved Purposes under the settlement?",
+     "quote": "The settlements provide for the Attorney General to direct the use of these funds with the consent of the Arizona Legislature, and for the funds to be used only for Approved Purposes.",
+     "source_url": "https://www.azag.gov/issues/opioids/one-arizona-agreement/state"
+    },
+    {
+     "id": "legislative-appropriation",
+     "label": "Is the funding appropriated by the Arizona Legislature?",
+     "quote": "However, all opioid settlement funds are subject to legislative appropriation. A.R.S. § 44-1531.02(C).",
+     "source_url": "https://www.azag.gov/issues/opioids/one-arizona-agreement/state"
+    }
+   ],
+   "requirements_checked": false,
+   "milestones": [],
+   "milestones_checked": false,
+   "application_status": "watch",
+   "status_quote": "However, all opioid settlement funds are subject to legislative appropriation. A.R.S. § 44-1531.02(C).",
+   "timing_verified": true,
+   "details_checked_on": "2026-12-27"
   },
   {
    "grant_id": "ma-springfield-orrf-minigrant-2026-27",
@@ -2534,7 +2732,8 @@
    "last_verified": "2026-10-21",
    "next_check": "2026-10-28",
    "found_date": "2026-10-21",
-   "verified_by": "ai_pass"
+   "verified_by": "ai_pass",
+   "recheck_tried": "2026-12-27"
   },
   {
    "grant_id": "ga-statesboro-orf-rolling",
@@ -6568,7 +6767,7 @@
    "accessible_usd": null,
    "pool_usd": null,
    "deadline": "2027-02-01",
-   "cycle_watch": "2026-12-21",
+   "cycle_watch": null,
    "likelihood": 3,
    "heart": "Champaign County's mental health board funds local providers of mental health, substance use disorder and I/DD services for the contract year July 1, 2027 to June 30, 2028. One of its approved PY2028 priorities is 'Strengthening the Behavioral Health Workforce', which lists training or certifications specific to current staff roles, so MORE training fits as a budgeted line in a provider's funding request.",
    "provider_summary": "Supports local providers of mental health, substance use disorder and intellectual and developmental disability services in Champaign County. A board priority on strengthening the behavioral health workforce lists training for current staff roles, so a request could budget MORE clinician training.",
@@ -6584,22 +6783,31 @@
    "effort_hrs": null,
    "kit_type": "line-item-kit",
    "kit_url": null,
-   "notes": "The Radar Workforce channel is used for the training route under this public program. See the funder notice for its funding source. Checked December 19, 2026: dates unchanged.",
+   "notes": "The Radar Workforce channel is used for the training route under this public program. Checked December 27, 2026: application system open, dates unchanged. Eligibility PDFs did not render this round; eligibility text carried over from the Dec 19 check.",
    "evidence": {
     "deadline_quote": "Per the posted timeline, this system will be available for registration and application from December 21, 2026 at 8:00 AM CST to February 1, 2027 at 4:30 PM CST, with no consideration of late applications.",
     "amount_quote": null,
-    "eligibility_quote": "An applicant for funding may be an individual or a public or private entity providing mental health, I/DD, or SUD supports and services to residents of Champaign County.",
+    "eligibility_quote": null,
     "fetched": [
-     "https://www.champaigncountyil.gov/MHBDDB/MHBDDB.php",
-     "https://www.champaigncountyil.gov/MHBDDB/PDFS/MHB%20Funding%20Priorities%20for%20PY2028.pdf",
-     "https://www.champaigncountyil.gov/MHBDDB/PDFS/CCMHB%20Funding%20Requirements%20and%20Guidelines.pdf",
-     "https://ccmhddbrds.org"
+     "https://www.champaigncountyil.gov/MHBDDB/MHBDDB.php"
     ]
    },
-   "last_verified": "2026-12-19",
-   "next_check": "2026-12-26",
+   "last_verified": "2026-12-27",
+   "next_check": "2027-01-03",
    "found_date": "2026-12-20",
-   "verified_by": "grant-radar-draft-review"
+   "verified_by": "ai_pass",
+   "application_status": "open",
+   "status_quote": "this system will be available for registration and application from December 21, 2026 at 8:00 AM CST to February 1, 2027 at 4:30 PM CST, with no consideration of late applications.",
+   "deadline_time_label": "4:30 PM CST",
+   "deadline_at": "2027-02-01T16:30-06:00",
+   "service_areas": [
+    "IL:champaign-county"
+   ],
+   "service_area_label": "Champaign County, Illinois",
+   "service_area_quote": "The CCMHB is responsible for planning, coordinating, evaluating and allocating funds for the comprehensive local system of mental health, developmental disabilities and substance abuse services for Champaign County.",
+   "requirements_checked": false,
+   "milestones_checked": false,
+   "timing_verified": true
   },
   {
    "grant_id": "il-dekalb-cmhb-gy2028",

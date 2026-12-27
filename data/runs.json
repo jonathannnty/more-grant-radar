@@ -4170,5 +4170,127 @@
   "counts": {
    "errors": 0
   }
+ },
+ {
+  "phase": "generate",
+  "ts": "2026-12-27T17:10:25Z",
+  "status": "ok",
+  "note": "",
+  "counts": {
+   "rows": 150,
+   "skipped": 0
+  }
+ },
+ {
+  "phase": "check_site",
+  "ts": "2026-12-27T17:10:26Z",
+  "status": "ok",
+  "note": "",
+  "counts": {
+   "errors": 0
+  }
+ },
+ {
+  "phase": "scan_grants_gov",
+  "ts": "2026-12-27T17:10:34Z",
+  "status": "ok",
+  "note": "",
+  "counts": {
+   "queries": 23,
+   "unknown": 25
+  }
+ },
+ {
+  "phase": "scan_sam",
+  "ts": "2026-12-27T17:10:35Z",
+  "status": "ok",
+  "note": "",
+  "counts": {
+   "relevant": 0
+  }
+ },
+ {
+  "phase": "scan_states",
+  "ts": "2026-12-27T17:10:49Z",
+  "status": "ok",
+  "note": "195/225 pages read · tracker list updated 2026-08-02",
+  "counts": {
+   "pages": 225,
+   "read": 195,
+   "unreachable": 30,
+   "new_links": 0,
+   "tracker_open": 18
+  }
+ },
+ {
+  "phase": "nofo_watch",
+  "ts": "2026-12-27T17:12:14Z",
+  "status": "ok",
+  "note": "",
+  "counts": {
+   "checked": 160,
+   "changed": 0,
+   "unreachable": 6,
+   "dead_links": 1
+  }
+ },
+ {
+  "phase": "promote_leads",
+  "ts": "2026-12-27T17:12:14Z",
+  "status": "ok",
+  "note": "",
+  "counts": {
+   "added": 0,
+   "active": 9,
+   "expired": 0
+  }
+ },
+ {
+  "phase": "daily_recheck",
+  "ts": "2026-12-27T17:15:12Z",
+  "status": "ok",
+  "note": "claude-sonnet-5-5 · $0.66 spent · az-state-opioid-settlement-watch: milestones_checked false, its notice was not read (none recorded)",
+  "counts": {
+   "checked": 7,
+   "waiting": 44,
+   "read_in_30_days": 107,
+   "on_page": 135,
+   "added": 0,
+   "updated": 6,
+   "rejected": 0,
+   "watch": 1,
+   "errors": 0,
+   "with_details": 25,
+   "cost_cents": 66
+  }
+ },
+ {
+  "phase": "notify",
+  "ts": "2026-12-27T17:15:13Z",
+  "status": "ok",
+  "note": "",
+  "counts": {
+   "sent": 0,
+   "recipients": 2
+  }
+ },
+ {
+  "phase": "generate",
+  "ts": "2026-12-27T17:15:13Z",
+  "status": "ok",
+  "note": "",
+  "counts": {
+   "rows": 150,
+   "skipped": 0
+  }
+ },
+ {
+  "phase": "check_site",
+  "ts": "2026-12-27T17:15:13Z",
+  "status": "ok",
+  "note": "",
+  "counts": {
+   "errors": 0
+  }
  }
 ]
