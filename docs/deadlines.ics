@@ -497,18 +497,18 @@ BEGIN:VEVENT
 UID:york-county-pa-2027-watch-20270501@more-grant-radar
 DTSTAMP:20261228T120000Z
 DTSTART;VALUE=DATE:20270501
-SUMMARY:[Grant Radar] York County PA opioid settlement — next cycle (unverified) — cycle watch
+SUMMARY:[Grant Radar] York County PA opioid settlement: next annual cycle (not yet announced) — cycle watch
 DESCRIPTION:York County settlement dollars fund treatment\, recovery and training under Exhibit E\, so a MORE cohort for local SUD clinicians is a plausible use. The 2026 cycle closed 2026-08-14\; the next cycle has not been verified.\n\nPath: Direct/Sub · Priority 16.6\nhttps://www.ycpc.org/691/How-to-Apply
 URL:https://www.ycpc.org/691/How-to-Apply
 BEGIN:VALARM
 TRIGGER:-P14D
 ACTION:DISPLAY
-DESCRIPTION:[Grant Radar] York County PA opioid settlement — next cycle (unverified) — cycle watch
+DESCRIPTION:[Grant Radar] York County PA opioid settlement: next annual cycle (not yet announced) — cycle watch
 END:VALARM
 BEGIN:VALARM
 TRIGGER:-P3D
 ACTION:DISPLAY
-DESCRIPTION:[Grant Radar] York County PA opioid settlement — next cycle (unverified) — cycle watch
+DESCRIPTION:[Grant Radar] York County PA opioid settlement: next annual cycle (not yet announced) — cycle watch
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT

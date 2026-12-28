@@ -980,7 +980,7 @@
   {
    "grant_id": "york-county-pa-2027",
    "aliases": [],
-   "name": "York County PA opioid settlement — next cycle (unverified)",
+   "name": "York County PA opioid settlement: next annual cycle (not yet announced)",
    "funder": "York County Board of Commissioners (admin: York County Planning Commission)",
    "program": "Annual settlement grants, Exhibit E uses; 17 rounds over 18 years",
    "channel": "Settlement-county",
@@ -1006,17 +1006,45 @@
    "effort_hrs": 10,
    "kit_type": "line-item-kit",
    "kit_url": "https://docs.google.com/document/d/1nYvlnmWmL0Pmzax3coSLEcJoaJ8hNSCaUN1UWbDcE3Q/edit",
-   "last_verified": "2026-10-26",
-   "next_check": "2026-11-02",
+   "last_verified": "2026-12-28",
+   "next_check": "2027-01-04",
    "found_date": "2026-08-04",
-   "notes": "The 2026 cycle closed 2026-08-14. Next cycle is unverified: the ycpc.org fetch failed on 2026-10-26. Last cycle required mandatory info sessions, so look for the 2027 session dates. Contact Caitlin Steel at csteel@yorkcountypa.gov or 717-771-2473.",
+   "notes": "The 2026 cycle (2027 funding) ran July 8 to Aug 14, 2026 and is closed. As of 2026-12-28 ycpc.org posts no dates for the next cycle. Last year's required info sessions began June 26, so check again around May 2027. Contact Caitlin Steel at csteel@yorkcountypa.gov.",
    "evidence": {
-    "deadline_quote": null,
+    "deadline_quote": "Applications for 2027 funding will be accepted july 8-August 14, 2026.",
     "amount_quote": null,
-    "eligibility_quote": null,
-    "fetched": []
+    "eligibility_quote": "will accept applications on an annual basis from interested organizations and agencies for innovative and strategic programs related to the Opioid epidemic in York County.",
+    "fetched": [
+     "https://www.ycpc.org/646/Opioid-Settlement-Funding",
+     "https://www.ycpc.org/691/How-to-Apply"
+    ]
    },
-   "verified_by": "ai_pass"
+   "verified_by": "ai_pass",
+   "application_status": "watch",
+   "status_quote": "Applications for 2027 funding will be accepted july 8-August 14, 2026.",
+   "service_areas": [
+    "PA:york-county"
+   ],
+   "service_area_label": "York County, PA",
+   "service_area_quote": "will accept applications on an annual basis from interested organizations and agencies for innovative and strategic programs related to the Opioid epidemic in York County.",
+   "requirements": [
+    {
+     "id": "info-session",
+     "label": "Have you attended a required grant information session?",
+     "quote": "Attend a Required GRANT INFORMATION SESSION and learn about this opportunity and funding source.",
+     "source_url": "https://www.ycpc.org/691/How-to-Apply"
+    },
+    {
+     "id": "exhibit-e",
+     "label": "Does your project tie to and comply with Exhibit E of the settlement?",
+     "quote": "Clearly determine your project's tie and compliance with Exhibit E (PDF).",
+     "source_url": "https://www.ycpc.org/691/How-to-Apply"
+    }
+   ],
+   "requirements_checked": false,
+   "milestones": [],
+   "milestones_checked": false,
+   "timing_verified": true
   },
   {
    "grant_id": "oh-ag-jail-remediation-cy26",
@@ -2851,7 +2879,7 @@
    "eligibility": "Applicant entity types are not restricted on the page; the application asks for entity type (e.g. law enforcement, nonprofit). Projects must comply with the National Opioids Settlement and the Iowa Opioid Allocation MOU. For-profit eligibility is not stated.",
    "nofo_url": "https://www.iowaattorneygeneral.gov/media/cms/2_896626D80E7AF.pdf",
    "source_url": "https://www.iowaattorneygeneral.gov/newsroom/attorney-general-brenna-bird-announces-first-wave-of-opioid-grant-funding-to-fight-opioid-addiction",
-   "portal": "Application link not on the pages fetched. Email opioid.funding@ag.iowa.gov.",
+   "portal": "Iowa DOJ Intelligrants (https://iowadoj.intelligrants.com/), linked from the AG's Sept 2026 release; not fetched. Questions: opioidfunding@ag.iowa.gov.",
    "accounts_needed": null,
    "match_required": null,
    "page_limit": null,
@@ -2863,18 +2891,43 @@
    "notes": "The Feb 2026 release said applications open late Feb; the Sept 2026 release says they opened March 2026 and are still open. The requirements PDF is labeled expected, not final. Ask the AG office to confirm the live application link and whether for-profits or training budgets are allowed. Also check for overlap with the Iowa HHS opioid settlement RFP, which applicants must disclose.",
    "evidence": {
     "deadline_quote": "began accepting funding applications in March 2026 and is still accepting applications. Applications will be reviewed and awards will be granted on a rolling basis",
-    "amount_quote": "approximately $20 million to be available for distribution by June 30, 2030",
-    "eligibility_quote": "projects of all size and scope are encouraged to apply",
+    "amount_quote": "The Attorney General’s office currently expects approximately $20 million to be available for distribution by June 30, 2030, from its share of the settlement money.",
+    "eligibility_quote": "Applications will be reviewed on a rolling basis, and projects of all size and scope are encouraged to apply.",
     "fetched": [
      "https://www.iowaattorneygeneral.gov/newsroom/attorney-general-brenna-bird-announces-competitive-grants-for-fighting-opioid-crisis",
      "https://www.iowaattorneygeneral.gov/newsroom/attorney-general-brenna-bird-announces-first-wave-of-opioid-grant-funding-to-fight-opioid-addiction",
      "https://www.iowaattorneygeneral.gov/media/cms/2_896626D80E7AF.pdf"
     ]
    },
-   "last_verified": "2026-10-26",
-   "next_check": "2026-11-02",
+   "last_verified": "2026-12-28",
+   "next_check": "2027-01-04",
    "found_date": "2026-10-26",
-   "verified_by": "ai_pass"
+   "verified_by": "ai_pass",
+   "application_status": "open",
+   "status_quote": "began accepting funding applications in March 2026 and is still accepting applications. Applications will be reviewed and awards will be granted on a rolling basis",
+   "service_areas": [
+    "IA"
+   ],
+   "service_area_label": "Iowa",
+   "service_area_quote": "will fund programs, services, and initiatives that tackle the opioid crisis in Iowa and reduce the harm that Iowa communities and families have had to unfortunately face",
+   "requirements": [
+    {
+     "id": "national-opioid-settlement-compliance",
+     "label": "Does your project comply with the National Opioids Settlement and the Iowa Opioid Allocation MOU?",
+     "quote": "Projects funded by the Attorney General’s office must comply with the requirements of the National Opioids Settlement and the Iowa Opioid Allocation Memorandum of Understanding.",
+     "source_url": "https://www.iowaattorneygeneral.gov/newsroom/attorney-general-brenna-bird-announces-competitive-grants-for-fighting-opioid-crisis"
+    },
+    {
+     "id": "licenses-permits-obtained",
+     "label": "Do you hold all required licenses, certifications and permits?",
+     "quote": "Certify that all required licenses, certiﬁcations, and permits have been obtained and will be maintained in accordance with all local, state, and federal laws and regulations",
+     "source_url": "https://www.iowaattorneygeneral.gov/media/cms/2_896626D80E7AF.pdf"
+    }
+   ],
+   "requirements_checked": false,
+   "milestones": [],
+   "milestones_checked": false,
+   "timing_verified": true
   },
   {
    "grant_id": "mn-freeborn-county-opioid-rfp",
@@ -2906,21 +2959,51 @@
    "effort_hrs": 6,
    "kit_type": "line-item-kit",
    "kit_url": null,
-   "notes": "No close date. The packet says multiple applicants may be funded quarterly, with awards subject to the funding balance and County Board approval. Awards are reimbursement-only. The county's estimated total share is small (about $1.3M over 18 years). Best approached through a Freeborn-area treatment provider as the applicant. Confirm with the county that for-profit vendors are acceptable.",
+   "notes": "No close date. The packet says multiple applicants may be funded quarterly, subject to funding balance and County Board approval. Awards are reimbursement-only. County estimated total share is small (about $1.3M over 18 years). Landing page did not load on 2026-12-28; packet PDF did. Best approached through a Freeborn-area treatment provider as applicant. Confirm with the county that for-profit vendors are acceptable.",
    "evidence": {
-    "deadline_quote": "Multiple applicants may be selected for funding contracts quarterly.",
-    "amount_quote": "Freeborn County's estimated portion of the settlement was $1.3 million over an 18-year period.",
-    "eligibility_quote": "The purpose of this Request for Proposals (RFP) is to identify qualified organizations to respond to the opioid crisis",
+    "deadline_quote": "Multiple applicants may be selected for funding contracts quarterly. Individual funding awards will be determined on a case by case basis subject to current funding balance available and County Board of Commissioners approval.",
+    "amount_quote": "Upon initial settlement, Freeborn County’s estimated portion of the settlement was $1.3 million over an 18-year period.",
+    "eligibility_quote": "The purpose of this Request for Proposals (RFP) is to identify qualified organizations to respond to the opioid crisis through opioid epidemic response strategies, including prevention, treatment, recovery, and harm reduction.",
     "fetched": [
-     "https://www.co.freeborn.mn.us/584/Opioid-Settlement-Fund-Application",
-     "https://www.freeborncountymn.gov/DocumentCenter/View/9053/RFP-Freeborn-County-Opioid-Advisory-Committee",
-     "https://www.freeborncountymn.gov/DocumentCenter/View/10032/FC-OAC-RFP-Application"
+     "https://www.freeborncountymn.gov/DocumentCenter/View/10032/FC-OAC-RFP-Application",
+     "https://www.freeborncountymn.gov/DocumentCenter/View/9053/RFP-Freeborn-County-Opioid-Advisory-Committee"
     ]
    },
-   "last_verified": "2026-10-26",
-   "next_check": "2026-11-02",
+   "last_verified": "2026-12-28",
+   "next_check": "2027-01-04",
    "found_date": "2026-10-26",
-   "verified_by": "ai_pass"
+   "verified_by": "ai_pass",
+   "service_areas": [
+    "MN:freeborn-county"
+   ],
+   "service_area_label": "Freeborn County, MN",
+   "service_area_quote": "The goal of this approach is to fund projects in Freeborn County that will have high impact, particularly for Freeborn County communities most disproportionately impacted by the opioid crisis.",
+   "requirements": [
+    {
+     "id": "address-one-category",
+     "label": "Does your project address one of the categories (treatment, prevention, recovery or harm reduction) and the county abatement strategies guide?",
+     "quote": "Each applicant must address one category listed in Appendix A below and the Opioid Use Disorder Abatement Strategies: A Sector-Specific Guide",
+     "source_url": "https://www.freeborncountymn.gov/DocumentCenter/View/10032/FC-OAC-RFP-Application"
+    },
+    {
+     "id": "insurance-and-w9",
+     "label": "Can you attach an insurance policy meeting the county's requirements (or a written waiver request) and a W-9?",
+     "quote": "Attachment 1: Insurance Policy (must meet requirements from page 8) If unable to meet the requirements, include a written request to waive these requirements. Attachment 2: W-9 Your application will not be accepted without these two attachments.",
+     "source_url": "https://www.freeborncountymn.gov/DocumentCenter/View/10032/FC-OAC-RFP-Application"
+    },
+    {
+     "id": "freeborn-county-project",
+     "label": "Will the project be carried out in Freeborn County?",
+     "quote": "The goal of this approach is to fund projects in Freeborn County that will have high impact, particularly for Freeborn County communities most disproportionately impacted by the opioid crisis.",
+     "source_url": "https://www.freeborncountymn.gov/DocumentCenter/View/10032/FC-OAC-RFP-Application"
+    }
+   ],
+   "milestones": [],
+   "application_status": "open",
+   "status_quote": "Multiple applicants may be selected for funding contracts quarterly. Individual funding awards will be determined on a case by case basis subject to current funding balance available and County Board of Commissioners approval.",
+   "requirements_checked": false,
+   "milestones_checked": false,
+   "timing_verified": true
   },
   {
    "grant_id": "ok-tulsa-county-opioid-abatement",
@@ -6854,7 +6937,8 @@
    "last_verified": "2026-12-19",
    "next_check": "2026-12-26",
    "found_date": "2026-12-20",
-   "verified_by": "grant-radar-draft-review"
+   "verified_by": "grant-radar-draft-review",
+   "recheck_tried": "2026-12-28"
   },
   {
    "grant_id": "il-mchenry-mhb-opioid-settlement-fy28",
