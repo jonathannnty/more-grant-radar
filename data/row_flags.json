@@ -1,13 +1,13 @@
 {
  "oneohio-c3": {
-  "date": "2026-12-21",
+  "date": "2026-12-29",
   "added_dates": [
-   "1/21/26",
-   "1/26/26",
-   "1/7/26",
-   "december 10, 2025",
    "february 11, 2026",
-   "january 14, 2026"
+   "1/26/26",
+   "1/21/26",
+   "january 14, 2026",
+   "1/7/26",
+   "december 10, 2025"
   ],
   "url": "https://www.oneohiofoundation.com/grants"
  },
@@ -154,5 +154,19 @@
    "august 24, 2026"
   ],
   "url": "https://mh.alabama.gov/opioid-settlement/"
+ },
+ "nc-gcc-jag-community-based-2027": {
+  "date": "2026-12-29",
+  "added_dates": [
+   "12/29/2026"
+  ],
+  "url": "https://www.ncdps.gov/about-dps/boards-and-commissions/governors-crime-commission/grant-information/gcc-request-applications"
+ },
+ "nc-gcc-rsat-local-jails-2027": {
+  "date": "2026-12-29",
+  "added_dates": [
+   "12/29/2026"
+  ],
+  "url": "https://www.ncdps.gov/about-dps/boards-and-commissions/governors-crime-commission/grant-information/gcc-request-applications"
  }
 }

@@ -4414,5 +4414,127 @@
   "counts": {
    "errors": 0
   }
+ },
+ {
+  "phase": "generate",
+  "ts": "2026-12-29T18:24:47Z",
+  "status": "ok",
+  "note": "",
+  "counts": {
+   "rows": 150,
+   "skipped": 0
+  }
+ },
+ {
+  "phase": "check_site",
+  "ts": "2026-12-29T18:24:47Z",
+  "status": "ok",
+  "note": "",
+  "counts": {
+   "errors": 0
+  }
+ },
+ {
+  "phase": "scan_grants_gov",
+  "ts": "2026-12-29T18:24:55Z",
+  "status": "ok",
+  "note": "",
+  "counts": {
+   "queries": 23,
+   "unknown": 25
+  }
+ },
+ {
+  "phase": "scan_sam",
+  "ts": "2026-12-29T18:24:56Z",
+  "status": "ok",
+  "note": "",
+  "counts": {
+   "relevant": 0
+  }
+ },
+ {
+  "phase": "scan_states",
+  "ts": "2026-12-29T18:25:20Z",
+  "status": "ok",
+  "note": "194/225 pages read · tracker list updated 2026-08-02",
+  "counts": {
+   "pages": 225,
+   "read": 194,
+   "unreachable": 31,
+   "new_links": 0,
+   "tracker_open": 18
+  }
+ },
+ {
+  "phase": "nofo_watch",
+  "ts": "2026-12-29T18:26:40Z",
+  "status": "ok",
+  "note": "",
+  "counts": {
+   "checked": 160,
+   "changed": 3,
+   "unreachable": 7,
+   "dead_links": 1
+  }
+ },
+ {
+  "phase": "promote_leads",
+  "ts": "2026-12-29T18:26:41Z",
+  "status": "ok",
+  "note": "",
+  "counts": {
+   "added": 0,
+   "active": 9,
+   "expired": 0
+  }
+ },
+ {
+  "phase": "daily_recheck",
+  "ts": "2026-12-29T18:29:15Z",
+  "status": "ok",
+  "note": "claude-sonnet-5-5 · $0.64 spent · ok-tulsa-county-opioid-abatement: applicant_types_complete, applicant_types_quote dropped, applicant_types is not a list | bucks-county-pa-osf-rolling: applicant_types_complete, applicant_types_quote dropped, applicant_types is not a list | mo-greene-county-osp: applicant_types_complete dropped, applicant_types is not a list | ihs-sapta-fy27: application_status dropped, quote not found on a fetched page | ok-tulsa-county-opioid-abatement: requirements_checked false, its notice was not read (none recorded) | ok-tulsa-county-opioid-abatement: milestones_checked false, its notice was not read (none recorded)",
+  "counts": {
+   "checked": 7,
+   "waiting": 38,
+   "read_in_30_days": 117,
+   "on_page": 135,
+   "added": 0,
+   "updated": 7,
+   "rejected": 0,
+   "watch": 0,
+   "errors": 0,
+   "with_details": 27,
+   "cost_cents": 64
+  }
+ },
+ {
+  "phase": "notify",
+  "ts": "2026-12-29T18:29:15Z",
+  "status": "ok",
+  "note": "",
+  "counts": {
+   "sent": 0,
+   "recipients": 2
+  }
+ },
+ {
+  "phase": "generate",
+  "ts": "2026-12-29T18:29:15Z",
+  "status": "ok",
+  "note": "",
+  "counts": {
+   "rows": 150,
+   "skipped": 0
+  }
+ },
+ {
+  "phase": "check_site",
+  "ts": "2026-12-29T18:29:15Z",
+  "status": "ok",
+  "note": "",
+  "counts": {
+   "errors": 0
+  }
  }
 ]

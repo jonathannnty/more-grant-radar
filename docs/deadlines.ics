@@ -602,6 +602,24 @@ DESCRIPTION:[Grant Radar] OneOhio Recovery Foundation — Regional Grant Cycle 3
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:bucks-county-pa-osf-rolling-due-20270416@more-grant-radar
+DTSTAMP:20261229T120000Z
+DTSTART;VALUE=DATE:20270416
+SUMMARY:[Grant Radar] Bucks County Opioid Settlement Fund - General Application & Community Mini-Grants (spring 2027 window) — due
+DESCRIPTION:Rolling county opioid-settlement funding for Bucks County organizations on Exhibit E remediation uses\; a local treatment/recovery provider could include MORE training as an allowable cost. Mini-grants (up to $25\,000) target prevention\, education and recovery support.\n\nPath: Line-item · Priority 13.2\nhttps://buckscounty.gov/2231/Apply-for-OSF-Funding
+URL:https://buckscounty.gov/2231/Apply-for-OSF-Funding
+BEGIN:VALARM
+TRIGGER:-P14D
+ACTION:DISPLAY
+DESCRIPTION:[Grant Radar] Bucks County Opioid Settlement Fund - General Application & Community Mini-Grants (spring 2027 window) — due
+END:VALARM
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:[Grant Radar] Bucks County Opioid Settlement Fund - General Application & Community Mini-Grants (spring 2027 window) — due
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:sm-26-014-outreach-20261011@more-grant-radar
 DTSTAMP:20261229T120000Z
 DTSTART;VALUE=DATE:20261011
@@ -1358,9 +1376,9 @@ DESCRIPTION:[Grant Radar] Baltimore City Opioid Restitution Community Grants (ne
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:md-moor-competitive-fy28-watch-20270115@more-grant-radar
+UID:md-moor-competitive-fy28-watch-20270201@more-grant-radar
 DTSTAMP:20261229T120000Z
-DTSTART;VALUE=DATE:20270115
+DTSTART;VALUE=DATE:20270201
 SUMMARY:[Grant Radar] MOOR Competitive Grant Program (FY2028) — cycle watch
 DESCRIPTION:MOOR gives out about $6M a year in competitive grants to governments and community partners. One FY27 priority was making evidence-based treatment accessible (MOUD\, holistic care\, MOUD and counseling in carceral settings\, reentry). A provider\, local health department or detention-center applicant could include MORE training to make MOUD and counseling services stronger.\n\nPath: Sub · Priority 2.0\nhttps://stopoverdose.maryland.gov/grants/
 URL:https://stopoverdose.maryland.gov/grants/
