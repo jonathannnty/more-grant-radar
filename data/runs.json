@@ -4536,5 +4536,137 @@
   "counts": {
    "errors": 0
   }
+ },
+ {
+  "phase": "generate",
+  "ts": "2026-12-30T23:03:56Z",
+  "status": "ok",
+  "note": "",
+  "counts": {
+   "rows": 150,
+   "skipped": 0
+  }
+ },
+ {
+  "phase": "check_site",
+  "ts": "2026-12-30T23:03:56Z",
+  "status": "ok",
+  "note": "",
+  "counts": {
+   "errors": 0
+  }
+ },
+ {
+  "phase": "scan_grants_gov",
+  "ts": "2026-12-30T23:04:06Z",
+  "status": "ok",
+  "note": "",
+  "counts": {
+   "queries": 23,
+   "unknown": 25
+  }
+ },
+ {
+  "phase": "scan_sam",
+  "ts": "2026-12-30T23:04:08Z",
+  "status": "ok",
+  "note": "",
+  "counts": {
+   "relevant": 0
+  }
+ },
+ {
+  "phase": "scan_states",
+  "ts": "2026-12-30T23:04:50Z",
+  "status": "ok",
+  "note": "193/225 pages read · tracker list updated 2026-08-02",
+  "counts": {
+   "pages": 225,
+   "read": 193,
+   "unreachable": 32,
+   "new_links": 1,
+   "tracker_open": 18
+  }
+ },
+ {
+  "phase": "nofo_watch",
+  "ts": "2026-12-30T23:06:57Z",
+  "status": "ok",
+  "note": "",
+  "counts": {
+   "checked": 160,
+   "changed": 2,
+   "unreachable": 10,
+   "dead_links": 2
+  }
+ },
+ {
+  "phase": "promote_leads",
+  "ts": "2026-12-30T23:06:57Z",
+  "status": "ok",
+  "note": "",
+  "counts": {
+   "added": 1,
+   "active": 10,
+   "expired": 0
+  }
+ },
+ {
+  "phase": "ai_pass",
+  "ts": "2026-12-30T23:19:41Z",
+  "status": "ok",
+  "note": "claude-sonnet-5-5 + claude-opus-5-5 sweep · $5.03 spent · swept NJ,VA,WA,AZ,MA · ct-osac-funding-recommendation-watch: applicant_types_complete, applicant_types_quote dropped, applicant_types is not a list | pa-27-100: recorded requirement 'us-small-business-concern' kept, this check did not confirm it (Applicant must be a United States small business concern as ) | il-madison-mcmhb-system-development-fy27: service_areas, service_area_label dropped, quote not found on a fetched page | mi-saginaw-county-opioid-settlement-q2-2027: milestone 'Letter of Intent and budget due (30th of first month of the ' dropped, date 2027-01-30 not found on a fetched page | mi-saginaw-county-opioid-settlement-q2-2027: opens_on dropped, date 2027-01-01 not found on a fetched page | nj-dmhas-supporting-families-capacity-grants-r1-2027: milestone 'Information sessions (slides posted online)' dropped, date 2026",
+  "counts": {
+   "added": 4,
+   "updated": 10,
+   "rejected": 2,
+   "watch": 4,
+   "errors": 0,
+   "swept": 5,
+   "provider_open": 37,
+   "provider_detailed": 19,
+   "details_kept": 140,
+   "details_dropped": 7,
+   "cut_off": 0,
+   "cost_cents": 503
+  }
+ },
+ {
+  "phase": "daily_recheck",
+  "ts": "2026-12-30T23:19:41Z",
+  "status": "ok",
+  "note": "the weekly check ran instead",
+  "counts": {
+   "checked": 0
+  }
+ },
+ {
+  "phase": "notify",
+  "ts": "2026-12-30T23:19:41Z",
+  "status": "ok",
+  "note": "",
+  "counts": {
+   "sent": 1,
+   "recipients": 2
+  }
+ },
+ {
+  "phase": "generate",
+  "ts": "2026-12-30T23:19:41Z",
+  "status": "ok",
+  "note": "",
+  "counts": {
+   "rows": 154,
+   "skipped": 0
+  }
+ },
+ {
+  "phase": "check_site",
+  "ts": "2026-12-30T23:19:42Z",
+  "status": "ok",
+  "note": "",
+  "counts": {
+   "errors": 0
+  }
  }
 ]

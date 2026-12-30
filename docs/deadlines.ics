@@ -48,8 +48,8 @@ UID:pa-27-100-due-20270105@more-grant-radar
 DTSTAMP:20261230T120000Z
 DTSTART;VALUE=DATE:20270105
 SUMMARY:[Grant Radar] NIH/NIDA SBIR Phase I (PA-27-100) — due
-DESCRIPTION:The one big pot built for for-profits — R&D money for the MORE app and training platform. Eric wants the ~$2M path\; Phase I is the door. The Sep 5 date passed\; the next standard due date is Jan 5\, 2027.\n\nPath: Direct · Priority 28.0\nhttps://simpler.grants.gov/opportunity/d1ba49e5-3684-4420-849a-ab2330ec493e
-URL:https://simpler.grants.gov/opportunity/d1ba49e5-3684-4420-849a-ab2330ec493e
+DESCRIPTION:The one big pot built for for-profits — R&D money for the MORE app and training platform. Eric wants the ~$2M path\; Phase I is the door. The Sep 5 date passed\; the next standard due date is Jan 5\, 2027.\n\nPath: Direct · Priority 28.0\nhttps://files.simpler.grants.gov/opportunities/d1ba49e5-3684-4420-849a-ab2330ec493e/attachments/743ad4bd-fc28-450e-9249-1008f37490af/PA-27-100-Revised-Full-Announcement.html
+URL:https://files.simpler.grants.gov/opportunities/d1ba49e5-3684-4420-849a-ab2330ec493e/attachments/743ad4bd-fc28-450e-9249-1008f37490af/PA-27-100-Revised-Full-Announcement.html
 BEGIN:VALARM
 TRIGGER:-P14D
 ACTION:DISPLAY
@@ -131,6 +131,24 @@ BEGIN:VALARM
 TRIGGER:-P3D
 ACTION:DISPLAY
 DESCRIPTION:[Grant Radar] Opioid Treatment Program Partnerships (OTPP-3) NOFO — due
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:nj-dmhas-supporting-families-capacity-grants-r1-2027-due-20270115@more-grant-radar
+DTSTAMP:20261230T120000Z
+DTSTART;VALUE=DATE:20270115
+SUMMARY:[Grant Radar] Supporting Families NJ: Family and Community Support Group Capacity Grants (Round 1) — due
+DESCRIPTION:State opioid settlement grants (Capacity-Building up to $150\,000\, Project Support up to $75\,000) for small nonprofits and community-focused small businesses that already support NJ families affected by substance use\; Capacity-Building expressly covers staff training. Weak fit: family-support groups\, not clinical treatment\, so MORE training would be a line item only for an organization with clinical staff serving families.\n\nPath: Line-item · Priority 5.2\nhttps://mathtechinc.com/wp-content/uploads/2026/12/SFNJ-Grant-Application-Guide_English-2027.2.pdf
+URL:https://mathtechinc.com/wp-content/uploads/2026/12/SFNJ-Grant-Application-Guide_English-2027.2.pdf
+BEGIN:VALARM
+TRIGGER:-P14D
+ACTION:DISPLAY
+DESCRIPTION:[Grant Radar] Supporting Families NJ: Family and Community Support Group Capacity Grants (Round 1) — due
+END:VALARM
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:[Grant Radar] Supporting Families NJ: Family and Community Support Group Capacity Grants (Round 1) — due
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -2384,6 +2402,42 @@ DESCRIPTION:[Grant Radar] Comprehensive Opioid Recovery Centers (CORC) — cycle
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:az-yavapai-county-opioid-reinvestment-2027-28-watch-watch-20270301@more-grant-radar
+DTSTAMP:20261230T120000Z
+DTSTART;VALUE=DATE:20270301
+SUMMARY:[Grant Radar] Yavapai County Opioid Community Reinvestment Grants FY2027-28 — cycle watch
+DESCRIPTION:Yavapai County re-grants its One Arizona opioid settlement share each year to county organizations for opioid intervention\, treatment\, prevention and education. Past awardees include treatment and recovery providers and the Superior Courts\, which could budget evidence-based clinician training.\n\nPath: Line-item · Priority 2.0\nhttps://samhp-yavapaiaz.com/opioid-substance-misuse-response/community-reinvestment/
+URL:https://samhp-yavapaiaz.com/opioid-substance-misuse-response/community-reinvestment/
+BEGIN:VALARM
+TRIGGER:-P14D
+ACTION:DISPLAY
+DESCRIPTION:[Grant Radar] Yavapai County Opioid Community Reinvestment Grants FY2027-28 — cycle watch
+END:VALARM
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:[Grant Radar] Yavapai County Opioid Community Reinvestment Grants FY2027-28 — cycle watch
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:az-pinal-county-opioid-reinvestment-next-watch-watch-20270815@more-grant-radar
+DTSTAMP:20261230T120000Z
+DTSTART;VALUE=DATE:20270815
+SUMMARY:[Grant Radar] Pinal County Opioid Reinvestment Program (next annual round) — cycle watch
+DESCRIPTION:Pinal County awards about $1M a year in competitive one-year opioid settlement grants. OUD treatment and recovery and criminal-justice support are funded categories\, and healthcare providers may apply\, so a provider could budget evidence-based clinician training.\n\nPath: Line-item · Priority 2.0\nhttps://www.pinal.gov/m/newsflash?cat=20
+URL:https://www.pinal.gov/m/newsflash?cat=20
+BEGIN:VALARM
+TRIGGER:-P14D
+ACTION:DISPLAY
+DESCRIPTION:[Grant Radar] Pinal County Opioid Reinvestment Program (next annual round) — cycle watch
+END:VALARM
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:[Grant Radar] Pinal County Opioid Reinvestment Program (next annual round) — cycle watch
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:hrsa-rcorp-cabh-fy27-watch-20270315@more-grant-radar
 DTSTAMP:20261230T120000Z
 DTSTART;VALUE=DATE:20270315
@@ -2579,6 +2633,24 @@ BEGIN:VALARM
 TRIGGER:-P3D
 ACTION:DISPLAY
 DESCRIPTION:[Grant Radar] MDHHS Opioid Healing and Recovery Fund competitive grant funding opportunities (next round) — cycle watch
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:va-dbhds-webgrants-storefront-watch-watch-20270301@more-grant-radar
+DTSTAMP:20261230T120000Z
+DTSTART;VALUE=DATE:20270301
+SUMMARY:[Grant Radar] Virginia DBHDS WebGrants funding opportunities (watch) — cycle watch
+DESCRIPTION:DBHDS posts its funding opportunities for community services boards and non-CSB partners on its WebGrants storefront. When a substance use or opioid treatment notice appears there\, MORE clinician training could fit as a provider staff-training cost or a training-vendor subcontract.\n\nPath: Sub · Priority 1.0\nhttps://grants.dbhds.virginia.gov/storefrontFOList.do
+URL:https://grants.dbhds.virginia.gov/storefrontFOList.do
+BEGIN:VALARM
+TRIGGER:-P14D
+ACTION:DISPLAY
+DESCRIPTION:[Grant Radar] Virginia DBHDS WebGrants funding opportunities (watch) — cycle watch
+END:VALARM
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:[Grant Radar] Virginia DBHDS WebGrants funding opportunities (watch) — cycle watch
 END:VALARM
 END:VEVENT
 END:VCALENDAR

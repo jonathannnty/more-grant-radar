@@ -6,8 +6,8 @@ UID:pa-27-100-due-20270105@more-grant-radar
 DTSTAMP:20261230T120000Z
 DTSTART;VALUE=DATE:20270105
 SUMMARY:[Grant Radar] NIH/NIDA SBIR Phase I (PA-27-100) — due
-DESCRIPTION:The one big pot built for for-profits — R&D money for the MORE app and training platform. Eric wants the ~$2M path\; Phase I is the door. The Sep 5 date passed\; the next standard due date is Jan 5\, 2027.\n\nPath: Direct · Priority 28.0\nhttps://simpler.grants.gov/opportunity/d1ba49e5-3684-4420-849a-ab2330ec493e
-URL:https://simpler.grants.gov/opportunity/d1ba49e5-3684-4420-849a-ab2330ec493e
+DESCRIPTION:The one big pot built for for-profits — R&D money for the MORE app and training platform. Eric wants the ~$2M path\; Phase I is the door. The Sep 5 date passed\; the next standard due date is Jan 5\, 2027.\n\nPath: Direct · Priority 28.0\nhttps://files.simpler.grants.gov/opportunities/d1ba49e5-3684-4420-849a-ab2330ec493e/attachments/743ad4bd-fc28-450e-9249-1008f37490af/PA-27-100-Revised-Full-Announcement.html
+URL:https://files.simpler.grants.gov/opportunities/d1ba49e5-3684-4420-849a-ab2330ec493e/attachments/743ad4bd-fc28-450e-9249-1008f37490af/PA-27-100-Revised-Full-Announcement.html
 BEGIN:VALARM
 TRIGGER:-P14D
 ACTION:DISPLAY

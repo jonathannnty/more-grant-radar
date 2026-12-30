@@ -3,6 +3,12 @@
   "url": "https://mh.alabama.gov/wp-content/uploads/2026/10/2027-09-Adolescent-Treatment.pdf",
   "error": "HTTP 404",
   "since": "2026-12-23",
-  "last": "2026-12-29"
+  "last": "2026-12-30"
+ },
+ "nd-hhs-osf-grant-2027-2029-watch": {
+  "url": "https://www.hhs.nd.gov/sites/default/files/documents/BH/Opioids/Settlement/2025_ND-OSF-Grant--Notice-of-Funding-exclusion.pdf",
+  "error": "HTTP 404",
+  "since": "2026-12-30",
+  "last": "2026-12-30"
  }
 }

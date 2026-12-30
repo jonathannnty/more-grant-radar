@@ -54,12 +54,12 @@
   "url": "https://eohhs.ri.gov/Opioid-Settlement-Advisory-Committee"
  },
  "wi-dhs-osf-moud-provider-training": {
-  "date": "2026-12-23",
+  "date": "2026-12-30",
   "added_dates": [
-   "february 5, 2027",
-   "december 23, 2026"
+   "january 15, 2027",
+   "december 30, 2026"
   ],
-  "url": "https://www.dhs.wisconsin.gov/opioids/settlement-funds.htm"
+  "url": "https://www.dhs.wisconsin.gov/contracts/medications-opioid-use-disorder-services-implementation-and-expansion.htm"
  },
  "mt-moat-region2-feb2027": {
   "date": "2026-12-20",
@@ -168,5 +168,12 @@
    "12/29/2026"
   ],
   "url": "https://www.ncdps.gov/about-dps/boards-and-commissions/governors-crime-commission/grant-information/gcc-request-applications"
+ },
+ "ct-osac-funding-recommendation-watch": {
+  "date": "2026-12-30",
+  "added_dates": [
+   "january 12, 2027"
+  ],
+  "url": "https://portal.ct.gov/dmhas/newsworthy/news-items/ct-opioid-settlement-advisory-committee"
  }
 }
