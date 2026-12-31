@@ -4668,5 +4668,127 @@
   "counts": {
    "errors": 0
   }
+ },
+ {
+  "phase": "generate",
+  "ts": "2026-12-31T18:19:04Z",
+  "status": "ok",
+  "note": "",
+  "counts": {
+   "rows": 154,
+   "skipped": 0
+  }
+ },
+ {
+  "phase": "check_site",
+  "ts": "2026-12-31T18:19:04Z",
+  "status": "ok",
+  "note": "",
+  "counts": {
+   "errors": 0
+  }
+ },
+ {
+  "phase": "scan_grants_gov",
+  "ts": "2026-12-31T18:19:14Z",
+  "status": "ok",
+  "note": "",
+  "counts": {
+   "queries": 23,
+   "unknown": 25
+  }
+ },
+ {
+  "phase": "scan_sam",
+  "ts": "2026-12-31T18:19:17Z",
+  "status": "ok",
+  "note": "",
+  "counts": {
+   "relevant": 0
+  }
+ },
+ {
+  "phase": "scan_states",
+  "ts": "2026-12-31T18:19:29Z",
+  "status": "ok",
+  "note": "198/229 pages read · tracker list updated 2026-08-02",
+  "counts": {
+   "pages": 229,
+   "read": 198,
+   "unreachable": 31,
+   "new_links": 0,
+   "tracker_open": 18
+  }
+ },
+ {
+  "phase": "nofo_watch",
+  "ts": "2026-12-31T18:20:40Z",
+  "status": "ok",
+  "note": "",
+  "counts": {
+   "checked": 164,
+   "changed": 2,
+   "unreachable": 9,
+   "dead_links": 3
+  }
+ },
+ {
+  "phase": "promote_leads",
+  "ts": "2026-12-31T18:20:40Z",
+  "status": "ok",
+  "note": "",
+  "counts": {
+   "added": 0,
+   "active": 8,
+   "expired": 0
+  }
+ },
+ {
+  "phase": "daily_recheck",
+  "ts": "2026-12-31T18:23:47Z",
+  "status": "ok",
+  "note": "claude-sonnet-5-5 · $0.58 spent · cdc-ncipc-rfa-ce-27-017: recorded requirement 'public-health-partnership' (Applicants are expected to have at least one partnership wit) replaced by 'Do you have at least one partnership with a public health en' | cdc-ncipc-rfa-ce-27-017: recorded requirement 'local-health-care-champion' (Applicants must propose to collaborate with a local champion) replaced by 'Will you collaborate with a local champion in a health care ' | la-ebr-baton-rouge-opioid-abatement-nofa-watch: applicant_types, applicant_types_complete dropped, no applicant type is one of the five | ia-johnson-county-osf-community-grants-fy28: application_status dropped, quote not found on a fetched page | ia-black-hawk-county-osf-fy28: applicant_types_complete dropped, applicant_types is not a list | cdc-ncipc-rfa-ce-27-017: milestones_checked false, its notice was not read (none recorded)",
+  "counts": {
+   "checked": 7,
+   "waiting": 31,
+   "read_in_30_days": 120,
+   "on_page": 139,
+   "added": 1,
+   "updated": 5,
+   "rejected": 0,
+   "watch": 2,
+   "errors": 0,
+   "with_details": 36,
+   "cost_cents": 58
+  }
+ },
+ {
+  "phase": "notify",
+  "ts": "2026-12-31T18:23:47Z",
+  "status": "ok",
+  "note": "",
+  "counts": {
+   "sent": 0,
+   "recipients": 2
+  }
+ },
+ {
+  "phase": "generate",
+  "ts": "2026-12-31T18:23:48Z",
+  "status": "ok",
+  "note": "",
+  "counts": {
+   "rows": 154,
+   "skipped": 0
+  }
+ },
+ {
+  "phase": "check_site",
+  "ts": "2026-12-31T18:23:48Z",
+  "status": "ok",
+  "note": "",
+  "counts": {
+   "errors": 0
+  }
  }
 ]

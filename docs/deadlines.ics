@@ -656,9 +656,9 @@ DESCRIPTION:[Grant Radar] CCBHC Planning\, Development & Implementation (SM-26-0
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:cdc-ncipc-rfa-ce-27-017-watch-20261231@more-grant-radar
+UID:cdc-ncipc-rfa-ce-27-017-watch-20270114@more-grant-radar
 DTSTAMP:20261231T120000Z
-DTSTART;VALUE=DATE:20261231
+DTSTART;VALUE=DATE:20270114
 SUMMARY:[Grant Radar] Improving Linkage to Care for People with Opioid Use Disorder (U01) — cycle watch
 DESCRIPTION:CDC U01 research money to test strategies that overcome barriers to evidence-based OUD linkage-to-care in health care settings. MORE fits only if framed as an engagement/retention component that helps clinicians keep linked patients in care. Best led by Garland/UCSD with a health-system champion\, with More Therapy as the training sub.\n\nPath: Direct/Sub · Priority 11.5\nhttps://simpler.grants.gov/opportunity/04e6fd79-8789-47c8-be6f-646c0e686087
 URL:https://simpler.grants.gov/opportunity/04e6fd79-8789-47c8-be6f-646c0e686087
@@ -872,12 +872,12 @@ DESCRIPTION:[Grant Radar] Pilot and Feasibility Studies in Preparation for Subst
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:sd-dss-opioid-settlement-fy27-watch-20261102@more-grant-radar
+UID:sd-dss-opioid-settlement-fy27-watch-20270701@more-grant-radar
 DTSTAMP:20261231T120000Z
-DTSTART;VALUE=DATE:20261102
+DTSTART;VALUE=DATE:20270701
 SUMMARY:[Grant Radar] South Dakota Opioid Settlement FY27 Funding Opportunities (statewide share) — cycle watch
-DESCRIPTION:SD's FY27 statewide opioid settlement share opens several RFPs in Nov 2026. Justice-impacted treatment (opens 11-09) and Continuum of Care (opens 11-09) list workforce development and evidence-based treatment supports. A jail\, drug court or Medicaid-enrolled provider partner could budget MORE clinician training.\n\nPath: Line-item · Priority 3.0\nhttps://dss.sd.gov/docs/behavioralhealth/grantinfo/FY27_Opioid_Settlement_Funding_Opportunities.pdf
-URL:https://dss.sd.gov/docs/behavioralhealth/grantinfo/FY27_Opioid_Settlement_Funding_Opportunities.pdf
+DESCRIPTION:SD's statewide opioid settlement share funds MOUD\, counseling and re-entry projects through annual RFPs. Providers\, jails and courts could budget MORE clinician training as a line item. The FY27 Justice-Impacted round closed 2026-12-14 and the FY28 cycle is not yet announced.\n\nPath: Line-item · Priority 3.0\nhttps://dss.sd.gov/docs/rfp/21517/21517.pdf
+URL:https://dss.sd.gov/docs/rfp/21517/21517.pdf
 BEGIN:VALARM
 TRIGGER:-P14D
 ACTION:DISPLAY
@@ -1610,9 +1610,9 @@ DESCRIPTION:[Grant Radar] CT Opioid Settlement Advisory Committee - Funding Reco
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:ct-norwalk-opioid-settlement-minigrant-watch-watch-20270115@more-grant-radar
+UID:ct-norwalk-opioid-settlement-minigrant-watch-watch-20270131@more-grant-radar
 DTSTAMP:20261231T120000Z
-DTSTART;VALUE=DATE:20270115
+DTSTART;VALUE=DATE:20270131
 SUMMARY:[Grant Radar] Norwalk Opioid Settlement Mini-Grant Program — cycle watch
 DESCRIPTION:Norwalk gives opioid settlement mini-grants to nonprofits and community-based groups for prevention\, treatment\, harm reduction and recovery. A Norwalk treatment or recovery nonprofit could include MORE clinician training as a line item under treatment/access to care.\n\nPath: Line-item · Priority 2.0\nhttps://norwalkct.gov/3735/Opioid-Settlement-Funds
 URL:https://norwalkct.gov/3735/Opioid-Settlement-Funds
@@ -1628,9 +1628,9 @@ DESCRIPTION:[Grant Radar] Norwalk Opioid Settlement Mini-Grant Program — cycle
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:ut-weber-county-opioid-settlement-watch-watch-20270115@more-grant-radar
+UID:ut-weber-county-opioid-settlement-watch-watch-20270201@more-grant-radar
 DTSTAMP:20261231T120000Z
-DTSTART;VALUE=DATE:20270115
+DTSTART;VALUE=DATE:20270201
 SUMMARY:[Grant Radar] Weber County Opioid Settlement Funds (annual application) — cycle watch
 DESCRIPTION:Weber County awards its opioid settlement share each year to local organizations for prevention\, treatment and recovery\, and education counts. A Weber County treatment provider\, Weber Human Services or the jail MOUD program could include MORE clinician training in its request. More Therapy may also count as an 'other qualified entity' that provides education.\n\nPath: Line-item · Priority 2.0\nhttps://www.webercountyutah.gov/opioid-settlement/documents/opioid-template-application.docx
 URL:https://www.webercountyutah.gov/opioid-settlement/documents/opioid-template-application.docx
