@@ -5132,7 +5132,7 @@
    "channel": "Settlement-state",
    "state": "MS",
    "path": "Line-item",
-   "forprofit_direct": "unclear",
+   "forprofit_direct": "Y",
    "category": "SUD",
    "accessible_usd": null,
    "pool_usd": null,
@@ -5141,7 +5141,7 @@
    "likelihood": 3,
    "heart": "Mississippi's statewide settlement grant cycle funds opioid abatement projects. Recommended awards are line-items in the Legislature's appropriations bill. A Mississippi CMHC or treatment provider can budget MORE training as Contractual/Professional Services tagged to Exhibit E. The scoring rubric rewards naming evidence-based practices and has 11 priorities, including impact and treating OUD.",
    "provider_summary": "Funds opioid abatement projects that benefit Mississippi residents, and scoring rewards naming evidence-based practices. When the next cycle opens, a community mental health center or treatment provider could budget MORE clinician training as a contractual or professional services cost.",
-   "eligibility": "2026 cycle: organizations serving Mississippi residents, including 501(c)(3)s, local governments, faith-based orgs, health systems/providers, educational institutions, for-profit organizations incorporated in Mississippi, and national organizations if the project is specific to Mississippi. Projects must meet the definition of opioid abatement and benefit Mississippi residents.",
+   "eligibility": "2026 cycle (next cycle not yet posted): open to organizations that serve Mississippi residents; a for-profit organization may apply, and an organization based or incorporated outside Mississippi may apply. The project must be specific to Mississippi, meet the definition of opioid abatement, and benefit Mississippi residents. Applicant must be legally formed, in good standing and authorized to operate in Mississippi, and hold any required licensure.",
    "nofo_url": "https://attorneygenerallynnfitch.com/wp-content/uploads/2026/09/OSFC-Request-for-Grant-Applications-August-2026.pdf",
    "source_url": "https://attorneygenerallynnfitch.com/opioid-settlement-fund-advisory-council/",
    "portal": "https://opioid-grants.attorneygenerallynnfitch.com",
@@ -5153,23 +5153,66 @@
    "effort_hrs": null,
    "kit_type": "line-item-kit",
    "kit_url": null,
-   "notes": "2026 cycle: portal open Aug 31 to Oct 5, 2026, extended to Oct 12, 2026 at 5pm CT. Council recommends and the Legislature decides awards and amounts in session. Awards are 12-month reimbursement grants (2026 cycle: 7/1/2027-6/30/2028); lump sum only if <= $50,000. Admin cap is 10%. Any related-party budget lines must be disclosed. Applications are public records. Partner leads: FY27 SB 3072 §30 gave $4.5M in settlement-funded TRACE grants to the 12 CMHCs, which DMH administers. Region 4 Mental Health Services' TRACE grant includes 'staff training in evidence-based practices' (dmh.ms.gov settlement overview page). Approach these CMHCs now to co-apply in the 2027 RGA. No Mississippi county or city competitive settlement grant program was found in this sweep.",
+   "notes": "2026 cycle: portal open Aug 31 to Oct 5, 2026, extended to Oct 12, 2026 at 5pm CT; now closed. Council recommendations went to the Legislature Dec 4, 2026 and were announced Dec 8, 2026; the Legislature decides awards in the 2027 session. No 2027-28 cycle dates posted as of 2027-01-01. Awards are 12-month reimbursement grants (2026 cycle: 7/1/2027-6/30/2028); lump sum only if <= $50,000. Admin cap 10%. Portal FAQ confirms a for-profit may apply directly if the project is Mississippi-specific. Partner leads: FY27 SB 3072 §30 TRACE grants to 12 CMHCs (DMH).",
    "evidence": {
-    "deadline_quote": "DEADLINE HAS BEEN EXTENDED TO OCTOBER 12, 2026 (5:00 pm Central) [2026 cycle - closed; next cycle date not yet posted]",
+    "deadline_quote": "The 2026 grant application cycle is closed. Recommendations will be due to the Legislature by December 6, 2026.",
     "amount_quote": null,
-    "eligibility_quote": "For-profit organizations incorporated in Mississippi • National organizations, if the proposed program or project is specific to Mississippi",
+    "eligibility_quote": "Yes. A for-profit organization may apply. The proposed program or project must be specific to Mississippi, and grant proceeds must be expended for the direct benefit of Mississippi residents.",
     "fetched": [
      "https://attorneygenerallynnfitch.com/opioid-settlement-fund-advisory-council/",
      "https://attorneygenerallynnfitch.com/wp-content/uploads/2026/09/OSFC-Request-for-Grant-Applications-August-2026.pdf",
-     "https://attorneygenerallynnfitch.com/wp-content/uploads/2026/08/OSFC-Rules-August-2026.pdf",
-     "https://opioid-grants.attorneygenerallynnfitch.com/solicitation.html",
-     "https://www.dmh.ms.gov/overview-mississippi-opioid-settlement-funds-information/"
+     "https://opioid-grants.attorneygenerallynnfitch.com/solicitation.html"
     ]
    },
-   "last_verified": "2026-11-16",
-   "next_check": "2026-11-23",
+   "last_verified": "2027-01-01",
+   "next_check": "2027-01-22",
    "found_date": "2026-11-16",
-   "verified_by": "ai_pass"
+   "verified_by": "ai_pass",
+   "application_status": "watch",
+   "status_quote": "The 2026 grant application cycle is closed. Recommendations will be due to the Legislature by December 6, 2026.",
+   "applicant_types": [
+    "nonprofit",
+    "for-profit",
+    "government",
+    "higher-education"
+   ],
+   "applicant_types_complete": false,
+   "applicant_types_quote": "Yes. A for-profit organization may apply. The proposed program or project must be specific to Mississippi, and grant proceeds must be expended for the direct benefit of Mississippi residents.",
+   "service_areas": [
+    "MS"
+   ],
+   "service_area_label": "Mississippi",
+   "service_area_quote": "Applications are open to organizations that serve Mississippi residents. An organization based or incorporated outside Mississippi may apply.",
+   "requirements": [
+    {
+     "id": "ms-specific-benefit",
+     "label": "Is your project specific to Mississippi, with grant funds spent for the direct benefit of Mississippi residents?",
+     "quote": "The proposed program or project is specific to Mississippi, and grant proceeds will be expended for the direct benefit of Mississippi residents.",
+     "source_url": "https://opioid-grants.attorneygenerallynnfitch.com/solicitation.html"
+    },
+    {
+     "id": "opioid-abatement-project",
+     "label": "Does your project meet the definition of opioid abatement?",
+     "quote": "Your project meets the definition of opioid abatement.",
+     "source_url": "https://opioid-grants.attorneygenerallynnfitch.com/solicitation.html"
+    },
+    {
+     "id": "legal-standing-ms",
+     "label": "Is your organization legally formed, in good standing and authorized to operate in Mississippi?",
+     "quote": "Your organization is legally formed and in good standing, and is authorized to operate in Mississippi.",
+     "source_url": "https://opioid-grants.attorneygenerallynnfitch.com/solicitation.html"
+    },
+    {
+     "id": "licensure-disclosure",
+     "label": "Do you hold any licensure or certification your work requires, and have you disclosed any prior revocation?",
+     "quote": "You hold any licensure or certification your work requires, and you have disclosed any prior revocation.",
+     "source_url": "https://opioid-grants.attorneygenerallynnfitch.com/solicitation.html"
+    }
+   ],
+   "requirements_checked": false,
+   "milestones_checked": false,
+   "timing_verified": true,
+   "details_checked_on": "2027-01-01"
   },
   {
    "grant_id": "nm-hca-bhsd-sbirt-training-vendor-watch",
@@ -5250,18 +5293,37 @@
    "kit_url": null,
    "notes": "Cycle 1 ran July–Aug 2024 ($600K, 10 awards). Cycle 2 ran July–Aug 2025 ($301,897.92, 5 awards). Cycle 3 ran July–Aug 2026 and is closed. Region 3 says no supplanting of existing positions and a 15% cap on indirect costs. It also runs a separate mini-grant for law enforcement and first responders, which is a weak fit. Exhibit E strategies apply.",
    "evidence": {
-    "deadline_quote": "Predictable annual timeline: Region 3 opens and awards grants on or after July 1 and intends to continue annual application periods.",
+    "deadline_quote": null,
     "amount_quote": null,
-    "eligibility_quote": "Physicians Laboratory P.C. — Other",
+    "eligibility_quote": null,
     "fetched": [
-     "https://dhhs.ne.gov/Behavioral%20Health%20Documents/June%2024,%202026%20-%20OSRAC%20Meeting%20Minutes%20DRAFT.pdf",
      "https://region3.net/opioid-resources/"
     ]
    },
-   "last_verified": "2026-11-23",
-   "next_check": "2026-11-30",
+   "last_verified": "2027-01-01",
+   "next_check": "2027-01-08",
    "found_date": "2026-11-23",
-   "verified_by": "ai_pass"
+   "verified_by": "ai_pass",
+   "application_status": "watch",
+   "status_quote": "Opioid Response Grant For Grant Period: 9/1/2026 – 8/31/2027 PLEASE NOTE: Funds will not be awarded to supplant existing positions.",
+   "requirements": [
+    {
+     "id": "no-supplanting",
+     "label": "Will the grant funds be used only for new costs and not to replace funds that already support an existing position?",
+     "quote": "Funds will not be awarded to supplant existing positions. In other words, grant funds are not permitted to be used to take the place of or replace other funds currently used to support an existing position.",
+     "source_url": "https://region3.net/opioid-resources/"
+    },
+    {
+     "id": "indirect-cap-15",
+     "label": "Will any indirect or administrative costs you request be limited to 15%?",
+     "quote": "Any indirect /Administrative costs requested should be limited to 15%.",
+     "source_url": "https://region3.net/opioid-resources/"
+    }
+   ],
+   "requirements_checked": false,
+   "milestones": [],
+   "milestones_checked": false,
+   "timing_verified": true
   },
   {
    "grant_id": "ne-region4-opioid-settlement-fall-cycle-watch",
@@ -5293,19 +5355,33 @@
    "effort_hrs": null,
    "kit_type": "line-item-kit",
    "kit_url": null,
-   "notes": "Region 4 received $257,499 of the July 2025 regional transfer. Its FY26 expenditures were $468,518.50 by its own report. Contact: Derek Sonnenfelt, dsonnenfelt@region4bhs.org. The Region 4 site (region4bhs.org) would not load.",
+   "notes": "Region 4 received $257,499 of the July 2025 regional transfer. In FY26 it received eight applications requesting more than $1,282,172 and obligated $518,163.84. Its FY26 expenditures were $468,518.50 by its own report. Contact: Derek Sonnenfelt, dsonnenfelt@region4bhs.org. region4bhs.org could not be fetched this round, so the fall 2026 cycle status, applicant eligibility and the next opening date are unverified. Its report says grants open each October.",
    "evidence": {
-    "deadline_quote": "They typically conduct their grant cycle in the fall, the last starting from October 1st to match with the federal fiscal year",
-    "amount_quote": null,
-    "eligibility_quote": null,
+    "deadline_quote": "Grants are opened in October each year to allow adaptability with changes to federal and state funding environments.",
+    "amount_quote": "In FY26, Region 4 received eight opioid settlement funding applications requesting more than $1,282,172.",
+    "eligibility_quote": "Region 4 uses a scoring rubric to fund initiatives that demonstrate clear value and align with opioid remediation uses specified in Exhibit E.",
     "fetched": [
      "https://dhhs.ne.gov/Behavioral%20Health%20Documents/June%2024,%202026%20-%20OSRAC%20Meeting%20Minutes%20DRAFT.pdf"
     ]
    },
-   "last_verified": "2026-11-23",
-   "next_check": "2026-11-30",
+   "last_verified": "2027-01-01",
+   "next_check": "2027-01-08",
    "found_date": "2026-11-23",
-   "verified_by": "ai_pass"
+   "verified_by": "ai_pass",
+   "application_status": "watch",
+   "requirements": [
+    {
+     "id": "align-with-exhibit-e-remediation-uses",
+     "label": "Does your project align with the opioid remediation uses specified in Exhibit E?",
+     "quote": "Region 4 uses a scoring rubric to fund initiatives that demonstrate clear value and align with opioid remediation uses specified in Exhibit E.",
+     "source_url": "https://dhhs.ne.gov/Behavioral%20Health%20Documents/June%2024,%202026%20-%20OSRAC%20Meeting%20Minutes%20DRAFT.pdf"
+    }
+   ],
+   "requirements_checked": false,
+   "milestones": [],
+   "milestones_checked": false,
+   "status_quote": "They typically conduct their grant cycle in the fall, the last starting from October 1st to match with the federal fiscal year",
+   "timing_verified": true
   },
   {
    "grant_id": "ne-region5-opioid-settlement-fy28-watch",
@@ -5349,7 +5425,8 @@
    "last_verified": "2026-11-23",
    "next_check": "2026-11-30",
    "found_date": "2026-11-23",
-   "verified_by": "ai_pass"
+   "verified_by": "ai_pass",
+   "recheck_tried": "2027-01-01"
   },
   {
    "grant_id": "ne-region6-opioid-settlement-watch",
@@ -5393,7 +5470,8 @@
    "last_verified": "2026-11-23",
    "next_check": "2026-11-30",
    "found_date": "2026-11-23",
-   "verified_by": "ai_pass"
+   "verified_by": "ai_pass",
+   "recheck_tried": "2027-01-01"
   },
   {
    "grant_id": "id-ibhc-opioid-settlement-recommendation-fy2029-watch",
@@ -5427,19 +5505,46 @@
    "kit_url": null,
    "notes": "FY2028 timeline was: proposals May 4–June 5, 2026; IBHC vote June 26, 2026; submitted to Governor Aug 28, 2026; Governor's budget Fall 2026; Legislature appropriates Spring 2027; funds available July 1, 2028. Money reaches providers only after appropriation, through agency contracts or RFPs, so watch DHW procurement after July 2028 too. In FY2027 the Legislature funded mostly Millennium Fund and agency items; nothing open to providers was found.",
    "evidence": {
-    "deadline_quote": "Submissions will be accepted by email to IdahoBehavioralHealthCouncil@idcourts.net until June 5, 2026. (FY2028 cycle, closed; FY2029 dates not yet posted)",
+    "deadline_quote": "Submissions will be accepted by email to IdahoBehavioralHealthCouncil@idcourts.net until June 5, 2026.",
     "amount_quote": null,
     "eligibility_quote": "Members of the public and Idaho state agencies are invited to submit proposals and make recommendations to the Idaho Behavioral Health Council.",
     "fetched": [
-     "https://behavioralhealthcouncil.idaho.gov/idaho-opioid-settlement-fund/",
-     "https://behavioralhealthcouncil.idaho.gov/wp-content/uploads/2026/09/FY2028-Opioid-Settlement-Fund-Priorities-Letter.pdf",
-     "https://behavioralhealthcouncil.idaho.gov/wp-content/uploads/2026/06/IBHC-Memo-FY27-6-18-26.pdf"
+     "https://behavioralhealthcouncil.idaho.gov/idaho-opioid-settlement-fund/"
     ]
    },
-   "last_verified": "2026-11-23",
-   "next_check": "2026-11-30",
+   "last_verified": "2027-01-01",
+   "next_check": "2027-01-22",
    "found_date": "2026-11-23",
-   "verified_by": "ai_pass"
+   "verified_by": "ai_pass",
+   "applicant_types": [
+    "nonprofit",
+    "for-profit",
+    "government",
+    "tribal",
+    "higher-education"
+   ],
+   "applicant_types_complete": false,
+   "applicant_types_quote": "Members of the public and Idaho state agencies are invited to submit proposals and make recommendations to the Idaho Behavioral Health Council.",
+   "service_areas": [
+    "ID"
+   ],
+   "service_area_label": "Idaho",
+   "service_area_quote": "Idaho Code 57-825 directs the Idaho Behavioral Health Council to make recommendations to the Governor and the Legislature’s Joint Finance-Appropriations Committee for use of the state’s portion (40%)* of the opioid settlement funds by September 1st each year.",
+   "requirements": [
+    {
+     "id": "reference-abatement-strategy",
+     "label": "Does your submission reference the approved opioid abatement strategy and suggest a specific state agency budget?",
+     "quote": "Ideally, submissions should reference the approved opioid abatement strategy and suggest a specific state agency budget.",
+     "source_url": "https://behavioralhealthcouncil.idaho.gov/idaho-opioid-settlement-fund/"
+    }
+   ],
+   "requirements_checked": false,
+   "milestones": [],
+   "milestones_checked": false,
+   "application_status": "watch",
+   "status_quote": "Fiscal Year 2028 Opioid Recommendation Process",
+   "timing_verified": true,
+   "details_checked_on": "2027-01-01"
   },
   {
    "grant_id": "wv-wvff-opioid-settlement-next-cycle-watch",
@@ -7684,7 +7789,7 @@
    "accessible_usd": null,
    "pool_usd": null,
    "deadline": "2027-01-30",
-   "cycle_watch": "2027-01-01",
+   "cycle_watch": null,
    "likelihood": 3,
    "heart": "Saginaw County grants its opioid settlement money in four quarterly windows to organizations, for-profits included, that address opioid prevention, harm reduction, treatment and recovery; the Quarter 2 window opens January 1, 2027 with a Letter of Intent due January 30. Its approved uses list \"Treat Opioid Use Disorder (OUD)\" and \"Training\", and current grantees include a train-the-trainer program and a MAT-focused workforce development project, so MORE training fits as a line-item in a Saginaw County provider's proposal.",
    "provider_summary": "Funds organizations, for-profits included, that address opioid prevention, harm reduction, treatment and recovery in Saginaw County. The approved uses list training, so a provider could include MORE clinician training as a staff-training cost when the next quarterly window opens.",
@@ -7700,21 +7805,20 @@
    "effort_hrs": null,
    "kit_type": "line-item-kit",
    "kit_url": null,
-   "notes": "Quarter 2 opens January 1. LOI and budget due the 30th of the first month in the quarter (Jan 30, a Saturday; confirm with the county). Full applications close March 14. Checked December 30, 2026: window dates unchanged; Jan 30 derived from the county's stated rule.",
+   "notes": "Quarter 2 window is open as of Jan 1, 2027. LOI and budget due the 30th of the first month in the quarter (Jan 30, a Saturday; confirm with the county). Webinar is the 3rd Wednesday of the first month. Full applications close March 14. Requests are accepted on a rolling basis until funds are allocated. Re-checked 2027-01-01: page unchanged. The RFP PDF could not be read as text this round.",
    "evidence": {
     "deadline_quote": "Letters of intent are due on the 30th of the first month in the quarter.",
     "amount_quote": null,
     "eligibility_quote": "Organizations or groups (including for-profit, non-profit, 501c3 organizations, schools, churches and other non-profits) addressing opioid prevention, harm reduction, treatment, and recovery are eligible for funding",
     "fetched": [
-     "https://www.saginawcountymi.gov/services-information/opioid-settlement-funds/",
-     "https://surveygizmolibrary.s3.amazonaws.com/library/699684/CountyOpioidSettlementRFP_UPDATED10_14_26.pdf"
+     "https://www.saginawcountymi.gov/services-information/opioid-settlement-funds/"
     ]
    },
-   "last_verified": "2026-12-30",
-   "next_check": "2027-01-20",
+   "last_verified": "2027-01-01",
+   "next_check": "2027-01-22",
    "found_date": "2026-12-20",
    "verified_by": "ai_pass",
-   "application_status": "announced",
+   "application_status": "open",
    "status_quote": "Quarter 2 Window: January 1 – March 14",
    "applicant_types": [
     "for-profit",
@@ -7751,7 +7855,7 @@
    "milestones": [],
    "milestones_checked": false,
    "timing_verified": true,
-   "details_checked_on": "2026-12-30"
+   "details_checked_on": "2027-01-01"
   },
   {
    "grant_id": "mi-bay-county-opioid-remediation-bacf-2027",
